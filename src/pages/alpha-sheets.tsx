@@ -53,15 +53,15 @@ function ConfidenceBar({ implied_prob, ai_score, status_color }: {
     <div className="space-y-1.5">
       <div className="flex items-center justify-between">
         <span
-          className="text-[9px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded"
+          className="text-[11px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded"
           style={{ color: tier.color, background: `${tier.color}18`, border: `1px solid ${tier.color}35` }}
         >
           {tier.label}
         </span>
         <div className="flex items-center gap-2">
-          <span className="text-[9px] font-mono text-muted-foreground">{pct}% MKT</span>
+          <span className="text-[11px] font-mono text-muted-foreground">{pct}% MKT</span>
           <span
-            className="text-[9px] font-black font-mono px-1.5 py-0.5 rounded"
+            className="text-[11px] font-black font-mono px-1.5 py-0.5 rounded"
             style={{ color: status_color, background: `${status_color}18` }}
           >
             {ai_score.toFixed(1)}
@@ -109,7 +109,7 @@ export default function AlphaSheetsPage() {
         {SPORTS.map(s => (
           <button key={s} onClick={() => setSport(s)}
             className={cn(
-              "px-3 py-1.5 rounded-xl text-[10px] font-black tracking-widest uppercase transition-all whitespace-nowrap",
+              "px-3 py-1.5 rounded-xl text-[11px] font-black tracking-widest uppercase transition-all whitespace-nowrap",
               sport === s
                 ? "bg-primary text-primary-foreground"
                 : "hover:bg-white/5 text-muted-foreground"
@@ -172,12 +172,12 @@ export default function AlphaSheetsPage() {
                         <div className="flex items-center gap-2 mb-0.5">
                           <span className="font-black text-base truncate">{item.player_name}</span>
                           {item.team_logo && (
-                            <Badge className="text-[8px] font-mono bg-white/5 border-white/10 shrink-0">
+                            <Badge className="text-[11px] font-mono bg-white/5 border-white/10 shrink-0">
                               {item.team_logo}
                             </Badge>
                           )}
                         </div>
-                        <div className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                        <div className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">
                           {item.metric_label}
                         </div>
                       </div>
@@ -185,7 +185,7 @@ export default function AlphaSheetsPage() {
                       {/* Pick + odds */}
                       <div className="text-right shrink-0">
                         <div className="text-sm font-black text-primary">{item.metric_value}</div>
-                        <div className="text-[10px] text-muted-foreground font-mono mt-0.5">
+                        <div className="text-[11px] text-muted-foreground font-mono mt-0.5">
                           {SPORT_EMOJI[sport]} {sport}
                         </div>
                       </div>
@@ -200,7 +200,7 @@ export default function AlphaSheetsPage() {
 
                     {/* Sourced rationale */}
                     {item.rationale && (
-                      <p className="text-[10px] text-muted-foreground leading-relaxed font-medium border-l-2 border-white/10 pl-3">
+                      <p className="text-[11px] text-muted-foreground leading-relaxed font-medium border-l-2 border-white/10 pl-3">
                         {item.rationale}
                       </p>
                     )}

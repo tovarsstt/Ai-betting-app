@@ -87,7 +87,7 @@ export default function UpsetRadarPage() {
           const positive = u.ev_pct > 0;
           return (
             <div key={`${u.game}-${i}`} className="flex flex-wrap items-center gap-4 border border-white/10 bg-white/[0.02] px-4 py-3.5">
-              <span className="text-[10px] font-mono text-muted-foreground w-14">{u.sport}</span>
+              <span className="text-[11px] font-mono text-muted-foreground w-14">{u.sport}</span>
               <div className="flex-1 min-w-48">
                 <div className="font-bold text-sm">
                   {u.underdog} <span className="text-muted-foreground font-normal">beats</span> {u.favorite}
@@ -100,15 +100,15 @@ export default function UpsetRadarPage() {
                 <div className="text-xl font-black tabular-nums" style={{ color: OCHRE }}>
                   {u.upset_prob_pct}%
                 </div>
-                <div className="text-[9px] uppercase tracking-widest text-muted-foreground">upset prob</div>
+                <div className="text-[11px] uppercase tracking-widest text-muted-foreground">upset prob</div>
               </div>
               <div className="text-right">
                 <div className="text-sm font-black font-mono">{fmtOdds(u.best_odds)}</div>
-                <div className="text-[9px] uppercase tracking-widest text-muted-foreground">
+                <div className="text-[11px] uppercase tracking-widest text-muted-foreground">
                   {u.best_book} · fair {fmtOdds(u.fair_odds)}
                 </div>
               </div>
-              <span className="text-[10px] font-black font-mono px-2 py-1"
+              <span className="text-[11px] font-black font-mono px-2 py-1"
                 style={{
                   color: positive ? "#22c55e" : "#9ca3af",
                   background: positive ? "rgba(34,197,94,0.1)" : "rgba(255,255,255,0.04)",
@@ -127,7 +127,7 @@ export default function UpsetRadarPage() {
       </div>
 
       {q.isSuccess && (
-        <p className="text-[10px] text-muted-foreground/60 font-mono">
+        <p className="text-[11px] text-muted-foreground/60 font-mono">
           {q.data?.scanned} games scanned · Pinnacle devig = upset probability · positive EV = best book pays above fair · 21+ entertainment only
         </p>
       )}

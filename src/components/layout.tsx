@@ -37,7 +37,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 >
                   Caveman Locks
                 </span>
-                <span className="text-[10px] text-muted-foreground uppercase tracking-widest">CTE Certified Picks</span>
+                <span className="text-[11px] text-muted-foreground uppercase tracking-widest">CTE Certified Picks</span>
               </div>
             </Link>
           </SidebarHeader>
@@ -75,7 +75,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
           </SidebarContent>
 
           <div className="mt-auto p-4 border-t border-sidebar-border/30">
-            <p className="text-[10px] text-muted-foreground/40 text-center uppercase tracking-widest">cte locks v17.0</p>
+            <p className="text-[11px] text-muted-foreground/40 text-center uppercase tracking-widest">cte locks v17.0</p>
           </div>
         </Sidebar>
 

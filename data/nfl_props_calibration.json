@@ -1,0 +1,8 @@
+{"built": "2026-11-13",
+ "source": "walk-forward 2026: props built only from play-by-play before each game, on sims with params refit weekly (no look-ahead). Fitted on weeks 3-6 (699 player-games), tested on weeks 7-9 (508).",
+ "stats": {
+  "passY": {"k": 1.0,   "s": 1.14, "test": "MAE 60.8 -> 60.6 (season avg 64.5); 80% band 72% -> 76%"},
+  "rushY": {"k": 0.862, "s": 1.16, "test": "MAE 25.6 -> 24.8 (season avg 25.8); band 68% -> 73%; bias +4.9 -> -2.1"},
+  "recY":  {"k": 0.81,  "s": 1.0,  "test": "MAE 27.4 -> 25.6 (season avg 26.6); bias +10.4 -> -0.5; band already 81% so no widening"}
+ },
+ "how": "v' = k * (median + s * (v - median)), floored at 0, applied per player array in nfl_slate_props.build_team; NFL_PROPS_CAL=0 disables"}

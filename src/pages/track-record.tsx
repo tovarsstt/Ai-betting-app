@@ -53,7 +53,7 @@ function StatBlock({ label, value, accent }: { label: string; value: string; acc
       <div className="text-3xl font-black tabular-nums" style={accent ? { color: OCHRE } : undefined}>
         {value}
       </div>
-      <div className="text-[10px] font-black uppercase tracking-[0.25em] text-muted-foreground mt-1">
+      <div className="text-[11px] font-black uppercase tracking-[0.25em] text-muted-foreground mt-1">
         {label}
       </div>
     </div>
@@ -227,11 +227,11 @@ export default function TrackRecordPage() {
           const rs = RESULT_STYLE[p.result] ?? { ...FALLBACK_STYLE, label: p.result || "—" };
           return (
             <div key={p.id} className="flex flex-wrap items-center gap-3 border border-white/10 bg-white/[0.02] px-4 py-3">
-              <span className="text-[10px] font-black px-2 py-0.5 uppercase tracking-widest"
+              <span className="text-[11px] font-black px-2 py-0.5 uppercase tracking-widest"
                 style={{ color: rs.color, background: `${rs.color}18`, border: `1px solid ${rs.color}35` }}>
                 {rs.label}
               </span>
-              <span className="text-[10px] font-mono text-muted-foreground w-12">{p.sport}</span>
+              <span className="text-[11px] font-mono text-muted-foreground w-12">{p.sport}</span>
               <div className="flex-1 min-w-40">
                 <div className="font-bold text-sm">{p.selection} <span className="font-mono" style={{ color: OCHRE }}>{fmtOdds(p.odds)}</span></div>
                 <div className="text-[11px] text-muted-foreground">{p.game} · {p.stake_units}U · {new Date(p.created_at).toLocaleDateString()}</div>

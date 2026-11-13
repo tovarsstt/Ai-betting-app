@@ -107,7 +107,7 @@ function MarketLadder({ rows, blocked }: { rows?: LadderRow[]; blocked?: boolean
           : "Ranked by win probability. Bet a market only when the book price ≥ its floor."}
       </p>
       <div className="mt-2 font-mono text-sm">
-        <div className="grid grid-cols-3 gap-1 text-[10px] uppercase text-foreground/40 border-b border-white/10 pb-1">
+        <div className="grid grid-cols-3 gap-1 text-[11px] uppercase text-foreground/40 border-b border-white/10 pb-1">
           <span>market</span><span className="text-right">win P</span>
           <span className="text-right">{blocked ? "no bet" : "bet at ≥"}</span>
         </div>
@@ -224,7 +224,7 @@ export default function PickReportPage() {
                     wrong engine is right. Blend floor = balanced call.
                   </p>
                   <div className="mt-3 font-mono text-sm">
-                    <div className="grid grid-cols-4 gap-1 text-[10px] uppercase text-foreground/40 border-b border-white/10 pb-1">
+                    <div className="grid grid-cols-4 gap-1 text-[11px] uppercase text-foreground/40 border-b border-white/10 pb-1">
                       <span>market</span><span className="text-right">blend P</span>
                       <span className="text-right">safe floor</span><span className="text-right">blend floor</span>
                     </div>

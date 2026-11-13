@@ -129,6 +129,15 @@ def run_game(g, n, outdir, pool, inactives=None):
             print(f"  weather layer {away}@{home}: {wx}", flush=True)
     except Exception as e:
         print("  weather layer skipped:", repr(e)[:90], flush=True)
+    elo = None
+    try:                                                        # sim/Elo margin blend (nfl_elo.py): active from week 5; NFL_ELO=0 disables
+        import os as _os
+        if _os.environ.get("NFL_ELO", "1") != "0":
+            import nfl_elo
+            X, elo = nfl_elo.apply(X, home, away, neutral=bool(g.get("neutral")))
+            print(f"  elo layer {away}@{home}: {elo}", flush=True)
+    except Exception as e:
+        print("  elo layer skipped:", repr(e)[:90], flush=True)
     np.save(outdir / f"{away}@{home}.npy", X)
     M = X[:, 0] - X[:, 1]
     T = X[:, 0] + X[:, 1]
@@ -136,7 +145,7 @@ def run_game(g, n, outdir, pool, inactives=None):
         "home": home, "away": away, "date": g["date"], "qb_home": qh.get("name"), "qb_away": qa.get("name"),
         "p_home": float((M > 0).mean() + 0.5 * (M == 0).mean()), "mean_home": float(X[:, 0].mean()),
         "mean_away": float(X[:, 1].mean()), "mean_total": float(T.mean()), "sd_margin": float(M.std()),
-        "avail": avail, "injuries_full": inj, "offense": offense, "inactives_posted": posted, "weather": wx,
+        "avail": avail, "injuries_full": inj, "offense": offense, "inactives_posted": posted, "weather": wx, "elo": elo,
     }
 
 

@@ -132,7 +132,32 @@ def team_factor(calib: pd.DataFrame, team: str, sim_col: str, real_col: str, gam
     return 1.0 + w * (r - 1.0)
 
 
+_PROPS_CAL = None
+
+
+def calibrate_props(P: dict) -> dict:
+    """Level + spread calibration of yardage props (data/nfl_props_calibration.json, walk-forward fitted 2026-11-13). NFL_PROPS_CAL=0 disables."""
+    global _PROPS_CAL
+    import os, json
+    if os.environ.get("NFL_PROPS_CAL", "1") == "0": return P
+    if _PROPS_CAL is None:
+        f = Path(__file__).resolve().parent.parent / "data" / "nfl_props_calibration.json"
+        _PROPS_CAL = json.loads(f.read_text())["stats"] if f.exists() else {}
+    out = {}
+    for k, v in P.items():
+        stat = k.rsplit(" ", 1)[-1]; c = _PROPS_CAL.get(stat)
+        if c is None: out[k] = v; continue
+        a = np.asarray(v, float); med = float(np.median(a))
+        out[k] = np.maximum(c["k"] * (med + c["s"] * (a - med)), 0.0)
+    return out
+
+
 def build_team(rng, X, side, team, d, injuries, calib, qb_name, offense=None, posted=False, season_blend=None):
+    P, info = _build_team_raw(rng, X, side, team, d, injuries, calib, qb_name, offense, posted, season_blend)
+    return calibrate_props(P), info
+
+
+def _build_team_raw(rng, X, side, team, d, injuries, calib, qb_name, offense=None, posted=False, season_blend=None):
     tb = team_tables(d, team, offense, season_blend)
     col = lambda k: X[:, 3 + side * len(KEYS) + KEYS.index(k)].astype(float)
     play_p = status_map(injuries, team, posted)

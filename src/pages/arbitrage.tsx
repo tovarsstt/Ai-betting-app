@@ -39,7 +39,7 @@ export default function ArbitragePage() {
       <div className="glass p-4 rounded-2xl flex flex-nowrap items-center gap-3 overflow-x-auto scrollbar-none">
         {SPORTS.map(s => (
           <button key={s} onClick={() => setSport(s)}
-            className={cn("px-3 py-1.5 rounded-xl text-[10px] font-black tracking-widest uppercase transition-all",
+            className={cn("px-3 py-1.5 rounded-xl text-[11px] font-black tracking-widest uppercase transition-all",
               sport === s ? "bg-primary text-primary-foreground" : "hover:bg-white/5 text-muted-foreground"
             )}>
             {s}
@@ -78,7 +78,7 @@ export default function ArbitragePage() {
             <Card className="glass-card p-8 text-center">
               <Shield className="w-12 h-12 text-muted-foreground/30 mx-auto mb-3" />
               <p className="text-muted-foreground text-sm">No arbitrage opportunities detected right now. Markets are efficiently priced.</p>
-              <p className="text-[10px] text-muted-foreground/50 mt-2">Arb windows typically last 30-90 seconds. Keep scanning.</p>
+              <p className="text-[11px] text-muted-foreground/50 mt-2">Arb windows typically last 30-90 seconds. Keep scanning.</p>
             </Card>
           ) : (
             data.opportunities.map((opp, i) => (
@@ -93,13 +93,13 @@ export default function ArbitragePage() {
                   <div className={cn("grid gap-4", opp.legs.length > 2 ? "grid-cols-3" : "grid-cols-2")}>
                     {opp.legs.map((leg, j) => (
                       <div key={j} className="p-4 rounded-xl bg-white/5 border border-white/10">
-                        <div className={cn("text-[10px] font-black uppercase tracking-widest mb-1", LEG_ACCENTS[j % LEG_ACCENTS.length])}>{leg.name}</div>
+                        <div className={cn("text-[11px] font-black uppercase tracking-widest mb-1", LEG_ACCENTS[j % LEG_ACCENTS.length])}>{leg.name}</div>
                         <div className="text-2xl font-black">{leg.odds > 0 ? "+" : ""}{leg.odds}</div>
                         <div className="text-xs text-muted-foreground mt-1">{leg.book}</div>
                       </div>
                     ))}
                   </div>
-                  <div className="mt-3 text-[10px] text-muted-foreground font-mono">
+                  <div className="mt-3 text-[11px] text-muted-foreground font-mono">
                     Combined implied probability: {(opp.totalImpliedProb * 100).toFixed(2)}% (under 100% = arbitrage)
                   </div>
                 </CardContent>

@@ -80,7 +80,7 @@ function decToAmerican(dec: number): number {
 function KillLine({ kill }: { kill?: KillPath | null }) {
   if (!kill) return null;
   return (
-    <span className="font-mono text-[10px] text-muted-foreground/70 whitespace-nowrap">
+    <span className="font-mono text-[11px] text-muted-foreground/70 whitespace-nowrap">
       dies on: {kill.event} ({(kill.prob * 100).toFixed(0)}%)
     </span>
   );
@@ -91,7 +91,7 @@ function KillLine({ kill }: { kill?: KillPath | null }) {
    above this price" the way a normal NO_BET's floor does. */
 function GateNote() {
   return (
-    <span className="font-mono text-[10px] font-black uppercase tracking-widest text-muted-foreground whitespace-nowrap">
+    <span className="font-mono text-[11px] font-black uppercase tracking-widest text-muted-foreground whitespace-nowrap">
       no bet — rule 30
     </span>
   );
@@ -140,7 +140,7 @@ export function DayCard({ sport }: { sport: string }) {
         size="sm" variant={done ? "outline" : "default"}
         disabled={done || logPending}
         onClick={() => logPick(p)}
-        className="h-6 px-2 text-[9px] font-black tracking-widest uppercase shrink-0"
+        className="h-6 px-2 text-[11px] font-black tracking-widest uppercase shrink-0"
       >
         {done ? "LOGGED" : "LOG"}
       </Button>
@@ -174,12 +174,12 @@ export function DayCard({ sport }: { sport: string }) {
         <CardTitle className="flex items-center gap-2 text-sm font-black uppercase tracking-widest">
           <Layers className="h-4 w-4 text-primary" />
           Day Card — Bank Builder
-          <Badge className="bg-primary/10 text-primary border-primary/20 text-[9px] font-black">
+          <Badge className="bg-primary/10 text-primary border-primary/20 text-[11px] font-black">
             3–5X LANE + KELLY SINGLES
           </Badge>
         </CardTitle>
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-mono text-muted-foreground uppercase">Bank $</span>
+          <span className="text-[11px] font-mono text-muted-foreground uppercase">Bank $</span>
           <Input
             value={bankroll}
             onChange={(e) => setBankroll(e.target.value.replace(/[^0-9.]/g, ""))}
@@ -190,7 +190,7 @@ export function DayCard({ sport }: { sport: string }) {
             size="sm"
             onClick={() => build()}
             disabled={isPending}
-            className="h-8 font-black tracking-widest text-[10px] uppercase"
+            className="h-8 font-black tracking-widest text-[11px] uppercase"
           >
             {isPending ? <RefreshCw className="h-3 w-3 animate-spin" /> : "Build"}
           </Button>
@@ -232,7 +232,7 @@ export function DayCard({ sport }: { sport: string }) {
                 <Target className="h-4 w-4 text-primary" />
                 Ticket x{t.combined.toFixed(2)}
                 {t.lane !== "target" && (
-                  <Badge variant="outline" className="text-[9px]">OFF-LANE {t.lane.toUpperCase()}</Badge>
+                  <Badge variant="outline" className="text-[11px]">OFF-LANE {t.lane.toUpperCase()}</Badge>
                 )}
               </span>
               <span className="font-mono text-xs">
@@ -252,7 +252,7 @@ export function DayCard({ sport }: { sport: string }) {
               </div>
             ))}
             <div className="flex items-center justify-between pt-1 border-t border-white/10">
-              <p className="text-[10px] font-mono text-muted-foreground">
+              <p className="text-[11px] font-mono text-muted-foreground">
                 playable while combined ≥ {t.min_combined.toFixed(2)} on Stake
               </p>
               <LogButton p={{
@@ -269,7 +269,7 @@ export function DayCard({ sport }: { sport: string }) {
         {/* ── Every match answered: best option + honest verdict ── */}
         {data?.per_match && data.per_match.length > 0 && (
           <div className="space-y-1.5">
-            <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+            <p className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">
               Every match — best option on its board
             </p>
             {data.per_match.map((m, i) => {
@@ -278,7 +278,7 @@ export function DayCard({ sport }: { sport: string }) {
                 <div key={i} className="flex items-center justify-between gap-2 rounded-lg border border-white/5 bg-white/[0.03] px-3 py-2 text-sm">
                   <span className="flex items-center gap-2 min-w-0">
                     <Badge className={cn(
-                      "text-[9px] font-black shrink-0 border",
+                      "text-[11px] font-black shrink-0 border",
                       m.verdict === "BET" && "bg-primary/15 text-primary border-primary/30",
                       m.verdict === "LEAN" && "bg-white/5 text-foreground border-white/15",
                       m.verdict === "NO_BET" && "bg-transparent text-muted-foreground border-white/10",
@@ -300,13 +300,13 @@ export function DayCard({ sport }: { sport: string }) {
               );
             })}
             {data.per_match.some((m) => m.model_gate) && (
-              <p className="text-[10px] text-muted-foreground pt-1">
+              <p className="text-[11px] text-muted-foreground pt-1">
                 <b className="text-foreground/80">RULE 30</b> — {data.per_match.find((m) => m.model_gate)?.model_gate}.
                 Rows marked "no bet — rule 30" are not the floor's fault; the model itself is unvalidated.
               </p>
             )}
             {data.per_match.some((m) => !m.model_gate) && (
-              <p className="text-[10px] text-muted-foreground pt-1">
+              <p className="text-[11px] text-muted-foreground pt-1">
                 NO BET = every option on that board loses money at feed prices — play it
                 only if Stake shows ≥ the floor. Forcing NO BET rows is how banks die.
               </p>

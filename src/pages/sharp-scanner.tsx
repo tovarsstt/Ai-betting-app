@@ -44,7 +44,7 @@ export default function SharpScannerPage() {
       <div className="glass p-4 rounded-2xl flex flex-nowrap items-center gap-3 overflow-x-auto scrollbar-none">
         {SPORTS.map(s => (
           <button key={s} onClick={() => setSport(s)}
-            className={cn("px-3 py-1.5 rounded-xl text-[10px] font-black tracking-widest uppercase transition-all",
+            className={cn("px-3 py-1.5 rounded-xl text-[11px] font-black tracking-widest uppercase transition-all",
               sport === s ? "bg-primary text-primary-foreground" : "hover:bg-white/5 text-muted-foreground"
             )}>
             {s}
@@ -83,19 +83,19 @@ export default function SharpScannerPage() {
                   <div className="flex-1">
                     <h4 className="text-base font-black">{m.bet}</h4>
                     <p className="text-xs text-muted-foreground">{m.game}</p>
-                    <p className="text-[10px] text-muted-foreground/70 italic mt-1">{m.why}</p>
+                    <p className="text-[11px] text-muted-foreground/70 italic mt-1">{m.why}</p>
                   </div>
                   <div className="flex items-center gap-4 shrink-0">
                     <div className="text-center">
                       <div className="text-xs font-mono text-muted-foreground">{m.opening_line}</div>
-                      <div className="text-[9px] uppercase text-muted-foreground/50">Open</div>
+                      <div className="text-[11px] uppercase text-muted-foreground/50">Open</div>
                     </div>
                     <ArrowUpRight className="w-4 h-4 text-emerald-400" />
                     <div className="text-center">
                       <div className="text-xs font-mono font-bold">{m.current_line}</div>
-                      <div className="text-[9px] uppercase text-muted-foreground/50">Current</div>
+                      <div className="text-[11px] uppercase text-muted-foreground/50">Current</div>
                     </div>
-                    <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[9px] font-black">{m.ev}</Badge>
+                    <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[11px] font-black">{m.ev}</Badge>
                   </div>
                 </CardContent>
               </Card>
@@ -113,19 +113,19 @@ export default function SharpScannerPage() {
                   <div className="flex-1">
                     <h4 className="text-base font-black">{m.bet}</h4>
                     <p className="text-xs text-muted-foreground">{m.game}</p>
-                    <p className="text-[10px] text-muted-foreground/70 italic mt-1">{m.why}</p>
+                    <p className="text-[11px] text-muted-foreground/70 italic mt-1">{m.why}</p>
                   </div>
                   <div className="flex items-center gap-4 shrink-0">
                     <div className="text-center">
                       <div className="text-xs font-mono text-muted-foreground">{m.opening_line}</div>
-                      <div className="text-[9px] uppercase text-muted-foreground/50">Open</div>
+                      <div className="text-[11px] uppercase text-muted-foreground/50">Open</div>
                     </div>
                     <ArrowDownRight className="w-4 h-4 text-amber-400" />
                     <div className="text-center">
                       <div className="text-xs font-mono font-bold">{m.current_line}</div>
-                      <div className="text-[9px] uppercase text-muted-foreground/50">Current</div>
+                      <div className="text-[11px] uppercase text-muted-foreground/50">Current</div>
                     </div>
-                    <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/20 text-[9px] font-black">{m.ev}</Badge>
+                    <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/20 text-[11px] font-black">{m.ev}</Badge>
                   </div>
                 </CardContent>
               </Card>
@@ -143,7 +143,7 @@ export default function SharpScannerPage() {
                   <div className="flex-1">
                     <h4 className="text-base font-black">{p.bet}</h4>
                     <p className="text-xs text-muted-foreground">{p.game}</p>
-                    <p className="text-[10px] text-muted-foreground/70 italic mt-1">{p.why}</p>
+                    <p className="text-[11px] text-muted-foreground/70 italic mt-1">{p.why}</p>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
                     <div className="text-lg font-black text-primary">{p.odds}</div>

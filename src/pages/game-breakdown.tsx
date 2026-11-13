@@ -242,10 +242,10 @@ function BetStructureBadge({ structure }: { structure?: string | null }) {
       className="inline-flex flex-col gap-0.5 px-3 py-1.5 rounded-lg"
       style={{ background: cfg.bg, border: `1px solid ${cfg.border}` }}
     >
-      <span className="text-[10px] font-black uppercase tracking-[0.18em]" style={{ color: cfg.color }}>
+      <span className="text-[11px] font-black uppercase tracking-[0.18em]" style={{ color: cfg.color }}>
         {cfg.label}
       </span>
-      <span className="text-[8px] font-mono text-muted-foreground">{cfg.sublabel}</span>
+      <span className="text-[11px] font-mono text-muted-foreground">{cfg.sublabel}</span>
     </div>
   );
 }
@@ -267,11 +267,11 @@ function LockMeter({
     <div className="space-y-2.5">
       {/* Tier label row */}
       <div className="flex items-center justify-between">
-        <span className="text-[9px] font-black uppercase tracking-[0.25em] text-muted-foreground">
+        <span className="text-[11px] font-black uppercase tracking-[0.25em] text-muted-foreground">
           Market Confidence
         </span>
         <span
-          className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded"
+          className="text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded"
           style={{ color: tier.color, background: `${tier.color}18`, border: `1px solid ${tier.color}35` }}
         >
           {tier.label}
@@ -296,12 +296,12 @@ function LockMeter({
           <span className="text-xl font-black tabular-nums" style={{ color: tier.color }}>
             {pct}%
           </span>
-          <span className="text-[9px] font-mono text-muted-foreground uppercase">mkt prob</span>
+          <span className="text-[11px] font-mono text-muted-foreground uppercase">mkt prob</span>
         </div>
         <div className="flex items-center gap-3">
           {edgePct != null && (
             <span
-              className="text-[9px] font-black font-mono px-1.5 py-0.5 rounded"
+              className="text-[11px] font-black font-mono px-1.5 py-0.5 rounded"
               style={{
                 color: edgePct > 0 ? "#22c55e" : "#f87171",
                 background: edgePct > 0 ? "rgba(34,197,94,0.1)" : "rgba(248,113,113,0.1)",
@@ -342,11 +342,11 @@ function WagerCalculator({ odds, payout100 }: { odds: string; payout100?: number
   return (
     <div className="p-4 rounded-xl bg-white/[0.025] border border-white/[0.06] space-y-3">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-[0.25em] text-muted-foreground">
+        <div className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.25em] text-muted-foreground">
           <DollarSign className="w-3 h-3" /> Payout Calculator
         </div>
         {payout100 != null && (
-          <span className="text-[9px] font-mono text-muted-foreground">
+          <span className="text-[11px] font-mono text-muted-foreground">
             Per $100: +${payout100.toFixed(0)} net
           </span>
         )}
@@ -362,22 +362,22 @@ function WagerCalculator({ odds, payout100 }: { odds: string; payout100?: number
           onChange={(e) => setStake(Math.max(1, Number(e.target.value)))}
           className="w-28 bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-sm font-black text-right focus:outline-none focus:border-primary/50 focus:bg-white/8 transition-colors"
         />
-        <span className="text-[9px] text-muted-foreground font-mono">wager</span>
+        <span className="text-[11px] text-muted-foreground font-mono">wager</span>
       </div>
 
       {/* Output grid */}
       <div className="grid grid-cols-3 gap-2">
         <div className="text-center p-2.5 rounded-lg bg-emerald-500/5 border border-emerald-500/15">
           <div className="text-xl font-black text-emerald-400">{profitDisplay}</div>
-          <div className="text-[8px] font-mono text-muted-foreground uppercase mt-0.5">Net Win</div>
+          <div className="text-[11px] font-mono text-muted-foreground uppercase mt-0.5">Net Win</div>
         </div>
         <div className="text-center p-2.5 rounded-lg bg-primary/5 border border-primary/15">
           <div className="text-xl font-black text-primary">{totalDisplay}</div>
-          <div className="text-[8px] font-mono text-muted-foreground uppercase mt-0.5">Return</div>
+          <div className="text-[11px] font-mono text-muted-foreground uppercase mt-0.5">Return</div>
         </div>
         <div className="text-center p-2.5 rounded-lg bg-white/[0.025] border border-white/[0.06]">
           <div className="text-xl font-black">{breakEven.toFixed(1)}%</div>
-          <div className="text-[8px] font-mono text-muted-foreground uppercase mt-0.5">Break-even</div>
+          <div className="text-[11px] font-mono text-muted-foreground uppercase mt-0.5">Break-even</div>
         </div>
       </div>
     </div>
@@ -416,23 +416,23 @@ function TeamForm({ t }: { t?: ContextTeamStats }) {
         {t.team}
       </div>
       {hasRecord ? (
-        <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-muted-foreground">
+        <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground">
           <span>ATS <b className="text-[#F5F0E8]">{pctOrNA(a.ats_hit_rate)}</b></span>
           <span>home <b className="text-[#F5F0E8]">{pctOrNA(a.home_ats_hit_rate)}</b></span>
           <span>over <b className="text-[#F5F0E8]">{pctOrNA(a.total_over_hit_rate)}</b></span>
           {a.games ? <span className="opacity-60">{a.games}g</span> : null}
         </div>
       ) : (
-        <div className="text-[10px] text-muted-foreground opacity-70">
+        <div className="text-[11px] text-muted-foreground opacity-70">
           no settled record yet this season
         </div>
       )}
       {t.injuries == null ? (
-        <div className="text-[10px] text-muted-foreground opacity-70">
+        <div className="text-[11px] text-muted-foreground opacity-70">
           no injury feed for this league — absence is not a clean bill of health
         </div>
       ) : out.length ? (
-        <div className="text-[10px] leading-relaxed text-muted-foreground">
+        <div className="text-[11px] leading-relaxed text-muted-foreground">
           <span className="font-bold text-[#F5F0E8]">OUT </span>
           {out.slice(0, 6).map((i, n) => (
             <span key={n}>
@@ -445,7 +445,7 @@ function TeamForm({ t }: { t?: ContextTeamStats }) {
           {out.length > 6 && <span className="opacity-60"> +{out.length - 6} more</span>}
         </div>
       ) : (
-        <div className="text-[10px] text-muted-foreground opacity-70">none ruled out</div>
+        <div className="text-[11px] text-muted-foreground opacity-70">none ruled out</div>
       )}
     </div>
   );
@@ -493,7 +493,7 @@ function LadderBars({ rows, best }: { rows: LadderRow[]; best?: string }) {
             <span className="w-12 shrink-0 text-right font-mono text-[11px] tabular-nums text-[#F5F0E8]">
               {pct.toFixed(1)}%
             </span>
-            <span className="w-16 shrink-0 text-right font-mono text-[10px] tabular-nums text-muted-foreground">
+            <span className="w-16 shrink-0 text-right font-mono text-[11px] tabular-nums text-muted-foreground">
               {r.min_odds != null ? `≥${r.min_odds.toFixed(2)}` : "—"}
             </span>
           </div>
@@ -519,14 +519,14 @@ function WinLadderCard({
         <CardTitle className="flex items-center gap-2 text-sm font-black uppercase tracking-widest">
           <Target className="w-4 h-4" style={{ color: OCHRE }} />
           Win Probability by Market
-          <span className="ml-auto text-[9px] font-mono normal-case tracking-normal text-muted-foreground">
+          <span className="ml-auto text-[11px] font-mono normal-case tracking-normal text-muted-foreground">
             P(the pick lands) · min price
           </span>
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {blocked && (
-          <div className="border-l-2 pl-3 text-[10px] leading-relaxed text-[#C87A2E]">
+          <div className="border-l-2 pl-3 text-[11px] leading-relaxed text-[#C87A2E]">
             <b>Rule 30 — model loses to the market.</b>{" "}
             {gate?.reason ?? "measured against real prices and lost"} — numbers
             below are for comparison only, no pick is recommended.
@@ -534,7 +534,7 @@ function WinLadderCard({
         )}
         {best && (
           <div className="border-l-2 pl-3" style={{ borderColor: OCHRE }}>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
               Most likely pick
             </div>
             <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
@@ -542,7 +542,7 @@ function WinLadderCard({
               <span className="font-mono text-base tabular-nums" style={{ color: OCHRE }}>
                 {(best.win_prob * 100).toFixed(1)}%
               </span>
-              <Badge variant="outline" className="border-white/15 text-[9px] uppercase">
+              <Badge variant="outline" className="border-white/15 text-[11px] uppercase">
                 {best.verdict}
               </Badge>
               {best.min_odds != null && (
@@ -560,7 +560,7 @@ function WinLadderCard({
             the single most important caveat on the whole card. */}
         {skill?.league && (
           <div
-            className={cn("border-t border-white/5 pt-3 text-[10px] leading-relaxed",
+            className={cn("border-t border-white/5 pt-3 text-[11px] leading-relaxed",
               skill.skill_demonstrated ? "text-muted-foreground" : "text-[#C87A2E]")}
           >
             {skill.skill_demonstrated ? (
@@ -594,7 +594,7 @@ function FormRun({ run }: { run?: string }) {
       {run.split("").map((c, i) => (
         <span
           key={i}
-          className="inline-flex h-4 w-4 items-center justify-center text-[9px] font-bold text-[#141312]"
+          className="inline-flex h-4 w-4 items-center justify-center text-[11px] font-bold text-[#141312]"
           style={{ background: tone[c] ?? "#8A8175" }}
           title={c === "W" ? "Win" : c === "D" ? "Draw" : "Loss"}
         >
@@ -616,16 +616,16 @@ function ClubSideBlock({ s }: { s?: ClubSide }) {
         </span>
         <FormRun run={s.form} />
         {s.streak && (
-          <span className="font-mono text-[10px] text-muted-foreground">{s.streak}</span>
+          <span className="font-mono text-[11px] text-muted-foreground">{s.streak}</span>
         )}
       </div>
-      <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-muted-foreground">
+      <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground">
         <span>{sea.w}-{sea.d}-{sea.l} <span className="opacity-60">({sea.n}g)</span></span>
         <span>PPG <b className="text-[#F5F0E8]">{sea.ppg}</b></span>
         <span>GF <b className="text-[#F5F0E8]">{sea.gf_pg}</b></span>
         <span>GA <b className="text-[#F5F0E8]">{sea.ga_pg}</b></span>
       </div>
-      <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-muted-foreground">
+      <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground">
         <span>home PPG <b className="text-[#F5F0E8]">{s.home?.ppg ?? "n/a"}</b></span>
         <span>away PPG <b className="text-[#F5F0E8]">{s.away?.ppg ?? "n/a"}</b></span>
         {s.btts_rate != null && <span>BTTS {Math.round(s.btts_rate * 100)}%</span>}
@@ -644,7 +644,7 @@ function ClubFormCard({ p }: { p: ClubProfile }) {
         <CardTitle className="flex items-center gap-2 text-sm font-black uppercase tracking-widest">
           <BarChart3 className="w-4 h-4" style={{ color: OCHRE }} />
           Form &amp; Head to Head
-          <span className="ml-auto text-[9px] font-mono normal-case tracking-normal text-muted-foreground">
+          <span className="ml-auto text-[11px] font-mono normal-case tracking-normal text-muted-foreground">
             counted results
           </span>
         </CardTitle>
@@ -655,14 +655,14 @@ function ClubFormCard({ p }: { p: ClubProfile }) {
           <ClubSideBlock s={p.away} />
         </div>
         {p.h2h && (
-          <div className="border-t border-white/5 pt-3 text-[10px] text-muted-foreground">
+          <div className="border-t border-white/5 pt-3 text-[11px] text-muted-foreground">
             <span className="font-bold uppercase tracking-wider">H2H </span>
             last {p.h2h.n}: {p.h2h.home_wins}W&ndash;{p.h2h.draws}D&ndash;{p.h2h.away_wins}L
             <span className="ml-2 opacity-70">avg {p.h2h.avg_goals} goals</span>
           </div>
         )}
         {p.note && (
-          <p className="text-[10px] leading-relaxed text-[#C87A2E]">{p.note}</p>
+          <p className="text-[11px] leading-relaxed text-[#C87A2E]">{p.note}</p>
         )}
       </CardContent>
     </Card>
@@ -681,7 +681,7 @@ function MarketContextCard({ ctx }: { ctx: MarketContextPayload }) {
         <CardTitle className="flex items-center gap-2 text-sm font-black uppercase tracking-widest">
           <Activity className="w-4 h-4" style={{ color: OCHRE }} />
           External Form &amp; Sharp Money
-          <span className="ml-auto text-[9px] font-mono normal-case tracking-normal text-muted-foreground">
+          <span className="ml-auto text-[11px] font-mono normal-case tracking-normal text-muted-foreground">
             cited stats · not model output
           </span>
         </CardTitle>
@@ -696,7 +696,7 @@ function MarketContextCard({ ctx }: { ctx: MarketContextPayload }) {
 
         {moves.length > 0 && (
           <div className="space-y-1.5 border-t border-white/5 pt-3">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
               Pinnacle move since open
               <span className="ml-2 font-normal normal-case opacity-70">
                 negative = money came in on that side
@@ -706,7 +706,7 @@ function MarketContextCard({ ctx }: { ctx: MarketContextPayload }) {
               const pctMove = m.pinnacle_over_move_pct;
               const steam = pctMove != null && pctMove < 0;
               return (
-                <div key={n} className="flex items-baseline gap-2 text-[10px]">
+                <div key={n} className="flex items-baseline gap-2 text-[11px]">
                   <span className="min-w-0 flex-1 truncate text-[#F5F0E8]">
                     {m.player}
                     <span className="ml-1.5 opacity-60">
@@ -725,7 +725,7 @@ function MarketContextCard({ ctx }: { ctx: MarketContextPayload }) {
           </div>
         )}
 
-        <p className="text-[9px] leading-relaxed text-muted-foreground opacity-60">
+        <p className="text-[11px] leading-relaxed text-muted-foreground opacity-60">
           Linemate (settled ATS / injuries) · Betting Insider (Pinnacle open→now).
           Context only — a trend still has to clear the value gate and never
           overrides the model.
@@ -754,7 +754,7 @@ function PoissonChart({ poisson }: { poisson: PoissonBoard }) {
         <CardTitle className="flex items-center gap-2 text-sm font-black uppercase tracking-widest">
           <Binary className="w-4 h-4" style={{ color: OCHRE }} />
           Poisson Score Engine
-          <span className="ml-auto text-[9px] font-mono normal-case tracking-normal text-muted-foreground">
+          <span className="ml-auto text-[11px] font-mono normal-case tracking-normal text-muted-foreground">
             Dixon-Coles · {src}
             {poisson.lambda_source ? ` · λ ${poisson.lambda_source}` : ""}
           </span>
@@ -788,7 +788,7 @@ function PoissonChart({ poisson }: { poisson: PoissonBoard }) {
               <div style={{ width: `${wdl.draw * 100}%`, background: "#5a5a5a" }} />
               <div style={{ width: `${wdl.lose * 100}%`, background: "#2C2C2C" }} />
             </div>
-            <div className="flex justify-between text-[9px] font-black uppercase tracking-widest">
+            <div className="flex justify-between text-[11px] font-black uppercase tracking-widest">
               <span style={{ color: OCHRE }}>
                 {poisson.favorite ?? "Fav"} {(wdl.win * 100).toFixed(0)}%
               </span>
@@ -798,7 +798,7 @@ function PoissonChart({ poisson }: { poisson: PoissonBoard }) {
           </div>
         )}
 
-        <div className="flex flex-wrap gap-x-5 gap-y-1 text-[10px] font-mono text-muted-foreground">
+        <div className="flex flex-wrap gap-x-5 gap-y-1 text-[11px] font-mono text-muted-foreground">
           {poisson.expected_total_goals != null && (
             <span>xG total <b className="text-foreground">{poisson.expected_total_goals.toFixed(2)}</b></span>
           )}
@@ -813,10 +813,10 @@ function PoissonChart({ poisson }: { poisson: PoissonBoard }) {
         {/* Monte Carlo cross-check — Wilson 95% CI = the binomial honesty bar */}
         {(poisson.sim_1x2?.home || poisson.sim_over_2_5) && (
           <div className="border-t border-white/5 pt-3 space-y-1">
-            <div className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+            <div className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">
               Monte Carlo cross-check (95% CI)
             </div>
-            <div className="flex flex-wrap gap-x-5 gap-y-1 text-[10px] font-mono text-muted-foreground">
+            <div className="flex flex-wrap gap-x-5 gap-y-1 text-[11px] font-mono text-muted-foreground">
               {poisson.sim_1x2?.home && <SimStat label="Fav win" s={poisson.sim_1x2.home} />}
               {poisson.sim_over_2_5 && <SimStat label="Over 2.5" s={poisson.sim_over_2_5} />}
               {poisson.sim_btts_yes && <SimStat label="BTTS yes" s={poisson.sim_btts_yes} />}
@@ -827,10 +827,10 @@ function PoissonChart({ poisson }: { poisson: PoissonBoard }) {
         {/* Correlated SGP combos — jointly simulated, NOT multiplied marginals */}
         {poisson.correlated && Object.keys(poisson.correlated).length > 0 && (
           <div className="border-t border-white/5 pt-3 space-y-1">
-            <div className="text-[9px] font-black uppercase tracking-widest" style={{ color: OCHRE }}>
+            <div className="text-[11px] font-black uppercase tracking-widest" style={{ color: OCHRE }}>
               Correlated SGP (joint simulation)
             </div>
-            <div className="flex flex-wrap gap-x-5 gap-y-1 text-[10px] font-mono text-muted-foreground">
+            <div className="flex flex-wrap gap-x-5 gap-y-1 text-[11px] font-mono text-muted-foreground">
               {Object.entries(poisson.correlated).map(([k, s]) => (
                 <SimStat key={k} label={k.replace(/_/g, " ").replace(/and/g, "+")} s={s} />
               ))}
@@ -841,11 +841,11 @@ function PoissonChart({ poisson }: { poisson: PoissonBoard }) {
         {/* Data-fit strength — Keener eigenvector + Poisson-regression coefficients */}
         {(poisson.ratings?.home || poisson.ratings?.away) && (
           <div className="border-t border-white/5 pt-3 space-y-1">
-            <div className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+            <div className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">
               Model strength — eigenvector + regression fit
               {poisson.ratings.league ? ` (${poisson.ratings.league})` : ""}
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[10px] font-mono text-muted-foreground">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] font-mono text-muted-foreground">
               <FitLine team={poisson.ratings.home_team} fit={poisson.ratings.home} />
               <FitLine team={poisson.ratings.away_team} fit={poisson.ratings.away} />
             </div>
@@ -863,7 +863,7 @@ function GradeBadge({ g }: { g: PickGrade }) {
     g.grade === "PICK" ? { background: "#ffffff0d", color: "#F5F0E8", border: "1px solid #ffffff22" } :
                          { background: "#b4530915", color: "#e8955f", border: "1px solid #b4530966" };
   return (
-    <span className="text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded" style={style}>
+    <span className="text-[11px] font-black uppercase tracking-widest px-2 py-1 rounded" style={style}>
       {g.grade} · {(g.win_prob * 100).toFixed(0)}%
     </span>
   );
@@ -925,16 +925,16 @@ function SharpPanel({ sport }: { sport: string }) {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Radar className="w-3.5 h-3.5 text-[#C8860A]" />
-            <span className="text-[10px] font-black uppercase tracking-[0.25em] text-[#C8860A]">
+            <span className="text-[11px] font-black uppercase tracking-[0.25em] text-[#C8860A]">
               Sharp Scanner — Pure Math
             </span>
-            <span className="text-[9px] font-mono text-muted-foreground">
+            <span className="text-[11px] font-mono text-muted-foreground">
               32 books · median devig · no AI
             </span>
           </div>
           <div className="flex items-center gap-2">
             {data && (
-              <span className="text-[9px] font-mono text-muted-foreground">
+              <span className="text-[11px] font-mono text-muted-foreground">
                 {data.scanned} scanned · {data.compared ?? 0} priced by 2+ books
               </span>
             )}
@@ -984,11 +984,11 @@ function SharpPanel({ sport }: { sport: string }) {
                 <div>
                   <span className="text-[11px] font-bold">{gap.subject || gap.game}</span>
                   {when && (
-                    <span className="text-[9px] font-mono text-muted-foreground ml-2">{when}</span>
+                    <span className="text-[11px] font-mono text-muted-foreground ml-2">{when}</span>
                   )}
                 </div>
                 <span
-                  className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded shrink-0"
+                  className="text-[11px] font-black uppercase px-1.5 py-0.5 rounded shrink-0"
                   style={{
                     color: accentColor,
                     background: `${accentColor}18`,
@@ -1000,7 +1000,7 @@ function SharpPanel({ sport }: { sport: string }) {
               </div>
 
               {/* Market */}
-              <div className="text-[10px] text-muted-foreground font-mono mb-2">
+              <div className="text-[11px] text-muted-foreground font-mono mb-2">
                 {gap.market?.toUpperCase()}
                 {gap.side ? ` · ${gap.side.toUpperCase()}` : ""}
                 {typeof gap.line === "number" ? ` ${gap.line}` : ""}
@@ -1009,38 +1009,38 @@ function SharpPanel({ sport }: { sport: string }) {
               {/* Consensus -> best price */}
               <div className="flex items-center gap-4 flex-wrap">
                 <div>
-                  <div className="text-[9px] font-mono text-muted-foreground uppercase">
+                  <div className="text-[11px] font-mono text-muted-foreground uppercase">
                     Consensus ({gap.books_compared} books)
                   </div>
                   <div className="text-sm font-black tabular-nums">{dec(gap.consensus_fair_price)}</div>
-                  <div className="text-[9px] font-mono text-muted-foreground">
+                  <div className="text-[11px] font-mono text-muted-foreground">
                     {pct(gap.consensus_fair_prob)} fair
                   </div>
                 </div>
                 <div className="flex flex-col items-center gap-0.5 px-2">
                   <ChevronRight className="w-3 h-3 text-muted-foreground/50" />
-                  <span className="text-[10px] font-black tabular-nums" style={{ color: accentColor }}>
+                  <span className="text-[11px] font-black tabular-nums" style={{ color: accentColor }}>
                     +{(gap.edge_prob_points ?? 0).toFixed(1)}pts
                   </span>
                 </div>
                 <div>
-                  <div className="text-[9px] font-mono text-muted-foreground uppercase">
+                  <div className="text-[11px] font-mono text-muted-foreground uppercase">
                     {gap.best_book}
                   </div>
                   <div className="text-sm font-black tabular-nums" style={{ color: accentColor }}>
                     {dec(gap.best_price)}
                   </div>
-                  <div className="text-[9px] font-mono text-muted-foreground">best price</div>
+                  <div className="text-[11px] font-mono text-muted-foreground">best price</div>
                 </div>
                 {typeof gap.min_odds === "number" && (
                   <div className="ml-auto text-right">
-                    <div className="text-[9px] font-mono text-muted-foreground uppercase">
+                    <div className="text-[11px] font-mono text-muted-foreground uppercase">
                       Stake floor
                     </div>
                     <div className="text-[11px] font-black" style={{ color: accentColor }}>
                       {dec(gap.min_odds)}
                     </div>
-                    <div className="text-[9px] font-mono text-muted-foreground">
+                    <div className="text-[11px] font-mono text-muted-foreground">
                       don&apos;t bet below
                     </div>
                   </div>
@@ -1048,7 +1048,7 @@ function SharpPanel({ sport }: { sport: string }) {
               </div>
 
               {gap.why && (
-                <div className="mt-2 text-[9px] font-mono text-muted-foreground/70 leading-relaxed">
+                <div className="mt-2 text-[11px] font-mono text-muted-foreground/70 leading-relaxed">
                   {gap.why}
                 </div>
               )}
@@ -1057,7 +1057,7 @@ function SharpPanel({ sport }: { sport: string }) {
         })}
 
         {data?.computed_at && (
-          <div className="px-5 py-2 text-[9px] font-mono text-muted-foreground/50 border-t border-white/[0.03]">
+          <div className="px-5 py-2 text-[11px] font-mono text-muted-foreground/50 border-t border-white/[0.03]">
             Updated {new Date(data.computed_at).toLocaleTimeString()} · best book vs median devigged consensus, ≥3 pts
           </div>
         )}
@@ -1083,7 +1083,7 @@ function AgentCard({ title, icon: Icon, agent, color }: {
           <div className={cn("p-1.5 rounded-md bg-white/5", iconColor)}>
             <Icon className="w-4 h-4" />
           </div>
-          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">{title}</span>
+          <span className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground">{title}</span>
         </div>
         <h3 className="text-lg font-black tracking-tight leading-snug">{agent.primary_single || "Analyzing..."}</h3>
         <div className="flex items-center gap-2 mt-2 flex-wrap">
@@ -1092,7 +1092,7 @@ function AgentCard({ title, icon: Icon, agent, color }: {
             <span className="text-base font-black text-primary tabular-nums">{agent.primary_odds}</span>
           )}
           {agent.implied_prob != null && (
-            <Badge className="bg-white/5 text-muted-foreground border-white/10 text-[9px] font-black">
+            <Badge className="bg-white/5 text-muted-foreground border-white/10 text-[11px] font-black">
               {agent.implied_prob}% MKT
             </Badge>
           )}
@@ -1109,16 +1109,16 @@ function AgentCard({ title, icon: Icon, agent, color }: {
         )}
         {agent.sgp_blueprint && agent.sgp_blueprint.length > 0 && (
           <div className="space-y-2 mt-3">
-            <div className="text-[9px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-1">
+            <div className="text-[11px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-1">
               <GitMerge className="w-3 h-3" /> SGP Blueprint
             </div>
             {agent.sgp_blueprint.map((leg, i) => (
               <div key={i} className="p-3 rounded-lg bg-white/[0.03] border border-white/5 hover:border-primary/20 transition-colors">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[9px] font-black text-primary uppercase">{leg.label}</span>
+                  <span className="text-[11px] font-black text-primary uppercase">{leg.label}</span>
                 </div>
                 <div className="text-sm font-bold">{leg.value}</div>
-                <div className="text-[10px] text-muted-foreground mt-1 italic">{leg.rationale}</div>
+                <div className="text-[11px] text-muted-foreground mt-1 italic">{leg.rationale}</div>
               </div>
             ))}
           </div>
@@ -1172,11 +1172,11 @@ export default function GameBreakdown() {
         <header className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <Badge className="bg-primary/10 text-primary border-primary/20 font-black tracking-widest text-[10px]">
+              <Badge className="bg-primary/10 text-primary border-primary/20 font-black tracking-widest text-[11px]">
                 V17.0 SYSTEM_PURIFIED
               </Badge>
               <div className="h-1 w-1 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[9px] font-mono text-emerald-500 uppercase font-bold">Engine Live</span>
+              <span className="text-[11px] font-mono text-emerald-500 uppercase font-bold">Engine Live</span>
             </div>
             <h1 className="text-5xl md:text-7xl font-black tracking-tighter uppercase italic">
               CTE <span className="text-primary">LOCKS</span>
@@ -1193,7 +1193,7 @@ export default function GameBreakdown() {
                 key={s}
                 onClick={() => setSport(s)}
                 className={cn(
-                  "px-3 py-1.5 rounded-xl text-[10px] font-black transition-all tracking-widest uppercase",
+                  "px-3 py-1.5 rounded-xl text-[11px] font-black transition-all tracking-widest uppercase",
                   sport === s
                     ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
                     : "hover:bg-white/5 text-muted-foreground"
@@ -1283,11 +1283,11 @@ export default function GameBreakdown() {
                   </CardTitle>
                   <div className="flex items-center gap-2">
                     {prophetData.implied_prob != null && (
-                      <Badge className="bg-white/5 text-muted-foreground border-white/10 text-[9px] font-black">
+                      <Badge className="bg-white/5 text-muted-foreground border-white/10 text-[11px] font-black">
                         {prophetData.implied_prob}% MKT
                       </Badge>
                     )}
-                    <Badge variant="outline" className="text-[9px] font-mono text-muted-foreground">
+                    <Badge variant="outline" className="text-[11px] font-mono text-muted-foreground">
                       {prophetData.recommended_unit}
                     </Badge>
                   </div>
@@ -1319,14 +1319,14 @@ export default function GameBreakdown() {
                 <div className="flex items-center gap-6">
                   <div className="text-center">
                     <div className="text-4xl font-black text-primary tabular-nums">{prophetData.odds}</div>
-                    <div className="text-[9px] font-mono text-muted-foreground uppercase mt-0.5">Odds</div>
+                    <div className="text-[11px] font-mono text-muted-foreground uppercase mt-0.5">Odds</div>
                   </div>
                   {prophetData.devigged_prob != null && (
                     <div className="text-center">
                       <div className="text-2xl font-black tabular-nums" style={{ color: "#C8860A" }}>
                         {prophetData.devigged_prob.toFixed(1)}%
                       </div>
-                      <div className="text-[9px] font-mono text-muted-foreground uppercase mt-0.5">True Prob</div>
+                      <div className="text-[11px] font-mono text-muted-foreground uppercase mt-0.5">True Prob</div>
                     </div>
                   )}
                 </div>
@@ -1346,7 +1346,7 @@ export default function GameBreakdown() {
                 {/* Logic bullets */}
                 {prophetData.logic_bullets?.length > 0 && (
                   <div className="space-y-2 pt-1">
-                    <div className="text-[9px] font-black uppercase tracking-[0.25em] text-muted-foreground flex items-center gap-1">
+                    <div className="text-[11px] font-black uppercase tracking-[0.25em] text-muted-foreground flex items-center gap-1">
                       <TrendingUp className="w-3 h-3" /> Edge Rationale
                     </div>
                     {prophetData.logic_bullets.map((b, i) => (
@@ -1382,7 +1382,7 @@ export default function GameBreakdown() {
                     <ShieldAlert className="w-4 h-4" /> Final Verdict
                   </CardTitle>
                   {swarmData.implied_prob != null && (
-                    <Badge className="bg-white/5 text-muted-foreground border-white/10 text-[9px] font-black">
+                    <Badge className="bg-white/5 text-muted-foreground border-white/10 text-[11px] font-black">
                       {swarmData.implied_prob}% MKT
                     </Badge>
                   )}
@@ -1418,14 +1418,14 @@ export default function GameBreakdown() {
                 )}
                 {swarmData.sgp_blueprint && swarmData.sgp_blueprint.length > 0 && (
                   <div className="grid gap-2 mt-4">
-                    <div className="text-[9px] font-black uppercase tracking-widest text-primary flex items-center gap-1">
+                    <div className="text-[11px] font-black uppercase tracking-widest text-primary flex items-center gap-1">
                       <GitMerge className="w-3 h-3" /> Recommended SGP
                     </div>
                     {swarmData.sgp_blueprint.map((leg, i) => (
                       <div key={i} className="p-3 rounded-lg bg-primary/5 border border-primary/10 hover:border-primary/30 transition-colors">
-                        <div className="text-[9px] font-black text-primary uppercase mb-0.5">{leg.label}</div>
+                        <div className="text-[11px] font-black text-primary uppercase mb-0.5">{leg.label}</div>
                         <div className="text-sm font-bold">{leg.value}</div>
-                        <div className="text-[10px] text-muted-foreground mt-0.5 italic">{leg.rationale}</div>
+                        <div className="text-[11px] text-muted-foreground mt-0.5 italic">{leg.rationale}</div>
                       </div>
                     ))}
                   </div>
@@ -1459,7 +1459,7 @@ export default function GameBreakdown() {
               <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 text-xs text-muted-foreground italic flex items-start gap-3">
                 <Target className="w-4 h-4 shrink-0 text-primary mt-0.5" />
                 <div>
-                  <span className="text-[9px] font-black text-primary uppercase tracking-widest block mb-1">Audit Verdict</span>
+                  <span className="text-[11px] font-black text-primary uppercase tracking-widest block mb-1">Audit Verdict</span>
                   {swarmData.swarm_report.audit_verdict}
                 </div>
               </div>
@@ -1467,7 +1467,7 @@ export default function GameBreakdown() {
 
             {/* Footer Hash */}
             <div className="flex justify-center pt-8 pb-4 opacity-20 hover:opacity-100 transition-opacity">
-              <div className="flex items-center gap-4 text-[10px] font-mono tracking-widest uppercase">
+              <div className="flex items-center gap-4 text-[11px] font-mono tracking-widest uppercase">
                 <span>System: CTE_LOCKS_V17</span>
                 <span className="w-1 h-1 rounded-full bg-muted-foreground" />
                 <span>Hash: {swarmData.hash}</span>

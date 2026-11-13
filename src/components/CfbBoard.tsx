@@ -82,11 +82,11 @@ function WeatherBadge({ venue, kickoff }: { venue: CfbVenue; kickoff: string }) 
   });
 
   if (venue.indoor) {
-    return <span className="text-[10px] text-muted-foreground">{venue.name} · techo</span>;
+    return <span className="text-[11px] text-muted-foreground">{venue.name} · techo</span>;
   }
 
   return (
-    <div className="text-[10px]">
+    <div className="text-[11px]">
       <button
         onClick={() => {
           setOpen(true);
@@ -164,7 +164,7 @@ export function CfbBoard() {
                   <div className="truncate font-bold">
                     {teamLabel(g.away)} @ {teamLabel(g.home)}
                   </div>
-                  <div className="text-[10px] text-muted-foreground">
+                  <div className="text-[11px] text-muted-foreground">
                     {g.away.record ?? "0-0"} · {g.home.record ?? "0-0"} · {g.status}
                   </div>
                   {g.venue && <WeatherBadge venue={g.venue} kickoff={g.date} />}
@@ -173,7 +173,7 @@ export function CfbBoard() {
                   <div className="shrink-0 text-right font-mono tabular-nums" style={{ color: OCHRE }}>
                     <div className="font-bold">{g.odds.details}</div>
                     {g.odds.over_under != null && (
-                      <div className="text-[10px] text-muted-foreground">O/U {g.odds.over_under}</div>
+                      <div className="text-[11px] text-muted-foreground">O/U {g.odds.over_under}</div>
                     )}
                   </div>
                 )}

@@ -173,7 +173,7 @@ export function LiveScan() {
             </div>
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-[10px] uppercase tracking-wider text-muted-foreground">
+                <tr className="text-left text-[11px] uppercase tracking-wider text-muted-foreground">
                   <th className="py-1">Mercado</th>
                   <th className="text-right">Prob</th>
                   <th className="text-right">Fair</th>
@@ -213,7 +213,7 @@ export function LiveScan() {
                 ))}
               </div>
             )}
-            <p className="text-[10px] leading-snug text-muted-foreground">{data.market_anchor_note}</p>
+            <p className="text-[11px] leading-snug text-muted-foreground">{data.market_anchor_note}</p>
           </div>
         )}
       </CardContent>

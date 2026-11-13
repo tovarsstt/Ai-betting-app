@@ -29,13 +29,13 @@ function ParlayCard({ title, icon: Icon, block, color }: { title: string; icon: 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Icon className={cn("w-4 h-4", color)} />
-            <span className="text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground">{title}</span>
+            <span className="text-[11px] font-black uppercase tracking-[0.15em] text-muted-foreground">{title}</span>
           </div>
-          <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[9px] font-black">{block.ev}</Badge>
+          <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[11px] font-black">{block.ev}</Badge>
         </div>
         <div className="mt-3 flex items-center gap-4">
           <div className="text-3xl font-black text-primary">{block.combined_odds}</div>
-          {block.game && <span className="text-[10px] font-mono text-muted-foreground">{block.game}</span>}
+          {block.game && <span className="text-[11px] font-mono text-muted-foreground">{block.game}</span>}
         </div>
       </CardHeader>
       <CardContent className="p-0 divide-y divide-white/5">
@@ -45,13 +45,13 @@ function ParlayCard({ title, icon: Icon, block, color }: { title: string; icon: 
               <span className="text-sm font-bold">{leg.pick}</span>
               <span className="text-xs font-mono text-muted-foreground">{leg.odds}</span>
             </div>
-            {leg.game && <p className="text-[10px] text-muted-foreground mb-1">{leg.game}</p>}
-            <p className="text-[10px] text-muted-foreground/70 italic">{leg.why}</p>
+            {leg.game && <p className="text-[11px] text-muted-foreground mb-1">{leg.game}</p>}
+            <p className="text-[11px] text-muted-foreground/70 italic">{leg.why}</p>
           </div>
         ))}
       </CardContent>
       <div className="px-4 py-3 border-t border-white/5 bg-white/[0.01]">
-        <p className="text-[10px] text-muted-foreground italic">{block.why}</p>
+        <p className="text-[11px] text-muted-foreground italic">{block.why}</p>
       </div>
     </Card>
   );
@@ -84,7 +84,7 @@ export default function ParlaysPage() {
         <div className="flex flex-nowrap gap-2 overflow-x-auto scrollbar-none">
           {SPORTS.map(s => (
             <button key={s} onClick={() => setSport(s)}
-              className={cn("px-3 py-1.5 rounded-xl text-[10px] font-black tracking-widest uppercase transition-all",
+              className={cn("px-3 py-1.5 rounded-xl text-[11px] font-black tracking-widest uppercase transition-all",
                 sport === s ? "bg-primary text-primary-foreground" : "hover:bg-white/5 text-muted-foreground"
               )}>
               {s}
@@ -132,11 +132,11 @@ export default function ParlaysPage() {
                 <div className="flex items-center gap-4 shrink-0">
                   <div className="text-center">
                     <div className="text-3xl font-black text-primary">{data.best_pick.odds}</div>
-                    <div className="text-[9px] font-mono text-muted-foreground uppercase">Odds</div>
+                    <div className="text-[11px] font-mono text-muted-foreground uppercase">Odds</div>
                   </div>
                   <div className="text-center">
                     <div className="text-xl font-black text-emerald-400">{data.best_pick.ev}</div>
-                    <div className="text-[9px] font-mono text-muted-foreground uppercase">EV</div>
+                    <div className="text-[11px] font-mono text-muted-foreground uppercase">EV</div>
                   </div>
                   <Badge className="bg-primary/10 text-primary font-black text-xs">{data.best_pick.units}</Badge>
                 </div>
@@ -153,7 +153,7 @@ export default function ParlaysPage() {
           </div>
 
           <div className="flex justify-center pt-4 opacity-20 hover:opacity-100 transition-opacity">
-            <div className="flex items-center gap-4 text-[10px] font-mono tracking-widest uppercase">
+            <div className="flex items-center gap-4 text-[11px] font-mono tracking-widest uppercase">
               <span>Hash: {data.hash}</span>
               <span className="w-1 h-1 rounded-full bg-muted-foreground" />
               <span>{data.timestamp}</span>

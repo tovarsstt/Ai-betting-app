@@ -1,0 +1,14 @@
+{
+ "late_weights": [
+  -1.1024967773736438,
+  0.6639954780585886,
+  0.843852068857659
+ ],
+ "early_weights": null,
+ "fit": "2024-25 walk-forward sim margins + score-only Elo",
+ "test_2026_wk5_9_mae": {
+  "sim": 10.307,
+  "blend": 9.464,
+  "market": 9.354
+ }
+}
