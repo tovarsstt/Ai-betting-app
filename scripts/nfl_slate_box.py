@@ -27,7 +27,8 @@ def slate(date: str):
         fix = lambda t: ns._ABBR_ALIASES.get(t, t)                 # ESPN LAR/WSH -> nflverse LA/WAS
         home = fix(next(x for x in c if x["homeAway"] == "home")["team"]["abbreviation"])
         away = fix(next(x for x in c if x["homeAway"] == "away")["team"]["abbreviation"])
-        out.append({"id": e["id"], "date": e["date"], "home": home, "away": away})
+        out.append({"id": e["id"], "date": e["date"], "home": home, "away": away,
+                    "neutral": bool(e["competitions"][0].get("neutralSite"))})     # international games: no home field
     return out
 
 
@@ -50,8 +51,8 @@ def lineup_for(home, away, injuries, force_active=None):
 
 
 def _work(args):
-    home, away, qh, qa, avail, b, per = args
-    g = _nds.GameSim(_par, home, away, qh, qa, eff=_par["boots"][b], seed=991 * 1000 + b, neutral=False, avail=avail)
+    home, away, qh, qa, avail, b, per, neutral = args
+    g = _nds.GameSim(_par, home, away, qh, qa, eff=_par["boots"][b], seed=991 * 1000 + b, neutral=neutral, avail=avail)
     out = np.zeros((per, 3 + 2 * len(KEYS)), dtype=np.float32)
     for i in range(per):
         o = g.play_game()
@@ -91,7 +92,11 @@ def run_game(g, n, outdir, pool, inactives=None):
         gone = {k for k, v in wire.items() if v == "out"}
         offense[tm] = sorted(k for k, (n, _) in ro["offense"].items() if nr.full(n) not in gone)
         inj += ro["out"] + [{"team": tm, "player": n, "pos": p, "status": "Injured Reserve"} for k, (n, p) in ro["offense"].items() if nr.full(n) in gone]
-        posted[tm], names = nr.inactives(ev["event_id"], ids[tm], ro["pos"])
+        try:                                                  # 404 until ESPN posts the list (~90 min pre-kick) and for some neutral-site games
+            posted[tm], names = nr.inactives(ev["event_id"], ids[tm], ro["pos"])
+        except Exception as e:
+            print(f"  inactives not posted for {tm}: {repr(e)[:60]}", flush=True)
+            posted[tm], names = False, []
         rosters[tm] = ro
         inj += [{"team": tm, "player": nm, "pos": ro["pos"].get(nr.sig(nm), ""), "status": "Out"} for nm in names]
     if inactives and f"{away}@{home}" in inactives:       # inactives scraped from the ESPN box-score page (the core API only fills `active` at kickoff)
@@ -112,12 +117,13 @@ def run_game(g, n, outdir, pool, inactives=None):
         inj = [i for i in inj if nr.sig(i["player"]) not in force]
         for tm in (home, away):
             offense[tm] = sorted(set(offense[tm]) | {k for k in force if k in rosters[tm]["pos"]})
-    qh = ns.choose_qb(_par, home, None, (ctx.get("depth_qbs") or {}).get(home), inj)
-    qa = ns.choose_qb(_par, away, None, (ctx.get("depth_qbs") or {}).get(away), inj)
+    qbo = (inactives or {}).get("_qb", {})                      # confirmed starters from the league-wide news feed (depth charts lag)
+    qh = ns.choose_qb(_par, home, qbo.get(home), (ctx.get("depth_qbs") or {}).get(home), inj)
+    qa = ns.choose_qb(_par, away, qbo.get(away), (ctx.get("depth_qbs") or {}).get(away), inj)
     avail, lu = lineup_for(home, away, inj, active_override)
     nb = len(_par["boots"])
     per = -(-n // nb)
-    res = sorted(pool.map(_work, [(home, away, qh["id"], qa["id"], avail, b, per) for b in range(nb)]))
+    res = sorted(pool.map(_work, [(home, away, qh["id"], qa["id"], avail, b, per, bool(g.get("neutral"))) for b in range(nb)]))
     X = tilt(np.concatenate([r[1] for r in res]))
     wx = None
     try:                                                        # weather/roof layer (nfl_weather.py): wind + rain lower the total, a roof raises it; NFL_WEATHER=0 disables

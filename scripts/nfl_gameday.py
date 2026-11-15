@@ -51,7 +51,8 @@ def scoreboard(date=None):
         a = next(x for x in c["competitors"] if x["homeAway"] == "away"); h = next(x for x in c["competitors"] if x["homeAway"] == "home")
         ab = lambda x: ABBR.get(x["team"]["abbreviation"], x["team"]["abbreviation"])
         out[f"{ab(a)}@{ab(h)}"] = {"id": e["id"], "state": e["status"]["type"]["state"], "detail": e["status"]["type"]["shortDetail"], "home": ab(h), "away": ab(a),
-                                   "hs": int(h["score"] or 0), "as": int(a["score"] or 0), "home_id": h["team"]["id"], "away_id": a["team"]["id"], "date": e["date"]}
+                                   "hs": int(h["score"] or 0), "as": int(a["score"] or 0), "home_id": h["team"]["id"], "away_id": a["team"]["id"], "date": e["date"],
+                                   "neutral": bool(c.get("neutralSite"))}
     return out
 
 
@@ -113,8 +114,8 @@ def _resolve(short, names):
 # ─────────────────────────────── live
 def _work(a):
     import nfl_slate_box as sb
-    home, away, qh, qa, avail, start, b, per = a
-    g = sb._nds.GameSim(sb._par, home, away, qh, qa, eff=sb._par["boots"][b], seed=8881 * 1000 + b, neutral=False, avail=avail)
+    home, away, qh, qa, avail, start, b, per, neutral = a
+    g = sb._nds.GameSim(sb._par, home, away, qh, qa, eff=sb._par["boots"][b], seed=8881 * 1000 + b, neutral=neutral, avail=avail)
     out = np.zeros((per, 3 + 2 * len(sb.KEYS)), dtype=np.float32)
     for i in range(per):
         o = g.play_game(start=start); row = [o["score"][0], o["score"][1], o["ot"]]
@@ -146,10 +147,15 @@ def live(games, n=40000):
             full = _resolve(short, rosters[tm]) if tm else None
             if full: extra.setdefault(tm, []).append(full)
         av, detail = le.avail_from_espn(home, away, inj, extra)
+        dq = ctx.get("depth_qbs") or {}
+        for tm, names in extra.items():                                 # a QB hurt in this game: the backup finishes it
+            qbs = {d.get("name") for d in dq.get(tm) or []}
+            inj += [{"team": tm, "player": nm, "pos": "QB", "status": "Out"} for nm in names if nm in qbs]
         qh = ns.choose_qb(sb._par, home, None, (ctx.get("depth_qbs") or {}).get(home), inj); qa = ns.choose_qb(sb._par, away, None, (ctx.get("depth_qbs") or {}).get(away), inj)
+        print(gm, "QBs", qa.get("name"), "@", qh.get("name"), "| neutral" if b.get("neutral") else "")
         print(gm, "STATE", st["score"], st["detail"], "| lineup", {k: {a: v for a, v in d_.items() if v} for k, d_ in av.items()}, "| hurt in game:", extra or "none")
         with mp.get_context("fork").Pool(min(12, os.cpu_count() or 4)) as p:
-            r = sorted(p.map(_work, [(home, away, qh["id"], qa["id"], av, start, k, per) for k in range(nb)]), key=lambda x: x[0])
+            r = sorted(p.map(_work, [(home, away, qh["id"], qa["id"], av, start, k, per, b.get("neutral", False)) for k in range(nb)]), key=lambda x: x[0])
         res = np.concatenate([x[1] for x in r]).astype(np.float64); np.save(OUT / "sim_runs" / f"live_{away}@{home}.npy", res)
         print(f"  {home} win {(res[:,0]>res[:,1]).mean()*100:.1f}%  mean {home} {res[:,0].mean():.1f} / {away} {res[:,1].mean():.1f}  (n={len(res)}; saved data/sim_runs/live_{away}@{home}.npy)")
 
