@@ -1,14 +1,40 @@
 {
- "updated": "2026-11-15 16:50 ET",
+ "updated": "2026-11-15 18:40 ET",
  "how_to_update": "When the user says 'actualiza': (1) read Stake stake.com/es/my-bets/sports (Activas, then Finalizadas) in Chrome to sync stakes/status; (2) ESPN scoreboards NFL+NBA for every leg; (3) NFL live legs: python3 scripts/nfl_gameday.py live AWAY@HOME (+ box score props from ESPN summary) and price legs jointly from the sim (same game rows = correlations), pure sim headline + 30/70 anchored second; (4) report per ticket: P(win), legs hit/pending, net outcomes; Spanish, short; never place or change bets.",
- "bets": [],
+ "bets": [
+  {
+   "id": "multi3_A_1115",
+   "type": "multi",
+   "odds": 5.23,
+   "stake": 5.2,
+   "payout": 27.2,
+   "legs": [
+    "SEA@LV Over 44.5 @1.95",
+    "LAR -27.5 @1.85",
+    "SF ML @1.45"
+   ]
+  },
+  {
+   "id": "multi3_B_1115",
+   "type": "multi",
+   "odds": 5.38,
+   "stake": 5.0,
+   "payout": 26.89,
+   "legs": [
+    "LV +2.5 @1.90",
+    "LAR -8.5 @1.90",
+    "SF ML @1.49"
+   ]
+  }
+ ],
  "notes": [
   "Week Nov 9-12 settled (Stake Finalizadas): 21 bets, staked $168.60, returned $137.20, net -$31.40 (ROI -18.6%). Won: SGM3 BUF @2.80 $25->$70, tennis multi @5.86, 3-leg @4.08 $7->$28.54, single @1.90 $10->$19. Biggest loss: Ruud -1.5 sets @1.58 $35.61. Balance $0.49, no open bets at 18:20 ET Nov 12.",
   "TNF WAS@NYG final WAS 24-21: NYG ML $21 lost, SGM7 $6 lost (Nabers 44, Okonkwo 24 short; Daniels 249 hit, total 45 hit).",
   "2026-11-15 pregame sim (100k/game, sim dir scratchpad slate1115): ticket P sim/30-70: multi4 10.7/10.1%, multi5 11.2/10.3%, multi11 0.45/0.37%. Live 10:45 DET 14-3 Q2, DET ML 88.6% DET-2.5 85%.",
   "12:10 ET: sim P (pure) multi4 23.7%, multi5 21.5%, multi11 0.89%, multi8 2.1%; DET 28-3 Q3 (DET legs ~99.8%). SGM dead (Maye hurt Q1 -> leg counts, lost). Rule: injured player who played = leg counts, no void.",
   "12:35 ET: 1pm games re-simmed with OFFICIAL inactives (ESPN page, Jordan Addison MIN inactive). Sim P: multi4 24.6%, multi5 22.2%, multi11 0.91%, multi8 2.21%. DET 35-10 3:28 Q4 -> DET legs won. SGM lost (Maye 48 yds; total 45 needs 51; LaPorta 16/30, Henry 22/25, AJ Brown 27/40). Late games still pregame sim; their inactives post ~14:30.",
-  "2026-11-15 settled (ESPN finals): multi4 WON $44.32 on $6; multi5, multi11, multi8, SGM lost. Staked $14.32, returned $44.32, net +$30.00. Killer leg = HOU (sim 66%, CLE won 27-24)."
+  "2026-11-15 settled (ESPN finals): multi4 WON $44.32 on $6; multi5, multi11, multi8, SGM lost. Staked $14.32, returned $44.32, net +$30.00. Killer leg = HOU (sim 66%, CLE won 27-24).",
+  "18:40 ET live sim: A 4.7% (Over 44.5 6.6%, LAR-27.5 76.8%, SF 92.4%), B 1.5% (LV+2.5 1.7%). SEA 21-10 Q4, LAR 34-6 Q4, SF 24-19 DAL? (SF 31-19 Q3)."
  ],
  "settled_20261109_12": [
   "sgm3_buf",
