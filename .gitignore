@@ -75,3 +75,4 @@ data/.cache.json
 # Disk-backed TTL cache for external market context (regenerable, per-machine)
 data/_cache/
 _bak_*/
+data/.refresh_all.lock
