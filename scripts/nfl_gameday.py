@@ -24,7 +24,7 @@ sys.path.insert(0, str(BASE / "scripts"))
 import numpy as np
 
 SB = "https://site.api.espn.com/apis/site/v2/sports/football/nfl"
-W_SIM = 0.3                                                  # 30/70 logit blend: best walk-forward weight (nfl_slate_report.py)
+W_SIM = 0.0                                                  # walk-forward 2024-26 (388 + 967 games, scripts/predictor_audit.py): ANY weight on the sim center hurts vs the close (Brier alt-lines 1.668 market vs 1.705 at 30%); p_anch = market-calibrated P. p_sim is still printed first
 ABBR = {"LAR": "LA", "WSH": "WAS", "JAC": "JAX"}
 PLAYTEXT = {"ARZ": "ARI", "HST": "HOU", "BLT": "BAL", "CLV": "CLE", "JAC": "JAX", "LAR": "LA", "WSH": "WAS"}   # abbreviations ESPN uses inside play text
 
