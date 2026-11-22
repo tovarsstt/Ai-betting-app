@@ -1,29 +1,18 @@
 {
- "updated": "2026-11-15 18:40 ET",
+ "updated": "2026-11-22 12:10 ET",
  "how_to_update": "When the user says 'actualiza': (1) read Stake stake.com/es/my-bets/sports (Activas, then Finalizadas) in Chrome to sync stakes/status; (2) ESPN scoreboards NFL+NBA for every leg; (3) NFL live legs: python3 scripts/nfl_gameday.py live AWAY@HOME (+ box score props from ESPN summary) and price legs jointly from the sim (same game rows = correlations), pure sim headline + 30/70 anchored second; (4) report per ticket: P(win), legs hit/pending, net outcomes; Spanish, short; never place or change bets.",
  "bets": [
   {
-   "id": "multi3_A_1115",
+   "id": "multi4_1122",
    "type": "multi",
-   "odds": 5.23,
-   "stake": 5.2,
-   "payout": 27.2,
+   "odds": 8.2,
+   "stake": 10.05,
+   "payout": 82.42,
    "legs": [
-    "SEA@LV Over 44.5 @1.95",
-    "LAR -27.5 @1.85",
-    "SF ML @1.45"
-   ]
-  },
-  {
-   "id": "multi3_B_1115",
-   "type": "multi",
-   "odds": 5.38,
-   "stake": 5.0,
-   "payout": 26.89,
-   "legs": [
-    "LV +2.5 @1.90",
-    "LAR -8.5 @1.90",
-    "SF ML @1.49"
+    "CHI -10.5 vs NO @1.80",
+    "DET -5.5 vs TB @1.80",
+    "PIT ML @PHI @1.43",
+    "JAX -4.5 @NYG @1.77"
    ]
   }
  ],
@@ -34,7 +23,8 @@
   "12:10 ET: sim P (pure) multi4 23.7%, multi5 21.5%, multi11 0.89%, multi8 2.1%; DET 28-3 Q3 (DET legs ~99.8%). SGM dead (Maye hurt Q1 -> leg counts, lost). Rule: injured player who played = leg counts, no void.",
   "12:35 ET: 1pm games re-simmed with OFFICIAL inactives (ESPN page, Jordan Addison MIN inactive). Sim P: multi4 24.6%, multi5 22.2%, multi11 0.91%, multi8 2.21%. DET 35-10 3:28 Q4 -> DET legs won. SGM lost (Maye 48 yds; total 45 needs 51; LaPorta 16/30, Henry 22/25, AJ Brown 27/40). Late games still pregame sim; their inactives post ~14:30.",
   "2026-11-15 settled (ESPN finals): multi4 WON $44.32 on $6; multi5, multi11, multi8, SGM lost. Staked $14.32, returned $44.32, net +$30.00. Killer leg = HOU (sim 66%, CLE won 27-24).",
-  "18:40 ET live sim: A 4.7% (Over 44.5 6.6%, LAR-27.5 76.8%, SF 92.4%), B 1.5% (LV+2.5 1.7%). SEA 21-10 Q4, LAR 34-6 Q4, SF 24-19 DAL? (SF 31-19 Q3)."
+  "18:40 ET live sim: A 4.7% (Over 44.5 6.6%, LAR-27.5 76.8%, SF 92.4%), B 1.5% (LV+2.5 1.7%). SEA 21-10 Q4, LAR 34-6 Q4, SF 24-19 DAL? (SF 31-19 Q3).",
+  "2026-11-22 pregame sim (100k): multi4 10.3% (CHI-10.5 48.1, DET-5.5 52.8, PIT ML 69.7, JAX-4.5 58.1); needs 12.2%. PHI starts Joe Milton (2nd start). Official inactives: CHI/NO/PHI/PIT posted; DET partial; NYG not yet."
  ],
  "settled_20261109_12": [
   "sgm3_buf",
