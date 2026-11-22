@@ -296,3 +296,37 @@ def test_lint_appends_guard_without_changing_status():
     base = sl.lint(legs)
     withc = sl.lint(legs, context={"weekday": "Thu", "sport": "NFL", "type": "multi"})
     assert withc.status == base.status and len(withc.reasons) >= len(base.reasons)
+
+
+def _leak_hist():
+    import pandas as pd
+    rows = []
+    for i in range(30):    # NCAAF: bleeds
+        rows.append({"date": "2026-11-01", "dow": "Sat", "league": "NCAAF", "type": "multi", "legs": 4, "odds": 7.0, "stake": 10.0, "payout": 0.0 if i % 10 else 40.0})
+    for i in range(40):    # ticket odds 2-3: wins
+        rows.append({"date": "2026-11-05", "dow": "Sun", "league": "NFL", "type": "multi", "legs": 2, "odds": 2.5, "stake": 10.0, "payout": 25.0 if i % 2 else 0.0})
+    for i in range(20):    # sgm bleeds
+        rows.append({"date": "2026-11-08", "dow": "Sun", "league": "NFL", "type": "sgm", "legs": 3, "odds": 4.0, "stake": 10.0, "payout": 0.0 if i % 5 else 40.0})
+    for i in range(30):    # old history outside the 92-day window must not count
+        rows.append({"date": "2026-01-10", "dow": "Sat", "league": "NCAAF", "type": "multi", "legs": 2, "odds": 2.0, "stake": 10.0, "payout": 40.0})
+    return pd.DataFrame(rows)
+
+
+def test_leak_rules_flag_league_band_legs_and_sgm():
+    from slip_linter import day_guard
+    w = day_guard({"league": "NCAAF", "odds": 7.0, "legs": 4, "type": "sgm"}, df=_leak_hist())
+    text = " | ".join(w)
+    assert "NCAAF" in text and "ticket odds 5-10" in text and "4-leg" in text and "same-game parlay" in text
+
+
+def test_leak_rules_silent_on_the_sweet_spot_and_ignore_old_history():
+    from slip_linter import day_guard
+    assert day_guard({"league": "NFL", "odds": 2.5, "legs": 2, "type": "multi"}, df=_leak_hist()) == []
+    # the 2026-01 NCAAF rows win; if they leaked into the window the NCAAF ROI would not be negative enough to warn
+    assert any("NCAAF" in x for x in day_guard({"league": "NCAAF"}, df=_leak_hist()))
+
+
+def test_leak_rules_need_enough_sample():
+    from slip_linter import day_guard
+    df = _leak_hist(); df = df[df.league != "NCAAF"]
+    assert day_guard({"league": "NCAAF"}, df=df) == []

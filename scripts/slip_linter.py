@@ -371,6 +371,62 @@ def _history_frame():
         return None
 
 
+# ── data-driven leak rules (2026-11-22): the last-3-month Stake record by league / odds band / legs / type, computed live from the history file.
+# Measured when written (scripts/stake_pnl.py): NCAAF -37% (n=53, 15% hit), NBA -29% (n=47), ticket odds 5-10 -22% (12% hit), 4-5 legs -11%, SGM -14%, ticket odds <1.5 -41%.
+LEAK_DAYS, LEAK_MIN_N = 92, 15
+
+
+def _with_league(df):
+    """Adds 'league' (stake_pnl.classify on the leg text) when the frame has only the raw text; silently skips when it cannot."""
+    if "league" in df.columns or "txt" not in df.columns:
+        return df
+    try:
+        import stake_pnl
+        df = df.copy()
+        df["league"] = [stake_pnl.classify(str(t), str(d)[:10])[1] for t, d in zip(df.txt, df.date)]
+    except Exception:  # noqa: BLE001
+        pass
+    return df
+
+
+def _leak_rules(context: dict, df) -> list[str]:
+    """WARN lines (never blocks) from the recent record: league, ticket odds band, leg count, ticket type."""
+    try:
+        import pandas as pd
+        if "date" not in df.columns:
+            return []
+        d = df.copy(); d["date"] = pd.to_datetime(d["date"], errors="coerce")
+        d = d[d["date"] > d["date"].max() - pd.Timedelta(days=LEAK_DAYS)]
+        d = _with_league(d)
+    except Exception:  # noqa: BLE001
+        return []
+    roi = lambda x: (x.payout.sum() - x.stake.sum()) / x.stake.sum() if x.stake.sum() else 0.0
+    hit = lambda x: (x.payout > 0).mean() * 100
+    out = []
+    lg = context.get("league")
+    if lg and "league" in d.columns:
+        x = d[d.league == lg]
+        if len(x) >= LEAK_MIN_N and roi(x) < -0.20:
+            out.append(f"WARN {lg}: {roi(x)*100:+.0f}% ROI, {hit(x):.0f}% hit in your last {LEAK_DAYS} days (n={len(x)}) — pass or cut the stake")
+    odds = context.get("odds")
+    if odds:
+        lo, hi = ((0, 1.5) if odds < 1.5 else (1.5, 2) if odds < 2 else (2, 3) if odds < 3 else (3, 5) if odds < 5 else (5, 10) if odds < 10 else (10, 25) if odds < 25 else (25, 1e9))
+        x = d[(d.odds >= lo) & (d.odds < hi)]
+        if len(x) >= 2 * LEAK_MIN_N and roi(x) < -0.15:
+            out.append(f"WARN ticket odds {lo:g}-{hi:g}: {roi(x)*100:+.0f}% ROI, only {hit(x):.0f}% hit (n={len(x)}) — the prime band is 2-3")
+    legs = context.get("legs")
+    if legs and 4 <= legs <= 5:
+        x = d[(d.legs >= 4) & (d.legs <= 5)]
+        if len(x) >= 2 * LEAK_MIN_N and roi(x) < -0.08:
+            out.append(f"WARN {legs}-leg ticket: 4-5 legs return {roi(x)*100:+.0f}% ROI, {hit(x):.0f}% hit (n={len(x)}) — 2-3 legs are the sweet spot")
+    bt = context.get("type")
+    if bt == "sgm":
+        x = d[d.type == "sgm"]
+        if len(x) >= LEAK_MIN_N and roi(x) < -0.10:
+            out.append(f"WARN same-game parlay: {roi(x)*100:+.0f}% ROI, {hit(x):.0f}% hit (n={len(x)}) — Stake's SGM margin compounds across legs")
+    return out
+
+
 def day_guard(context: dict | None, df=None) -> list[str]:
     """context = {'weekday':'Thu','sport':'NFL','type':'sgm|multi|single','stake':12.0,'single_game':bool}. Returns WARN lines (never blocks)."""
     if not context:
@@ -395,6 +451,7 @@ def day_guard(context: dict | None, df=None) -> list[str]:
                 out.append(f"WARN {btype} on {day}: {roi(dt)*100:+.0f}% ROI (n={len(dt)})")
     if context.get("single_game") and btype == "sgm":
         out.append("WARN single-game slate + SGM: every ticket rides one game and Stake's SGM margin compounds — keep it to 2-3 legs")
+    out += _leak_rules(context, df)
     st = context.get("stake")
     if st:
         med = float(df.stake.median())
