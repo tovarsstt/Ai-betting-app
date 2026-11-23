@@ -37,7 +37,7 @@ def _games(years=(2023, 2024, 2025, 2026)):
     avg = long.groupby(["season", "t"]).agg(pf=("pf", "mean"), pa=("pa", "mean"))
     G["base"] = [(avg.loc[(r.season, r.home)].pf + avg.loc[(r.season, r.away)].pa + avg.loc[(r.season, r.away)].pf + avg.loc[(r.season, r.home)].pa) / 2 for r in G.itertuples()]
     G["res"] = G.tot - G.base
-    G["outdoor"] = G.roof.isin(["outdoors", "open"]); G["wet"] = G.weather.astype(str).str.contains(WET, case=False)
+    G["outdoor"] = G.roof.isin(["outdoors", "open"]); G["indoor"] = G.roof.isin(["dome", "closed"]); G["wet"] = G.weather.astype(str).str.contains(WET, case=False)
     return G
 
 
@@ -47,7 +47,7 @@ def _ols(X, y):
 
 
 def fit(verbose=True):
-    G = _games(); out = G[G.outdoor & G.wind.notna()]; ind = G[~G.outdoor]
+    G = _games(); out = G[G.outdoor & G.wind.notna()]; ind = G[G.indoor]
     X = np.c_[np.ones(len(out)), out.wind.values, out.wet.values.astype(float)]
     b, se = _ols(X, out.res.values)
     # out-of-sample: fit 2023-24, apply (shrunk) to 2025-26 outdoor games

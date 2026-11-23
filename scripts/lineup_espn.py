@@ -8,6 +8,13 @@ Q_WEIGHT = 0.4
 _SB = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
 _ABBR = {"LAR": "LA", "WSH": "WAS", "JAC": "JAX"}
 _cache = {}
+OUT_STATUS = ("out", "doubtful", "injured reserve", "ir", "suspension", "suspended", "pup", "reserve/pup", "physically unable to perform")
+
+
+def _season():
+    import datetime
+    t = datetime.date.today()
+    return t.year if t.month >= 3 else t.year - 1                    # NFL season year (Jan-Feb playoffs still belong to the previous year)
 
 
 def _g(u):
@@ -32,7 +39,7 @@ def _roster_names(tid):
 
 
 def _starters(tid):
-    d = _g(f"https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/teams/{tid}/depthcharts")
+    d = _g(f"https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/{_season()}/teams/{tid}/depthcharts")
     slots = {}
     for it in d.get("items", []):
         if it.get("name") == "Special Teams":
@@ -62,7 +69,7 @@ def avail_from_espn(home, away, injuries, extra_out=None):
     """injuries: [{'team','player','pos','status'}]; extra_out: {'ARI': ['Roy Lopez']} for in-game injuries. Returns ({'home':{...},'away':{...}}, detail)."""
     res, detail = {}, {}
     for side, tm in (("home", home), ("away", away)):
-        out = [i["player"] for i in injuries if i.get("team") == tm and str(i.get("status", "")).lower() in ("out", "doubtful", "injured reserve", "ir")] + list((extra_out or {}).get(tm, []))
+        out = [i["player"] for i in injuries if i.get("team") == tm and str(i.get("status", "")).lower() in OUT_STATUS] + list((extra_out or {}).get(tm, []))
         q = [i["player"] for i in injuries if i.get("team") == tm and str(i.get("status", "")).lower() == "questionable"]
         res[side], detail[tm] = team_counts(tm, out, q)
     return res, detail

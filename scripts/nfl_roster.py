@@ -82,7 +82,7 @@ def tx_state(team: str, since: str = "2026-09-01", limit: int = 600) -> dict:
     tx = [t for t in _get(f"{SITE}/transactions?limit={limit}")["transactions"] if t["team"]["abbreviation"].replace("LAR", "LA").replace("WSH", "WAS") == team and t["date"][:10] >= since]
     state = {}
     for t in sorted(tx, key=lambda x: x["date"]):
-        for sent in re.split(r"(?<=\.)\s+", t.get("description", "")):
+        for sent in re.split(r"(?<=\.)\s+(?=[A-Z])", t.get("description", "")):         # split only before a capital: "Marvin Harrison Jr. on injured reserve." is ONE sentence
             if "to return" in sent or "to the practice squad" in sent or ("practice squad" in sent and "active roster" not in sent):
                 continue
             kind = "out" if OUT_RE.match(sent) else "in" if IN_RE.match(sent) else None

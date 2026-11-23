@@ -161,10 +161,11 @@ if __name__ == "__main__":
 
 def _norm_name(s: str) -> str:
     import re
-    return re.sub(r"[^a-z]", "", str(s).lower().replace(" jr.", "").replace(" sr.", "").replace(" iii", "").replace(" ii", ""))
+    return re.sub(r"[^a-z]", "", re.sub(r"\b(jr|sr|ii|iii|iv|v)\b\.?", "", str(s).lower()))      # 'Marvin Harrison Jr' == 'Marvin Harrison Jr.' == 'Marvin Harrison'
 
 
 # P(a "Questionable" regular actually plays), measured on 688 cases 2023-26 (players with >=5 touches in the previous 3 weeks): by practice status
+OUT_STATUS = ("out", "injured reserve", "doubtful", "ir", "suspension", "suspended", "pup", "reserve/pup", "physically unable to perform")     # same set as nfl_sim_service.UNAVAILABLE
 Q_PLAY = {"Full": 0.88, "Limited": 0.65, "DNP": 0.46, "NA": 0.65}
 Q_PLAY_QB = {"Full": 0.80, "Limited": 0.40, "DNP": 0.20, "NA": 0.42}
 
@@ -205,7 +206,7 @@ def current_availability(teams, espn_injuries=None, force_active=None) -> dict:
                 continue
             gid = by_name.get(_norm_name(it.get("player", "")))
             st = str(it.get("status", "")).lower()
-            if gid and st in ("out", "injured reserve", "doubtful", "ir"):
+            if gid and st in OUT_STATUS:
                 out_ids.add(gid)
             elif gid and st == "questionable" and gid not in qloss:
                 qloss[gid] = 1.0 - (Q_PLAY_QB if str(it.get("pos")) == "QB" else Q_PLAY)["NA"]
