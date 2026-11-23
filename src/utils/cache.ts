@@ -5,7 +5,7 @@
 // re-fetched every sport from scratch and burned the whole month's quota in a
 // day ("the app only works for a day"). Persisting the cache means a restart
 // serves the last-known slate for free instead of re-billing the API.
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 interface Entry {
@@ -13,7 +13,9 @@ interface Entry {
   expires: number;
 }
 
-const CACHE_FILE = join(process.cwd(), 'data', '.cache.json');
+// CACHE_FILE env override: a second server instance (tests) must not overwrite the
+// persisted cache of the user's running one.
+const CACHE_FILE = process.env.CACHE_FILE || join(process.cwd(), 'data', '.cache.json');
 const store = new Map<string, Entry>();
 
 // Set/Map are not JSON-native (a Set stringifies to `{}`), yet cached values
@@ -57,8 +59,16 @@ function flush(): void {
   try {
     mkdirSync(dirname(CACHE_FILE), { recursive: true });
     const obj: Record<string, Entry> = {};
-    for (const [key, entry] of store) obj[key] = entry;
-    writeFileSync(CACHE_FILE, JSON.stringify(obj, replacer));
+    const now = Date.now();
+    // Sweep expired entries here: they were only dropped when re-read, so keys that
+    // are never asked for again (per-matchup, per-query) grew the store and the file forever.
+    for (const [key, entry] of store) {
+      if (entry.expires <= now) { store.delete(key); continue; }
+      obj[key] = entry;
+    }
+    const tmp = `${CACHE_FILE}.${process.pid}.tmp`;
+    writeFileSync(tmp, JSON.stringify(obj, replacer));
+    renameSync(tmp, CACHE_FILE);   // atomic: a crash mid-write can't leave a truncated cache
   } catch {
     // A failed cache write is never fatal — the in-memory copy still serves.
   }

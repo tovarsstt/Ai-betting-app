@@ -2,7 +2,6 @@ import express from 'express';
 // @ts-expect-error - no types
 import cors from 'cors';
 import dotenv from 'dotenv';
-import { spawn } from 'child_process';
 import Anthropic from '@anthropic-ai/sdk';
 import { GoogleGenAI } from '@google/genai';
 import path from 'path';
@@ -12,8 +11,12 @@ import { readFileSync, writeFileSync } from 'fs';
 import { impliedProb, devig, toDecimal, marginToWinProb, normalCDF } from './src/utils/mathUtils.js';
 import { parseJSON, parseOddsForTeams, parseMatchupsFromOdds, parseSelectionIdentity } from './src/utils/parsers.js';
 import { getCached, setCache } from './src/utils/cache.js';
-import { loadLedger, addPick, settlePick, stampClosingOdds, computeStats, hasPendingDuplicate } from './src/utils/ledger.js';
-import { findClose, pendingNeedingClose, inCaptureWindow, type CaptureEvent } from './src/utils/clvCapture.js';
+import { loadLedger, addPick, addPickUnique, settlePick, stampClosingOdds, computeStats, hasPendingDuplicate } from './src/utils/ledger.js';
+import { spawnPythonJson, runPythonText } from './src/utils/pythonBridge.js';
+import { DayCardCache, withBankroll } from './src/utils/dayCardCache.js';
+import { parseLedgerPick, parseSettle, parseBankInputs, validateLegs, parseCliText, parseCliNumber, normalizeKnownSport, toFiniteNumber, MAX_SLATE_ITEMS } from './src/utils/validate.js';
+import { buildLintContext, type LintLeg, type LintContext } from './src/utils/lintContext.js';
+import { findClose, pendingNeedingClose, inCaptureWindow, newCaptureMemo, pickNeedsLookup, recordLookup, type CaptureEvent } from './src/utils/clvCapture.js';
 import cron from 'node-cron';
 import { getBettingHeuristics, getSportBetContext, getShortHeuristics } from './src/prompts/heuristics.js';
 import { getSharpIdentity } from './src/prompts/identity.js';
@@ -84,10 +87,14 @@ app.use((req: express.Request, res: express.Response, next: express.NextFunction
 const rateCounts = new Map<string, { count: number; reset: number }>();
 function rateLimit(req: express.Request, max: number, windowMs: number): boolean {
   const ip = req.ip || req.socket?.remoteAddress || req.headers['x-forwarded-for'] as string || 'fallback';
+  // One counter PER ROUTE: the counter used to be shared across every route, so 6 harmless GETs
+  // locked out any route capped at 5/min, and a burst of ledger LOGs starved everything else.
+  const key = `${ip}|${req.method} ${req.route?.path ?? req.path}`;
   const now = Date.now();
-  const entry = rateCounts.get(ip);
+  const entry = rateCounts.get(key);
   if (!entry || now > entry.reset) {
-    rateCounts.set(ip, { count: 1, reset: now + windowMs });
+    if (rateCounts.size > 500) for (const [k, v] of rateCounts) if (now > v.reset) rateCounts.delete(k);   // never grows without bound
+    rateCounts.set(key, { count: 1, reset: now + windowMs });
     return false;
   }
   entry.count++;
@@ -2242,7 +2249,8 @@ Real player names, real team names. Every logic bullet must have a [SOURCE] tag.
         const dec = toDecimal(oddsNum);
         payout_100 = Math.round((dec - 1) * 100 * 10) / 10;                 // net profit on $100 bet
         const aiWinProb = typeof parsed.win_prob === 'number' ? parsed.win_prob as number : null;
-        if (aiWinProb !== null) {
+        // The LLM's win_prob feeds calibration + the edge: a 62 (percent) or NaN here would make edge_pct 6000%.
+        if (aiWinProb !== null && aiWinProb > 0 && aiWinProb < 1) {
           predictedProb = aiWinProb;
           edge_pct = Math.round((aiWinProb - implied_prob / 100) * 1000) / 10;
         }
@@ -3876,9 +3884,13 @@ app.get('/api/line-gaps', async (req: express.Request, res: express.Response) =>
   // efficient", which was a statement about our COVERAGE, not about the market.
   // Linemate quotes up to 32 books at no quota cost, so try that first and fall
   // through only when the sport is not covered there.
+  // Unknown sport strings used to fall through to NBA under their own cache key — every new
+  // string was a fresh paid Odds API scan. Only sports we actually have are accepted.
+  const sportChecked = normalizeKnownSport(req.query.sport ?? 'NBA', SPORT_KEYS);
+  if (!sportChecked) return res.status(400).json({ error: 'UNKNOWN_SPORT', known: Object.keys(SPORT_KEYS) });
   try {
-    const sportParam = ((req.query.sport as string) || 'NBA').toUpperCase();
-    const lr = await fetch(`http://127.0.0.1:8001/line-shop/${sportParam}`,
+    const sportParam = sportChecked;
+    const lr = await fetch(`http://127.0.0.1:8001/line-shop/${encodeURIComponent(sportParam)}`,
       { signal: AbortSignal.timeout(20_000) });
     if (lr.ok) {
       const shop = await lr.json() as {
@@ -3900,7 +3912,7 @@ app.get('/api/line-gaps', async (req: express.Request, res: express.Response) =>
   if (!ODDS_API_KEY) return res.status(503).json({ error: "ODDS_API_NOT_CONFIGURED" });
 
   try {
-    const sport = ((req.query.sport as string) || 'NBA').toUpperCase();
+    const sport = sportChecked;
     const cacheKey = `linegaps:${sport}`;
     const cached = getCached(cacheKey);
     if (cached) { res.json(cached); return; }
@@ -4006,8 +4018,9 @@ app.get('/api/arbitrage', async (req: express.Request, res: express.Response) =>
   if (rateLimit(req, 5, 60_000)) return res.status(429).json({ error: "RATE_LIMIT" });
   if (!ODDS_API_KEY) return res.status(503).json({ error: "ODDS_API_NOT_CONFIGURED" });
 
+  const sport = normalizeKnownSport(req.query.sport ?? 'NBA', SPORT_KEYS);
+  if (!sport) return res.status(400).json({ error: 'UNKNOWN_SPORT', known: Object.keys(SPORT_KEYS) });
   try {
-    const sport = ((req.query.sport as string) || 'NBA').toUpperCase();
     const cacheKey = `arb:${sport}`;
     const cached = getCached(cacheKey);
     if (cached) { res.json(cached); return; }
@@ -4085,43 +4098,38 @@ interface KronosLineRecord { open: number; high: number; low: number; close: num
 function runKronosAdapter(
   history: KronosLineRecord[], steps: number, n_samples: number
 ): Promise<Record<string, unknown>> {
-  return new Promise((resolve) => {
-    const input = JSON.stringify({ history, steps, n_samples });
-    const py    = spawn('python3', [KRONOS_ADAPTER, '--json'], { cwd: KRONOS_CWD });
-
-    let stdout = '';
-    let stderr = '';
-    py.stdout.on('data', (chunk: Buffer) => { stdout += chunk.toString(); });
-    py.stderr.on('data', (chunk: Buffer) => { stderr += chunk.toString(); });
-    py.stdin.write(input);
-    py.stdin.end();
-
-    const timer = setTimeout(() => { py.kill(); resolve({ error: 'Kronos timeout' }); }, 90_000);
-
-    py.on('close', () => {
-      clearTimeout(timer);
-      try {
-        resolve(JSON.parse(stdout.trim()));
-      } catch {
-        resolve({ error: 'Kronos parse failed', detail: stderr.slice(0, 300) });
-      }
+  return spawnPythonJson(KRONOS_ADAPTER, ['--json'], JSON.stringify({ history, steps, n_samples }), 90_000, { cwd: KRONOS_CWD })
+    .then((r) => (r && typeof r === 'object' ? r as Record<string, unknown> : { error: 'Kronos parse failed' }))
+    .catch((e: unknown) => {
+      const msg = e instanceof Error ? e.message : String(e);
+      return msg === 'PY_TIMEOUT' ? { error: 'Kronos timeout' } : { error: 'Kronos parse failed', detail: msg.slice(0, 300) };
     });
-  });
 }
 
 app.post('/api/line-movement', async (req: express.Request, res: express.Response) => {
-  const { history, steps = 3, n_samples = 30 } = req.body as {
+  if (rateLimit(req, 10, 60_000)) { res.status(429).json({ error: 'RATE_LIMIT' }); return; }
+  const { history, steps = 3, n_samples = 30 } = (req.body ?? {}) as {
     history: KronosLineRecord[];
     steps?: number;
     n_samples?: number;
   };
 
-  if (!Array.isArray(history) || history.length < 5) {
-    res.status(400).json({ error: 'history array required (min 5 records)' });
+  if (!Array.isArray(history) || history.length < 5 || history.length > 512) {
+    res.status(400).json({ error: 'history array required (5-512 records)' });
+    return;
+  }
+  const FIELDS: Array<keyof KronosLineRecord> = ['open', 'high', 'low', 'close', 'volume', 'amount'];
+  if (history.some(r => !r || FIELDS.some(f => typeof r[f] !== 'number' || !Number.isFinite(r[f])))) {
+    res.status(400).json({ error: 'every history record needs finite open, high, low, close, volume, amount' });
+    return;
+  }
+  const st = toFiniteNumber(steps), ns = toFiniteNumber(n_samples);
+  if (!Number.isInteger(st) || st < 1 || st > 24 || !Number.isInteger(ns) || ns < 1 || ns > 100) {
+    res.status(400).json({ error: 'steps must be an integer 1-24 and n_samples an integer 1-100' });
     return;
   }
 
-  res.json(await runKronosAdapter(history, steps, n_samples));
+  res.json(await runKronosAdapter(history, st, ns));
 });
 
 // ── Tennis line-history accumulation ────────────────────────────────────────
@@ -4164,7 +4172,15 @@ function recordTennisLineSnapshot(home: string, away: string, americanOdds: numb
     series.push({ ts: now, open: americanOdds, high: americanOdds, low: americanOdds,
                    close: americanOdds, volume: 1, amount: 0 });
     store[key] = series.slice(-TENNIS_LINE_HISTORY_MAX);
-    writeFileSync(TENNIS_LINE_HISTORY_PATH, JSON.stringify(store));
+    // Matches never come back after they're played: drop series idle for 14 days so the file
+    // (rewritten whole on every tennis /predict) stops growing forever.
+    for (const k of Object.keys(store)) {
+      const lastTs = store[k][store[k].length - 1]?.ts ?? 0;
+      if (now - lastTs > 14 * 86_400_000) delete store[k];
+    }
+    const tmpPath = `${TENNIS_LINE_HISTORY_PATH}.${process.pid}.tmp`;
+    writeFileSync(tmpPath, JSON.stringify(store));
+    fs.renameSync(tmpPath, TENNIS_LINE_HISTORY_PATH);
   } catch (e) {
     console.error('recordTennisLineSnapshot failed (non-blocking):', e instanceof Error ? e.message : String(e));
   }
@@ -4217,7 +4233,8 @@ function probToAmerican(p: number): number {
 app.get('/api/upset-radar', async (req: express.Request, res: express.Response) => {
   if (rateLimit(req, 10, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
   try {
-    const sportParam = ((req.query.sport as string) || 'ALL').toUpperCase();
+    const sportParam = normalizeKnownSport(req.query.sport ?? 'ALL', SPORT_KEYS, ['ALL']);
+    if (!sportParam) { res.status(400).json({ error: 'UNKNOWN_SPORT', known: ['ALL', ...Object.keys(SPORT_KEYS)] }); return; }
     const cacheKey = `upset-radar:${sportParam}`;
     const cached = getCached(cacheKey);
     if (cached) { res.json(cached); return; }
@@ -4317,18 +4334,18 @@ app.get('/api/upset-radar', async (req: express.Request, res: express.Response) 
 app.post('/api/ledger/pick', async (req: express.Request, res: express.Response) => {
   if (rateLimit(req, 30, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
   try {
-    const { sport, game, selection, odds, stake_units, source, predicted_prob, market_key, outcome, point } = req.body ?? {};
-    const oddsNum = Number(odds);
-    if (!sport || !game || !selection || !Number.isFinite(oddsNum) || oddsNum === 0 || (oddsNum > -100 && oddsNum < 100)) {
-      return res.status(400).json({ error: 'INVALID_PICK', message: 'sport, game, selection and valid American odds required' });
-    }
+    // Strict validation: a negative stake inverts the record's P&L, a percent in predicted_prob
+    // corrupts calibration — both used to be accepted/coerced silently.
+    const parsed = parseLedgerPick(req.body);
+    if (!parsed.ok) return res.status(400).json({ error: 'INVALID_PICK', message: parsed.message });
+    const { sport, game, selection, odds, stake_units, source, predicted_prob, market_key, outcome, point } = parsed.value;
     // Use caller-supplied identity if present, else derive it from the selection for CLV capture.
     const ident = (market_key && outcome)
-      ? { market_key, outcome, point: point != null ? Number(point) : null }
-      : parseSelectionIdentity(String(selection), String(game));
-    const predProb = predicted_prob != null && Number.isFinite(Number(predicted_prob)) ? Number(predicted_prob) : null;
-    const pick = await addPick({ sport, game, selection, odds: oddsNum, stake_units: Number(stake_units) || 1, source, predicted_prob: predProb, ...ident });
-    res.json({ success: true, pick });
+      ? { market_key, outcome, point: point ?? null }
+      : parseSelectionIdentity(selection, game);
+    // addPickUnique: LOG clicked twice (or after a reload) must not book the same pending pick twice.
+    const { pick, duplicate } = await addPickUnique({ sport, game, selection, odds, stake_units, source, predicted_prob, ...ident });
+    res.json({ success: true, pick, ...(duplicate ? { duplicate: true } : {}) });
   } catch (e: unknown) {
     res.status(500).json({ error: 'LEDGER_WRITE_FAILED', message: e instanceof Error ? e.message : String(e) });
   }
@@ -4337,11 +4354,9 @@ app.post('/api/ledger/pick', async (req: express.Request, res: express.Response)
 app.post('/api/ledger/settle', async (req: express.Request, res: express.Response) => {
   if (rateLimit(req, 30, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
   try {
-    const { id, result, closing_odds } = req.body ?? {};
-    if (!id || !['W', 'L', 'P'].includes(result)) {
-      return res.status(400).json({ error: 'INVALID_SETTLE', message: 'id and result (W/L/P) required' });
-    }
-    const closing = closing_odds != null && Number.isFinite(Number(closing_odds)) ? Number(closing_odds) : undefined;
+    const parsed = parseSettle(req.body);
+    if (!parsed.ok) return res.status(400).json({ error: 'INVALID_SETTLE', message: parsed.message });
+    const { id, result, closing_odds: closing } = parsed.value;
     const pick = await settlePick(id, result, closing);
     if (pick === 'NOT_FOUND') return res.status(404).json({ error: 'PICK_NOT_FOUND' });
     if (pick === 'ALREADY_SETTLED') {
@@ -4397,21 +4412,34 @@ async function fetchRawEvents(sportKey: string): Promise<OddsEvent[]> {
   return Array.isArray(events) ? events as OddsEvent[] : [];
 }
 
-async function runClvCapture(): Promise<{ stamped: number; checked: number }> {
+const clvMemo = newCaptureMemo();
+let clvInFlight: Promise<{ stamped: number; checked: number }> | null = null;
+
+// Cron + manual trigger share one run at a time (overlapping runs double-billed the same fetches).
+function runClvCapture(): Promise<{ stamped: number; checked: number }> {
+  if (!clvInFlight) clvInFlight = runClvCaptureOnce().finally(() => { clvInFlight = null; });
+  return clvInFlight;
+}
+
+async function runClvCaptureOnce(): Promise<{ stamped: number; checked: number }> {
   if (!ODDS_API_KEY) return { stamped: 0, checked: 0 };
   const ledger = await loadLedger();
   const pending = pendingNeedingClose(ledger);
   if (!pending.length) return { stamped: 0, checked: 0 };
+  // Only picks whose kickoff window is open (or whose kickoff is still unknown) cost a fetch.
+  const due = pending.filter(p => pickNeedsLookup(p.id, clvMemo));
+  if (!due.length) return { stamped: 0, checked: pending.length };
 
   let stamped = 0;
-  // Fetch each relevant sport's league keys once, match every pending pick against it.
-  for (const sport of [...new Set(pending.map(p => p.sport))]) {
+  // Fetch each relevant sport's league keys once, match every due pick against it.
+  for (const sport of [...new Set(due.map(p => p.sport))]) {
     const events: OddsEvent[] = [];
     for (const key of (SPORT_KEYS[sport] || [])) events.push(...await fetchRawEvents(key));
     if (!events.length) continue;
 
-    for (const pick of pending.filter(p => p.sport === sport)) {
+    for (const pick of due.filter(p => p.sport === sport)) {
       const hit = findClose(pick, events as unknown as CaptureEvent[]);
+      recordLookup(pick.id, clvMemo, hit?.commence_time ?? null);
       if (!hit || !inCaptureWindow(hit.commence_time)) continue;  // only stamp the true pre-kickoff close
       const r = await stampClosingOdds(pick.id, hit.price);
       if (typeof r !== 'string') stamped++;
@@ -4443,38 +4471,15 @@ const CFB_FETCH = path.resolve(process.cwd(), 'scripts/fetch_cfb_data.py');
 const BANK_BUILDER  = path.resolve(process.cwd(), 'scripts/bank_builder.py');
 const KILL_TEST     = path.resolve(process.cwd(), 'scripts/kill_test.py');
 // Live day-card cache — repeat clicks must not burn Odds API quota.
-const dayCardCache = new Map<string, { at: number; data: unknown }>();
-const DAY_CARD_TTL_MS = 10 * 60_000;
+const dayCardCache = new DayCardCache(10 * 60_000);
 
-function spawnPythonJson(script: string, args: string[], stdin: string | null, timeoutMs = 8_000): Promise<unknown> {
-  return new Promise((resolve, reject) => {
-    const py = spawn('python3', [script, ...args]);
-    let out = '';
-    let err = '';
-    py.stdout.on('data', (c: Buffer) => { out += c.toString(); });
-    py.stderr.on('data', (c: Buffer) => { err += c.toString(); });
-    if (stdin != null) py.stdin.write(stdin);
-    py.stdin.end();
-    const timer = setTimeout(() => { py.kill(); reject(new Error('PY_TIMEOUT')); }, timeoutMs);
-    py.on('close', () => {
-      clearTimeout(timer);
-      try { resolve(JSON.parse(out.trim())); }
-      catch { reject(new Error(err.slice(0, 300) || 'PY_PARSE_FAILED')); }
-    });
-  });
-}
-
-interface LintLeg { decimal: number; selection?: string }
 // Run the slip linter on a set of legs — verdict object, or null on failure (non-blocking).
-// context (optional): { weekday:'Thu', sport:'NFL', type:'sgm'|'multi'|'single', stake, single_game } -> day/slate guard in slip_linter.day_guard,
-// measured on the user's own Stake history (data/stake_history/bets.csv). Weekday defaults to today (ET) so every lint carries it.
-interface LintContext { weekday?: string; sport?: string; type?: string; stake?: number; single_game?: boolean }
-function defaultLintContext(): LintContext {
-  const wd = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'America/New_York' }).format(new Date());
-  return { weekday: wd.slice(0, 3) };
-}
+// context (optional): { weekday, sport, league, type:'sgm'|'multi'|'single', stake, single_game, odds, legs } -> day/slate guard
+// in slip_linter.day_guard, measured on the user's own Stake history (data/stake_history/bets.csv). buildLintContext derives
+// odds (combined decimal), legs, type and league from the legs/sport so the data-driven leak rules can actually fire;
+// weekday defaults to today (ET) so every lint carries it.
 async function lintLegs(legs: LintLeg[], context?: LintContext): Promise<unknown | null> {
-  try { return await spawnPythonJson(SLIP_LINTER, ['--json'], JSON.stringify({ legs, context: { ...defaultLintContext(), ...(context ?? {}) } })); }
+  try { return await spawnPythonJson(SLIP_LINTER, ['--json'], JSON.stringify({ legs, context: buildLintContext(legs, context) })); }
   catch { return null; }
 }
 
@@ -4488,16 +4493,30 @@ app.post('/api/kill-test', async (req: express.Request, res: express.Response) =
           priceHome, priceDraw, priceAway, totalLine, homeVenue } = req.body ?? {};
   if (!sport || !home || !away) return res.status(400).json({ error: 'sport, home, away required' });
   if (!['tennis', 'soccer', 'mlb'].includes(sport)) return res.status(400).json({ error: 'sport must be tennis|soccer|mlb' });
-  const args: string[] = [sport, String(home), String(away), '--json'];
-  if (surface)   args.push('--surface', String(surface));
-  if (bestOf)    args.push('--best-of', String(bestOf));
-  if (crowd)     args.push('--crowd', String(crowd));
-  if (setsHome != null) args.push('--sets-home', String(setsHome));
-  if (setsAway != null) args.push('--sets-away', String(setsAway));
-  if (priceHome) args.push('--price-home', String(priceHome));
-  if (priceDraw) args.push('--price-draw', String(priceDraw));
-  if (priceAway) args.push('--price-away', String(priceAway));
-  if (totalLine) args.push('--total-line', String(totalLine));
+  // Every value becomes an argv entry of an argparse CLI: a leading '-' would be read as a flag,
+  // and numbers must be numbers. (spawn has no shell, so this is argument- not command-injection.)
+  const args: string[] = [sport];
+  for (const [field, v] of [['home', home], ['away', away]] as const) {
+    const t = parseCliText(v, field); if (!t.ok) return res.status(400).json({ error: 'BAD_ARGUMENT', message: t.message });
+    args.push(t.value);
+  }
+  args.push('--json');
+  for (const [flag, field, v] of [['--surface', 'surface', surface], ['--crowd', 'crowd', crowd]] as const) {
+    if (!v) continue;
+    const t = parseCliText(v, field, 40); if (!t.ok) return res.status(400).json({ error: 'BAD_ARGUMENT', message: t.message });
+    args.push(flag, t.value);
+  }
+  const numArgs: Array<[string, string, unknown, number, number, boolean]> = [
+    ['--best-of', 'bestOf', bestOf, 1, 7, false], ['--sets-home', 'setsHome', setsHome, 0, 5, true],
+    ['--sets-away', 'setsAway', setsAway, 0, 5, true], ['--price-home', 'priceHome', priceHome, 1, 1000, false],
+    ['--price-draw', 'priceDraw', priceDraw, 1, 1000, false], ['--price-away', 'priceAway', priceAway, 1, 1000, false],
+    ['--total-line', 'totalLine', totalLine, 0.5, 500, false],
+  ];
+  for (const [flag, field, v, lo, hi, allowZero] of numArgs) {
+    if (allowZero ? v == null : !v) continue;
+    const n = parseCliNumber(v, field, lo, hi); if (!n.ok) return res.status(400).json({ error: 'BAD_ARGUMENT', message: n.message });
+    args.push(flag, String(n.value));
+  }
   if (homeVenue) args.push('--home-venue');
   try {
     const report = await spawnPythonJson(KILL_TEST, args, null, 90_000);
@@ -4512,14 +4531,13 @@ app.post('/api/kill-test', async (req: express.Request, res: express.Response) =
 // settled record (data/slips_raw.txt): ACCEPT / TRIM / REJECT with real ROI cited.
 app.post('/api/lint-slip', async (req: express.Request, res: express.Response) => {
   if (rateLimit(req, 60, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
-  const { legs, context } = req.body as { legs?: LintLeg[]; context?: LintContext };
-  if (!Array.isArray(legs) || legs.length === 0) {
-    return res.status(400).json({ error: 'NEED_LEGS', message: 'body: { legs: [{ decimal, selection }] }' });
+  const { legs, context } = (req.body ?? {}) as { legs?: LintLeg[]; context?: LintContext };
+  const legErr = validateLegs(legs);
+  if (legErr === 'NEED_LEGS') {
+    return res.status(400).json({ error: 'NEED_LEGS', message: 'body: { legs: [{ decimal, selection }], context?: { weekday, sport, league, type, stake, single_game, odds } } (odds/legs/type are derived from legs when omitted)' });
   }
-  if (legs.some(l => typeof l?.decimal !== 'number' || !(l.decimal > 1))) {
-    return res.status(400).json({ error: 'BAD_DECIMAL', message: 'each leg needs decimal odds > 1' });
-  }
-  const data = await lintLegs(legs, context);
+  if (legErr) return res.status(400).json({ error: legErr.split(' ')[0], message: legErr.startsWith('BAD_DECIMAL') ? 'each leg needs decimal odds > 1' : legErr });
+  const data = await lintLegs(legs!, context);
   if (data == null) return res.status(500).json({ error: 'LINTER_FAILED' });
   res.json({ success: true, data });
 });
@@ -4531,12 +4549,13 @@ interface LintSlip { legs: (LintLeg & { match?: string })[] }
 // stacked in one slip (the Suiza-Argelia leak).
 app.post('/api/lint-portfolio', async (req: express.Request, res: express.Response) => {
   if (rateLimit(req, 60, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
-  const { slips } = req.body as { slips?: LintSlip[] };
+  const { slips } = (req.body ?? {}) as { slips?: LintSlip[] };
   if (!Array.isArray(slips) || slips.length === 0 || slips.some(s => !Array.isArray(s?.legs) || s.legs.length === 0)) {
     return res.status(400).json({ error: 'NEED_SLIPS', message: 'body: { slips: [{ legs: [{ decimal, selection, match? }] }] }' });
   }
-  if (slips.some(s => s.legs.some(l => typeof l?.decimal !== 'number' || !(l.decimal > 1)))) {
-    return res.status(400).json({ error: 'BAD_DECIMAL', message: 'each leg needs decimal odds > 1' });
+  if (slips.length > 20) return res.status(400).json({ error: 'TOO_MANY_SLIPS', message: 'max 20 slips' });
+  if (slips.some(s => validateLegs(s.legs) !== null)) {
+    return res.status(400).json({ error: 'BAD_DECIMAL', message: 'each slip needs 1-30 legs, each with decimal odds > 1' });
   }
   try {
     const data = await spawnPythonJson(SLIP_LINTER, ['--json'], JSON.stringify({ slips }));
@@ -4553,9 +4572,13 @@ interface BankCandidate { match: string; selection: string; decimal: number; pro
 app.post('/api/bank-builder', async (req: express.Request, res: express.Response) => {
   if (rateLimit(req, 30, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
   interface SlateGame { name: string; h2h: number[] }
-  const { candidates, games, live, sport, n_tickets, bankroll } = req.body as {
-    candidates?: BankCandidate[]; games?: SlateGame[]; live?: boolean; sport?: string; n_tickets?: number; bankroll?: number;
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  const { candidates, games, live, sport } = body as {
+    candidates?: BankCandidate[]; games?: SlateGame[]; live?: boolean; sport?: string;
   };
+  const bi = parseBankInputs(body);
+  if (!bi.ok) return res.status(400).json({ error: 'BAD_INPUT', message: bi.message });
+  const { n_tickets, bankroll } = bi.value;
   // Three feeds: pre-built candidates, a raw slate (games), or live: true —
   // the server pulls the slate itself (Odds API quota; cached 10 min).
   // UI sport names -> odds-api keys; soccer runs the Poisson board, the rest
@@ -4567,17 +4590,30 @@ app.post('/api/bank-builder', async (req: express.Request, res: express.Response
   };
   if (live) {
     const mapped = DAY_CARD_SPORTS[String(sport || 'SOCCER').toUpperCase()];
-    const sportKey = (mapped ?? String(sport || 'soccer_fifa_world_cup')).replace(/[^a-z0-9_]/g, '');
-    const cacheKey = `${sportKey}:${bankroll ?? 0}`;
-    const hit = dayCardCache.get(cacheKey);
-    if (hit && Date.now() - hit.at < DAY_CARD_TTL_MS) {
-      return res.json({ success: true, data: hit.data, cached: true });
+    const sportKey = (mapped ?? String(sport || 'soccer_fifa_world_cup')).replace(/[^a-z0-9_]/g, '').slice(0, 60);
+    if (!sportKey) return res.status(400).json({ error: 'BAD_INPUT', message: 'unknown sport' });
+    // Cache is bankroll-free (see DayCardCache): bankroll is applied on the way out.
+    const cacheKey = `${sportKey}:${n_tickets ?? ''}`;
+    const hit = dayCardCache.peek(cacheKey);
+    if (hit !== null) return res.json({ success: true, data: withBankroll(hit, bankroll), cached: true });
+    // The python fetchers hit the Odds API directly — honour the same quota floor as every other route.
+    if (oddsQuota.remaining !== null && oddsQuota.remaining <= ODDS_QUOTA_FLOOR) {
+      return res.status(429).json({ error: 'ODDS_QUOTA_FLOOR', message: `Odds API quota low (${oddsQuota.remaining} left, floor ${ODDS_QUOTA_FLOOR}) — live day card paused until reset.` });
     }
     try {
-      const data = await spawnPythonJson(BANK_BUILDER, ['--json'],
-        JSON.stringify({ live: true, sport: sportKey, n_tickets, bankroll }), 30_000);
-      dayCardCache.set(cacheKey, { at: Date.now(), data });
-      return res.json({ success: true, data });
+      // One python run (= one paid fetch) per key at a time: concurrent clicks share it.
+      const { data, cached } = await dayCardCache.getOrRun(cacheKey, async () => {
+        const out = await spawnPythonJson(BANK_BUILDER, ['--json'],
+          JSON.stringify({ live: true, sport: sportKey, n_tickets }), 30_000);
+        const q = (out as { odds_quota?: { remaining?: number; used?: number } } | null)?.odds_quota;
+        if (q && typeof q.remaining === 'number') {
+          oddsQuota.remaining = q.remaining;
+          if (typeof q.used === 'number') oddsQuota.used = q.used;
+          oddsQuota.updated = new Date().toISOString();
+        }
+        return out;
+      });
+      return res.json({ success: true, data: withBankroll(data, bankroll), ...(cached ? { cached: true } : {}) });
     } catch (e: unknown) {
       return res.status(502).json({ error: 'LIVE_SLATE_FAILED', message: e instanceof Error ? e.message : String(e) });
     }
@@ -4586,7 +4622,10 @@ app.post('/api/bank-builder', async (req: express.Request, res: express.Response
   if (!hasGames && (!Array.isArray(candidates) || candidates.length === 0)) {
     return res.status(400).json({ error: 'NEED_CANDIDATES_OR_GAMES', message: 'body: { candidates: [{ match, selection, decimal, prob }] } or { games: [{ name, h2h: [h,d,a], totals?, btts?, dc_x2?, dc_1x? }] } or { live: true }' });
   }
-  if (hasGames && games.some(g => !g?.name || !Array.isArray(g?.h2h) || g.h2h.length !== 3 || g.h2h.some(o => typeof o !== 'number' || !(o > 1)))) {
+  if ((hasGames ? games!.length : candidates!.length) > MAX_SLATE_ITEMS) {
+    return res.status(400).json({ error: 'TOO_MANY_ITEMS', message: `max ${MAX_SLATE_ITEMS} games/candidates (the ticket search is cubic)` });
+  }
+  if (hasGames && games!.some(g => !g?.name || !Array.isArray(g?.h2h) || g.h2h.length !== 3 || g.h2h.some(o => typeof o !== 'number' || !(o > 1)))) {
     return res.status(400).json({ error: 'BAD_GAME', message: 'each game needs name and h2h: [home, draw, away] decimal odds > 1' });
   }
   if (!hasGames && candidates!.some(c => typeof c?.decimal !== 'number' || !(c.decimal > 1)
@@ -4667,6 +4706,13 @@ app.post('/api/full-board', async (req: express.Request, res: express.Response) 
   if (home_odds == null || draw_odds == null || away_odds == null) {
     return res.status(400).json({ error: 'NEED_1X2_DECIMAL_ODDS' });
   }
+  // decimal odds only: <= 1 divides by zero in the engine (500) or prices garbage
+  const totalsOdds = (req.body ?? {}) as { over_odds?: unknown; under_odds?: unknown };
+  const decOdds = [home_odds, draw_odds, away_odds, ...(totalsOdds.over_odds != null ? [totalsOdds.over_odds] : []), ...(totalsOdds.under_odds != null ? [totalsOdds.under_odds] : [])]
+    .map(toFiniteNumber);
+  if (decOdds.some(o => !(o > 1 && o < 1000))) {
+    return res.status(400).json({ error: 'BAD_DECIMAL_ODDS', message: 'home/draw/away (and over/under) must be decimal odds > 1' });
+  }
   try {
     const r = await fetch('http://127.0.0.1:8001/full-board', {
       method: 'POST',
@@ -4690,6 +4736,13 @@ app.post('/api/soccer-live', async (req: express.Request, res: express.Response)
   if (!league || !home || !away) {
     return res.status(400).json({ error: 'NEED_LEAGUE_HOME_AWAY' });
   }
+  const inRange = (v: unknown, lo: number, hi: number, int = true): boolean =>
+    v == null || (Number.isFinite(Number(v)) && Number(v) >= lo && Number(v) <= hi && (!int || Number.isInteger(Number(v))));
+  if (!inRange(minute, 0, 130) || !inRange(score_home, 0, 30) || !inRange(score_away, 0, 30)
+      || !inRange(total_sot, 0, 100) || !inRange(tempo_mult, 0.3, 3, false)
+      || (lines != null && (!Array.isArray(lines) || lines.length > 20))) {
+    return res.status(400).json({ error: 'BAD_LIVE_STATE', message: 'minute 0-130, scores 0-30 (integers), tempo_mult 0.3-3, lines max 20' });
+  }
   try {
     const r = await fetch('http://127.0.0.1:8001/soccer-live', {
       method: 'POST',
@@ -4710,14 +4763,22 @@ app.post('/api/soccer-live', async (req: express.Request, res: express.Response)
 app.post('/api/player-prop', async (req: express.Request, res: express.Response) => {
   if (rateLimit(req, 20, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
   const { sport, player, stat, line, odds_over, odds_under, teammates_out, opponent } = req.body ?? {};
-  if (!sport || !player || !stat || line == null) {
+  if (!sport || !player || !stat || line == null || line === '') {
     return res.status(400).json({ error: 'NEED_SPORT_PLAYER_STAT_LINE' });
+  }
+  // an empty UI field arrives as 0 / NaN — price nothing rather than "P(over 0)"
+  const lineNum = toFiniteNumber(line);
+  if (!Number.isFinite(lineNum) || lineNum <= 0 || lineNum > 1000) {
+    return res.status(400).json({ error: 'BAD_LINE', message: 'line must be a positive number' });
+  }
+  for (const o of [odds_over, odds_under]) {
+    if (o != null && !(toFiniteNumber(o) > 1)) return res.status(400).json({ error: 'BAD_ODDS', message: 'odds_over/odds_under are decimal odds > 1' });
   }
   try {
     const r = await fetch('http://127.0.0.1:8001/player-prop', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sport, player, stat, line, odds_over, odds_under, teammates_out, opponent }),
+      body: JSON.stringify({ sport, player, stat, line: lineNum, odds_over, odds_under, teammates_out, opponent }),
       signal: AbortSignal.timeout(45_000), // soccer/vacuum = one fetch per game/teammate
     });
     if (!r.ok) return res.status(502).json({ error: 'EDGE_API_ERROR', status: r.status });
@@ -4742,16 +4803,8 @@ const TENNIS_SERVE_FETCH = path.resolve(process.cwd(), 'scripts/fetch_tennis_ser
 // the model that prices every tennis moneyline cannot be honestly measured.
 const TENNIS_RANK_HISTORY = path.resolve(process.cwd(), 'scripts/fetch_tennis_rank_history.py');
 
-function runPyFetch(script: string, timeoutMs: number, args: string[] = []): Promise<{ ok: boolean; out: string }> {
-  return new Promise((resolve) => {
-    const py = spawn('python3', [script, ...args]);
-    let out = '';
-    py.stdout.on('data', (c: Buffer) => { out += c.toString(); });
-    py.stderr.on('data', (c: Buffer) => { out += c.toString(); });
-    const timer = setTimeout(() => { py.kill(); resolve({ ok: false, out: 'timeout' }); }, timeoutMs);
-    py.on('close', (code) => { clearTimeout(timer); resolve({ ok: code === 0, out: out.slice(-400) }); });
-  });
-}
+// Shared bridge (src/utils/pythonBridge.ts): never rejects, never crashes the process on EPIPE/ENOENT.
+const runPyFetch = runPythonText;
 
 // ATP and WTA rankings both live in ratings_meta.json after a refresh. Reading
 // the stamp back is how we know a run actually landed — the previous cron only
@@ -4845,6 +4898,19 @@ const distPath = path.resolve(process.cwd(), 'dist');
 app.use(express.static(distPath));
 app.get('/{*splat}', (_req, res) => {
   res.sendFile(path.join(distPath, 'index.html'));
+});
+
+// Last-resort error handler: JSON (not Express's HTML page with a stack trace) and the right
+// status for a malformed or oversized body — a bad request is a 400/413, never a 500.
+app.use((err: unknown, req: express.Request, res: express.Response, next: express.NextFunction) => {
+  if (res.headersSent) return next(err);
+  const e = err as { type?: string; status?: number; statusCode?: number; message?: string };
+  if (e?.type === 'entity.parse.failed') return res.status(400).json({ error: 'BAD_JSON', message: 'request body is not valid JSON' });
+  if (e?.type === 'entity.too.large') return res.status(413).json({ error: 'BODY_TOO_LARGE' });
+  const status = e?.statusCode ?? e?.status;
+  if (typeof status === 'number' && status >= 400 && status < 500) return res.status(status).json({ error: 'BAD_REQUEST', message: e?.message });
+  console.error(`[${req.method} ${req.path}] unhandled:`, err instanceof Error ? err.message : String(err));
+  return res.status(500).json({ error: 'INTERNAL_ERROR' });
 });
 
 // Auto-CLV capture — OFF by default so dev/test never call the Odds API (CLAUDE.md).

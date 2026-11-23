@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "python3 -m pytest",
+    "test:js": "node --import tsx --test src/utils/*.test.ts",
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {

@@ -47,23 +47,58 @@ export interface LedgerStats {
   by_sport: Record<string, { wins: number; losses: number; units_profit: number }>;
 }
 
-const LEDGER_PATH = path.resolve(process.cwd(), 'data/pick_ledger.json');
+// LEDGER_PATH env override: lets tests and a second server instance use their own
+// file instead of the user's real record.
+const LEDGER_PATH = process.env.LEDGER_PATH
+  ? path.resolve(process.env.LEDGER_PATH)
+  : path.resolve(process.cwd(), 'data/pick_ledger.json');
 
-export async function loadLedger(): Promise<LedgerPick[]> {
-  try {
-    const raw = await fs.readFile(LEDGER_PATH, 'utf8');
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed as LedgerPick[] : [];
-  } catch {
-    return [];
+export class LedgerCorruptError extends Error {
+  constructor(detail: string) {
+    super(`LEDGER_CORRUPT: ${detail}`);
+    this.name = 'LedgerCorruptError';
   }
 }
 
-// Atomic write: tmp file + rename so a crash can't corrupt the record
+// A missing file is an empty ledger. An UNREADABLE or non-array file is NOT: it used
+// to read as [] and the next write replaced the whole record with one pick. Throw
+// instead so nothing is ever overwritten on top of data we failed to parse.
+export async function loadLedger(): Promise<LedgerPick[]> {
+  let raw: string;
+  try {
+    raw = await fs.readFile(LEDGER_PATH, 'utf8');
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === 'ENOENT') return [];
+    throw e;
+  }
+  if (!raw.trim()) return [];
+  let parsed: unknown;
+  try { parsed = JSON.parse(raw); }
+  catch (e) { throw new LedgerCorruptError(e instanceof Error ? e.message : String(e)); }
+  if (!Array.isArray(parsed)) throw new LedgerCorruptError('top-level value is not an array');
+  return parsed as LedgerPick[];
+}
+
+// Atomic write: unique tmp file + rename so a crash can't corrupt the record
 async function saveLedger(picks: LedgerPick[]): Promise<void> {
-  const tmp = `${LEDGER_PATH}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify(picks, null, 2), 'utf8');
-  await fs.rename(tmp, LEDGER_PATH);
+  const tmp = `${LEDGER_PATH}.${process.pid}.${randomUUID().slice(0, 8)}.tmp`;
+  try {
+    await fs.mkdir(path.dirname(LEDGER_PATH), { recursive: true });
+    await fs.writeFile(tmp, JSON.stringify(picks, null, 2), 'utf8');
+    await fs.rename(tmp, LEDGER_PATH);
+  } catch (e) {
+    await fs.rm(tmp, { force: true }).catch(() => { /* best effort */ });
+    throw e;
+  }
+}
+
+// Every read-modify-write goes through this chain: two concurrent requests used to
+// both read the same snapshot and the last writer erased the other's pick.
+let writeChain: Promise<unknown> = Promise.resolve();
+function withLedgerLock<T>(fn: () => Promise<T>): Promise<T> {
+  const run = writeChain.then(fn, fn);
+  writeChain = run.catch(() => undefined);
+  return run;
 }
 
 export interface NewPickInput {
@@ -79,20 +114,21 @@ export interface NewPickInput {
   point?: number | null;
 }
 
+const normKey = (s: string) => s.toLowerCase().trim();
+
 // True if an identical engine pick is already logged and pending — prevents
 // the auto-logger from double-counting cached/repeated prophet responses.
 export async function hasPendingDuplicate(selection: string, game: string): Promise<boolean> {
   const ledger = await loadLedger();
-  const norm = (s: string) => s.toLowerCase().trim();
   return ledger.some(p =>
     p.result === 'PENDING' &&
-    norm(p.selection) === norm(selection) &&
-    norm(p.game) === norm(game)
+    normKey(p.selection) === normKey(selection) &&
+    normKey(p.game) === normKey(game)
   );
 }
 
-export async function addPick(input: NewPickInput): Promise<LedgerPick> {
-  const pick: LedgerPick = {
+function buildPick(input: NewPickInput): LedgerPick {
+  return {
     id: randomUUID().slice(0, 8),
     created_at: new Date().toISOString(),
     sport: input.sport.toUpperCase(),
@@ -109,33 +145,56 @@ export async function addPick(input: NewPickInput): Promise<LedgerPick> {
     outcome: input.outcome ?? null,
     point: input.point ?? null,
   };
-  const ledger = await loadLedger();
-  await saveLedger([...ledger, pick]);
-  return pick;
+}
+
+export function addPick(input: NewPickInput): Promise<LedgerPick> {
+  return withLedgerLock(async () => {
+    const pick = buildPick(input);
+    const ledger = await loadLedger();
+    await saveLedger([...ledger, pick]);
+    return pick;
+  });
+}
+
+// Same as addPick, but a still-PENDING pick with the same sport/game/selection is
+// returned instead of booking it twice (LOG clicked again after a reload).
+export function addPickUnique(input: NewPickInput): Promise<{ pick: LedgerPick; duplicate: boolean }> {
+  return withLedgerLock(async () => {
+    const ledger = await loadLedger();
+    const sport = input.sport.toUpperCase();
+    const dupe = ledger.find(p =>
+      p.result === 'PENDING' && p.sport === sport &&
+      normKey(p.selection) === normKey(input.selection) && normKey(p.game) === normKey(input.game));
+    if (dupe) return { pick: dupe, duplicate: true };
+    const pick = buildPick(input);
+    await saveLedger([...ledger, pick]);
+    return { pick, duplicate: false };
+  });
 }
 
 export type SettleError = 'NOT_FOUND' | 'ALREADY_SETTLED';
 
-export async function settlePick(
+export function settlePick(
   id: string,
   result: Exclude<PickResult, 'PENDING'>,
   closingOdds?: number,
 ): Promise<LedgerPick | SettleError> {
-  const ledger = await loadLedger();
-  const idx = ledger.findIndex(p => p.id === id);
-  if (idx === -1) return 'NOT_FOUND';
-  // Record integrity: a settled pick is IMMUTABLE. Allowing W→L rewrites
-  // would make the public track record falsifiable — credibility death.
-  if (ledger[idx].result !== 'PENDING') return 'ALREADY_SETTLED';
-  const settled: LedgerPick = {
-    ...ledger[idx],
-    result,
-    closing_odds: closingOdds ?? ledger[idx].closing_odds,
-    settled_at: new Date().toISOString(),
-  };
-  const next = [...ledger.slice(0, idx), settled, ...ledger.slice(idx + 1)];
-  await saveLedger(next);
-  return settled;
+  return withLedgerLock(async () => {
+    const ledger = await loadLedger();
+    const idx = ledger.findIndex(p => p.id === id);
+    if (idx === -1) return 'NOT_FOUND';
+    // Record integrity: a settled pick is IMMUTABLE. Allowing W→L rewrites
+    // would make the public track record falsifiable — credibility death.
+    if (ledger[idx].result !== 'PENDING') return 'ALREADY_SETTLED';
+    const settled: LedgerPick = {
+      ...ledger[idx],
+      result,
+      closing_odds: closingOdds ?? ledger[idx].closing_odds,
+      settled_at: new Date().toISOString(),
+    };
+    await saveLedger([...ledger.slice(0, idx), settled, ...ledger.slice(idx + 1)]);
+    return settled;
+  });
 }
 
 export type StampError = 'NOT_FOUND' | 'ALREADY_SET' | 'SETTLED';
@@ -143,15 +202,17 @@ export type StampError = 'NOT_FOUND' | 'ALREADY_SET' | 'SETTLED';
 // Stamp the closing line on a still-PENDING pick (CLV capture, pre-settle).
 // Won't touch a settled pick or overwrite a close already recorded — the record
 // stays tamper-evident.
-export async function stampClosingOdds(id: string, closingOdds: number): Promise<LedgerPick | StampError> {
-  const ledger = await loadLedger();
-  const idx = ledger.findIndex(p => p.id === id);
-  if (idx === -1) return 'NOT_FOUND';
-  if (ledger[idx].result !== 'PENDING') return 'SETTLED';
-  if (ledger[idx].closing_odds != null) return 'ALREADY_SET';
-  const updated: LedgerPick = { ...ledger[idx], closing_odds: closingOdds };
-  await saveLedger([...ledger.slice(0, idx), updated, ...ledger.slice(idx + 1)]);
-  return updated;
+export function stampClosingOdds(id: string, closingOdds: number): Promise<LedgerPick | StampError> {
+  return withLedgerLock(async () => {
+    const ledger = await loadLedger();
+    const idx = ledger.findIndex(p => p.id === id);
+    if (idx === -1) return 'NOT_FOUND';
+    if (ledger[idx].result !== 'PENDING') return 'SETTLED';
+    if (ledger[idx].closing_odds != null) return 'ALREADY_SET';
+    const updated: LedgerPick = { ...ledger[idx], closing_odds: closingOdds };
+    await saveLedger([...ledger.slice(0, idx), updated, ...ledger.slice(idx + 1)]);
+    return updated;
+  });
 }
 
 // CLV%: how much better your odds were than the close. Positive = beat the market.

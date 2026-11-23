@@ -13,13 +13,13 @@ interface WeekdayData {
   day_by_sport: Record<string, { n: number; roi: number }>;
 }
 const ES: Record<string, string> = { Mon: "Lun", Tue: "Mar", Wed: "Mié", Thu: "Jue", Fri: "Vie", Sat: "Sáb", Sun: "Dom" };
-const pct = (x: number) => `${x >= 0 ? "+" : ""}${(x * 100).toFixed(0)}%`;
+const pct = (x: number) => (Number.isFinite(x) ? `${x >= 0 ? "+" : ""}${(x * 100).toFixed(0)}%` : "—");
 
 export default function WeekdayRecord({ day = "Thu" }: { day?: string }) {
   const q = useQuery({
     queryKey: ["stake-weekday", day],
     queryFn: async () => {
-      const r = await fetch(`/api/stake-history/weekday?day=${day}`);
+      const r = await fetch(`/api/stake-history/weekday?day=${encodeURIComponent(day)}`);
       if (!r.ok) throw new Error(String(r.status));
       return (await r.json()).data as WeekdayData;
     },
@@ -28,8 +28,12 @@ export default function WeekdayRecord({ day = "Thu" }: { day?: string }) {
   if (q.isLoading) return <p className="text-xs text-muted-foreground">Calculando rendimiento por día…</p>;
   if (q.isError || !q.data) return <p className="text-xs text-muted-foreground">Historial de Stake no disponible (corre scripts/stake_history.py parse).</p>;
   const d = q.data;
+  // a day with too few bets (or a partial python payload) must not crash the page
+  if (!Array.isArray(d.by_dow) || !d.by_dow.length || !d.mix || !d.perm || !Array.isArray(d.boot_ci) || !Array.isArray(d.range)) {
+    return <p className="text-xs text-muted-foreground">Historial de Stake incompleto para este día.</p>;
+  }
   const max = Math.max(...d.by_dow.map((r) => Math.abs(r.roi)), 0.01);
-  const worstSport = Object.entries(d.day_by_sport).filter(([, v]) => v.n >= 10).sort((a, b) => a[1].roi - b[1].roi)[0];
+  const worstSport = Object.entries(d.day_by_sport ?? {}).filter(([, v]) => v.n >= 10).sort((a, b) => a[1].roi - b[1].roi)[0];
   return (
     <Card className="border-white/10 bg-white/[0.02]">
       <CardHeader className="pb-2">
@@ -64,7 +68,7 @@ export default function WeekdayRecord({ day = "Thu" }: { day?: string }) {
             </li>
           )}
           <li>
-            Probabilidad de verlo por azar: {(d.perm.p_value_lower * 100).toFixed(0)}% · intervalo 95%: {pct(d.boot_ci[0])} a {pct(d.boot_ci[1])}.
+            Probabilidad de verlo por azar: {Number.isFinite(d.perm.p_value_lower) ? (d.perm.p_value_lower * 100).toFixed(0) : "—"}% · intervalo 95%: {pct(d.boot_ci[0])} a {pct(d.boot_ci[1])}.
           </li>
         </ul>
       </CardContent>

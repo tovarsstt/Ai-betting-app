@@ -14,7 +14,7 @@ from typing import Optional
 from scipy.stats import norm, poisson as sp_poisson
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 import uvicorn
 
 import failure_modes as fmod
@@ -1483,7 +1483,7 @@ class SoccerMarketReq(BaseModel):
     referee: Optional[str] = None   # names the official, for the cards read
     rho: float = sm.DEFAULT_RHO   # Dixon-Coles draw/low-score correction
     simulate: bool = True         # Monte Carlo cross-check + correlated same-game markets
-    n_sims: int = 120_000
+    n_sims: int = Field(120_000, ge=100, le=1_000_000)   # unbounded n_sims let one request pin the single API process
     # Optional book prices (American). Provide to get EV/edge per market.
     home_odds: Optional[float] = None
     draw_odds: Optional[float] = None
@@ -1788,11 +1788,11 @@ def predict_soccer(req: SoccerMarketReq):
 # where the CALLER supplies the lambdas (we never fabricate a rate for a sport
 # with no data feed here — see global "no invented stats" rule).
 class SimulateMatchReq(BaseModel):
-    lambda_home: float
-    lambda_away: float
-    rho: float = 0.0        # Dixon-Coles low-score correction; 0 = plain independent Poisson
-    n_sims: int = 120_000
-    max_count: int = 10     # highest home/away count the score matrix covers
+    lambda_home: float = Field(..., ge=0, le=30)
+    lambda_away: float = Field(..., ge=0, le=30)
+    rho: float = Field(0.0, ge=-0.5, le=0.5)   # Dixon-Coles low-score correction; 0 = plain independent Poisson
+    n_sims: int = Field(120_000, ge=100, le=1_000_000)
+    max_count: int = Field(10, ge=1, le=40)    # highest home/away count the score matrix covers
     seed: Optional[int] = None
     sport: str = "GENERIC"  # label only, no sport-specific behavior
 
@@ -1832,21 +1832,21 @@ def simulate_match_generic(req: SimulateMatchReq):
 # ── Live soccer pricing: time-decayed Poisson + asian-line EV ─────────────────
 class AsianLineReq(BaseModel):
     market: str            # "total" | "handicap_home" | "handicap_away"
-    line: float            # e.g. 4.25 for totals, -3.25 for a handicap
-    price: float
-    side: str = "over"     # totals only: "over" | "under"
+    line: float = Field(..., ge=-30, le=30)   # e.g. 4.25 for totals, -3.25 for a handicap
+    price: float = Field(..., gt=1, lt=1000)  # DECIMAL price (asian_ev computes price - 1)
+    side: str = Field("over", pattern="^(over|under)$")  # totals only; anything else raised ValueError -> 500
 
 
 class SoccerLiveReq(BaseModel):
     league: str
     home: str
     away: str
-    minute: Optional[int] = None       # omitted -> auto-fetch from ESPN
-    score_home: Optional[int] = None
-    score_away: Optional[int] = None
-    tempo_mult: Optional[float] = None  # omitted -> derived from live shots-on-target
-    total_sot: Optional[int] = None
-    lines: List[AsianLineReq] = []
+    minute: Optional[int] = Field(None, ge=0, le=130)       # omitted -> auto-fetch from ESPN
+    score_home: Optional[int] = Field(None, ge=0, le=30)
+    score_away: Optional[int] = Field(None, ge=0, le=30)
+    tempo_mult: Optional[float] = Field(None, ge=0.3, le=3.0)  # omitted -> derived from live shots-on-target
+    total_sot: Optional[int] = Field(None, ge=0, le=100)
+    lines: List[AsianLineReq] = Field(default_factory=list, max_length=20)
 
 
 @app.post("/soccer-live")
@@ -2112,10 +2112,13 @@ def _to_fair(obj):
 class FullBoardReq(BaseModel):
     home_team: str = "Home"
     away_team: str = "Away"
-    home_odds: float           # decimal 1X2
-    draw_odds: float
-    away_odds: float
-    rho: float = sm.DEFAULT_RHO
+    home_odds: float = Field(..., gt=1, lt=1000)   # decimal 1X2 — <= 1 divided by zero (500) or priced garbage
+    draw_odds: float = Field(..., gt=1, lt=1000)
+    away_odds: float = Field(..., gt=1, lt=1000)
+    rho: float = Field(sm.DEFAULT_RHO, ge=-0.5, le=0.5)
+    over_odds: Optional[float] = Field(None, gt=1, lt=1000)    # decimal O/U 2.5 (opcional): ancla el total de goles al mercado en vez de estimarlo del 1X2
+    under_odds: Optional[float] = Field(None, gt=1, lt=1000)
+    ou_line: float = Field(2.5, gt=0, le=20)                   # linea del O/U que se manda (2.5 por defecto)
 
 
 @app.post("/full-board")
@@ -2264,10 +2267,10 @@ class PlayerPropReq(BaseModel):
     sport: str            # nba | wnba | nfl | soccer | mlb (statsapi game logs)
     player: str
     stat: str             # points/rebounds/assists, shots/shots_on_target, *_yards/tackles/sacks...
-    line: float
-    odds_over: Optional[float] = None    # offered decimal price, if user has one
-    odds_under: Optional[float] = None
-    teammates_out: Optional[List[str]] = None  # ruled-out teammates -> vacuum model
+    line: float = Field(..., gt=0, le=1000)
+    odds_over: Optional[float] = Field(None, gt=1, lt=1000)    # offered decimal price, if user has one
+    odds_under: Optional[float] = Field(None, gt=1, lt=1000)
+    teammates_out: Optional[List[str]] = Field(None, max_length=30)  # ruled-out teammates -> vacuum model
     opponent: Optional[str] = None             # opposing team -> defense-allowed factor
 
 
@@ -2632,15 +2635,15 @@ def context_match(sport: str, home: str, away: str):
 # fat-EV 20% shot must never read as a good bet.
 
 class SimLeg(BaseModel):
-    prob: float
-    decimal: float = 1.0
+    prob: float        # range checked by wsim (returns an error dict, kept for the response shape)
+    decimal: float = Field(1.0, ge=1.0, le=10_000)
     selection: Optional[str] = None
     match: Optional[str] = None
 
 
 class SimReq(BaseModel):
-    legs: List[SimLeg]
-    n_sims: int = wsim.DEFAULT_SIMS
+    legs: List[SimLeg] = Field(..., min_length=1, max_length=30)
+    n_sims: int = Field(wsim.DEFAULT_SIMS, ge=100, le=1_000_000)
     seed: Optional[int] = None
     bankroll: Optional[float] = None
     stake: Optional[float] = None

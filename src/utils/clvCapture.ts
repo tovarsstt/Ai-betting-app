@@ -64,3 +64,33 @@ export function inCaptureWindow(commenceISO: string, now = Date.now(), leadMin =
   if (!Number.isFinite(t)) return false;
   return now >= t - leadMin * 60_000 && now < t;
 }
+
+// ── Quota discipline for the auto-capture cron ─────────────────────────────────
+// The cron fires every 15 min and used to fetch EVERY league key of every sport that
+// had a pending pick (6 keys x 2 markets for soccer = 12 credits a run, ~1,100 a day),
+// even when the games were days away. A pick's kickoff is learned from the first
+// lookup; after that its sport is only fetched when a kickoff window is open.
+export interface CaptureMemo {
+  commence: Map<string, number>;     // pick id -> kickoff (ms), learned from a lookup
+  lastLookup: Map<string, number>;   // pick id -> last lookup (ms)
+}
+export const newCaptureMemo = (): CaptureMemo => ({ commence: new Map(), lastLookup: new Map() });
+
+export const UNKNOWN_KICKOFF_RETRY_MS = 6 * 3_600_000;
+
+export function pickNeedsLookup(
+  id: string, memo: CaptureMemo, now = Date.now(), leadMin = 30, retryMs = UNKNOWN_KICKOFF_RETRY_MS,
+): boolean {
+  const kickoff = memo.commence.get(id);
+  if (kickoff !== undefined) return now >= kickoff - leadMin * 60_000 && now < kickoff;
+  const last = memo.lastLookup.get(id);
+  return last === undefined || now - last >= retryMs;
+}
+
+export function recordLookup(
+  id: string, memo: CaptureMemo, commenceISO: string | null, now = Date.now(),
+): void {
+  memo.lastLookup.set(id, now);
+  const t = commenceISO ? Date.parse(commenceISO) : NaN;
+  if (Number.isFinite(t)) memo.commence.set(id, t);
+}

@@ -323,7 +323,8 @@ function WagerCalculator({ odds, payout100 }: { odds: string; payout100?: number
 
   // Parse American odds from string like "-115" or "+130"
   const oddsNum = parseInt(odds.replace(/[^-\d]/g, ""), 10);
-  if (isNaN(oddsNum) || oddsNum === 0) return null;
+  // American odds are never inside (-100,+100): "1.85" (decimal) strips to 185 and would read as +185
+  if (isNaN(oddsNum) || Math.abs(oddsNum) < 100) return null;
 
   const dec = oddsNum > 0 ? oddsNum / 100 + 1 : 100 / Math.abs(oddsNum) + 1;
   const profit  = stake * (dec - 1);
