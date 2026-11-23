@@ -126,7 +126,7 @@ def status_for(sport: str, stamp: datetime | None, today: date) -> dict:
         starts = starts.replace(year=starts.year + 1)   # next season's start
         days_to_start = (starts - today).days
     if (season or 0 < days_to_start <= 30) and stamp.date() < starts:
-        return {**out, "status": "SEASON_BOUNDARY",
+        return {**out, "status": "SEASON_BOUNDARY", "pre_season": not season,
                 "note": f"data predates {key} season start {starts} — "
                         f"rosters/promotions changed; refit before trusting"}
     if not season:

@@ -363,10 +363,33 @@ HISTORY_CSV = Path(__file__).resolve().parent.parent / "data" / "stake_history" 
 DAY_MIN_N = 15
 
 
+# stake_pnl.classify (month-gated) sport -> the label day_guard contexts use. stake_history's own `sport` column has NO month gating: on the real file 34 of its 151
+# "NFL" tickets were NCAAF/MLB (Cardinals, Giants, Tigers, Panthers...), which polluted the "NFL on Thursday" numbers.
+_SPORT_MAP = {"NFL": "NFL", "Baloncesto": None, "Béisbol": "MLB", "Tenis": "tennis", "Fútbol": "soccer", "NCAA": "NCAA", "Cricket": "cricket"}
+_LEAGUE_SPORT = {"NBA": "NBA", "WNBA": "WNBA", "MLB": "MLB", "LMB (México)": "LMB"}
+
+
+def _normalize_sport(df):
+    """Overwrite df['sport'] with the month-gated stake_pnl.classify result when the raw leg text is available (else leave it). Never raises."""
+    try:
+        if "txt" not in df.columns or "date" not in df.columns:
+            return df
+        import stake_pnl
+        df = df.copy()
+        labels = []
+        for t, d, old in zip(df.txt, df.date, df.get("sport", [None] * len(df))):
+            sp, lg = stake_pnl.classify(str(t), str(d)[:10])
+            labels.append(_LEAGUE_SPORT.get(lg) or _SPORT_MAP.get(sp) or old)
+        df["sport"] = labels
+        return df
+    except Exception:  # noqa: BLE001
+        return df
+
+
 def _history_frame():
     try:
         import pandas as pd
-        return pd.read_csv(HISTORY_CSV) if HISTORY_CSV.exists() else None
+        return _normalize_sport(pd.read_csv(HISTORY_CSV)) if HISTORY_CSV.exists() else None
     except Exception:  # noqa: BLE001
         return None
 
@@ -389,6 +412,15 @@ def _with_league(df):
     return df
 
 
+def _placed_odds(d):
+    """Odds a ticket was placed at (cash-outs -> product of their leg prices, NaN when unreadable). Falls back to the raw column if stake_history cannot be used."""
+    try:
+        from stake_history import ticket_odds
+        return ticket_odds(d)
+    except Exception:  # noqa: BLE001
+        return d.odds
+
+
 def _leak_rules(context: dict, df) -> list[str]:
     """WARN lines (never blocks) from the recent record: league, ticket odds band, leg count, ticket type."""
     try:
@@ -401,7 +433,7 @@ def _leak_rules(context: dict, df) -> list[str]:
     except Exception:  # noqa: BLE001
         return []
     roi = lambda x: (x.payout.sum() - x.stake.sum()) / x.stake.sum() if x.stake.sum() else 0.0
-    hit = lambda x: (x.payout > 0).mean() * 100
+    hit = lambda x: (x.payout > x.stake).mean() * 100          # a hit RETURNS MORE than the stake: voids / small cash-outs are not wins
     out = []
     lg = context.get("league")
     if lg and "league" in d.columns:
@@ -411,7 +443,8 @@ def _leak_rules(context: dict, df) -> list[str]:
     odds = context.get("odds")
     if odds:
         lo, hi = ((0, 1.5) if odds < 1.5 else (1.5, 2) if odds < 2 else (2, 3) if odds < 3 else (3, 5) if odds < 5 else (5, 10) if odds < 10 else (10, 25) if odds < 25 else (25, 1e9))
-        x = d[(d.odds >= lo) & (d.odds < hi)]
+        placed = _placed_odds(d)       # cash-outs carry payout/stake in the odds column (0.23x): they are NOT chalk, band them by what they were placed at
+        x = d[(placed >= lo) & (placed < hi)]
         if len(x) >= 2 * LEAK_MIN_N and roi(x) < -0.15:
             out.append(f"WARN ticket odds {lo:g}-{hi:g}: {roi(x)*100:+.0f}% ROI, only {hit(x):.0f}% hit (n={len(x)}) — the prime band is 2-3")
     legs = context.get("legs")
@@ -444,7 +477,7 @@ def day_guard(context: dict | None, df=None) -> list[str]:
         if sport:
             ds = d[d.sport == sport]
             if len(ds) >= 10 and roi(ds) < -0.15:
-                out.append(f"WARN {sport} on {day}: {roi(ds)*100:+.0f}% ROI, {(ds.payout > 0).mean()*100:.0f}% hit (n={len(ds)}) — cut stake or pass")
+                out.append(f"WARN {sport} on {day}: {roi(ds)*100:+.0f}% ROI, {(ds.payout > ds.stake).mean()*100:.0f}% hit (n={len(ds)}) — cut stake or pass")
         if btype:
             dt = d[d.type == btype]
             if len(dt) >= 10 and roi(dt) < -0.15:

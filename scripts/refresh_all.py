@@ -68,6 +68,32 @@ def freshness():
     return json.loads(r.stdout)["sports"]
 
 
+def safe_freshness():
+    """(sports, error). The audit failing (bad JSON in a data file, timeout) used to abort the whole run BEFORE the report was written: the job then looked 'alive' and
+    stuck. Now it returns ({}, reason) and the run still does the NFL sim-input step and writes the report."""
+    try:
+        return freshness(), None
+    except Exception as e:  # noqa: BLE001
+        return {}, f"data_freshness fallo: {e!r}"[:300]
+
+
+def should_refresh(info: dict, force: bool = False) -> bool:
+    """Which sports to refresh. MISSING data (file not found) counts: it used to be ignored, so a deleted ratings file was never rebuilt without --all.
+    A SEASON_BOUNDARY flagged in the pre-season window can never clear before the season starts (the data always predates a future start), so it is refreshed at most
+    once every ~2 days there instead of every 6 h (train_all_sports alone is up to an hour)."""
+    st = info.get("status")
+    if st == "SEASON_BOUNDARY" and info.get("pre_season") and (info.get("age_days") or 0) < 2:
+        return False
+    return st in ("STALE", "SEASON_BOUNDARY", "MISSING") or (force and st != "OFFSEASON")
+
+
+def _download(url: str, dest: Path, timeout: int = 180):
+    """Stream url -> dest with a socket timeout. urllib.request.urlretrieve has NO timeout: one stalled connection froze the job forever holding the flock, so every later
+    6-hourly run printed 'otra corrida en curso' and exited."""
+    with urllib.request.urlopen(url, timeout=timeout) as r, open(dest, "wb") as f:
+        shutil.copyfileobj(r, f, 1 << 20)
+
+
 # ───────────── NFL drive-sim inputs (nflverse) ─────────────
 def _pbp_max_week(path: Path):
     import pandas as pd
@@ -93,16 +119,21 @@ def nfl_sim_inputs(force: bool, dry: bool):
             shutil.copy2(f, TMPNFL / f.name)
     y = SEASON_START.year
     cur = CACHE / f"pbp_{y}.csv.gz"
-    have = _pbp_max_week(cur)[0] if cur.exists() else 0
+    corrupt = False
+    try:
+        have = _pbp_max_week(cur)[0] if cur.exists() else 0
+    except Exception as e:  # noqa: BLE001 — a truncated/corrupt local file must trigger a re-download, not crash every run
+        have, corrupt = 0, True
+        print(f"pbp local ilegible ({e!r:.80}): se vuelve a descargar", flush=True)
     espn = _espn_last_final_week()
-    stale_pbp = force or not cur.exists() or (espn is not None and espn > have)
+    stale_pbp = force or corrupt or not cur.exists() or (espn is not None and espn > have)
     if stale_pbp and not dry:
         t = time.time(); tmp = CACHE / f"pbp_{y}.new.csv.gz"
         try:
-            urllib.request.urlretrieve(PBP_URL.format(y=y), tmp)
+            _download(PBP_URL.format(y=y), tmp)
             with gzip.open(tmp) as g: g.read(1000)                 # sanity: real gzip
-            new_wk, new_date = _pbp_max_week(tmp)
-            if new_wk >= have:
+            new_wk, new_date = _pbp_max_week(tmp)                  # reads the WHOLE file: a truncated download raises here and never replaces the good copy
+            if new_wk >= have or corrupt:
                 tmp.replace(cur); shutil.copy2(cur, TMPNFL / cur.name)
             steps.append({"paso": f"nflverse pbp {y}", "ok": True, "seg": round(time.time() - t, 1), "cola": f"semana {have} -> {new_wk} (hasta {new_date}); ESPN final {espn}"})
             have = max(have, new_wk)
@@ -113,7 +144,10 @@ def nfl_sim_inputs(force: bool, dry: bool):
         print(f"plan: nflverse pbp {y} local semana {have}, ESPN final {espn} -> {'descargar' if stale_pbp else 'al dia'}")
     # params: rebuild when the pbp holds a week the params were not built with
     stamp = ROOT / "data" / "nfl_drive_sim_params.week.json"
-    built = json.loads(stamp.read_text()).get("week", 0) if stamp.exists() else 0
+    try:
+        built = json.loads(stamp.read_text()).get("week", 0) if stamp.exists() else 0
+    except (OSError, ValueError):
+        built = 0                                                   # unreadable stamp -> rebuild
     if (force or have > built) and have:
         if dry:
             print(f"plan: params NFL construidos con semana {built}, pbp tiene {have} -> reconstruir"); return steps
@@ -137,10 +171,11 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--all", action="store_true"); ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
     t0 = time.time(); print(f"== refresh_all {dt.datetime.now():%Y-%m-%d %H:%M}", flush=True)
-    before = freshness()
+    before, ferr = safe_freshness()
+    if ferr: print(ferr, flush=True)
     todo = []
     for sp, info in before.items():
-        if info["status"] in ("STALE", "SEASON_BOUNDARY") or (a.all and info["status"] != "OFFSEASON"):
+        if should_refresh(info, a.all):
             key = ALIASES.get(sp, sp)
             if key in STEPS and key not in todo: todo.append(key)
     print("a refrescar:", todo or "nada (todo al dia)", flush=True)
@@ -153,10 +188,11 @@ def main():
             done_labels.add(label)
             if a.dry: print("plan:", label); continue
             steps.append(run(label, argv, to))
-    after = freshness() if not a.dry else before
+    after, aerr = (safe_freshness() if not a.dry else (before, None))
     rep = {"ran_at": dt.datetime.now().isoformat(timespec="seconds"), "seconds": round(time.time() - t0), "refreshed": todo, "steps": steps,
-           "still_stale": sorted(k for k, v in after.items() if v["status"] in ("STALE", "SEASON_BOUNDARY")),
+           "still_stale": sorted(k for k, v in after.items() if v["status"] in ("STALE", "SEASON_BOUNDARY", "MISSING")),
            "status_after": {k: v["status"] for k, v in after.items()}}
+    if ferr or aerr: rep["freshness_error"] = ferr or aerr
     if not a.dry:
         REPORT.write_text(json.dumps(rep, indent=1, ensure_ascii=False))
     print("sigue atrasado:", rep["still_stale"] or "nada", f"| {rep['seconds']}s", flush=True)

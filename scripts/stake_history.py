@@ -9,7 +9,7 @@ Weekday = date of the LAST leg (when the ticket is decided). ROI = (returned - s
 """
 from __future__ import annotations
 import json, re, sys, argparse
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 import numpy as np, pandas as pd
 
@@ -25,22 +25,91 @@ NCAAF_HINT = "State|University|Tech|College|Wolverines|Buckeyes|Crimson Tide|Bul
 
 
 def _num(s):
-    s = str(s)
-    return float(s.replace(".", "").replace(",", ".")) if "," in s else float(s)   # Stake: 15.205,79 = 15205.79
+    """Stake prints es-locale numbers: 15.205,79 = 15205.79, 1,45 = 1.45. Plain 1.45 stays 1.45. When BOTH separators appear, the LAST one is the decimal mark
+    (so a 15,205.79 en-locale string is not silently read as 15.20579)."""
+    s = str(s).strip()
+    if "," in s and "." in s:
+        dec = "," if s.rfind(",") > s.rfind(".") else "."
+        thou = "." if dec == "," else ","
+        return float(s.replace(thou, "").replace(dec, "."))
+    if "," in s:
+        return float(s.replace(",", "."))
+    if s.count(".") > 1:                       # 1.234.567 -> thousands dots only
+        return float(s.replace(".", ""))
+    return float(s)
 
 
-def parse_bet(t: str, year_hint=2026) -> dict | None:
-    m = re.search(r"Cuotas \| ([0-9.,]+) \| Apuesta \| ([0-9.]+) \| Pago \| ([0-9.]+)", t)
+LEG_PRICE = re.compile(r"\| (\d{1,4}(?:\.\d{3})*,\d{2}) \| (?:lun|mar|mié|jue|vie|sáb|dom)\.?,? \d{1,2} ", re.I)
+STATUS = r"(Ganador|Perdida|Retirado|Anulad[ao]|Reembolsad[ao]|Empate)"
+
+
+def _status(t: str, pay: float) -> str:
+    """Ticket status. Multis carry it in the header ('3 Multi tramo | Retirado |'). A single prints '<selection> | <market> | <status> |', and the market of a moneyline is
+    ALSO called 'Ganador', so the first marker is the market: take the LAST marker before 'Cuotas'. Impossible combos are reconciled with the payout."""
+    head = re.match(rf"\s*(?:\d+ Multi tramo|Multi apuesta del mismo partido \(\d+[^|]*\)) \| {STATUS} \|", t)
+    if head:
+        st = head.group(1)
+    else:
+        marks = re.findall(rf"\| {STATUS} \|", t.split("| Cuotas |")[0] + "|")
+        st = marks[-1] if marks else ("Ganador" if pay > 0 else "Perdida")
+    if st == "Ganador" and pay <= 0:
+        return "Perdida"
+    return st
+
+
+def leg_prices(t: str) -> list[float]:
+    """Per-leg prices of a multi (each leg prints '<price> | <weekday>, <dd> <mon> |'). Singles print only the ticket price, so they return []."""
+    return [_num(x) for x in LEG_PRICE.findall(str(t))]
+
+
+def ticket_odds(df: pd.DataFrame) -> pd.Series:
+    """Odds the ticket was PLACED at. Stake's 'Cuotas' column is payout/stake for a cashed-out ticket (0.23 for a 3-leg parlay cashed out at 23c), which used to drop
+    cash-outs into the '<1.5 odds' band and hide them from the band they really belonged to. Cash-outs (status Retirado, or Cuotas != product of the leg prices) get the
+    product of their leg prices when it can be read for every leg, else NaN (unknown: excluded from odds-band stats instead of polluting the chalk band)."""
+    if not {"txt", "type", "legs", "status"} <= set(df.columns):
+        return df.odds.astype(float)
+    out = []
+    for t, typ, legs, odds, status in zip(df.txt.astype(str), df.type, df.legs, df.odds, df.status):
+        lp = leg_prices(t) if typ != "sgm" else []
+        prod = float(np.prod(lp)) if lp and len(lp) == int(legs) else None
+        cashed = status == "Retirado" or (prod is not None and abs(odds / prod - 1) > 0.03 and odds < prod)
+        out.append((prod if prod is not None else np.nan) if cashed else odds)
+    return pd.Series(out, index=df.index, dtype=float)
+
+
+def _resolve_dates(md: list[tuple[int, int]], year: int) -> list[date]:
+    """(month, day) pairs of one ticket -> dates. `year` is the year of the chronologically LAST leg; a gap > 183 days between sorted legs means the earlier cluster
+    belongs to the previous year (a ticket straddling New Year). Invalid dates (Feb 30) are dropped."""
+    cand = []
+    for m, d in md:
+        try: cand.append(date(year, m, d))
+        except ValueError: pass
+    cand.sort()
+    out = list(cand)
+    for i in range(len(cand) - 1):
+        if (cand[i + 1] - cand[i]).days > 183:
+            out = [c.replace(year=year - 1) if j > i else c for j, c in enumerate(cand)]   # the cluster AFTER the gap (Dec) is last year's; the one before it (Jan) keeps `year`
+            break
+    return out
+
+
+def parse_bet(t: str, year_hint=None, ref: date | None = None) -> dict | None:
+    """One crawled ticket -> row. `year_hint` = year of the last leg; None infers it from `ref` (default today): the newest ticket cannot be more than ~2 weeks ahead of
+    `ref` (it used to be hard-coded 2026, which would date January 2027 tickets 11 months in the past)."""
+    m = re.search(r"Cuotas \| ([0-9.,]+) \| Apuesta \| ([0-9.,]+) \| Pago \| ([0-9.,]+)", t)
     if not m: return None
-    odds, stake, pay = _num(m.group(1)), float(m.group(2)), float(m.group(3))
-    st = re.search(r"\| (Ganador|Perdida|Retirado|Anulad[ao]|Reembolsad[ao]|Empate) \|", t)
-    status = st.group(1) if st else ("Ganador" if pay > 0 else "Perdida")
+    odds, stake, pay = _num(m.group(1)), _num(m.group(2)), _num(m.group(3))
+    status = _status(t, pay)
     sgm = re.match(r"\s*Multi apuesta del mismo partido \((\d+)", t); multi = re.match(r"\s*(\d+) Multi tramo", t)
     btype, legs = ("sgm", int(sgm.group(1))) if sgm else ("multi", int(multi.group(1))) if multi else ("single", 1)
-    ds = []
-    for d_, mon in re.findall(r"(?:lun|mar|mié|jue|vie|sáb|dom)\.?,? (\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sept|sep|oct|nov|dic)\b", t, flags=re.I):
-        try: ds.append(date(year_hint, MON[mon.lower()], int(d_)))
-        except ValueError: pass
+    md = [(MON[mon.lower()], int(d_)) for d_, mon in re.findall(r"(?:lun|mar|mié|jue|vie|sáb|dom)\.?,? (\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sept|sep|oct|nov|dic)\b", t, flags=re.I)]
+    if year_hint is None:
+        ref = ref or date.today()
+        ds = _resolve_dates(md, ref.year)                              # resolve the straddle FIRST, then judge the chronologically last leg against ref
+        if ds and max(ds) > ref + timedelta(days=14):
+            ds = _resolve_dates(md, ref.year - 1)
+    else:
+        ds = _resolve_dates(md, year_hint)
     times = re.findall(r"\b(\d{1,2}):(\d{2})\b", t)
     last = max(ds) if ds else None
     sport = ("NFL" if re.search(rf"\b({NFL})\b", t) else "NBA" if re.search(rf"\b({NBA})\b", t) else
@@ -56,20 +125,33 @@ def parse_bet(t: str, year_hint=2026) -> dict | None:
             "late_hour": int(any(int(h) >= 19 for h, _ in times)), "sport": sport, "over_legs": over, "under_legs": under, "hcp_legs": hcp, "ml_legs": ml, "prop_legs": props, "txt": t[:1500]}
 
 
-def parse(dump: Path) -> pd.DataFrame:
-    raw = json.loads(dump.read_text())
-    rows, seen = [], set()
+def _valid(y: int, m: int, d: int) -> bool:
+    try: date(y, m, d); return True
+    except ValueError: return False
+
+
+def parse(dump: Path, out: Path | None = None, ref: date | None = None) -> pd.DataFrame:
+    """Dump -> one row per bet -> CSV (`out`, default data/stake_history/bets.csv). Stake lists tickets NEWEST FIRST, so the year is tracked down the list: the first
+    dated ticket is placed relative to `ref` (default today) and a jump of > 45 days FORWARD between neighbours means the list crossed a New Year (year - 1)."""
+    out = OUT if out is None else Path(out)
+    raw = json.loads(Path(dump).read_text())
+    rows, seen, cur_year, prev = [], set(), None, None
     for b in raw:
         t = b["txt"] if isinstance(b, dict) else b
-        r = parse_bet(t)
+        r = parse_bet(t, year_hint=cur_year, ref=ref)
         if not r: continue
+        if r["date"]:
+            d_ = date.fromisoformat(r["date"])
+            if prev is not None and (d_ - prev).days > 45:
+                r = parse_bet(t, year_hint=d_.year - 1); d_ = date.fromisoformat(r["date"])
+            cur_year, prev = d_.year, d_
         k = r["txt"][:400]
         if k in seen: continue
         seen.add(k); rows.append(r)
     df = pd.DataFrame(rows)
-    # Stake lists newest first; rows without a parsable date inherit the neighbour's date (same page, same day order)
+    # rows without a parsable date inherit the neighbour's date (same page, same day order)
     df["date"] = df["date"].ffill().bfill(); df["dow"] = pd.to_datetime(df["date"]).dt.dayofweek.map(lambda i: DOW[i])
-    OUT.parent.mkdir(parents=True, exist_ok=True); df.to_csv(OUT, index=False)
+    out.parent.mkdir(parents=True, exist_ok=True); df.to_csv(out, index=False)
     return df
 
 
@@ -79,7 +161,7 @@ def roi(d): s = d.stake.sum(); return (d.payout.sum() - s) / s if s else float("
 def weekday_report(df: pd.DataFrame, day="Thu", n_perm=20000, seed=7):
     rng = np.random.default_rng(seed); df = df.copy(); df["net"] = df.payout - df.stake
     out = {"n": len(df), "range": [df.date.min(), df.date.max()], "overall_roi": roi(df)}
-    tab = df.groupby("dow").apply(lambda d: pd.Series({"bets": len(d), "staked": d.stake.sum(), "net": d.net.sum(), "roi": roi(d), "hit": (d.payout > 0).mean(),
+    tab = df.groupby("dow").apply(lambda d: pd.Series({"bets": len(d), "staked": d.stake.sum(), "net": d.net.sum(), "roi": roi(d), "hit": (d.payout > d.stake).mean(),
                                                        "avg_odds": d.odds.median(), "avg_legs": d.legs.mean(), "sgm_share": (d.type == "sgm").mean()})).reindex(DOW)
     out["by_dow"] = tab
     # permutation test: is the chosen day's ROI lower than random relabelling of the same bets would give?
@@ -92,7 +174,7 @@ def weekday_report(df: pd.DataFrame, day="Thu", n_perm=20000, seed=7):
     dd = df[is_day]; bs = [ (lambda s: s.net.sum() / s.stake.sum())(dd.sample(len(dd), replace=True, random_state=int(rng.integers(1e9)))) for _ in range(4000)]
     out["boot_ci"] = (float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5)))
     # mix decomposition: expected ROI of the day's bets if each earned its cell's ROI on OTHER days
-    def cell(d): return d.type + "|" + pd.cut(d.legs, [0, 1, 3, 5, 99], labels=["1", "2-3", "4-5", "6+"]).astype(str) + "|" + pd.cut(d.odds, [0, 1.5, 2, 3, 5, 10, 25, 1e9], labels=["<1.5", "1.5-2", "2-3", "3-5", "5-10", "10-25", "25+"]).astype(str)
+    def cell(d): return d.type + "|" + pd.cut(d.legs, [0, 1, 3, 5, 99], labels=["1", "2-3", "4-5", "6+"]).astype(str) + "|" + pd.cut(ticket_odds(d), [0, 1.5, 2, 3, 5, 10, 25, 1e9], right=False, labels=["<1.5", "1.5-2", "2-3", "3-5", "5-10", "10-25", "25+"]).astype(str)
     df["cell"] = cell(df); other = df[~is_day]; cr = other.groupby("cell").apply(lambda d: (d.net.sum(), d.stake.sum()))
     exp_net = 0.0
     for _, r in df[is_day].iterrows():

@@ -16,7 +16,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 CSV = ROOT / "data" / "stake_history" / "bets.csv"
 sys.path.insert(0, str(Path(__file__).parent))
-from stake_history import NFL, NBA, MLB, NCAAF_HINT   # reuse the team lists
+from stake_history import NFL, NBA, MLB, NCAAF_HINT, ticket_odds   # reuse the team lists + cash-out-aware ticket odds
 
 CLUBS = {
  "Premier League": "Arsenal|Chelsea|Liverpool|Manchester|Tottenham|Newcastle|Aston Villa|West Ham|Brighton|Everton|Fulham|Wolves|Crystal Palace|Brentford|Bournemouth|Nottingham|Leeds|Sunderland|Burnley",
@@ -71,9 +71,24 @@ def classify(t: str, dt: str) -> tuple[str, str]:
     if re.search(NFL_ONLY, t): return "NFL", "NFL"
     return "Otro", "Otro / sin clasificar"
 
+ODDS_BINS = [0, 1.5, 2, 3, 5, 10, 25, 1e9]
+ODDS_LABELS = ["<1.5", "1.5-2", "2-3", "3-5", "5-10", "10-25", "25+"]
+
+
 def roi(d):
-    s = d.stake.sum()
-    return pd.Series({"n": len(d), "apostado": round(s, 2), "devuelto": round(d.payout.sum(), 2), "neto": round(d.payout.sum() - s, 2), "ROI%": round((d.payout.sum() - s) / s * 100, 1) if s else float("nan"), "aciertos%": round((d.payout > 0).mean() * 100)})
+    """ROI + hit rate of a set of tickets. A 'hit' is a ticket that returned MORE than it staked: voids (payout == stake) and cash-outs below stake are not wins
+    (payout > 0 counted them, inflating every hit rate). An empty set returns NaNs instead of crashing the whole report (round(nan) raises)."""
+    s = d.stake.sum(); n = len(d)
+    return pd.Series({"n": n, "apostado": round(s, 2), "devuelto": round(d.payout.sum(), 2), "neto": round(d.payout.sum() - s, 2),
+                      "ROI%": round((d.payout.sum() - s) / s * 100, 1) if s else float("nan"),
+                      "aciertos%": round((d.payout > d.stake).mean() * 100) if n else float("nan")})
+
+
+def add_bands(d):
+    """odds band by the odds the ticket was PLACED at (cash-outs: product of leg prices, or excluded when unknown), half-open [lo, hi) like slip_linter: odds of exactly
+    2.00 (the commonest price) used to land in '1.5-2' here and in '2-3' in the linter."""
+    return d.assign(banda=pd.cut(ticket_odds(d), ODDS_BINS, right=False, labels=ODDS_LABELS), patas=pd.cut(d.legs, [0, 1, 2, 3, 5, 99], labels=["1", "2", "3", "4-5", "6+"]))
+
 
 def table(df, by, title, minn=1):
     t = df.groupby(by).apply(roi, include_groups=False)
@@ -84,6 +99,7 @@ def table(df, by, title, minn=1):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--asof", default=date.today().isoformat()); a = ap.parse_args()
     d = pd.read_csv(CSV); d["date"] = pd.to_datetime(d.date); asof = pd.Timestamp(a.asof)
+    d = d[d.date <= asof].copy()                                             # "as of": bets after the reference date must not leak into any period
     cl = [classify(str(t), str(x)[:10]) for t, x in zip(d.txt, d.date)]
     d["sport2"] = [c[0] for c in cl]; d["league"] = [c[1] for c in cl]
     mon = asof - pd.Timedelta(days=asof.weekday())
@@ -102,9 +118,9 @@ def main():
     for k, v in (("Ultimos 3 meses", d3), ("Lifetime", d)):
         t = v.groupby("dow").apply(roi, include_groups=False).reindex(order); print(f"\n── POR DIA DE LA SEMANA — {k}\n{t.to_string()}"); out[f"dow_{k}"] = t.reset_index().to_dict("records")
     wk = periods["Esta semana (lun-hoy)"].copy(); wk["dia"] = wk.date.dt.strftime("%a %d")
-    print(f"\n── ESTA SEMANA POR DIA\n{wk.groupby('dia').apply(roi, include_groups=False).to_string()}")
+    print(f"\n── ESTA SEMANA POR DIA\n{wk.sort_values('date').groupby('dia', sort=False).apply(roi, include_groups=False).to_string()}")
     nfl3 = d3[d3.sport2 == "NFL"]; print(f"\n── NFL 3 meses por dia\n{nfl3.groupby('dow').apply(roi, include_groups=False).reindex(order).dropna().to_string()}")
-    d3 = d3.assign(banda=pd.cut(d3.odds, [0, 1.5, 2, 3, 5, 10, 25, 1e9], labels=["<1.5", "1.5-2", "2-3", "3-5", "5-10", "10-25", "25+"]), patas=pd.cut(d3.legs, [0, 1, 2, 3, 5, 99], labels=["1", "2", "3", "4-5", "6+"]))
+    d3 = add_bands(d3)
     table(d3, "type", "TIPO — ultimos 3 meses"); table(d3, "banda", "CUOTA — ultimos 3 meses"); table(d3, "patas", "PATAS — ultimos 3 meses")
     print(f"\nsin clasificar (Otro): {(d.sport2 == 'Otro').mean():.0%} de las apuestas")
     (ROOT / "data" / "stake_pnl.json").write_text(json.dumps(out, indent=1, default=str))
