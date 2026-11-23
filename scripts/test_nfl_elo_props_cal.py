@@ -27,3 +27,40 @@ def test_props_calibration_scales_rec_yards_and_keeps_others():
     out = sp.calibrate_props(P)
     assert out["X.Rec recY"].max() < 80.0 and (out["X.Rec recY"] >= 0).all()
     assert (out["X.Qb passTD"] == P["X.Qb passTD"]).all()
+
+
+def _frame(rows):
+    import pandas as pd
+    return pd.DataFrame(rows, columns=["game_id", "season", "week", "date", "home", "away", "hs", "as_", "loc"])
+
+
+def test_ratings_asof_excludes_the_game_itself_and_later_ones():
+    g = _frame([("a", 2026, 1, "2026-09-10", "AAA", "BBB", 30, 10, "Home"), ("b", 2026, 2, "2026-09-17", "AAA", "CCC", 24, 20, "Home"), ("c", 2026, 3, "2026-09-24", "BBB", "AAA", 3, 40, "Home")])
+    R_all, _, w_all = NE.ratings(g); R_pre, _, w_pre = NE.ratings(g, asof="2026-09-24")
+    assert w_all == 3 and w_pre == 2
+    assert R_pre["AAA"] < R_all["AAA"] and "CCC" in R_pre                      # game c (AAA +37) is not in the pregame rating of game c
+    R_only_a, _, _ = NE.ratings(g, asof="2026-09-17"); assert set(R_only_a) == {"AAA", "BBB"}
+
+
+def test_week1_does_not_read_last_seasons_weeks_as_current(monkeypatch):
+    import pandas as pd
+    old = _frame([("x", 2025, w, "2026-01-0%d" % min(w, 9), "AAA", "BBB", 20, 10, "Home") for w in range(1, 9)])      # newest game ~ 11 months before today
+    monkeypatch.setattr(NE, "_games", lambda *a, **k: old)
+    R, cur, weeks = NE.ratings()
+    assert cur == 2025 and weeks == 0                                           # layer stays off (MIN_WEEKS) instead of switching on with unregressed ratings
+    fresh = old.assign(season=2026, date=(pd.Timestamp.today() - pd.Timedelta(days=3)).strftime("%Y-%m-%d"))
+    monkeypatch.setattr(NE, "_games", lambda *a, **k: fresh)
+    assert NE.ratings()[2] == 8
+
+
+def test_games_loader_is_cached_per_file_state(tmp_path, monkeypatch):
+    import gzip, pandas as pd
+    cols = "game_id,season,season_type,week,game_date,home_team,away_team,total_home_score,total_away_score,location\n"
+    f = tmp_path / "pbp_2026.csv.gz"
+    with gzip.open(f, "wt") as fh: fh.write(cols + "g1,2026,REG,1,2026-09-10,AAA,BBB,10,3,Home\ng1,2026,REG,1,2026-09-10,AAA,BBB,17,3,Home\n")
+    monkeypatch.setattr(NE, "NFLV", tmp_path); NE._games_cached.cache_clear()
+    calls = []; real = pd.read_csv; monkeypatch.setattr(pd, "read_csv", lambda *a, **k: (calls.append(1), real(*a, **k))[1])
+    a = NE._games((2026,)); b = NE._games((2026,))
+    assert a is b and len(calls) == 1 and int(a.hs.iloc[0]) == 17
+    with gzip.open(f, "wt") as fh: fh.write(cols + "g1,2026,REG,1,2026-09-10,AAA,BBB,31,3,Home\n")      # file changed -> reloaded
+    assert int(NE._games((2026,)).hs.iloc[0]) == 31 and len(calls) == 2

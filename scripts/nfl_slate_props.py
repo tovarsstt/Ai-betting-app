@@ -23,6 +23,23 @@ WINDOW = 6
 SEASON_BLEND = 0.4      # share of each player's volume taken from the whole season (players back from injury are under-counted by the last-6-games window)
 
 
+def latest_slate_dir() -> str:
+    """newest data/sim_runs/*/slate_summary.json written by nfl_slate_box.py (its default --out); the old default was a deleted scratchpad path"""
+    c = sorted((ROOT / "data" / "sim_runs").glob("*/slate_summary.json"), key=lambda f: f.stat().st_mtime)
+    if not c: raise SystemExit("no slate run found under data/sim_runs/*/slate_summary.json: run nfl_slate_box.py first or pass --dir")
+    return str(c[-1].parent)
+
+
+def et_date(iso) -> str | None:
+    """ESPN kickoff (UTC ISO) -> 'YYYYMMDD' in US Eastern (the date ESPN's scoreboard files the game under)"""
+    try:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        return datetime.fromisoformat(str(iso).replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York")).strftime("%Y%m%d")
+    except Exception:
+        return None
+
+
 def norm(s: str) -> str:
     return re.sub(r"[^a-z]", "", s.lower())
 
@@ -179,7 +196,8 @@ def _build_team_raw(rng, X, side, team, d, injuries, calib, qb_name, offense=Non
     ypr = [float(tb["rec_y"].get(n, 0) / max(tb["rec"].get(n, 1), 1)) for n in rnames] + [10.5]
     ypr = [min(max(y, 5.0), 20.0) for y in ypr]
     ry = yards(rng, pyds, c, ypr, 0.30)
-    tdbase = np.array([tb["ctd"].get(n, 0) + TD_PRIOR * tb["rec"].get(n, 0) / tb["rec"].sum() for n in rnames] + [TD_PRIOR * other_rec / tb["rec"].sum()], float)
+    rsum = max(float(tb["rec"].sum()), 1e-9)                                         # no receptions in the window: avoid 0/0
+    tdbase = np.array([tb["ctd"].get(n, 0) + TD_PRIOR * tb["rec"].get(n, 0) / rsum for n in rnames] + [TD_PRIOR * other_rec / rsum], float)
     tdr = dirmult(rng, ptd.astype(int), tdbase, pp, KAPPA_TD)
     for i, n in enumerate(rnames + ["Others"]):
         P[f"{n} rec"] = c[:, i]; P[f"{n} recY"] = ry[:, i]; P[f"{n} recTD"] = tdr[:, i]
@@ -191,7 +209,8 @@ def _build_team_raw(rng, X, side, team, d, injuries, calib, qb_name, offense=Non
     ypc = [min(max(float(tb["car_y"].get(n, 0) / max(tb["car"].get(n, 1), 1)), 2.5), 7.0) for n in cnames] + [4.0]
     cy = yards(rng, ryds, cc, ypc, 0.35)
     rtd_tot = np.maximum(td - ptd, 0).astype(int)
-    rbase = np.array([tb["rtd"].get(n, 0) + TD_PRIOR * tb["car"].get(n, 0) / tb["car"].sum() for n in cnames] + [TD_PRIOR * other_car / tb["car"].sum()], float)
+    csum = max(float(tb["car"].sum()), 1e-9)
+    rbase = np.array([tb["rtd"].get(n, 0) + TD_PRIOR * tb["car"].get(n, 0) / csum for n in cnames] + [TD_PRIOR * other_car / csum], float)
     rtdv = dirmult(rng, rtd_tot, rbase, pp, KAPPA_TD)
     for i, n in enumerate(cnames + ["Others "]):
         P[f"{n} car"] = cc[:, i]; P[f"{n} rushY"] = cy[:, i]; P[f"{n} rushTD"] = rtdv[:, i]
@@ -209,9 +228,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--before", default=None, help="ignore plays on/after this date (backtests)")
     ap.add_argument("--season-blend", type=float, default=None)
-    ap.add_argument("--dir", default="/private/tmp/claude-501/-Users-josetovar-Documents-APP-AI-BETS/d2188ef8-37ad-4cf1-b93d-e4a6e86121e4/scratchpad/slate")
+    ap.add_argument("--dir", default=None, help="slate dir from nfl_slate_box.py (default: newest data/sim_runs/*/slate_summary.json)")
     a = ap.parse_args()
-    sd = Path(a.dir)
+    sd = Path(a.dir or latest_slate_dir())
     summary = json.loads((sd / "slate_summary.json").read_text())
     import subprocess
     calib = pd.read_csv(ROOT / "data" / "nfl_box_calib_2026_team.csv") if (ROOT / "data" / "nfl_box_calib_2026_team.csv").exists() else pd.read_csv(sd / "nfl_box_calib_2026_team.csv")

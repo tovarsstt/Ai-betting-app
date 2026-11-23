@@ -5,7 +5,7 @@ Writes one .npy per game (columns = h_pts, a_pts, ot, then KEYS for home, KEYS f
 plus slate_summary.json in OUT_DIR. Uses ESPN injuries/depth (free) and nflverse availability.
 No betting lines are read here.
 """
-import sys, json, time, argparse, multiprocessing as mp
+import sys, json, time, argparse, zlib, multiprocessing as mp
 from pathlib import Path
 import numpy as np
 
@@ -32,6 +32,16 @@ def slate(date: str):
     return out
 
 
+def _et_date(iso):
+    """ESPN kickoff (UTC ISO) -> 'YYYY-MM-DD' in US Eastern, the date nflverse files the game under; None if unparseable."""
+    try:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        return datetime.fromisoformat(str(iso).replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
+    except Exception:
+        return None
+
+
 def lineup_for(home, away, injuries, force_active=None):
     try:
         import nfl_availability as av
@@ -50,9 +60,15 @@ def lineup_for(home, away, injuries, force_active=None):
             return None, {}
 
 
+def game_seed(home, away, b):
+    """per-game, per-bootstrap seed. The old 991000+b gave EVERY game the same random stream: row i of two different games shared its draws (common random numbers),
+    which would bias any cross-game parlay estimated by joining sim rows by index."""
+    return 991000 + (zlib.crc32(f"{away}@{home}".encode()) % 100000) * 100 + b
+
+
 def _work(args):
-    home, away, qh, qa, avail, b, per, neutral = args
-    g = _nds.GameSim(_par, home, away, qh, qa, eff=_par["boots"][b], seed=991 * 1000 + b, neutral=neutral, avail=avail)
+    home, away, qh, qa, avail, b, per, neutral = args[:8]
+    g = _nds.GameSim(_par, home, away, qh, qa, eff=_par["boots"][b], seed=args[8] if len(args) > 8 else game_seed(home, away, b), neutral=neutral, avail=avail)
     out = np.zeros((per, 3 + 2 * len(KEYS)), dtype=np.float32)
     for i in range(per):
         o = g.play_game()
@@ -123,7 +139,7 @@ def run_game(g, n, outdir, pool, inactives=None):
     avail, lu = lineup_for(home, away, inj, active_override)
     nb = len(_par["boots"])
     per = -(-n // nb)
-    res = sorted(pool.map(_work, [(home, away, qh["id"], qa["id"], avail, b, per, bool(g.get("neutral"))) for b in range(nb)]))
+    res = sorted(pool.map(_work, [(home, away, qh["id"], qa["id"], avail, b, per, bool(g.get("neutral")), game_seed(home, away, b)) for b in range(nb)]), key=lambda r: r[0])
     X = tilt(np.concatenate([r[1] for r in res]))
     wx = None
     try:                                                        # weather/roof layer (nfl_weather.py): wind + rain lower the total, a roof raises it; NFL_WEATHER=0 disables
@@ -140,7 +156,7 @@ def run_game(g, n, outdir, pool, inactives=None):
         import os as _os
         if _os.environ.get("NFL_ELO", "1") != "0":
             import nfl_elo
-            X, elo = nfl_elo.apply(X, home, away, neutral=bool(g.get("neutral")))
+            X, elo = nfl_elo.apply(X, home, away, neutral=bool(g.get("neutral")), asof=_et_date(g.get("date")))
             print(f"  elo layer {away}@{home}: {elo}", flush=True)
     except Exception as e:
         print("  elo layer skipped:", repr(e)[:90], flush=True)
@@ -148,7 +164,7 @@ def run_game(g, n, outdir, pool, inactives=None):
     M = X[:, 0] - X[:, 1]
     T = X[:, 0] + X[:, 1]
     return {
-        "home": home, "away": away, "date": g["date"], "qb_home": qh.get("name"), "qb_away": qa.get("name"),
+        "home": home, "away": away, "date": g["date"], "neutral": bool(g.get("neutral")), "qb_home": qh.get("name"), "qb_away": qa.get("name"),
         "p_home": float((M > 0).mean() + 0.5 * (M == 0).mean()), "mean_home": float(X[:, 0].mean()),
         "mean_away": float(X[:, 1].mean()), "mean_total": float(T.mean()), "sd_margin": float(M.std()),
         "avail": avail, "injuries_full": inj, "offense": offense, "inactives_posted": posted, "weather": wx, "elo": elo,
@@ -161,9 +177,9 @@ if __name__ == "__main__":
     ap.add_argument("--n", type=int, default=40000)
     ap.add_argument("--only", default="")
     ap.add_argument("--inactives", default="")
-    ap.add_argument("--out", default="/private/tmp/claude-501/-Users-josetovar-Documents-APP-AI-BETS/d2188ef8-37ad-4cf1-b93d-e4a6e86121e4/scratchpad/slate")
+    ap.add_argument("--out", default=None, help="output dir (default data/sim_runs/slate_YYYYMMDD; props/final pick the newest slate dir automatically)")
     a = ap.parse_args()
-    outdir = Path(a.out)
+    outdir = Path(a.out) if a.out else HERE.parent / "data" / "sim_runs" / f"slate_{a.date}"
     outdir.mkdir(parents=True, exist_ok=True)
     games = slate(a.date)
     inactives = json.loads(Path(a.inactives).read_text()) if a.inactives else None

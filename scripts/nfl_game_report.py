@@ -22,7 +22,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("game"); ap.add_argument("--dir", required=True); ap.add_argument("--stake"); ap.add_argument("--out"); ap.add_argument("--pbp-games", type=int, default=400)
     a = ap.parse_args()
     import pandas as pd
-    import nfl_slate_box as sb, nfl_slate_props as sp, nfl_sim_service as ns
+    import nfl_slate_box as sb, nfl_slate_props as sp, nfl_sim_service as ns, nfl_gameday as gd
     away, home = a.game.split("@"); D = Path(a.dir)
     X = np.load(D / f"{a.game}.npy"); s = next(x for x in json.loads((D / "slate_summary.json").read_text()) if x["home"] == home and x["away"] == away)
     K = sb.KEYS; n = len(K); hp, apt = X[:, 0], X[:, 1]; m = apt - hp; T = hp + apt
@@ -41,11 +41,11 @@ def main():
         rows = []
         def add(name, price, p, pair): pm = _dv(price, pair); rows.append((name, price, float(p), pm, _anch(p, pm)))
         if "ml" in st: add(f"{away} gana", st["ml"]["away"], 1 - ph, st["ml"]["home"]); add(f"{home} gana", st["ml"]["home"], ph, st["ml"]["away"])
-        for ln, (hprice, aprice) in st.get("spread", {}).items():        # line is from the AWAY side: away covers if (away - home) > -line ... stored as away handicap
-            l = float(ln); add(f"{away} {l:+g}", aprice, (m + l > 0).mean(), hprice); add(f"{home} {-l:+g}", hprice, (m + l < 0).mean(), aprice)
-        for ln, (ov, un) in st.get("total", {}).items(): l = float(ln); add(f"Más de {l:g}", ov, (T > l).mean(), un); add(f"Menos de {l:g}", un, (T < l).mean(), ov)
+        for l, (hprice, aprice) in gd.canon_spread(st).items():          # l = signed AWAY handicap (the stake json may use either sign convention: nfl_gameday.canon_spread decides); integer lines: P(win | no push)
+            add(f"{away} {l:+g}", aprice, gd.cond(m + l > 0, m + l < 0), hprice); add(f"{home} {-l:+g}", hprice, gd.cond(m + l < 0, m + l > 0), aprice)
+        for ln, (ov, un) in st.get("total", {}).items(): l = float(ln); add(f"Más de {l:g}", ov, gd.cond(T > l, T < l), un); add(f"Menos de {l:g}", un, gd.cond(T < l, T > l), ov)
         for side, key, arr in (("home", home, hp), ("away", away, apt)):
-            for ln, (ov, un) in st.get("team_total", {}).get(side, {}).items(): l = float(ln); add(f"{key} más de {l:g}", ov, (arr > l).mean(), un); add(f"{key} menos de {l:g}", un, (arr < l).mean(), ov)
+            for ln, (ov, un) in st.get("team_total", {}).get(side, {}).items(): l = float(ln); add(f"{key} más de {l:g}", ov, gd.cond(arr > l, arr < l), un); add(f"{key} menos de {l:g}", un, gd.cond(arr < l, arr > l), ov)
         P("\n## Mercados de Stake (probabilidad de ganar la apuesta)\n| Apuesta | Cuota | Sim pura | Mercado | Anclada 30/70 |\n|---|---|---|---|---|")
         for r in sorted(rows, key=lambda r: -r[4]): P(f"| {r[0]} | {r[1]:.2f} | {r[2]*100:.1f}% | {r[3]*100:.1f}% | {r[4]*100:.1f}% |")
     P(f"\n## Box score de equipo (media por juego)\n| | {away} | {home} |\n|---|---|---|")
@@ -57,7 +57,7 @@ def main():
     calib = pd.read_csv(ROOT / "data" / "nfl_box_calib_2026_team.csv"); d = sp.load_pbp(); rng = np.random.default_rng(7)
     props = {}
     for side, tm, qb in ((1, away, s["qb_away"]), (0, home, s["qb_home"])):
-        Pt, _ = sp.build_team(rng, X, side, tm, d, s["injuries_full"], calib, qb, set(s["offense"][tm]), True); props[tm] = Pt
+        Pt, _ = sp.build_team(rng, X, side, tm, d, s["injuries_full"], calib, qb, set(s["offense"][tm]), bool((s.get("inactives_posted") or {}).get(tm, True))); props[tm] = Pt
     P("\n## Player props (media | p10 - mediana - p90)")
     order = [("passY", "Yardas de pase", 2), ("passTD", "TD de pase", 2), ("comp", "Completos", 2), ("INT", "Intercepciones", 2), ("rushY", "Yardas por tierra", 4), ("car", "Acarreos", 3), ("recY", "Yardas de recepción", 5), ("rec", "Recepciones", 5), ("ATD", "Anota TD (prob.)", 6)]
     for stat, title, top in order:
@@ -70,7 +70,7 @@ def main():
             P(f"| {r[1]} | {r[0]} | {r[2]:.1f} | {r[3]:.0f} | {r[4]:.0f} | {r[5]:.0f} |" + (f" {r[6]*100:.0f}% |" if stat == "ATD" else ""))
     # ---- representative game, play by play
     par = sb._par; qh = ns.qb_id_from_name(par, s["qb_home"], home) or "x"; qa = ns.qb_id_from_name(par, s["qb_away"], away) or "y"
-    g = sb._nds.GameSim(par, home, away, qh, qa, eff=par.get("eff") or par["boots"][0], seed=20261112, neutral=False, avail=s.get("avail"))
+    g = sb._nds.GameSim(par, home, away, qh, qa, eff=par.get("eff") or par["boots"][0], seed=20261112, neutral=bool(s.get("neutral")), avail=s.get("avail"))
     tgt = np.array([np.median(hp), np.median(apt), col(0, "pyds").mean(), col(1, "pyds").mean(), col(0, "ryds").mean(), col(1, "ryds").mean()]); scl = np.array([7, 7, 60, 60, 40, 40.])
     best = None
     for _ in range(a.pbp_games):
