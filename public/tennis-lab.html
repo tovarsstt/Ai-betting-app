@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tennis Lab</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaf0;--mut:#8b93a7;--ok:#3ddc97;--bad:#ff6b6b;--line:#262b36;--acc:#7aa2ff}
+@media (prefers-color-scheme: light){:root{--bg:#f6f7fb;--card:#fff;--ink:#14161c;--mut:#5b6377;--line:#e3e6ee;--acc:#2f5bff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,system-ui,sans-serif}main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+a{color:var(--acc)}h1{font-size:22px;margin:4px 0}p.s{color:var(--mut);margin:0 0 12px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+input{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}label{font-size:12px;color:var(--mut)}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut)}small{color:var(--mut)}details summary{cursor:pointer;font-weight:600}
+</style></head><body><main>
+<p class="s" style="margin-top:0"><a href="/ticket-lab.html">Ticket Lab</a> · <a href="/nfl-board.html">Precios NFL</a> · <a href="/props-lab.html">Props NFL</a> · <a href="/cfb-board.html">Precios College</a> · <a href="/soccer-lab.html">Soccer Lab</a> · <a href="/tennis-lab.html">Tennis Lab</a></p>
+<h1>Tennis Lab</h1>
+<p class="s">Nombres como en Stake ("Svitolina, Elina" o "Elina Svitolina") y las cuotas ML de ambos. El nivel del partido se ancla al ML sin vig; simula 40,000 partidos y da la cuota justa de handicap de juegos/sets, totales, marcadores y primer set. Solo pre-partido.</p>
+<div class="card"><div class="g"><div><label>Jugador A</label><input id="a" placeholder="Svitolina, Elina"></div><div><label>Jugador B</label><input id="b" placeholder="Li, Ann"></div><div><label>Cuota ML A</label><input id="oa" inputmode="decimal" placeholder="1.29"></div><div><label>Cuota ML B</label><input id="ob" inputmode="decimal" placeholder="3.60"></div></div><button id="go">Calcular</button> <small id="st"></small></div>
+<div id="out"></div>
+<script>
+const $=s=>document.querySelector(s),pct=x=>x==null?'-':(100*x).toFixed(1)+'%',num=id=>parseFloat(String($(id).value).replace(',','.'));
+function nm(s){s=s.trim();return s.includes(',')?s.split(',').map(x=>x.trim()).reverse().join(' '):s}
+function inp(p){return '<input class="pr" data-p="'+p+'" style="width:62px;padding:3px 5px" inputmode="decimal" placeholder="2.00" oninput="chk(this)"><span></span>'}
+function chk(e){const o=parseFloat(String(e.value).replace(',','.')),p=parseFloat(e.dataset.p),sp=e.nextElementSibling;if(!(o>1)){sp.textContent='';return}const ev=p*o-1;sp.textContent=(ev>=0?' +':' ')+(100*ev).toFixed(1)+'% EV';sp.style.color=ev>0.03?'var(--ok)':ev<-0.03?'var(--bad)':'var(--mut)';sp.style.fontSize='12px'}
+$('#go').onclick=async()=>{const a=nm($('#a').value),b=nm($('#b').value),oa=num('#oa'),ob=num('#ob');if(!a||!b||!(oa>1)||!(ob>1)){$('#st').textContent='Falta nombre o cuota';return}
+ $('#st').textContent='simulando...';
+ try{const r=await fetch('/api/engine/tennis-board',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,b,odds_a:oa,odds_b:ob})});draw(await r.json())}catch(e){$('#out').innerHTML='<div class="card">Error: '+e.message+'</div>'}$('#st').textContent=''};
+const R=(n,p,f)=>'<tr><td>'+n+'</td><td>'+pct(p)+'</td><td>'+(f??'-')+'</td><td>'+(p>0?inp(p):'')+'</td></tr>';
+function draw(j){if(j.status!=='OK'){$('#out').innerHTML='<div class="card">'+(j.nota||j.status)+'</div>';return}
+ let h=(j.ml_calibrado_favorito?'<div class="card"><small>Favorito/a: <b>'+j.ml_calibrado_favorito.favorito+'</b> ('+j.ml_calibrado_favorito.tour+'). Calibracion historica contra el cierre de Pinnacle (58k partidos, 2014-2025): ajuste '+j.ml_calibrado_favorito.ajuste_pp+' pp, o sea el ML afilado esta bien calibrado (P calibrada '+pct(j.ml_calibrado_favorito.p_fav_calibrada)+'). Cuota minima para +2% de EV: <b>'+j.ml_calibrado_favorito.cuota_minima_edge_2pct+'</b>. El supuesto "sesgo de favoritas" solo aparece contra precios promedio de casas (margen), no contra Pinnacle.</small></div>':'')+'<div class="card"><b>'+j.a+' vs '+j.b+'</b> <small>P gana '+pct(j.P_gana_a)+' / '+pct(j.P_gana_b)+' · games esperados '+j.games_esperados+' · motor '+j.motor+'</small><table><tr><th>mercado</th><th>P</th><th>cuota justa</th><th>tu cuota</th></tr>'+
+  R(j.a+' gana',j.P_gana_a,j.cuota_justa_ml[j.a])+R(j.b+' gana',j.P_gana_b,j.cuota_justa_ml[j.b])+R('Primer set: '+j.a,j.primer_set[j.a],(1/j.primer_set[j.a]).toFixed(2))+R('Primer set: '+j.b,j.primer_set[j.b],(1/j.primer_set[j.b]).toFixed(2))+
+  Object.entries(j.marcador_en_sets).map(([k,v])=>R(k,v.P,v.cuota_justa)).join('')+Object.entries(j.handicap_sets).map(([k,v])=>R(k,v.P,v.cuota_justa)).join('')+'</table></div>';
+ h+='<details class="card"><summary>Handicap de juegos</summary><table><tr><th>pierna</th><th>P</th><th>cuota justa</th><th>tu cuota</th></tr>'+j.handicap_juegos.filter(x=>x.P>0.02&&x.P<0.98).map(x=>R(x.jugador+' '+(x.handicap>0?'+':'')+x.handicap,x.P,x.cuota_justa)).join('')+'</table></details>';
+ h+='<details class="card"><summary>Total de juegos</summary><table><tr><th>linea</th><th>P</th><th>cuota justa</th><th>tu cuota</th></tr>'+j.totales.map(x=>R('Over '+x.linea,x.P_over,x.cuota_justa_over)+R('Under '+x.linea,x.P_under,x.cuota_justa_under)).join('')+'</table></details>';
+ h+='<div class="card"><small>'+j.nota+' El handicap de la favorita y el Over del total se mueven en sentido contrario: no los combines creyendo que son independientes (Ticket Lab calcula la conjunta real).</small></div>';$('#out').innerHTML=h}
+</script></main></body></html>

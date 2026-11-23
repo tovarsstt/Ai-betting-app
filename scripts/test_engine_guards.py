@@ -408,3 +408,55 @@ def test_prior_carries_its_own_caveat():
     if not pr:
         pytest.skip("prior not built on this machine")
     assert "not precise" in pr["caveat"]
+
+
+# ── NFL week1_prior gate: only Week 1, never all season (bug found 2026-09-25
+# auditing a real Week-3 parlay — this used to override EVERY NFL /predict
+# call, all season, with a stale prior, because nothing checked whether real
+# current-season games already existed) ────────────────────────────────────
+
+def _nfl_predict_req(**overrides):
+    base = dict(sport="NFL", home_team="Cleveland Browns", away_team="Carolina Panthers",
+                spread=0.0, home_odds=-110.0, away_odds=-110.0)
+    base.update(overrides)
+    return e.PredictReq(**base)
+
+
+def test_week1_prior_not_applied_once_teams_have_real_season_games(monkeypatch):
+    monkeypatch.setitem(e.ALL_RATINGS, "NFL", {
+        "Cleveland Browns": {"ppg": 20.0, "pag": 23.0, "net": -3.0, "season_games": 3},
+        "Carolina Panthers": {"ppg": 19.0, "pag": 25.0, "net": -6.0, "season_games": 3},
+    })
+    monkeypatch.setattr(e.nflw1, "load_prior", lambda: {
+        "teams": {"Cleveland Browns": {"week1_net": 1.0}, "Carolina Panthers": {"week1_net": -1.0}}})
+    res = e.predict(_nfl_predict_req())
+    assert res["home_ratings"].get("week1_prior") is not True
+    assert res["home_ratings"]["net"] == -3.0   # real season net, not the prior
+
+
+def test_week1_prior_applies_when_a_team_has_no_season_games_yet(monkeypatch):
+    monkeypatch.setitem(e.ALL_RATINGS, "NFL", {
+        "Cleveland Browns": {"ppg": 20.0, "pag": 23.0, "net": -3.0, "season_games": 0},
+        "Carolina Panthers": {"ppg": 19.0, "pag": 25.0, "net": -6.0, "season_games": 0},
+    })
+    monkeypatch.setattr(e.nflw1, "load_prior", lambda: {
+        "teams": {}})
+    monkeypatch.setattr(e.nflw1, "week1_net", lambda team, prior: {
+        "Cleveland Browns": 1.0, "Carolina Panthers": -1.0}.get(team))
+    res = e.predict(_nfl_predict_req())
+    assert res["home_ratings"].get("week1_prior") is True
+    assert res["home_ratings"]["net"] == 1.0
+
+
+def test_week1_prior_gate_is_per_team_either_side_missing_games_triggers_it(monkeypatch):
+    # One team 3 games in, the other a Week-1 expansion-style unknown — still
+    # gated on, since the PAIR's model inputs need to agree on a data vintage.
+    monkeypatch.setitem(e.ALL_RATINGS, "NFL", {
+        "Cleveland Browns": {"ppg": 20.0, "pag": 23.0, "net": -3.0, "season_games": 3},
+        "Carolina Panthers": {"ppg": 19.0, "pag": 25.0, "net": -6.0, "season_games": 1},
+    })
+    monkeypatch.setattr(e.nflw1, "load_prior", lambda: {"teams": {}})
+    monkeypatch.setattr(e.nflw1, "week1_net", lambda team, prior: {
+        "Cleveland Browns": 1.0, "Carolina Panthers": -1.0}.get(team))
+    res = e.predict(_nfl_predict_req())
+    assert res["home_ratings"].get("week1_prior") is True

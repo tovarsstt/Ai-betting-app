@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""
+nfl_sgp_ticket.py — "Multi apuesta del mismo partido" de Stake (NFL): handicap + total + props de jugador, evaluada con UNA simulacion conjunta.
+
+  guion del partido  = simulador drive por drive (margen y total por partido simulado, lesiones/QB incluidos)
+  jugadores          = bitacora nflverse (data/nfl_player_logs.parquet) + regresion de rol sobre el guion (nfl_sgp.py) + residuos de un mismo equipo-partido real
+  resultado          = P conjunta exacta (mismos partidos simulados), P por pierna, producto ingenuo, pierna que mas pesa, mejores sub-combinaciones y EV vs la cuota del ticket.
+Soporta: handicap, total del partido, yardas de pase (QB), yardas por acarreo (RB), yardas de recepcion y recepciones (WR/TE). Lo demas se marca "no modelado" (no se inventa).
+"""
+from __future__ import annotations
+import itertools, re, sys
+from pathlib import Path
+import numpy as np, pandas as pd
+
+sys.path.insert(0, str(Path(__file__).parent))
+import ticket_parser as tp
+import nfl_sgp as S
+import nfl_sim_service as ns
+
+LOGS = Path(__file__).parent.parent / "data" / "nfl_player_logs.parquet"
+NUM = r"[-+]?\d+(?:[.,]\d+)?"
+PROP = re.compile(rf"^(?P<side>Sobre|Bajo|Más de|Menos de)\s+(?P<line>{NUM})\s+(?P<mk>.+)$", re.I)
+TOTL = re.compile(rf"^(?P<side>Sobre|Bajo|Más de|Menos de)\s+(?P<line>{NUM})\s*$", re.I)
+HC = re.compile(rf"^(?P<team>.+?)\s*\((?P<line>{NUM})\)\s*$")
+STAT_MAP = [("touchdown en cualquier momento", ("anytime_td", "RB", "td")), ("intentos de acarreo", ("carries", "RB", "car")), ("yardas de recepci", ("receiving_yards", "WR", "val")), ("recepciones", ("receptions", "WR", "rec")), ("yardas por pases", ("passing_yards", "QB", "val")),
+            ("yardas por pase", ("passing_yards", "QB", "val")), ("yardas por acarreo", ("rushing_yards", "RB", "val")), ("yardas de carrera", ("rushing_yards", "RB", "val"))]
+
+
+def _f(x): return float(str(x).replace(",", "."))
+
+
+def parse_sgp(text: str) -> dict | None:
+    lines = [l.strip() for l in text.replace("\r", "").split("\n")]
+    if not any(l.lower().startswith("multi apuesta del mismo partido") for l in lines):
+        return None
+    teams = next(((m.group(1).strip(), m.group(2).strip()) for l in lines for m in [re.match(r"^(.+?)\s+-\s+(.+?)$", l)] if m and not re.search(r"\d{1,2}:\d{2}", l) and "oct" not in l.lower()), None)
+    legs, i, n = [], 0, len(lines)
+    while i < n:
+        l = lines[i]
+        nxt = [t for t in lines[i + 1:i + 4] if t]
+        m = PROP.match(l)
+        if m and nxt:
+            legs.append({"kind": "prop", "side": "over" if m.group("side").lower() in ("sobre", "más de") else "under", "line": _f(m.group("line")), "market": m.group("mk"), "player": nxt[0]})
+            i += 2; continue
+        m = TOTL.match(l)
+        if m and nxt and nxt[0].lower().startswith("total"):
+            legs.append({"kind": "total", "side": "over" if m.group("side").lower() in ("sobre", "más de") else "under", "line": _f(m.group("line"))}); i += 2; continue
+        if nxt and nxt[0].lower().startswith("ganador (") and not PROP.match(l) and not TOTL.match(l) and " - " not in l:       # "Atlanta Falcons / Ganador (incl. tiempo adicional)" = moneyline
+            legs.append({"kind": "ml", "team": l}); i += 2; continue
+        m = HC.match(l)
+        if m and nxt and nxt[0].lower().startswith(("hándicap", "handicap")):
+            legs.append({"kind": "spread", "team": m.group("team"), "line": _f(m.group("line"))}); i += 2; continue
+        i += 1
+    def after(key):
+        for k, l in enumerate(lines):
+            if l.lower() == key:
+                nx = next((t for t in lines[k + 1:] if t), "")
+                try: return _f(nx)
+                except Exception: return None
+    odds, stake, pay, cash = after("cuotas"), after("apuesta"), after("pago"), after("retirarse")
+    est = next((l for l in lines if l in ("Perdida", "Ganador", "Ganada", "Retirado")), None)
+    mdecl = next((re.search(r"\((\d+)\s*$", l) for l in lines if l.lower().startswith("multi apuesta del mismo partido") and re.search(r"\((\d+)\s*$", l)), None)
+    return {"declared_legs": int(mdecl.group(1)) if mdecl else None, "teams": teams, "legs": legs, "odds": odds, "stake": stake, "payout": pay, "cashout": cash, "estado": est}
+
+
+def _norm(s): return re.sub(r"[^a-z]", "", str(s).lower().replace(" jr.", "").replace(" sr.", "").replace(" iii", "").replace(" ii", ""))
+
+
+_SNAPS = {}
+
+
+def _snaps():
+    if "d" not in _SNAPS:
+        f = Path(__file__).resolve().parent.parent / "nfl-lesiones-modelo" / "data_cache" / "snap_counts.parquet"
+        if not f.exists():
+            f = Path(__file__).resolve().parent.parent.parent.parent.parent / "nfl-lesiones-modelo" / "data_cache" / "snap_counts.parquet"
+        d = pd.read_parquet(f, columns=["player", "season", "week", "offense_pct"]) if f.exists() else None
+        if d is not None: d["_n"] = d.player.map(lambda x: re.sub(r"[^a-z]", "", str(x).lower().replace(" jr.", "").replace(" sr.", "").replace(" iii", "").replace(" ii", "")))
+        _SNAPS["d"] = d
+    return _SNAPS["d"]
+
+
+def starter_games(full: pd.DataFrame, role_hint: str, default: pd.DataFrame) -> pd.DataFrame:
+    """Un QB que abre el juego se mide solo con partidos en que JUGO como titular. El criterio es el ROL (>=50% de snaps ofensivos, nflverse snap_counts), NUNCA el resultado:
+    filtrar por 'acarreos >= 8' para predecir acarreos infla a los RB de rotacion (Corum salia con 10.9 acarreos contra una linea de 7.5). Sin snaps o con menos de 4 partidos asi, se usa
+    el criterio de volumen del QB (>=15 intentos) y, para el resto de roles, la bitacora tal cual. Los cameos de relevo hunden el promedio de un titular (Huntley salia con 106 yds vs linea 180.5)."""
+    if role_hint != "QB":
+        return default
+    sn = _snaps()
+    if sn is not None and "player_display_name" in full.columns:
+        f = full.assign(_n=full.player_display_name.map(lambda x: re.sub(r"[^a-z]", "", str(x).lower().replace(" jr.", "").replace(" sr.", "").replace(" iii", "").replace(" ii", "")))).merge(sn[["_n", "season", "week", "offense_pct"]], on=["_n", "season", "week"], how="left")
+        st = f[f.offense_pct.fillna(0) >= 0.5].head(17)
+        if len(st) >= 4:
+            return st.drop(columns=["_n", "offense_pct"])
+    st = full[full["attempts"].fillna(0) >= 15].head(17)
+    return st if len(st) >= 4 else default
+
+
+def build_player(name: str, stat_col: str, role_hint: str, home: str, away: str, logs: pd.DataFrame):
+    nm = _norm(name)
+    cand = logs[logs.player_display_name.map(_norm) == nm]
+    if cand.empty:
+        cand = logs[logs.player_display_name.map(_norm).str.contains(nm[:8], na=False) & logs.player_display_name.map(lambda x: _norm(x)[-5:] == nm[-5:])]
+    if cand.empty:
+        return None, f"jugador '{name}' sin bitacora"
+    cand = cand[cand.team.isin([home, away])] if cand.team.isin([home, away]).any() else cand
+    pid = cand.sort_values(["season", "week"]).iloc[-1].player_id
+    g = logs[logs.player_id == pid].sort_values(["season", "week"], ascending=False).head(17)
+    pos = g.iloc[0].position; team = g.iloc[0].team
+    try:
+        import roster_moves as _rm
+        team = _rm.effective_team(name, team)               # traspasos recientes que nflverse aun no refleja (p. ej. M. Harrison Jr. ARI -> HOU)
+    except Exception:
+        pass
+    # Volumen de TITULAR: un QB que abre el juego se mide solo con partidos de titular (>=15 intentos); un RB con >=8 acarreos. Los cameos de relevo (0, 9, 10 intentos) hunden el promedio
+    # (Huntley salia con 106 yardas de media contra una linea de 180.5 por mezclar relevos con aperturas). Si hay menos de 4 partidos asi, se deja la bitacora completa.
+    g = starter_games(logs[logs.player_id == pid].sort_values(["season", "week"], ascending=False), role_hint, g)
+    if team not in (home, away):
+        return None, f"{name} no juega en este partido segun su ultimo equipo ({team})"
+    role = role_hint
+    if role_hint == "WR":
+        pos_ok = pos in ("WR", "TE")
+        if not pos_ok:
+            return None, f"{name} es {pos}: recepciones/yardas de recepcion de {pos} no estan modeladas"
+        tm = logs[(logs.team == team) & (logs.position == "WR") & (logs.season == logs.season.max())].sort_values(["season", "week"], ascending=False)
+        recent = tm.groupby("player_id").targets.apply(lambda s: s.head(6).sum()).sort_values(ascending=False)
+        order = list(recent.index)
+        role = "WR1" if (pid in order[:1]) else "WR2"
+        if pos == "TE":
+            role = "WR2"
+    elif role_hint == "QB" and pos != "QB":
+        return None, f"{name} no es QB"
+    elif role_hint == "RB" and pos not in ("RB", "FB"):
+        return None, f"{name} es {pos}: yardas por acarreo solo modeladas para RB"
+    vals = g[stat_col].fillna(0).astype(float).tolist()
+    le = float(g.exp_own.dropna().mean()) if g.exp_own.notna().any() else 0.0
+    lo = float(g.total_line.dropna().mean()) if g.total_line.notna().any() else 45.0
+    return {"name": name, "team": team, "role": role, "stat": "rec" if stat_col == "receptions" else "car" if stat_col == "carries" else "val", "log": vals, "log_exp": (le, lo), "pos": pos, "n_log": len(vals)}, None
+
+
+def analyze(text: str, n_sim: int = 12000, live: dict | None = None) -> dict:
+    P = parse_sgp(text)
+    if P is None or not P["teams"]:
+        return {"status": "NO_SGP"}
+    home, away = ns.team_code(P["teams"][0]), ns.team_code(P["teams"][1])
+    if not (home and away):
+        return {"status": "EQUIPOS_NO_NFL", "teams": P["teams"]}
+    sim = ns.simulate_matchup(home, away, n=n_sim, return_arrays=True, start=(live or {}).get("start"))
+    if sim.get("status") != "OK":
+        return {"status": "SIM_ERROR", "detalle": sim}
+    M, T = np.asarray(sim["_arrays"][0], float), np.asarray(sim["_arrays"][1], float)
+    logs = pd.read_parquet(LOGS)
+    players, notes, masks, rows = [], [], {}, []
+    pmap = {}
+
+    def get_player(name, stat):
+        key = f"{name}|{stat[0]}"
+        if key not in pmap:
+            pl, err = build_player(name, stat[0], stat[1], home, away, logs)
+            if err:
+                return None, err
+            pl["name"] = key; pl["_label"] = name; pl["_k"] = []
+            pmap[key] = pl; players.append(pl)
+        return pmap[key], None
+
+    for k, lg in enumerate(P["legs"]):
+        if lg["kind"] != "prop":
+            continue
+        mk = lg["market"].lower()
+        stat = next((v for key, v in STAT_MAP if key in mk), None)
+        if not stat:
+            notes.append(f"'{lg['market']}' ({lg['player']}): mercado no modelado (se excluye de la conjunta)"); lg["_skip"] = True; continue
+        if stat[0] == "anytime_td":
+            carr, err = get_player(lg["player"], ("carries", "RB", "car"))            # el TD depende de los acarreos simulados del mismo jugador
+            if err:
+                notes.append(err); lg["_skip"] = True; continue
+            key = f"{lg['player']}|td"
+            if key not in pmap:
+                td = {"name": key, "_label": lg["player"], "team": carr["team"], "role": "RB", "stat": "td", "car_key": carr["name"], "log": [], "log_exp": (0, 0), "n_log": carr["n_log"], "pos": "RB", "_k": []}
+                pmap[key] = td; players.append(td)
+            pmap[key]["_k"].append(k); lg["_key"] = key
+            continue
+        pl, err = get_player(lg["player"], stat)
+        if err:
+            notes.append(err); lg["_skip"] = True; continue
+        pl["_k"].append(k); lg["_key"] = pl["name"]
+    r = S.simulate(players, script=(M, T), seed=5, home_team=home) if players else {"margin": M, "total": T, "stats": {}}
+    mg, tt, st = r["margin"], r["total"], r["stats"]
+    if live:                                                   # EN VIVO: final = lo que ya llevan + lo que falta (escala la media por la fraccion restante y la dispersion por su raiz)
+        f0 = float(live["f_rem"]); now = live.get("now", {}); rng_l = np.random.default_rng(3)
+        # TIEMPO EXTRA: con P(OT) del simulador (desde este estado) cada partido simulado suma f_ot de juego extra a lo que falta (OT promedio ~9% del volumen de un partido); las piernas de jugador pueden reabrirse
+        ot_flag = rng_l.random(len(mg)) < float(sim.get("ot_rate") or 0.0)
+        f = f0 + float(live.get("f_ot", 0.09)) * ot_flag
+        for key, x in list(st.items()):
+            pl = pmap.get(key)
+            if pl is None:
+                continue
+            nm = pl["_label"]
+            if pl["stat"] == "td":
+                done = float(now.get(nm, {}).get("tds", 0))
+                p_full = float(x.mean())                         # P(TD en el juego completo) segun guion vivo
+                if done >= 1:
+                    st[key] = np.ones_like(x)
+                else:
+                    # tasa restante (hazard): 1-(1-p)^f ; ademas, si su equipo tiene la bola en zona roja AHORA, se suma la probabilidad de esa serie (supuesto de tasas de la liga)
+                    p_rem = 1 - (1 - p_full) ** f
+                    sit = live.get("sit") or {}
+                    if sit.get("team") == pl["team"] and sit.get("yl") is not None and sit["yl"] <= 10:
+                        p_drive = {1: .80, 2: .62, 3: .48, 4: .36}.get(int(sit.get("down") or 1), .6) if sit["yl"] <= 4 else .5
+                        share = float(live.get("rb_share", {}).get(nm, 0.5))
+                        p_rem = 1 - (1 - p_rem) * (1 - p_drive * share)
+                    st[key] = (rng_l.random(len(x)) < p_rem).astype(float)
+            else:
+                col = {"val": None}.get(pl["stat"])
+                stat_name = key.split("|")[1]
+                cur = float(now.get(nm, {}).get(stat_name, 0.0))
+                mu = float(x.mean())
+                rem = np.maximum(f * mu + np.sqrt(f) * (x - mu), 0.0)
+                if "yards" in stat_name:                      # las yardas netas pueden BAJAR (carreras con perdida, sacks): ~2% de que lo que falta sea negativo (1 a 6 yardas)
+                    neg = rng_l.random(len(x)) < 0.02
+                    rem = np.where(neg, -rng_l.uniform(1, 6, len(x)), rem)
+                st[key] = cur + rem
+    legs_mask, labels = [], []
+    for k, lg in enumerate(P["legs"]):
+        if lg["kind"] == "spread":
+            tc = ns.team_code(lg["team"]); mine = mg if tc == home else -mg
+            m = mine + lg["line"] > 0; lab = f"{tc} {lg['line']:+g}"
+        elif lg["kind"] == "ml":
+            tc = ns.team_code(lg["team"]); mine = mg if tc == home else -mg
+            m = mine > 0; lab = f"{tc} gana (incl. tiempo extra)"
+        elif lg["kind"] == "total":
+            m = tt > lg["line"] if lg["side"] == "over" else tt < lg["line"]; lab = f"{'Sobre' if lg['side']=='over' else 'Bajo'} {lg['line']:g} total"
+        else:
+            if lg.get("_skip") or "_key" not in lg:
+                continue
+            x = st[lg["_key"]]; pl = pmap[lg["_key"]]
+            if pl["stat"] == "td":
+                m = (x >= 1) if lg["side"] == "over" else (x < 1); lab = f"{pl['_label']} anota TD"
+            else:
+                m = x > lg["line"] if lg["side"] == "over" else x < lg["line"]; lab = f"{pl['_label']} {'>' if lg['side']=='over' else '<'}{lg['line']:g} ({lg['market']})"
+        legs_mask.append(m); labels.append(lab)
+        rows.append({"leg": lab, "p": round(float(m.mean()), 4), "cuota_justa": round(1 / max(float(m.mean()), 1e-9), 2)})
+    if not legs_mask:
+        return {"status": "SIN_PIERNAS_MODELABLES", "avisos": notes}
+    joint = np.logical_and.reduce(legs_mask); naive = float(np.prod([m.mean() for m in legs_mask]))
+    odds = P["odds"] or (P["payout"] / P["stake"] if P["payout"] and P["stake"] else None)
+    out = {"status": "OK", "partido": f"{away} @ {home}", "n_sim": int(len(mg)), "piernas": rows, "P_conjunta": round(float(joint.mean()), 4), "P_producto_ingenuo": round(naive, 4),
+           "cuota_justa_conjunta": round(1 / max(float(joint.mean()), 1e-9), 1), "cuota_ticket": odds, "stake": P["stake"], "estado_real": P["estado"], "avisos": notes,
+           "jugadores": [{"nombre": p["_label"] + ("|" + p["stat"]), "rol": p["role"], "juegos_en_bitacora": p["n_log"], "media_sim": round(float(st[p['name']].mean()), 1), "p10_p90": [round(float(np.percentile(st[p['name']], 10)), 1), round(float(np.percentile(st[p['name']], 90)), 1)]} for p in players],
+           "sim": {"margen_local_medio": round(float(M.mean()), 2), "total_medio": round(float(T.mean()), 1), "p_local_gana": round(float((M > 0).mean()), 3)}}
+    declared = P.get("declared_legs") or len(P["legs"])
+    completo = len(legs_mask) == declared and not notes
+    out["completo"] = completo
+    if odds and completo:
+        out["EV_por_$1"] = round(float(joint.mean()) * odds - 1, 3)
+    elif odds:
+        out["EV_por_$1"] = None
+        out["aviso_EV"] = f"EV NO calculado: el ticket tiene {declared} piernas y solo {len(legs_mask)} se modelan; comparar una probabilidad parcial con la cuota completa da un EV falso."
+    # quitar una pierna / mejores sub-combinaciones / condicionales
+    names = labels
+    drop = {}
+    for i, nm in enumerate(names):
+        rest = [m for j, m in enumerate(legs_mask) if j != i]
+        if rest: drop[nm] = round(float(np.logical_and.reduce(rest).mean()), 4)
+    out["sin_esta_pierna_P_de_las_demas"] = drop
+    best = {}
+    for k in (2, 3):
+        if len(names) >= k:
+            L = sorted(((float(np.logical_and.reduce([legs_mask[i] for i in c]).mean()), [names[i] for i in c]) for c in itertools.combinations(range(len(names)), k)), reverse=True)[:3]
+            best[f"mejores_{k}_piernas"] = [{"P": round(p, 4), "cuota_justa": round(1 / p, 2), "piernas": c} for p, c in L]
+    out.update(best)
+    if len(names) > 1:
+        corr = np.corrcoef(np.array(legs_mask, dtype=float))
+        out["correlacion_entre_piernas"] = {names[i]: {names[j]: round(float(corr[i, j]), 2) for j in range(len(names)) if j != i} for i in range(len(names))}
+    return out

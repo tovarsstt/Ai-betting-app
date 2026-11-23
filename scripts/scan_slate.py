@@ -21,6 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import failure_modes as fmod
 import soccer_markets as sm
+import soccer_total_anchor as sat
 
 VALUE_GATE = 0.02            # flag a market at >= +2% model EV
 BASE = Path(__file__).parent.parent
@@ -46,12 +47,37 @@ def _ev_total(tot, od, line, side):
     return w * (od - 1) - l
 
 
+def _anchor_total(game: dict):
+    """(line, P(over line)) from the book's own devigged totals on the half-line nearest 2.5, or None."""
+    best = None
+    for t in (game.get("totals") or []):
+        line, ov, un = float(t[0]), float(t[1]), float(t[2])
+        if abs(line * 2 - round(line * 2)) > 1e-9 or abs(line - round(line)) < 1e-9:      # half-lines only (X.5)
+            continue
+        if ov > 1 and un > 1 and (best is None or abs(line - 2.5) < abs(best[0] - 2.5)):
+            try:
+                import betting_math as bm
+                best = (line, float(bm.devig_power([ov, un])[0]))
+            except Exception:
+                continue
+    return best
+
+
 def scan_game(game: dict) -> dict:
     """Calibrate one game off its 1X2 and return ranked market edges."""
     ho, dr, ao = game["h2h"]
     dv = sm.devig_3way(dec2am(ho), dec2am(dr), dec2am(ao))
-    lh, la, _ = sm.solve_lambdas_from_1x2(dv["home"], dv["draw"], dv["away"])
-    mat = sm.score_matrix(lh, la, rho=sm.DEFAULT_RHO)
+    try:    # engine v2: power de-vig beat proportional on 6,228 big-5 closing 1X2 (log-loss -0.00056 +/- 0.00023/match)
+        import betting_math as bm
+        pw = bm.devig_power([ho, dr, ao])
+        dv = {**dv, "home": float(pw[0]), "draw": float(pw[1]), "away": float(pw[2]), "devig": "power"}
+    except Exception:
+        pass
+    anchor = _anchor_total(game)
+    lh, la, _src = sat.lambdas(dv, *(anchor or (None, None)))
+    if anchor is not None and _src != "market_total":
+        anchor = None
+    mat = sm.score_matrix(lh, la, rho=sm.ANCHORED_RHO)      # lambdas del mercado -> rho medido
     N, M = len(mat), len(mat[0])
     tot = collections.defaultdict(float)
     for h in range(N):
@@ -64,12 +90,14 @@ def scan_game(game: dict) -> dict:
     edges = []
     edges.append(("Home ML", dv["home"] * ho - 1, dv["home"], ho))
     edges.append(("Away ML", dv["away"] * ao - 1, dv["away"], ao))
-    for line, ov, un in (game.get("totals") or []):
+    # totals/BTTS are only priced off a total-anchored matrix: without a totals price the 1X2-only goal total is biased
+    # (Over 2.5 -7 pts) and would mint fake Under edges. Quarter lines are fine — the anchor is a separate half-line.
+    for line, ov, un in ((game.get("totals") or []) if anchor is not None else []):
         edges.append((f"Over {line}", _ev_total(tot, ov, line, "over"),
                       P(lambda h, a: h + a > line), ov))
         edges.append((f"Under {line}", _ev_total(tot, un, line, "under"),
                       P(lambda h, a: h + a < line), un))
-    if game.get("btts"):
+    if game.get("btts") and anchor is not None:
         y, n = game["btts"]
         bt = P(lambda h, a: h >= 1 and a >= 1)
         edges.append(("BTTS Yes", bt * y - 1, bt, y))
@@ -85,6 +113,7 @@ def scan_game(game: dict) -> dict:
     return {
         "name": game["name"],
         "devig": dv,
+        "total_anchor": ({"line": anchor[0], "p_over": round(anchor[1], 4)} if anchor else None),
         "xg_total": round(sum(k * p for k, p in tot.items()), 2),
         "edges": edges,
         # top model-priced way each edge LOSES — additive key, same matrix
@@ -130,6 +159,34 @@ def scan_slate(games: list) -> None:
     print(f"{'-'*64}\n")
 
 
+LAST_QUOTA: dict = {}            # the-odds-api x-requests-remaining/used from the most recent live call
+
+
+def _note_quota(resp) -> None:
+    for k, h in (("remaining", "x-requests-remaining"), ("used", "x-requests-used")):
+        v = resp.headers.get(h)
+        if v is not None:
+            try:
+                LAST_QUOTA[k] = int(float(v))
+            except ValueError:
+                pass
+
+
+def is_upcoming(commence_iso, now=None) -> bool:
+    """False once a game has kicked off: in-play prices vs a lagging soft book are fake +EV, and a
+    bet slip is a pre-match product. A missing/unparseable time is kept (never silently drop a game)."""
+    if not commence_iso:
+        return True
+    from datetime import datetime, timezone
+    try:
+        t = datetime.fromisoformat(str(commence_iso).replace("Z", "+00:00"))
+    except ValueError:
+        return True
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=timezone.utc)
+    return t > (now or datetime.now(timezone.utc))
+
+
 def normalize_2way_event(ev: dict) -> dict | None:
     """One the-odds-api event -> sharp-anchored 2-way game, or None.
 
@@ -138,7 +195,7 @@ def normalize_2way_event(ev: dict) -> dict | None:
     highest available price per side across every book in the payload
     (line shopping is the whole 2-way edge)."""
     home, away = ev.get("home_team"), ev.get("away_team")
-    if not home or not away:
+    if not home or not away or not is_upcoming(ev.get("commence_time")):
         return None
     pin = None
     best = {home: (0.0, ""), away: (0.0, "")}
@@ -174,6 +231,7 @@ def fetch_slate_2way_oddsapi(sport_key: str, regions="us,eu") -> list:
     url = (f"https://api.the-odds-api.com/v4/sports/{sport_key}/odds/"
            f"?apiKey={key}&regions={regions}&markets=h2h&oddsFormat=decimal")
     with urllib.request.urlopen(url, timeout=15) as resp:
+        _note_quota(resp)
         raw = json.load(resp)
     return [g for g in (normalize_2way_event(ev) for ev in raw) if g]
 
@@ -187,7 +245,7 @@ def discover_tennis_keys(max_keys: int = 3) -> list[str]:
         raise SystemExit("ODDS_API_KEY not set in env.")
     with urllib.request.urlopen(
             f"https://api.the-odds-api.com/v4/sports/?apiKey={key}", timeout=15) as resp:
-        sports = json.load(resp)
+        sports = json.load(resp)      # /v4/sports is free: no quota header worth recording
     keys = [s["key"] for s in sports
             if s.get("active") and str(s.get("key", "")).startswith("tennis_")]
     return keys[:max_keys]
@@ -202,9 +260,12 @@ def fetch_slate_oddsapi(sport_key: str, regions="eu", markets="h2h,totals") -> l
     url = (f"https://api.the-odds-api.com/v4/sports/{sport_key}/odds/"
            f"?apiKey={key}&regions={regions}&markets={markets}&oddsFormat=decimal")
     with urllib.request.urlopen(url, timeout=15) as resp:
+        _note_quota(resp)
         raw = json.load(resp)
     games = []
     for ev in raw:
+        if not is_upcoming(ev.get("commence_time")):
+            continue
         bk = next((b for b in ev.get("bookmakers", []) if b["key"] == "pinnacle"),
                   (ev.get("bookmakers") or [None])[0])
         if not bk:

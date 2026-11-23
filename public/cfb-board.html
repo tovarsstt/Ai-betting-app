@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hoja de precios College</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaf0;--mut:#8b93a7;--ok:#3ddc97;--bad:#ff6b6b;--line:#262b36;--acc:#7aa2ff}
+@media (prefers-color-scheme: light){:root{--bg:#f6f7fb;--card:#fff;--ink:#14161c;--mut:#5b6377;--line:#e3e6ee;--acc:#2f5bff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,system-ui,sans-serif}main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:22px;margin:4px 0}p.s{color:var(--mut);margin:0 0 12px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut)}
+tr.m td{font-weight:700;background:rgba(122,162,255,.12)}summary{cursor:pointer;font-weight:600}small{color:var(--mut)}input{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;margin-bottom:6px}
+a{color:var(--acc)}
+</style></head><body><main><p class="s" style="margin-top:0"><a href="/ticket-lab.html">Ticket Lab</a> · <a href="/nfl-board.html">Precios NFL</a> · <a href="/props-lab.html">Props NFL</a> · <a href="/cfb-board.html">Precios College</a> · <a href="/soccer-lab.html">Soccer Lab</a> · <a href="/tennis-lab.html">Tennis Lab</a></p>
+<h1>Hoja de precios justos · College</h1>
+<p class="s">Cuota justa = 1 / probabilidad. Escribe la cuota que ves en Stake en "tu cuota" y te muestra el EV al instante. Si Stake te paga <b>menos</b> que la cuota justa de esa linea, estas pagando de mas. Margen desde residuos empiricos de partidos con spread parecido. No es consejo financiero.</p>
+<input id="q" placeholder="Filtrar equipo (LSU, Texas...)"><div id="meta"></div><div id="out">Cargando ...</div>
+<script>
+function inp(p){return '<input class="pr" data-p="'+p+'" size="4" inputmode="decimal" placeholder="1.90" style="width:62px;margin:0;padding:3px 5px" oninput="chk(this)"><span></span>'}
+function chk(e){const o=parseFloat(String(e.value).replace(',','.')),p=parseFloat(e.dataset.p),sp=e.nextElementSibling;if(!(o>1)){sp.textContent='';return}const ev=p*o-1;sp.textContent=(ev>=0?' +':' ')+(100*ev).toFixed(1)+'% EV';sp.style.color=ev>0.03?'var(--ok)':ev<-0.03?'var(--bad)':'var(--mut)';sp.style.fontSize='12px'}
+const $=s=>document.querySelector(s),pct=x=>(100*x).toFixed(1)+'%';let DATA=null;
+(async function load(t){const r=await fetch('/api/engine/cfb-board');if(!r.ok&&t<2){await new Promise(z=>setTimeout(z,2500));return load(t+1)}if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})(0).then(j=>{DATA=j;draw()}).catch(e=>$('#out').textContent='Error: '+e.message);
+$('#q').oninput=draw;
+function draw(){ if(!DATA)return; const q=$('#q').value.toLowerCase(); $('#meta').innerHTML='<small>'+DATA.n_juegos+' juegos · '+'FBS'+' · '+DATA.generado+'</small>';
+ $('#out').innerHTML=DATA.juegos.filter(g=>!q||g.juego.toLowerCase().includes(q)).map(g=>{
+  const s='<small> · '+g.fecha+'</small>';
+  return '<details class="card"><summary>'+g.juego+' <small>mercado local '+(g.mercado_local>0?'+':'')+g.mercado_local+' · total '+g.total+' · ML justo local '+g.ml.cuota_justa_local+' / visita '+g.ml.cuota_justa_visita+'</small></summary>'+s+
+   '<table><tr><th>local</th><th>P</th><th>cuota justa</th><th>tu cuota</th><th>visita</th><th>P</th><th>cuota justa</th><th>tu cuota</th></tr>'+g.spreads.map(r=>'<tr class="'+(r.es_linea_de_mercado?'m':'')+'"><td>'+r.local+'</td><td>'+pct(r.p_local)+'</td><td>'+r.cuota_justa_local+'</td><td>'+inp(r.p_local)+'</td><td>'+r.visita+'</td><td>'+pct(r.p_visita)+'</td><td>'+r.cuota_justa_visita+'</td><td>'+inp(r.p_visita)+'</td></tr>').join('')+'</table>'+
+   (g.totales?'<table style="margin-top:8px"><tr><th>total</th><th>Over</th><th>cuota justa</th><th>Under</th><th>cuota justa</th></tr>'+g.totales.map(r=>'<tr><td>'+r.linea+'</td><td>'+pct(r.p_over)+'</td><td>'+r.cuota_justa_over+'</td><td>'+pct(r.p_under)+'</td><td>'+r.cuota_justa_under+'</td></tr>').join('')+'</table>':'')+'</details>'}).join('')}
+</script></main></body></html>

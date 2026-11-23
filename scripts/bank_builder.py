@@ -29,7 +29,7 @@ from itertools import combinations
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from slip_linter import lint  # every emitted ticket must survive the pre-bet gate
+from slip_linter import lint, _history_rois  # every emitted ticket must survive the pre-bet gate
 from staking import NORMAL_MIN  # 0.58 — the tier floor "bet more" already trusts
 
 TARGET_MIN, TARGET_MAX = 3.0, 5.0    # user's growth lane: 3-5x the stake
@@ -45,6 +45,36 @@ SINGLE_MIN_ODDS = 1.75
 SINGLE_MIN_EV = 0.05
 KELLY_FRACTION = 0.25
 KELLY_CAP_PCT = 3.0                  # never more than 3% of bank on one bet
+STALE_EV = 0.10                      # sharp-anchored 2-way edge above this = suspect price, flagged
+
+
+def _candidate_ev(c: dict) -> float:
+    """EV for a candidate leg — carried through from the pricing engine when
+    present (required for split .25/.75 asian totals lines, where the true
+    EV averages two different integer-line win/loss distributions and is NOT
+    equal to prob*decimal-1), else the plain moneyline/BTTS formula."""
+    if "ev" in c:
+        return float(c["ev"])
+    return float(c["prob"]) * float(c["decimal"]) - 1.0
+
+
+def _v2_stake_pct(prob: float, dec: float, spread: float = 0.05) -> float | None:
+    """Engine-v2 uncertainty-aware Kelly (betting_math.kelly_uncertain) in % of
+    bank: quarter of the fraction maximising expected log-growth over a Beta
+    posterior of the win prob (sd = `spread`, the model/sharp disagreement or devig-method gap). Only ever
+    used to LOWER the stake vs quarter-Kelly: when the edge does not survive the
+    uncertainty it returns 0. None if the v2 stack is unavailable (old behaviour)."""
+    try:
+        import numpy as np
+        from scipy import stats
+        import betting_math as bm
+        var = max(spread ** 2 + prob * (1 - prob) / 4000.0, 1e-5)
+        k = prob * (1 - prob) / var - 1
+        a, b = max(prob * k, 0.5), max((1 - prob) * k, 0.5)
+        f, _, _ = bm.kelly_uncertain(stats.beta.rvs(a, b, size=4000, random_state=3), dec, cap=0.5)
+        return f * KELLY_FRACTION * 100      # same quarter-Kelly fraction, applied to the uncertainty-aware f*
+    except Exception:
+        return None
 
 
 def _leg_ok(c: dict) -> bool:
@@ -56,10 +86,10 @@ def _leg_ok(c: dict) -> bool:
     prices is not a 56% leg; it is a leg the model *believes* is 56% while the
     same belief has been shown to run ~6 sigma overconfident.
     """
-    prob, dec = float(c["prob"]), float(c["decimal"])
+    prob = float(c["prob"])
     if not gate.allows_standalone(c.get("sport") or ""):
         return False
-    return prob >= MIN_LEG_PROB and (prob * dec - 1.0) >= 0.0
+    return prob >= MIN_LEG_PROB and _candidate_ev(c) >= 0.0
 
 
 def _ceil2(x: float) -> float:
@@ -75,8 +105,8 @@ def _lane(combined: float) -> str | None:
     return None
 
 
-def _ticket(legs: tuple) -> dict | None:
-    """Score one combo; None if it's outside both lanes or the linter cuts it."""
+def _ticket(legs: tuple, rois: tuple | None = None) -> dict | None:
+    """Score one combo; None if it's outside both lanes or the linter cuts it. `rois` = (band_roi, shape_roi) read once per build (lint re-parsed the whole slip history for EVERY combo)."""
     combined = joint = 1.0
     for l in legs:
         combined *= float(l["decimal"])
@@ -84,7 +114,7 @@ def _ticket(legs: tuple) -> dict | None:
     lane = _lane(combined)
     if lane is None:
         return None
-    v = lint([{"decimal": l["decimal"], "selection": l["selection"]} for l in legs])
+    v = lint([{"decimal": l["decimal"], "selection": l["selection"]} for l in legs], *(rois or (None, None)))
     if v.status != "ACCEPT":
         return None
     # min_odds = lowest price at YOUR book (Stake) where the bet stays +EV.
@@ -107,12 +137,13 @@ def build_tickets(candidates: list[dict], n_tickets: int = DEFAULT_TICKETS) -> d
     is one bet bought N times — one soft leg dies, every slip dies).
     """
     pool = [c for c in candidates if _leg_ok(c)]
+    rois = _history_rois()
     scored = []
     for n in LEG_COUNTS:
         for legs in combinations(pool, n):
             if len({l["match"] for l in legs}) < n:   # one leg per match
                 continue
-            t = _ticket(legs)
+            t = _ticket(legs, rois)
             if t:
                 scored.append(t)
 
@@ -150,13 +181,17 @@ def strong_singles(candidates: list[dict], bankroll: float | None = None) -> lis
     out = []
     for c in candidates:
         dec, prob = float(c["decimal"]), float(c["prob"])
-        ev = prob * dec - 1.0
+        ev = _candidate_ev(c)
         if not gate.allows_standalone(c.get("sport") or ""):
             continue                      # rule 30 — model loses to the price
         if dec < SINGLE_MIN_ODDS or prob < NORMAL_MIN or ev < SINGLE_MIN_EV:
             continue
         kelly = ev / (dec - 1.0)                      # full Kelly fraction
-        stake_pct = round(min(kelly * KELLY_FRACTION * 100, KELLY_CAP_PCT), 2)
+        stake_pct = min(kelly * KELLY_FRACTION * 100, KELLY_CAP_PCT)
+        f_v2 = _v2_stake_pct(prob, dec, float(c.get("prob_spread", 0.05)))
+        if f_v2 is not None:
+            stake_pct = min(stake_pct, f_v2)      # v2 can only shrink the stake
+        stake_pct = round(stake_pct, 2)
         single = {
             "match": c["match"],
             "selection": c["selection"],
@@ -299,8 +334,7 @@ def best_per_match(candidates: list[dict]) -> list[dict]:
         by_match.setdefault(c["match"], []).append(c)
     out = []
     for match, cands in by_match.items():
-        scored = [(float(c["prob"]), float(c["prob"]) * float(c["decimal"]) - 1.0, c)
-                  for c in cands]
+        scored = [(float(c["prob"]), _candidate_ev(c), c) for c in cands]
         positive = [t for t in scored if t[1] >= 0.0]
         prob, ev, c = (max(positive, key=lambda t: (t[0], t[1])) if positive
                        else max(scored, key=lambda t: t[1]))
@@ -346,10 +380,10 @@ def candidates_from_slate(games: list[dict]) -> list[dict]:
     cands = []
     for g in games:
         r = scan_game(g)
-        for mkt, _ev, prob, price in r["edges"]:
+        for mkt, ev, prob, price in r["edges"]:
             cands.append({"match": r["name"], "selection": mkt,
                           "decimal": float(price), "prob": float(prob),
-                          "sport": "SOCCER",
+                          "ev": float(ev), "sport": "SOCCER",
                           "kill": r.get("kill_paths", {}).get(mkt)})
     return cands
 
@@ -384,16 +418,27 @@ def candidates_from_2way(games: list[dict], sport_key: str | None = None) -> lis
     delta vs the sharp anchor. The SHARP prob still prices the bet (the model
     is a validated signal, not a validated closing line); a big negative delta
     surfaces as model_warn so a starter mismatch is visible before LOG."""
-    from soccer_markets import devig_2way
+    from soccer_markets import devig_2way, price_to_decimal
     cands = []
     sport = _gate_sport(sport_key)
     for g in games:
         dv = devig_2way(g["pinnacle"][0], g["pinnacle"][1])
+        spread = 0.05
+        try:                                     # engine v2: power devig (best on the favourite-longshot skew)
+            import betting_math as bm
+            from soccer_markets import price_to_decimal
+            pw = bm.devig_power([price_to_decimal(g["pinnacle"][0]), price_to_decimal(g["pinnacle"][1])])
+            spread = max(abs(float(pw[0]) - dv["a"]), 0.01)   # method gap = honest uncertainty of the anchor
+            dv = {**dv, "a": float(pw[0]), "b": float(pw[1]), "devig": "power"}
+        except Exception:
+            pass
         model = _mlb_model_read(g) if sport_key == "baseball_mlb" else None
         for key, side, prob, price in (("home", g["home"], dv["a"], g["best"][0]),
                                        ("away", g["away"], dv["b"], g["best"][1])):
+            # the anchor accepts American OR decimal prices (price_to_decimal) but the BEST price was used raw: an American +150 became "decimal" 150 -> EV +5000%
             c = {"match": g["name"], "selection": f"{side} ML",
-                 "decimal": float(price), "prob": float(prob), "sport": sport}
+                 "decimal": float(price_to_decimal(price)), "prob": float(prob), "sport": sport,
+                 "prob_spread": spread, "devig": dv.get("devig", "proportional")}
             if model:
                 delta = model[key] - float(prob)
                 c["model_prob"] = round(model[key], 4)
@@ -402,6 +447,9 @@ def candidates_from_2way(games: list[dict], sport_key: str | None = None) -> lis
                 if delta <= MLB_FADE_DELTA:
                     c["model_warn"] = (f"pitcher model has {side} at "
                                        f"{model[key]:.0%} vs sharp {prob:.0%} — fade signal")
+            if c["decimal"] * c["prob"] - 1.0 > STALE_EV:
+                c["price_check"] = ("VERIFY: >%d%% edge vs the sharp line on a mainstream ML is almost always a stale or "
+                                    "mispriced soft-book quote — confirm the price on Stake before betting" % round(STALE_EV * 100))
             cands.append(c)
     return cands
 
@@ -446,6 +494,10 @@ def _main() -> None:
     else:
         cands = payload.get("candidates", [])
         out = {**build_tickets(cands, n), "singles": strong_singles(cands, bank)}
+    if payload.get("live"):
+        from scan_slate import LAST_QUOTA
+        if LAST_QUOTA:
+            out["odds_quota"] = dict(LAST_QUOTA)      # lets the server keep its quota guard honest
     if "--json" in sys.argv:
         print(json.dumps(out, indent=2))
         return

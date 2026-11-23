@@ -58,3 +58,12 @@ def test_no_odds_and_unknown_team_refuses():
     r = predict_soccer(SoccerMarketReq(home_team="Madeupland", away_team="Nowhereia"))
     # Assert
     assert r["status"] == "NO_DATA"
+
+
+def test_full_odds_price_reports_total_anchor_and_is_not_biased_low():
+    _set_soccer()
+    r = predict_soccer(SoccerMarketReq(home_team="Madeupland", away_team="Nowhereia",
+                                       home_odds=2.10, draw_odds=3.40, away_odds=3.50))
+    assert r["total_source"] == "estimated_from_1x2"
+    # the un-anchored 1X2-only fit put a balanced match's Over 2.5 near 0.43-0.45; the anchored board sits near the real ~0.49-0.52
+    assert r["markets"]["totals"]["2.5"]["over"] > 0.47

@@ -51,8 +51,8 @@ H2H_YEAR_WEIGHT = {
     CUR: 3.0, CUR - 1: 2.0, CUR - 2: 1.0,
     CUR - 3: 0.6, CUR - 4: 0.4, CUR - 5: 0.3, CUR - 6: 0.2, CUR - 7: 0.15,
 }
-ATP = "http://www.tennis-data.co.uk/{y}/{y}.xlsx"
-WTA = "http://www.tennis-data.co.uk/{y}w/{y}.xlsx"
+ATP = "https://tennis-data.co.uk/hrjk-85HytOjkhth76j_ygh4jf7/{y}/{y}.xlsx"
+WTA = "https://tennis-data.co.uk/hrjk-85HytOjkhth76j_ygh4jf7/{y}w/{y}.xlsx"
 
 MIN_MATCHES = 8       # weighted matches before we trust form/psych/clutch rates
 MIN_DECIDER = 5       # deciding-set matches before we trust the decider rate

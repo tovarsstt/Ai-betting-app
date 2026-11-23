@@ -239,7 +239,7 @@ def predict(home: str, away: str, total_line: float | None = None,
             "independent NB run counts per side (phi fitted on real games)",
             "extras: tie mass split by run-rate ratio",
             "no starter listed -> team-average pitching",
-            "park factors not modelled",
+            "in-game weather (wind/temp) not modelled — see fetch_mlb_venues.py + game_weather.py for a display-only context flag",
         ],
     }
 

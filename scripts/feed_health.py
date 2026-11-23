@@ -50,7 +50,7 @@ FEEDS: tuple[Feed, ...] = (
          "https://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/rankings",
          ("tennis",), "ATP+WTA official ranks"),
     Feed("tennis-data-form", "fetch_tennis_form.py",
-         "http://www.tennis-data.co.uk/2026/2026.xlsx",
+         "https://tennis-data.co.uk/hrjk-85HytOjkhth76j_ygh4jf7/2026/2026.xlsx",
          ("tennis_form",), "H2H / form / psych / clutch"),
     Feed("sackmann-serve", "fetch_tennis_serve_stats.py",
          "https://raw.githubusercontent.com/Tennismylife/TML-Database/master/2026.csv",

@@ -29,8 +29,8 @@ CAP = 0.8
 MIN_MATCHES = 10          # weighted surface matches needed to trust a rate
 CUR = datetime.date.today().year
 YEAR_WEIGHT = {CUR: 3.0, CUR - 1: 2.0, CUR - 2: 1.0}   # recent form weighted up
-ATP = "http://www.tennis-data.co.uk/{y}/{y}.xlsx"
-WTA = "http://www.tennis-data.co.uk/{y}w/{y}.xlsx"
+ATP = "https://tennis-data.co.uk/hrjk-85HytOjkhth76j_ygh4jf7/{y}/{y}.xlsx"
+WTA = "https://tennis-data.co.uk/hrjk-85HytOjkhth76j_ygh4jf7/{y}w/{y}.xlsx"
 
 
 def load_year(url: str, year: int) -> pd.DataFrame:

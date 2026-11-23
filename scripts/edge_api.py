@@ -38,6 +38,7 @@ import cricket_model as ckm
 import tennis_games_model as tgm
 import linemate as lmt
 import betting_insider as tbi
+import flashscore as fscore
 import market_context as mctx
 import win_simulator as wsim
 import tennis_scanner as tsc
@@ -54,6 +55,11 @@ from typing import List
 
 BASE = Path(__file__).parent.parent / "data"
 app = FastAPI(title="Caveman Edge API", version="2.0")
+try:                                                   # engine v2 / per-sport registry / forward ledger (scripts/engine_router.py)
+    from engine_router import router as _engine_router
+    app.include_router(_engine_router)
+except Exception as _e:                                # never take the main API down
+    print(f"[EdgeAPI] engine_router not mounted: {_e!r}")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 BUNDLES: dict = {}
@@ -63,6 +69,7 @@ TENNIS_FORM: dict = {}   # H2H / form / psych / clutch — built by fetch_tennis
 TENNIS_SERVE: dict = {}  # ATP+WTA serve/break-point stats — built by fetch_tennis_serve_stats.py
 SOCCER_FORM: dict = {}   # national-team form / goals / H2H — built by fetch_soccer_form.py
 WNBA_FORM: dict = {}     # form / rest / B2B / H2H — built by fetch_wnba_form.py
+WNBA_BOXSCORE_FORM: dict = {}  # shooting/rebounding efficiency — built by fetch_wnba_boxscores.py, DISPLAY ONLY (no backtest yet, see module docstring)
 INTL_SOCCER_RATINGS: dict = {}  # data-fit national-team attack/defense/eigen — fit_soccer_ratings.py
 CLUB_SOCCER_RATINGS: dict = {}  # data-fit big-5-league club attack/defense/eigen — fit_club_ratings.py
 SIGMA = {"NBA": 11.5, "WNBA": 9.5, "NFL": 13.5, "MLB": 3.0, "TENNIS": 30.0, "SOCCER": 2.0, "Tennis": 30.0, "Soccer": 2.0}
@@ -140,6 +147,8 @@ def league_skill(league: Optional[str]) -> Optional[dict]:
 # then a UNIQUE token-subset match. Ambiguity refuses rather than guessing —
 # attaching the wrong club's ratings to a bet is worse than having no opinion.
 _CLUB_ALIASES = {
+    # Germany (2026-11-09: ESPN names for promoted sides that were skipped as unmapped)
+    "fc cologne": "FC Koln", "1. fc koln": "FC Koln", "1. fc köln": "FC Koln", "fc köln": "FC Koln", "koln": "FC Koln", "cologne": "FC Koln",
     # Spain
     "espanyol": "Espanol", "rcd espanyol": "Espanol",
     "atletico madrid": "Ath Madrid", "atletico de madrid": "Ath Madrid",
@@ -147,8 +156,6 @@ _CLUB_ALIASES = {
     "athletic bilbao": "Ath Bilbao", "athletic club": "Ath Bilbao",
     "athletic": "Ath Bilbao", "ath bilbao": "Ath Bilbao",
     "real sociedad": "Sociedad", "rayo vallecano": "Vallecano",
-    # Germany (2026-11-09: ESPN names for promoted sides that were skipped as unmapped)
-    "fc cologne": "FC Koln", "1. fc koln": "FC Koln", "1. fc köln": "FC Koln", "fc köln": "FC Koln", "koln": "FC Koln", "cologne": "FC Koln",
     "real betis": "Betis", "celta vigo": "Celta", "rc celta": "Celta",
     "deportivo la coruna": "Dep. A Coruna", "deportivo": "Dep. A Coruna",
     "racing santander": "Santander", "real oviedo": "Oviedo",
@@ -180,6 +187,17 @@ _CLUB_ALIASES = {
 }
 
 _CLUB_NOISE = re.compile(r"\b(fc|afc|cf|sc|ac|ud|cd|rc|rcd|ss|as|vfb|vfl|club|de|the)\b")
+
+# Reverse of _CLUB_ALIASES: canonical fitted name (football-data.co.uk's
+# abbreviated convention, e.g. "Ath Madrid") -> the human-friendly phrases
+# that resolve to it. resolve_club() already uses this for pricing; the
+# /club-ratings UI endpoint needs the same table so a search for "Atletico
+# Madrid" finds "Ath Madrid" instead of silently coming up empty (found
+# 2026-09-09: a real UCL matchup showed no Opponent Defensive Rank for
+# Atletico purely because the display endpoint skipped this alias step).
+_REVERSE_CLUB_ALIASES: dict[str, list[str]] = {}
+for _alias_phrase, _canonical in _CLUB_ALIASES.items():
+    _REVERSE_CLUB_ALIASES.setdefault(_canonical, []).append(_alias_phrase)
 
 
 def _norm_club(name: str) -> str:
@@ -288,6 +306,9 @@ def load_all():
     if (BASE / "wnba_form.json").exists():
         with open(BASE / "wnba_form.json") as f:
             WNBA_FORM.update(json.load(f))
+    if (BASE / "wnba_boxscore_form.json").exists():
+        with open(BASE / "wnba_boxscore_form.json") as f:
+            WNBA_BOXSCORE_FORM.update(json.load(f))
     nfp = len((TENNIS_FORM.get("players") or {}))
     nts = len((TENNIS_SERVE.get("players") or {}))
     nsf = len((SOCCER_FORM.get("teams") or {}))
@@ -741,6 +762,24 @@ def _resolve_tennis_key(name: str, *data: dict) -> Optional[str]:
             return cand
     return candidates[0]
 
+def _tennis_v4(req, surf: str) -> Optional[dict]:
+    """Calibrated tennis model (tennis_model.py, walk-forward fitted on 2022-26 results, point-in-time features). None when a player is unknown/the model is not built.
+    Market odds in the request (American, anything other than the -110/-110 default) switch on the backtested market anchor."""
+    try:
+        import tennis_model as _tm
+        m = _tm.TennisV4.get()
+        if not m:
+            return None
+        odds = None
+        ho, ao = float(req.home_odds), float(req.away_odds)
+        if not (ho == -110.0 and ao == -110.0) and ho != 0 and ao != 0:
+            dec = lambda o: 1 + (o / 100.0 if o > 0 else 100.0 / -o)
+            odds = (dec(ho), dec(ao))
+        return m.predict(req.home_team, req.away_team, surf, int(getattr(req, "best_of", 3) or 3), odds)
+    except Exception:                                          # noqa: BLE001
+        return None
+
+
 def _tennis_aux_logit(home: str, away: str, surf: str):
     """H2H + form + psych + clutch folded into one capped, home-positive logit nudge."""
     players = TENNIS_FORM.get("players") or {}
@@ -762,24 +801,6 @@ def _tennis_aux_logit(home: str, away: str, surf: str):
 
     # Differential dims — applied only when BOTH players carry the field.
     def diff(field: str) -> Optional[float]:
-def _tennis_v4(req, surf: str) -> Optional[dict]:
-    """Calibrated tennis model (tennis_model.py, walk-forward fitted on 2022-26 results, point-in-time features). None when a player is unknown/the model is not built.
-    Market odds in the request (American, anything other than the -110/-110 default) switch on the backtested market anchor."""
-    try:
-        import tennis_model as _tm
-        m = _tm.TennisV4.get()
-        if not m:
-            return None
-        odds = None
-        ho, ao = float(req.home_odds), float(req.away_odds)
-        if not (ho == -110.0 and ao == -110.0) and ho != 0 and ao != 0:
-            dec = lambda o: 1 + (o / 100.0 if o > 0 else 100.0 / -o)
-            odds = (dec(ho), dec(ao))
-        return m.predict(req.home_team, req.away_team, surf, int(getattr(req, "best_of", 3) or 3), odds)
-    except Exception:                                          # noqa: BLE001
-        return None
-
-
         if field in h and field in a:
             return float(h[field]) - float(a[field])
         return None
@@ -928,12 +949,17 @@ def _wnba_margin_adj(home: str, away: str):
 def _wnba_profile(home: str, away: str):
     teams = WNBA_FORM.get("teams") or {}
     h2h = WNBA_FORM.get("h2h") or {}
+    box = WNBA_BOXSCORE_FORM.get("teams") or {}
     hk, ak = _wnba_team_key(home, teams), _wnba_team_key(away, teams)
     out: dict = {}
     if hk:
         out["home"] = {"team": hk, **teams[hk]}
+        if hk in box:
+            out["home"]["boxscore"] = box[hk]   # display-only — see WNBA_BOXSCORE_FORM comment
     if ak:
         out["away"] = {"team": ak, **teams[ak]}
+        if ak in box:
+            out["away"]["boxscore"] = box[ak]
     if hk and ak:
         rec = (h2h.get(hk) or {}).get(ak)
         if rec:
@@ -962,6 +988,30 @@ def _to_decimal(american: float) -> float:
     return (o / 100 + 1) if o >= 0 else (100 / -o + 1)
 
 
+_DRIVE_SIM_POOL = None
+
+
+def _nfl_drive_sim_compact(home: str, away: str, neutral: bool = False, budget_s: float = 20.0) -> dict:
+    """Compact drive-sim summary for /predict?include_context. Raises on timeout/error (caller wraps)."""
+    global _DRIVE_SIM_POOL
+    import concurrent.futures as cf
+    import nfl_sim_service as ns
+    if _DRIVE_SIM_POOL is None:
+        _DRIVE_SIM_POOL = cf.ThreadPoolExecutor(max_workers=1, thread_name_prefix="drive-sim")
+    fut = _DRIVE_SIM_POOL.submit(ns.simulate_matchup, home, away, None, None, 600, True if neutral else None)
+    r = fut.result(timeout=budget_s)
+    if r.get("status") != "OK":
+        return {"error": r.get("error", "drive sim failed")}
+    return {"p_home_win": r["p_home_win"], "p_away_win": r["p_away_win"], "p_tie": r["p_tie"],
+            "mean_home": r["score"]["home"]["mean"], "mean_away": r["score"]["away"]["mean"],
+            "margin_mean": r["margin_home_minus_away"]["mean"], "total_mean": r["total"]["mean"],
+            "qbs": {"home": r["qbs"]["home"].get("name"), "away": r["qbs"]["away"].get("name")},
+            "qb_low_sample": {"home": r["qbs"]["home"]["low_sample"], "away": r["qbs"]["away"]["low_sample"]},
+            "n_games": r["n_games"], "warnings": r["warnings"],
+            "note": "play-by-play Monte Carlo (nflverse 2023-26, out-of-sample Brier 0.2347 vs 0.25 coin); reads no betting lines; "
+                    "non-QB injuries not modelled; full detail at POST /engine/nfl-sim"}
+
+
 @app.post("/predict")
 def predict(req: PredictReq):
     sport = req.sport.upper()
@@ -977,15 +1027,26 @@ def predict(req: PredictReq):
     # NFL before the season produces games: swap in the measured Week-1 prior
     # (prior-season net shrunk toward the mean) rather than last season's raw
     # numbers, which over-predict — measured at 0.66 of face value.
+    #
+    # BUG (found 2026-09-25 auditing a real Week-4 parlay): this used to apply
+    # UNCONDITIONALLY all season, with no check for whether real current-season
+    # games already existed — it kept overriding good in-season form with a
+    # stale prior clear into the season. Gated to season_games < 2 (Week 1's
+    # own definition: "no current-season games") now that train_all_sports.py
+    # tracks a real per-team current-season game count.
+    NFL_WEEK1_GAMES_CUTOFF = 2
     _w1 = None
     if sport == "NFL":
-        _w1 = nflw1.load_prior()
-        if _w1:
-            hw = nflw1.week1_net(req.home_team, _w1)
-            aw = nflw1.week1_net(req.away_team, _w1)
-            if hw is not None and aw is not None:
-                h_r = {**(h_r or {}), "net": hw, "week1_prior": True}
-                a_r = {**(a_r or {}), "net": aw, "week1_prior": True}
+        h_season_games = (h_r or {}).get("season_games", 0)
+        a_season_games = (a_r or {}).get("season_games", 0)
+        if h_season_games < NFL_WEEK1_GAMES_CUTOFF or a_season_games < NFL_WEEK1_GAMES_CUTOFF:
+            _w1 = nflw1.load_prior()
+            if _w1:
+                hw = nflw1.week1_net(req.home_team, _w1)
+                aw = nflw1.week1_net(req.away_team, _w1)
+                if hw is not None and aw is not None:
+                    h_r = {**(h_r or {}), "net": hw, "week1_prior": True}
+                    a_r = {**(a_r or {}), "net": aw, "week1_prior": True}
 
     # ── Data gate: unknown teams → NO prediction. With default ratings the
     # model's prob is pure noise; comparing noise to market odds fabricates
@@ -1041,6 +1102,14 @@ def predict(req: PredictReq):
         # ── Day-of condition: cited public facts (statement/MTO/press) only ────
         cond, cond_detail = _condition_adjust(req, CONDITION_LOGIT)
         hcp = 1.0 / (1.0 + math.exp(-(logit + surf_adj + aux + ctx + cond)))
+        # ── v4 (2026-11-09): replaces the hand-set points scale. Walk-forward 2024-26: logloss .609-.619 vs .626-.642 for the old points logistic, calibration slope ~1.0
+        # (old .72-.84). With market odds in the request the backtested anchor applies (the market carries day-of news; the model coef is ~0 once it is in).
+        # v4 already contains surface Elo, form and H2H, so the legacy surface/profile nudges are NOT added on top; observed fatigue/crowd/day-of facts still are.
+        v4 = _tennis_v4(req, surf)
+        legacy_prob = hcp
+        if v4:
+            _p = min(max(v4.get("p_anchored", v4["p_model"]), 0.005), 0.995)
+            hcp = 1.0 / (1.0 + math.exp(-(math.log(_p / (1 - _p)) + ctx + cond)))
         # ── Engine FUSION (post-mortem 2026-07-19): the blend lens called both
         # Gstaad and Bastad right while each single engine missed one. When the
         # serve model has both players, the headline price IS the 50/50 fuse of
@@ -1107,14 +1176,6 @@ def predict(req: PredictReq):
                 sh = _sm.get("set_handicap") or {}
                 if sh.get("a_minus_1_5_sets") is not None:
                     ladder["home_-1.5_SETS_(must_win_2-0)"] = sh["a_minus_1_5_sets"]
-        # ── v4 (2026-11-09): replaces the hand-set points scale. Walk-forward 2024-26: logloss .609-.619 vs .626-.642 for the old points logistic, calibration slope ~1.0
-        # (old .72-.84). With market odds in the request the backtested anchor applies (the market carries day-of news; the model coef is ~0 once it is in).
-        # v4 already contains surface Elo, form and H2H, so the legacy surface/profile nudges are NOT added on top; observed fatigue/crowd/day-of facts still are.
-        v4 = _tennis_v4(req, surf)
-        legacy_prob = hcp
-        if v4:
-            _p = min(max(v4.get("p_anchored", v4["p_model"]), 0.005), 0.995)
-            hcp = 1.0 / (1.0 + math.exp(-(math.log(_p / (1 - _p)) + ctx + cond)))
                     ladder["away_+1.5_SETS"] = 1 - sh["a_minus_1_5_sets"]
                 if sh.get("b_minus_1_5_sets") is not None:
                     ladder["away_-1.5_SETS_(must_win_2-0)"] = sh["b_minus_1_5_sets"]
@@ -1439,6 +1500,13 @@ def predict(req: PredictReq):
                 sport, req.home_team, req.away_team)
         except Exception as ce:                                # noqa: BLE001
             extra["market_context"] = {"error": str(ce)[:150]}
+        # NFL drive-by-drive simulator (no betting lines are read). Best effort,
+        # 20 s budget, never allowed to break /predict; absent when include_context is false.
+        if sport == "NFL":
+            try:
+                extra["drive_sim"] = _nfl_drive_sim_compact(req.home_team, req.away_team, req.neutral)
+            except Exception as de:                            # noqa: BLE001
+                extra["drive_sim"] = {"error": str(de)[:150]}
     if sport == "TENNIS" and picked_prob is not None:
         market_side = ht if signal == "HOME_WIN" else at
         quality, quality_note, stale_flag = stale_rank_guard(
@@ -1607,9 +1675,12 @@ def predict_soccer(req: SoccerMarketReq):
     #      last resort for a team with no real match history in either fit.
     calibrated = False
     lambda_source = "ratings_heuristic"
+    _total_src = None                              # how the goal total was anchored (market-calibrated path only)
     if have_odds:
         dv0 = sm.devig_3way(req.home_odds, req.draw_odds, req.away_odds)
-        lh, la, _resid = sm.solve_lambdas_from_1x2(dv0["home"], dv0["draw"], dv0["away"])
+        # total-anchored (estimated from the 1X2 when no totals price): the 1X2-only fit mis-priced Over 2.5 by ~7 pts
+        import soccer_total_anchor as _sat
+        lh, la, _total_src = _sat.lambdas(dv0)
         calibrated = True
         lambda_source = "market_calibrated"
     elif intl is not None:
@@ -1623,7 +1694,8 @@ def predict_soccer(req: SoccerMarketReq):
         lh = max(0.3, h_r.get("attack", 1.4) * a_r.get("defense", 1.2) * home_boost)
         la = max(0.3, a_r.get("attack", 1.4) * h_r.get("defense", 1.2))
 
-    matrix = sm.score_matrix(lh, la, rho=req.rho)
+    rho_used = sm.ANCHORED_RHO if (calibrated and req.rho == sm.DEFAULT_RHO) else req.rho       # lambdas del mercado -> rho medido (-0.06), no el generico (-0.13)
+    matrix = sm.score_matrix(lh, la, rho=rho_used)
     book = sm.derive_markets(matrix)
     market_odds = sm.MarketOdds(
         home=req.home_odds, draw=req.draw_odds, away=req.away_odds,
@@ -1685,6 +1757,7 @@ def predict_soccer(req: SoccerMarketReq):
         "neutral_venue": req.neutral,
         "lambda_home": round(lh, 3), "lambda_away": round(la, 3),
         "lambda_source": lambda_source,
+        "total_source": _total_src,
         # Rule 19 — what this model has actually been MEASURED to do in this
         # league. None = never backtested here, which is UNKNOWN, not "fine".
         "model_skill": league_skill(club_league),
@@ -1698,7 +1771,7 @@ def predict_soccer(req: SoccerMarketReq):
             resolve_club(req.away_team, {t: v for lg in
                          (CLUB_SOCCER_RATINGS.get("leagues") or {}).values()
                          for t, v in (lg.get("teams") or {}).items()}) or req.away_team),
-        "method": f"{'MarketCalibrated' if calibrated else 'Ratings'}Poisson+DixonColes(rho={req.rho})",
+        "method": f"{'MarketCalibrated' if calibrated else 'Ratings'}Poisson+DixonColes(rho={rho_used})",
         "data_fit_ratings": ({
             "home": intl_teams.get(req.home_team), "away": intl_teams.get(req.away_team),
             "note": "eigen_rating = Keener eigenvector strength (higher = stronger); "
@@ -1706,10 +1779,15 @@ def predict_soccer(req: SoccerMarketReq):
         } if (intl_teams.get(req.home_team) or intl_teams.get(req.away_team)) else
         {
             "league": club_league,
-            "home": (CLUB_SOCCER_RATINGS.get("leagues", {}).get(club_league, {})
-                     .get("teams", {}).get(req.home_team)),
-            "away": (CLUB_SOCCER_RATINGS.get("leagues", {}).get(club_league, {})
-                     .get("teams", {}).get(req.away_team)),
+            # Same alias resolution _club_lambdas() used to compute lh/la above —
+            # a raw dict lookup on the caller's name here (e.g. "Borussia
+            # Dortmund") silently showed null even when the league fit and
+            # aliased to "Dortmund" correctly, since only the alias key exists
+            # in `teams`. Found 2026-09-08 diagnosing a live parlay leg.
+            "home": (lambda _t: _t.get(resolve_club(req.home_team, _t) or ""))(
+                CLUB_SOCCER_RATINGS.get("leagues", {}).get(club_league, {}).get("teams", {})),
+            "away": (lambda _t: _t.get(resolve_club(req.away_team, _t) or ""))(
+                CLUB_SOCCER_RATINGS.get("leagues", {}).get(club_league, {}).get("teams", {})),
             "note": "eigen_rating = Keener eigenvector strength (higher = stronger); "
                     "attack/defense = Poisson regression coefficients on the log scale, "
                     "fit within this league only — not comparable across leagues",
@@ -1730,7 +1808,7 @@ def predict_soccer(req: SoccerMarketReq):
             "corners": sm.estimate_corners(lh, la),
             "correct_score": book.correct_score,
         },
-        "simulation": sm.simulate_match(lh, la, rho=req.rho, n_sims=req.n_sims) if req.simulate else None,
+        "simulation": sm.simulate_match(lh, la, rho=rho_used, n_sims=req.n_sims) if req.simulate else None,
         "market_3way": market_3way,
         "market_recommendation": market_recommendation,
         "upset_risk": upset,
@@ -2098,6 +2176,20 @@ def _d2a(d: float) -> float:
     return (d - 1) * 100 if d >= 2 else -100 / (d - 1)
 
 
+def _h2_ratio(p_win: float, side: str) -> float:
+    """razon real/modelo de 'gana por 2+' segun la P de victoria (24,000 partidos de cierre, data/soccer_handicap_cal.json): el modelo Poisson+Dixon-Coles sobreestima la
+    diferencia de 2+ goles ~1.1-1.3 pp (ganar por 1 es mas frecuente que lo que dice la matriz)."""
+    try:
+        import json as _j
+        t = _j.loads((Path(__file__).parent.parent / "data" / "soccer_handicap_cal.json").read_text())[side]
+        for b in t:
+            if b["lo"] <= p_win < b["hi"] and b["model"] > 0 and b["n"] >= 200:
+                return max(0.7, min(1.1, b["real"] / b["model"]))
+    except Exception:
+        pass
+    return 1.0
+
+
 def _to_fair(obj):
     """Turn every model probability in a board into its fair decimal price, so
     the user can compare to the book and fire when the book is >= fair. Only
@@ -2126,13 +2218,21 @@ def full_board(req: FullBoardReq):
     """Every market the engine can HONESTLY price from the 1X2, plus a flagged
     corners proxy and explicit NO-DATA markers for cards/props (no invention)."""
     dv = sm.devig_3way(_d2a(req.home_odds), _d2a(req.draw_odds), _d2a(req.away_odds))
-    lh, la, _ = sm.solve_lambdas_from_1x2(dv["home"], dv["draw"], dv["away"])
-    mat = sm.score_matrix(lh, la, rho=req.rho)
+    import soccer_total_anchor as _sat
+    if req.over_odds and req.under_odds:
+        _po = (1 / req.over_odds) / (1 / req.over_odds + 1 / req.under_odds)
+        lh, la, _total_src = _sat.lambdas(dv, float(req.ou_line), _po)
+    else:
+        lh, la, _total_src = _sat.lambdas(dv)             # goal total anchored (1X2-only fit put Over 2.5 ~7 pts low)
+    mat = sm.score_matrix(lh, la, rho=(sm.ANCHORED_RHO if req.rho == sm.DEFAULT_RHO else req.rho))      # lambdas del mercado -> rho medido
     N, M = len(mat), len(mat[0])
     b = sm.derive_markets(mat)
     P = lambda c: round(sum(mat[h][a] for h in range(N) for a in range(M) if c(h, a)), 4)
+    _hm1 = min(0.999, P(lambda h, a: h - a > 1) * _h2_ratio(b.home_win, "home"))        # gana por 2+ (local), calibrado con datos reales
+    _am1 = min(0.999, P(lambda h, a: a - h > 1) * _h2_ratio(b.away_win, "away"))
     return {
         "status": "OK", "home": req.home_team, "away": req.away_team,
+        "total_source": _total_src,
         "expected_total_goals": round(b.expected_total_goals, 3),
         "markets_priced": {
             "1x2": {"home": round(b.home_win, 4), "draw": round(b.draw, 4), "away": round(b.away_win, 4)},
@@ -2142,8 +2242,8 @@ def full_board(req: FullBoardReq):
             "totals": {str(ln): v for ln, v in b.over_under.items()},
             "team_goals": {"home_1plus": P(lambda h, a: h >= 1), "home_2plus": P(lambda h, a: h >= 2),
                            "away_1plus": P(lambda h, a: a >= 1), "away_2plus": P(lambda h, a: a >= 2)},
-            "handicap": {"home_-1": P(lambda h, a: h - a > 1), "home_+1": P(lambda h, a: h - a > -1),
-                         "away_-1": P(lambda h, a: a - h > 1), "away_+1": P(lambda h, a: a - h > -1)},
+            "handicap": {"home_-1": round(_hm1, 4), "home_+1": P(lambda h, a: h - a > -1),
+                         "away_-1": round(_am1, 4), "away_+1": P(lambda h, a: a - h > -1)},
         },
         "corners_proxy": sm.estimate_corners(lh, la),
         "fair_odds": _to_fair({
@@ -2154,8 +2254,8 @@ def full_board(req: FullBoardReq):
             "totals": {str(ln): v for ln, v in b.over_under.items()},
             "team_goals": {"home_1plus": P(lambda h, a: h >= 1), "home_2plus": P(lambda h, a: h >= 2),
                            "away_1plus": P(lambda h, a: a >= 1), "away_2plus": P(lambda h, a: a >= 2)},
-            "handicap": {"home_-1": P(lambda h, a: h - a > 1), "home_+1": P(lambda h, a: h - a > -1),
-                         "away_-1": P(lambda h, a: a - h > 1), "away_+1": P(lambda h, a: a - h > -1)},
+            "handicap": {"home_-1": round(_hm1, 4), "home_+1": P(lambda h, a: h - a > -1),
+                         "away_-1": round(_am1, 4), "away_+1": P(lambda h, a: a - h > -1)},
         }),
         "how_to_fire": ("book decimal >= fair_odds = +EV, fire it. within ~3% of "
                         "fair = roughly fair, your call. corners are a PROXY fair "
@@ -2303,6 +2403,44 @@ def team_ratings(sport: str):
         return {"status": "ERROR", "error": str(e)}
 
 
+CLUB_RATINGS_FILE = Path(__file__).parent.parent / "data" / "soccer" / "club_ratings.json"
+
+
+@app.get("/club-ratings")
+def club_ratings():
+    """Domestic club soccer attack/defense (Poisson regression, fit per league
+    in fit_club_ratings.py) — flattened to one lookup table, team-keyed and
+    tagged with its league so the frontend can fuzzy-match a matchup team.
+    NOTE sign convention differs from /team-ratings: here higher defense =
+    stronger D (it's subtracted from the opponent's expected goals), not a
+    ratio-to-league-average like the international off/def table."""
+    if not CLUB_RATINGS_FILE.exists():
+        return {"status": "NOT_BUILT",
+                "note": "run scripts/fit_club_ratings.py after fetch_club_results.py"}
+    try:
+        raw = json.loads(CLUB_RATINGS_FILE.read_text())
+    except Exception as e:
+        return {"status": "ERROR", "error": str(e)}
+
+    teams: dict = {}
+    for league, block in (raw.get("leagues") or {}).items():
+        if league == "Europe":
+            continue  # pooled cross-league fit — same teams as the 5 domestic leagues, would just duplicate keys
+        for name, t in (block.get("teams") or {}).items():
+            if t.get("attack") is None or t.get("defense") is None:
+                continue
+            teams[f"{league}:{name.lower()}"] = {
+                "display": name, "league": league,
+                "attack": round(t["attack"], 4), "defense": round(t["defense"], 4),
+                "eigen_rating": t.get("eigen_rating"), "n_matches": t.get("n_matches"),
+                # human-friendly search phrases for this fitted name — see
+                # _REVERSE_CLUB_ALIASES docstring above.
+                "aliases": _REVERSE_CLUB_ALIASES.get(name, []),
+            }
+    return {"status": "OK", "generated_at": raw.get("generated_at"),
+            "leagues": [l for l in raw.get("leagues", {}) if l != "Europe"], "teams": teams}
+
+
 # ── New-coverage models (Jul 17 2026 — sports the coverage gate used to block).
 # All pure-local reads of fetched data files; refetch via their fetch_* scripts.
 class MLBGameReq(BaseModel):
@@ -2407,6 +2545,8 @@ class TennisLiveReq(BaseModel):
     server: int = 0                       # 0 = player_a serving
     best_of: int = 3
     target_match_prob_a: Optional[float] = None
+    pts_a: Optional[str] = None            # puntos del juego en curso: '0','15','30','40','A' (opcional)
+    pts_b: Optional[str] = None
 
 
 class ScanMatch(BaseModel):
@@ -2458,7 +2598,7 @@ def tennis_live_state(req: TennisLiveReq):
     ka, kb = d["player_a"], d["player_b"]
     live = tgm.live_state_probs(d["serve_point_prob"][ka], d["serve_point_prob"][kb],
                                 req.sets_a, req.sets_b, req.games_a, req.games_b,
-                                req.server, req.best_of)
+                                req.server, req.best_of, pts_a=req.pts_a, pts_b=req.pts_b)
     pre = d.get("match_prob", {}).get(ka)
     return {"status": "OK", "player_a": ka, "player_b": kb,
             "pregame_match_prob_a": pre, **live,
@@ -2610,6 +2750,31 @@ def linemate_injuries(league: str):
 @app.get("/linemate/records/{league}")
 def linemate_records(league: str):
     return _linemate(lmt.team_records, league)
+
+
+# ── Flashscore — supplementary LIVE scoreboard (unofficial, see flashscore.py
+# module docstring). Read-only display source: scores/status only, never fed
+# into pricing — the fitted Poisson/ratings models stay the only price source.
+@app.get("/flashscore/scoreboard/{sport}")
+def flashscore_scoreboard(sport: str):
+    if sport.lower() not in fscore.SPORT_IDS:
+        return {"status": "UNSUPPORTED", "known": sorted(set(fscore.SPORT_IDS))}
+    try:
+        matches = fscore.get_scoreboard(sport)
+        return {"status": "OK", "sport": sport, "count": len(matches), "matches": matches}
+    except Exception as e:
+        return {"status": "ERROR", "error": str(e)}
+
+
+@app.get("/flashscore/match")
+def flashscore_match(sport: str, home: str, away: str):
+    if sport.lower() not in fscore.SPORT_IDS:
+        return {"status": "UNSUPPORTED", "known": sorted(set(fscore.SPORT_IDS))}
+    try:
+        m = fscore.find_match(sport, home, away)
+        return {"status": "OK", "match": m} if m else {"status": "NOT_FOUND"}
+    except Exception as e:
+        return {"status": "ERROR", "error": str(e)}
 
 
 # ── Feed health — reachability + freshness in one read (rule 16) ─────────────

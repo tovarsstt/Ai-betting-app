@@ -45,8 +45,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import tennis_games_model as tgm  # noqa: E402
 
-SRC = {"atp": "http://www.tennis-data.co.uk/{y}/{y}.xlsx",
-       "wta": "http://www.tennis-data.co.uk/{y}w/{y}.xlsx"}
+SRC = {"atp": "https://tennis-data.co.uk/hrjk-85HytOjkhth76j_ygh4jf7/{y}/{y}.xlsx",
+       "wta": "https://tennis-data.co.uk/hrjk-85HytOjkhth76j_ygh4jf7/{y}w/{y}.xlsx"}
 SET_COLS = [("W1", "L1"), ("W2", "L2"), ("W3", "L3"), ("W4", "L4"), ("W5", "L5")]
 LINES = (20.5, 21.5, 22.5, 23.5)
 

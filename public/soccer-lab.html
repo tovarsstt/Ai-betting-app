@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Soccer Lab</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaf0;--mut:#8b93a7;--ok:#3ddc97;--bad:#ff6b6b;--line:#262b36;--acc:#7aa2ff}
+@media (prefers-color-scheme: light){:root{--bg:#f6f7fb;--card:#fff;--ink:#14161c;--mut:#5b6377;--line:#e3e6ee;--acc:#2f5bff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,system-ui,sans-serif}main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+a{color:var(--acc)}h1{font-size:22px;margin:4px 0}p.s{color:var(--mut);margin:0 0 12px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+input{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}label{font-size:12px;color:var(--mut)}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut)}small{color:var(--mut)}
+</style></head><body><main>
+<p class="s" style="margin-top:0"><a href="/ticket-lab.html">Ticket Lab</a> · <a href="/nfl-board.html">Precios NFL</a> · <a href="/props-lab.html">Props NFL</a> · <a href="/cfb-board.html">Precios College</a> · <a href="/soccer-lab.html">Soccer Lab</a> · <a href="/tennis-lab.html">Tennis Lab</a></p>
+<h1>Soccer Lab</h1>
+<p class="s">Pon las cuotas decimales 1X2 de un libro afilado (Pinnacle ideal) y, si las tienes, Over/Under 2.5. Devuelve la cuota justa de TODOS los mercados derivados (doble oportunidad, DNB, BTTS, goles, handicap asiatico entero, marcador exacto). Escribe tu cuota de Stake para ver el EV. Rho de Dixon-Coles medido: -0.06.</p>
+<div class="card"><label>Partidos de hoy/mañana con cuotas de DraftKings (via ESPN) — elige uno para llenar las cuotas</label><select id="m" style="width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px"><option value="">cargando...</option></select></div>
+<div class="card"><div class="g"><div><label>Local</label><input id="h" value="Local"></div><div><label>Visita</label><input id="a" value="Visita"></div>
+<div><label>1 (local)</label><input id="o1" inputmode="decimal" placeholder="1.85"></div><div><label>X (empate)</label><input id="ox" inputmode="decimal" placeholder="3.60"></div><div><label>2 (visita)</label><input id="o2" inputmode="decimal" placeholder="4.40"></div>
+<div><label>Linea O/U</label><input id="ln" inputmode="decimal" value="2.5"></div><div><label>Over (opc.)</label><input id="ov" inputmode="decimal"></div><div><label>Under (opc.)</label><input id="un" inputmode="decimal"></div></div><button id="go">Calcular</button></div>
+<div id="out"></div>
+<script>
+const $=s=>document.querySelector(s),pct=x=>(100*x).toFixed(1)+'%',num=id=>parseFloat(String($(id).value).replace(',','.'));
+function inp(p){return '<input class="pr" data-p="'+p+'" style="width:62px;padding:3px 5px" inputmode="decimal" placeholder="2.00" oninput="chk(this)"><span></span>'}
+function chk(e){const o=parseFloat(String(e.value).replace(',','.')),p=parseFloat(e.dataset.p),sp=e.nextElementSibling;if(!(o>1)){sp.textContent='';return}const ev=p*o-1;sp.textContent=(ev>=0?' +':' ')+(100*ev).toFixed(1)+'% EV';sp.style.color=ev>0.03?'var(--ok)':ev<-0.03?'var(--bad)':'var(--mut)';sp.style.fontSize='12px'}
+let MS=[];
+fetch('/api/engine/soccer-matches').then(r=>r.json()).then(j=>{MS=j.partidos||[];$('#m').innerHTML='<option value="">— elegir ('+MS.length+' partidos) —</option>'+MS.map((x,i)=>'<option value="'+i+'">'+x.liga+': '+x.home+' vs '+x.away+' ('+x.kickoff.slice(5,16).replace('T',' ')+'Z)</option>').join('')}).catch(()=>{$('#m').innerHTML='<option>sin conexion</option>'});
+$('#m').onchange=()=>{const x=MS[$('#m').value];if(!x)return;$('#h').value=x.home;$('#a').value=x.away;$('#o1').value=x.odds_home;$('#ox').value=x.odds_draw;$('#o2').value=x.odds_away;$('#ln').value=x.ou_line||2.5;$('#ov').value=x.over||'';$('#un').value=x.under||''};
+$('#go').onclick=async()=>{const body={home_team:$('#h').value,away_team:$('#a').value,home_odds:num('#o1'),draw_odds:num('#ox'),away_odds:num('#o2')};const ov=num('#ov'),un=num('#un');if(ov>1&&un>1){body.over_odds=ov;body.under_odds=un;body.ou_line=num('#ln')||2.5}
+ if(!(body.home_odds>1&&body.draw_odds>1&&body.away_odds>1)){$('#out').innerHTML='<div class="card">Pon las tres cuotas 1X2 (decimales).</div>';return}
+ $('#out').innerHTML='<div class="card">Calculando...</div>';
+ try{const r=await fetch('/api/full-board',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();draw(j.data)}catch(e){$('#out').innerHTML='<div class="card">Error: '+e.message+'</div>'}};
+function row(name,p){return '<tr><td>'+name+'</td><td>'+pct(p)+'</td><td>'+(1/p).toFixed(2)+'</td><td>'+inp(p)+'</td></tr>'}
+function draw(d){const m=d.markets_priced,h=d.home,a=d.away;let t='';
+ t+=row(h+' gana',m['1x2'].home)+row('Empate',m['1x2'].draw)+row(a+' gana',m['1x2'].away)+row('1X (local o empate)',m.double_chance['1X'])+row('X2 (empate o visita)',m.double_chance['X2'])+row('12 (sin empate)',m.double_chance['12'])+
+  row('DNB '+h,m.draw_no_bet.home)+row('DNB '+a,m.draw_no_bet.away)+row('Ambos anotan: si',m.btts.yes)+row('Ambos anotan: no',m.btts.no);
+ for(const [L,v] of Object.entries(m.totals)){t+=row('Over '+L,v.over)+row('Under '+L,v.under)}
+ t+=row(h+' anota 1+',m.team_goals.home_1plus)+row(h+' anota 2+',m.team_goals.home_2plus)+row(a+' anota 1+',m.team_goals.away_1plus)+row(a+' anota 2+',m.team_goals.away_2plus)+
+  row(h+' -1 (gana por 2+)',m.handicap['home_-1'])+row(h+' +1',m.handicap['home_+1'])+row(a+' -1 (gana por 2+)',m.handicap['away_-1'])+row(a+' +1',m.handicap['away_+1']);
+ $('#out').innerHTML='<div class="card"><small>Goles esperados '+d.expected_total_goals+' · total anclado: '+d.total_source+' · rho -0.06</small><table><tr><th>mercado</th><th>P</th><th>cuota justa</th><th>tu cuota</th></tr>'+t+'</table></div>'}
+</script></main></body></html>

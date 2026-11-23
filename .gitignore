@@ -76,3 +76,21 @@ data/.cache.json
 data/_cache/
 _bak_*/
 data/.refresh_all.lock
+
+# generated / volatile data (kept on disk by the jobs, never committed)
+data/nfl_drive_sim_params.pkl*
+data/nfl_drive_sim_params.week.json
+data/prop_lines*.jsonl
+data/*_history.jsonl
+data/line_snapshots.jsonl
+data/live_snapshots.jsonl
+data/stake_price_log.jsonl
+data/ticket_log.jsonl
+data/nfl_player_logs.parquet
+data/refresh_report.json
+data/maintenance_report.json
+data/stake_history/
+data/.refresh_all.lock
+nfl-lesiones-modelo/data_cache/
+tmp_screens/
+scratch_*.html

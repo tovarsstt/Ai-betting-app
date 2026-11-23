@@ -135,7 +135,9 @@ def test_strong_singles_quarter_kelly_capped():
         dec, p = s["decimal"], s["prob"]
         full_kelly = (p * dec - 1.0) / (dec - 1.0)
         expected = min(full_kelly * bb.KELLY_FRACTION * 100, bb.KELLY_CAP_PCT)
-        assert math.isclose(s["stake_pct"], round(expected, 2), abs_tol=0.011)
+        # engine v2 may only shrink the stake (uncertainty-aware Kelly), never grow it, and never by more than a fifth here
+        assert s["stake_pct"] <= round(expected, 2) + 0.011
+        assert s["stake_pct"] >= 0.8 * round(expected, 2) - 0.011
         assert s["stake_pct"] <= bb.KELLY_CAP_PCT
 
 
@@ -196,9 +198,32 @@ def test_candidates_from_slate_carry_real_prices():
         assert c["sport"] == "SOCCER"
 
 
+def test_candidates_from_slate_carry_true_split_line_ev():
+    """Regression: a .25/.75 asian total's EV averages two different integer-
+    line win/loss distributions (_ev_total in scan_slate.py) — it is NOT equal
+    to prob*decimal-1, because prob is P(under the exact fractional line), a
+    different quantity. best_per_match used to recompute EV that way and
+    silently show the wrong number for these lines. It must instead carry the
+    real EV computed by scan_game through unchanged."""
+    from scan_slate import scan_game
+    game = {"name": "Samsunspor v Fenerbahce", "h2h": [3.20, 3.40, 2.10],
+            "totals": [[2.5, 1.95, 1.90], [2.75, 1.99, 1.85]]}   # 2.5 = the half-line anchor, 2.75 = the split line under test
+    raw_edges = {mkt: ev for mkt, ev, _prob, _price in scan_game(game)["edges"]}
+
+    cands = bb.candidates_from_slate([game])
+    row = bb.best_per_match(cands)[0]
+
+    assert row["selection"] == "Under 2.75"           # only +EV option -> picked
+    assert row["ev_pct"] == round(raw_edges["Under 2.75"] * 100, 1)
+    # the naive prob*decimal-1 recompute the bug used gives a different (and
+    # wrong) answer for this same row — pin the regression to the real gap.
+    naive_ev_pct = round((row["prob"] * row["decimal"] - 1.0) * 100, 1)
+    assert naive_ev_pct != row["ev_pct"]
+
+
 def test_day_card_returns_tickets_and_singles(gate_passing):
     games = [
-        GAME,
+        {**GAME, "h2h": [1.30, 5.5, 12.0], "btts": [1.9, 1.95]},   # clear edge: power de-vig left the old fixture borderline (BTTS No 57.8% < 58% floor)
         {"name": "Francia v Peru", "h2h": [1.48, 4.40, 7.50], "totals": [[2.5, 1.88, 1.92]]},
         {"name": "Alemania v Egipto", "h2h": [1.42, 4.80, 8.50], "totals": []},
     ]
@@ -233,7 +258,7 @@ def test_ticket_legs_and_combined_carry_min_odds():
 
 ODDS_API_EVENT = {  # exact the-odds-api /v4 event shape
     "home_team": "Lakers", "away_team": "Celtics",
-    "commence_time": "2026-07-06T00:00:00Z",
+    "commence_time": "2999-07-06T00:00:00Z",
     "bookmakers": [
         {"key": "pinnacle", "markets": [{"key": "h2h", "outcomes": [
             {"name": "Lakers", "price": 1.50}, {"name": "Celtics", "price": 2.70}]}]},
@@ -421,3 +446,84 @@ def test_gate_does_not_mutate_the_input_rows(monkeypatch):
 def test_unknown_sport_key_is_inert():
     assert bb.apply_data_gate(_rows(), None) == _rows()
     assert bb.apply_data_gate(_rows(), "quidditch") == _rows()
+
+
+# ── engine v2 wiring ────────────────────────────────────────────────────────────────
+def test_2way_uses_power_devig_and_carries_spread():
+    g = {"name": "A v B", "home": "A", "away": "B", "pinnacle": [1.25, 4.20], "best": [1.27, 4.40]}
+    c = {x["selection"]: x for x in bb.candidates_from_2way([g], "tennis_atp")}
+    prop = (1 / 1.25) / (1 / 1.25 + 1 / 4.20)
+    assert c["A ML"]["devig"] == "power"
+    assert c["A ML"]["prob"] > prop                        # power strips more vig from the longshot: favourite gains
+    assert math.isclose(c["A ML"]["prob"] + c["B ML"]["prob"], 1.0, abs_tol=1e-9)
+    assert c["A ML"]["prob_spread"] >= 0.01
+
+
+def test_single_stake_never_exceeds_quarter_kelly_and_can_shrink():
+    cands = [{"match": "M", "selection": "X", "decimal": 2.0, "prob": 0.62, "sport": "NBA"}]
+    base = bb.strong_singles(cands)[0]["stake_pct"]
+    wide = bb.strong_singles([{**cands[0], "prob_spread": 0.15}])[0]["stake_pct"]
+    qk = min(((0.62 * 2.0 - 1) / 1.0) * bb.KELLY_FRACTION * 100, bb.KELLY_CAP_PCT)
+    assert base <= qk + 1e-9
+    assert wide <= base
+
+
+def test_scan_game_uses_power_devig_and_sums_to_one():
+    import scan_slate as ss
+    r = ss.scan_game({"name": "A v B", "h2h": [1.50, 4.40, 6.50]})
+    dv = r["devig"]
+    assert dv["devig"] == "power"
+    assert math.isclose(dv["home"] + dv["draw"] + dv["away"], 1.0, abs_tol=1e-9)
+    assert dv["home"] > (1 / 1.5) / (1 / 1.5 + 1 / 4.4 + 1 / 6.5)     # favourite gains vs proportional
+
+
+# ── live path hardening (mocked Odds-API payloads — never hits the network) ─────────
+def _ev(home, away, commence, books):
+    return {"home_team": home, "away_team": away, "commence_time": commence,
+            "bookmakers": [{"key": k, "markets": [{"key": "h2h", "outcomes": [
+                {"name": home, "price": h}, {"name": away, "price": a}]}]} for k, h, a in books]}
+
+
+def test_started_games_are_dropped_from_live_slate():
+    import scan_slate as ss
+    from datetime import datetime, timezone, timedelta
+    past = (datetime.now(timezone.utc) - timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    fut = (datetime.now(timezone.utc) + timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    books = [("pinnacle", 1.80, 2.10), ("softbook", 1.95, 1.95)]
+    assert ss.normalize_2way_event(_ev("A", "B", past, books)) is None
+    assert ss.normalize_2way_event(_ev("A", "B", fut, books)) is not None
+    assert ss.normalize_2way_event(_ev("A", "B", None, books)) is not None     # unknown time is kept, never silently dropped
+    assert ss.is_upcoming("not-a-date")
+
+
+def test_no_pinnacle_means_no_candidate():
+    import scan_slate as ss
+    assert ss.normalize_2way_event(_ev("A", "B", "2999-01-01T00:00:00Z", [("softbook", 1.9, 1.9)])) is None
+
+
+def test_stale_outlier_price_is_flagged():
+    g = {"name": "A v B", "home": "A", "away": "B", "pinnacle": [1.80, 2.10], "best": [2.40, 2.12]}   # +30% on A = stale quote
+    c = {x["selection"]: x for x in bb.candidates_from_2way([g], "basketball_nba")}
+    assert "price_check" in c["A ML"] and "VERIFY" in c["A ML"]["price_check"]
+    assert "price_check" not in c["B ML"]
+
+
+def test_quota_header_is_captured():
+    import scan_slate as ss
+    class R:  # minimal stand-in for an HTTP response
+        headers = {"x-requests-remaining": "412", "x-requests-used": "88"}
+    ss.LAST_QUOTA.clear(); ss._note_quota(R())
+    assert ss.LAST_QUOTA == {"remaining": 412, "used": 88}
+
+
+def test_totals_and_btts_need_a_total_anchor():
+    import scan_slate as ss
+    # 1X2 alone barely identifies the goal total (un-anchored fit put Over 2.5 at 45.0% vs 53.0% realised on 6,166 matches)
+    r = ss.scan_game({"name": "A v B", "h2h": [1.45, 4.6, 8.0], "btts": [1.9, 1.85]})
+    assert r["total_anchor"] is None
+    assert not [e for e in r["edges"] if e[0].startswith(("Over", "Under", "BTTS"))]
+    r = ss.scan_game({"name": "A v B", "h2h": [1.45, 4.6, 8.0], "btts": [1.9, 1.85], "totals": [[2.5, 1.85, 1.95]]})
+    assert r["total_anchor"]["line"] == 2.5
+    ov = {e[0]: e for e in r["edges"]}
+    assert abs(ov["Over 2.5"][2] - r["total_anchor"]["p_over"]) < 0.003        # matrix reproduces the anchor price
+    assert ov["Over 2.5"][1] < 0 and ov["Under 2.5"][1] < 0                    # no phantom edge on the anchor line itself

@@ -29,7 +29,8 @@ from typing import Optional
 import poisson_model as pm
 
 MAX_GOALS = 10
-DEFAULT_RHO = -0.13  # Dixon-Coles low-score correction (typical fitted value)
+DEFAULT_RHO = -0.13  # Dixon-Coles low-score correction (typical fitted value) - ratings-based lambdas
+ANCHORED_RHO = -0.06  # lambdas anclados al mercado (1X2 + O/U 2.5 de cierre de Pinnacle): MLE sobre 6,000 partidos 2019+; con -0.13 el 0-0 salia 8.6% vs 7.2% real (2026-10-11)
 
 # Shared primitives — the generic Poisson engine lives in poisson_model.py so
 # other sports can reuse it. Local aliases keep this module's call sites unchanged.

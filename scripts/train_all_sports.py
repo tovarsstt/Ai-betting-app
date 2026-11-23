@@ -104,12 +104,16 @@ def train_nba(league="NBA"):
 # NFL — ESPN public API
 # ─────────────────────────────────────────────────────────────────────────────
 def train_nfl():
-    import requests
+    import urllib.request
     print("  [NFL] fetching via ESPN public API...")
     all_games = []
     team_stats = {}  # rolling ppg/pag
+    current_season_games = {}  # games played WITHIN the latest date_ranges tuple only —
+                                # lets edge_api.py tell "real current-season form" apart
+                                # from "rolling average that still includes it" and gate
+                                # nfl_week1_prior.py to Week 1 only, per its own stated purpose
 
-    def update_team(team, pts_for, pts_against):
+    def update_team(team, pts_for, pts_against, is_current_season):
         if team not in team_stats:
             team_stats[team] = {"ppg": pts_for, "pag": pts_against, "n": 1}
         else:
@@ -117,25 +121,62 @@ def train_nfl():
             team_stats[team]["ppg"] = (team_stats[team]["ppg"] * n + pts_for) / (n + 1)
             team_stats[team]["pag"] = (team_stats[team]["pag"] * n + pts_against) / (n + 1)
             team_stats[team]["n"] += 1
+        if is_current_season:
+            current_season_games[team] = current_season_games.get(team, 0) + 1
 
-    # ESPN NFL scoreboard by week/year range
-    date_ranges = [
-        ("20190901","20200201"), ("20200901","20210201"),
-        ("20210901","20220201"), ("20220901","20230201"),
-        ("20230901","20240201"), ("20240901","20250201"),
+    # ESPN NFL scoreboard by (year, week, seasontype). This used to query
+    # `dates=<range>` which ESPN's NFL endpoint has ALWAYS returned HTTP 400
+    # for (confirmed 2026-09-25: same URL shape works for MLB/CFB's endpoints,
+    # not NFL's) — the broad try/except swallowed the 400 as "0 events" every
+    # single run, silently, so `all_ratings.json`'s NFL section had been stuck
+    # on whatever seeded it originally, through a "refresh to current" commit
+    # on 2026-09-08 that never actually re-fetched anything. Found while
+    # checking a real Week-4 parlay's model numbers against the market.
+    # seasontype: 2=regular season, 3=postseason. Weeks 1-17 for 2019/2020
+    # (16-game slate), 1-18 from 2021 (17-game slate).
+    #
+    # CURRENT_SEASON_WEEKS_ELAPSED caps the in-progress 2026 season's fetch to
+    # weeks actually played (per the user, 2026-09-25: "entering week 3").
+    # ESPN's live scoreboard returned ALL 18 weeks as final for 2026 when this
+    # was checked — real-world clock running ahead of this session's "today",
+    # not a real completed season. Fetching past the real current week would
+    # leak the very games about to be predicted into their own rolling
+    # ppg/pag inputs. Raise this manually as real weeks complete.
+    CURRENT_SEASON_WEEKS_ELAPSED = 3
+    seasons = [
+        (2019, 17), (2020, 17), (2021, 18), (2022, 18),
+        (2023, 18), (2024, 18), (2025, 18), (2026, CURRENT_SEASON_WEEKS_ELAPSED),
     ]
-    for start, end in date_ranges:
-        try:
-            url = f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?limit=200&dates={start}-{end}"
-            r = requests.get(url, timeout=10)
-            events = r.json().get("events", [])
+    current_year = seasons[-1][0]
+    for year, n_weeks in seasons:
+        is_current_season = (year == current_year)
+        season_events = 0
+        for week in range(1, n_weeks + 1):
+            url = (f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/"
+                   f"scoreboard?dates={year}&seasontype=2&week={week}")
+            try:
+                req = urllib.request.Request(url)  # default UA — ESPN 403s Mozilla UAs
+                events = json.loads(urllib.request.urlopen(req, timeout=15).read()).get("events", [])
+            except Exception as ex:
+                print(f"    WARN {year} week {week}: {ex}")
+                continue
+            season_events += len(events)
             for e in events:
                 try:
                     comps = e["competitions"][0]
                     h = comps["competitors"][0]
                     a = comps["competitors"][1]
                     if h.get("homeAway") == "away": h, a = a, h
-                    if not h.get("score") or not a.get("score"): continue
+                    # ESPN returns score as the STRING "0" for a game that
+                    # hasn't been played yet — truthy in Python, so `not
+                    # h.get("score")` let 15 "Scheduled" games from the
+                    # CURRENT week through as fake 0-0 finals (found
+                    # 2026-09-25 auditing this exact week's ratings; every
+                    # team playing this week had one fake game diluting its
+                    # real ppg/pag). Check the actual game-status flag
+                    # instead — same pattern fetch_wnba_form.py already uses.
+                    if not (((comps.get("status") or {}).get("type") or {}).get("completed")):
+                        continue
                     hs = int(h["score"]); as_ = int(a["score"])
                     ht = h["team"]["displayName"]; at = a["team"]["displayName"]
                     hstats = team_stats.get(ht, {"ppg": 22, "pag": 22})
@@ -152,16 +193,15 @@ def train_nfl():
                         "game_date": pd.to_datetime(e.get("date", "2020-01-01")),
                         "game_id": e["id"],
                     })
-                    update_team(ht, hs, as_)
-                    update_team(at, as_, hs)
+                    update_team(ht, hs, as_, is_current_season)
+                    update_team(at, as_, hs, is_current_season)
                 except: pass
-            print(f"    {start[:4]} season: {len(events)} events")
-        except Exception as ex:
-            print(f"    WARN {start[:4]}: {ex}")
+        print(f"    {year} season: {season_events} events")
 
     curr_ratings = {
         team: {"ppg": round(s["ppg"], 1), "pag": round(s["pag"], 1),
-               "net": round(s["ppg"] - s["pag"], 1)}
+               "net": round(s["ppg"] - s["pag"], 1),
+               "season_games": current_season_games.get(team, 0)}
         for team, s in team_stats.items()
     }
     FEATS = ["h_ppg","h_pag","a_ppg","a_pag","ppg_diff",
@@ -582,9 +622,21 @@ def main():
     if b: MODELS["Soccer"] = b
     all_ratings["Soccer"] = r
 
-    # Save unified ratings
-    with open(DATA_DIR / "all_ratings.json", "w") as f:
+    # Save unified ratings. A section that came back EMPTY (no new data / trainer skipped) must not erase what other fetchers
+    # (fetch_tennis_ratings / fetch_tennis_surface / soccer fits) put there: refresh_all's first run wiped Tennis 962 -> 0 and Soccer 276 -> 0 this way.
+    ratings_path = DATA_DIR / "all_ratings.json"
+    try:
+        previous = json.loads(ratings_path.read_text()) if ratings_path.exists() else {}
+    except Exception:
+        previous = {}
+    for sec, vals in list(all_ratings.items()):
+        if not vals and previous.get(sec):
+            print(f"  [keep] {sec}: new section empty, keeping the {len(previous[sec])} previous entries")
+            all_ratings[sec] = previous[sec]
+    tmp = ratings_path.with_suffix(".json.tmp")
+    with open(tmp, "w") as f:
         json.dump(all_ratings, f, indent=2)
+    tmp.replace(ratings_path)
     print(f"\nAll ratings saved → {DATA_DIR}/all_ratings.json")
 
     # Summary

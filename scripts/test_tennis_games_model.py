@@ -22,6 +22,7 @@ FIXTURE = {
 
 def _patch(monkeypatch):
     monkeypatch.setattr(tg, "load", lambda: FIXTURE)
+    monkeypatch.setattr(tg, "V2_ENABLED", False)          # these tests pin the LEGACY engine (offset/shape mechanics); v2 is covered in test_tennis_v2.py
 
 
 def test_point_prob_is_pure_arithmetic():
@@ -143,6 +144,56 @@ def test_decided_match_short_circuits():
     out = tg.live_state_probs(*_holds(), 2, 0, 0, 0, 0, n_sims=8000)
     assert out["decided"] is True
     assert out["match_prob_a"] == 1.0
+
+
+# ── In-match shrink toward sets already played (2026-08-30) ─────────────────
+# live_state_probs used season point_prob for everything not yet decided, so
+# two near-identical-season-stat players (Shimabukuro 0.667 vs Rinderknech
+# 0.664) simulating from 2 sets to 1 down with an early break in the 4th
+# priced the leader at 76.1% while the live market had him at ~98%. The model
+# had no mechanism to notice one player was clearly outplaying the other
+# today — a 22-point gap that would flag the LOSING side as "value".
+
+def test_shrink_toward_sets_played_is_a_noop_at_zero_zero():
+    pa, pb = 0.667, 0.664
+    assert tg._shrink_toward_sets_played(pa, pb, 0, 0) == (pa, pb)
+
+
+def test_shrink_toward_sets_played_favours_the_set_leader():
+    pa, pb = 0.667, 0.664
+    eff_a, eff_b = tg._shrink_toward_sets_played(pa, pb, 2, 1)
+    assert eff_a > pa
+    assert eff_b < pb
+
+
+def test_near_equal_season_stats_two_sets_to_one_with_a_break_is_not_a_coinflip():
+    """The reported bug, reproduced: near-identical season point_prob, leader
+    up 2 sets to 1 with an early break in the 4th (best-of-5). The old model
+    priced this ~76%; real ATP win-rate from this kind of position is well
+    above 90%. Assert the fixed model lands in a sane band, not the old one.
+    """
+    pa, pb = 0.664, 0.667   # Rinderknech, Shimabukuro — nearly identical
+    out = tg.live_state_probs(pa, pb, 2, 1, 1, 0, 0, best_of=5, n_sims=20000)
+    assert out["match_prob_a"] > 0.90
+    assert out["match_prob_a"] < 0.999      # still not treated as decided
+
+
+def test_shrink_strengthens_as_more_sets_are_observed():
+    """More sets played -> more confidence away from the season-average
+    coinflip, in the direction the sets actually went."""
+    pa, pb = 0.667, 0.664
+    one_set = tg.live_state_probs(pa, pb, 1, 0, 0, 0, 0, best_of=5, n_sims=8000)
+    two_sets = tg.live_state_probs(pa, pb, 2, 0, 0, 0, 0, best_of=5, n_sims=8000)
+    assert two_sets["match_prob_a"] > one_set["match_prob_a"]
+
+
+def test_shrink_direction_flips_with_the_trailing_player():
+    """Symmetry: being down 1-2 in sets should hurt exactly as being up 2-1
+    should help, for the same two players."""
+    pa, pb = 0.667, 0.664
+    trailing = tg.live_state_probs(pa, pb, 1, 2, 0, 0, 0, best_of=5, n_sims=8000)
+    flat = tg.live_state_probs(pa, pb, 0, 0, 0, 0, 0, best_of=5, n_sims=8000)
+    assert trailing["match_prob_a"] < flat["match_prob_a"]
 
 
 def test_set_from_an_arbitrary_score_can_finish_immediately():

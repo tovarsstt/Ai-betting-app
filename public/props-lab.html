@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Props Lab NFL</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaf0;--mut:#8b93a7;--ok:#3ddc97;--bad:#ff6b6b;--line:#262b36;--acc:#7aa2ff}
+@media (prefers-color-scheme: light){:root{--bg:#f6f7fb;--card:#fff;--ink:#14161c;--mut:#5b6377;--line:#e3e6ee;--acc:#2f5bff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,system-ui,sans-serif}main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+a{color:var(--acc)}h1{font-size:22px;margin:4px 0}p.s{color:var(--mut);margin:0 0 12px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+select,input{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px}button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut)}small{color:var(--mut)}summary{cursor:pointer;font-weight:600}
+</style></head><body><main>
+<p class="s" style="margin-top:0"><a href="/ticket-lab.html">Ticket Lab</a> · <a href="/nfl-board.html">Precios NFL</a> · <a href="/props-lab.html">Props NFL</a> · <a href="/cfb-board.html">Precios College</a> · <a href="/soccer-lab.html">Soccer Lab</a> · <a href="/tennis-lab.html">Tennis Lab</a></p>
+<h1>Props Lab · NFL</h1>
+<p class="s">Elige el juego. Distribucion simulada de los jugadores clave (condicionada al guion del partido) con la cuota justa de cada linea de Over/Under. Escribe tu cuota de Stake para ver el EV. Para combinarlos usa Ticket Lab (calcula la conjunta real).</p>
+<div class="card"><select id="g"></select> <button id="go">Calcular</button> <small id="st"></small></div><div id="out"></div>
+<script>
+const $=s=>document.querySelector(s),pct=x=>(100*x).toFixed(1)+'%';
+function inp(p){return '<input class="pr" data-p="'+p+'" style="width:62px;padding:3px 5px" inputmode="decimal" placeholder="1.90" oninput="chk(this)"><span></span>'}
+function chk(e){const o=parseFloat(String(e.value).replace(',','.')),p=parseFloat(e.dataset.p),sp=e.nextElementSibling;if(!(o>1)){sp.textContent='';return}const ev=p*o-1;sp.textContent=(ev>=0?' +':' ')+(100*ev).toFixed(1)+'% EV';sp.style.color=ev>0.03?'var(--ok)':ev<-0.03?'var(--bad)':'var(--mut)';sp.style.fontSize='12px'}
+fetch('/api/engine/nfl-games').then(r=>r.json()).then(j=>{$('#g').innerHTML=(j.games||[]).filter(x=>x.state==='pre').map(x=>'<option value="'+x.home+'|'+x.away+'">'+x.away+' @ '+x.home+'</option>').join('')||'<option>sin juegos pendientes</option>'});
+$('#go').onclick=async()=>{const [h,a]=$('#g').value.split('|');if(!a)return;$('#st').textContent='simulando (~30 s)...';
+ try{const r=await fetch('/api/engine/nfl-props-board?home='+h+'&away='+a);const j=await r.json();draw(j)}catch(e){$('#out').innerHTML='<div class="card">Error: '+e.message+'</div>'}$('#st').textContent=''};
+function draw(j){if(j.status!=='OK'){$('#out').innerHTML='<div class="card">'+(j.detalle||j.status)+'</div>';return}
+ $('#out').innerHTML='<div class="card"><b>'+j.juego+'</b> <small>sim: margen local '+j.sim.margen_local_medio+' · total '+j.sim.total_medio+'</small></div>'+j.props.map(p=>'<details class="card"><summary>'+p.jugador+' <small>'+p.equipo+' · '+p.mercado+' · media '+p.media+' (p10-p90 '+p.p10_p90.join('–')+')'+(p.dk?' · <b>DK '+p.dk.linea+'</b> (apertura '+p.dk.apertura+') P over '+pct(p.dk.P_over):'')+'</small></summary>'+(p.dk?(Math.abs(p.media-p.dk.linea)/Math.max(p.dk.linea,1)>0.25?'<small class="bad">⚠ El libro ve otra cosa (mi media '+p.media+' vs linea '+p.dk.linea+'): suele ser rol, lesion o carga de trabajo que mi bitacora no ve. Contra el cierre mis props no han demostrado ventaja: confia en la linea, no en mi media. </small><br>':'')+'<small>Linea DraftKings '+p.dk.linea+': mi P over '+pct(p.dk.P_over)+' (cuota justa '+p.dk.cuota_justa_over+') · P under '+pct(p.dk.P_under)+' (cuota justa '+p.dk.cuota_justa_under+')</small>':'')+'<table><tr><th>linea</th><th>P over</th><th>cuota justa</th><th>tu cuota</th><th>P under</th><th>cuota justa</th><th>tu cuota</th></tr>'+
+  p.escalera.map(l=>'<tr><td>'+l.linea+'</td><td>'+pct(l.P_over)+'</td><td>'+l.cuota_justa_over+'</td><td>'+inp(l.P_over)+'</td><td>'+pct(l.P_under)+'</td><td>'+l.cuota_justa_under+'</td><td>'+inp(l.P_under)+'</td></tr>').join('')+'</table></details>').join('')+'<div class="card"><small>'+j.nota+'</small></div>'}
+</script></main></body></html>
