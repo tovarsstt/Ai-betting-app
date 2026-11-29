@@ -96,13 +96,16 @@ def _resolve_dates(md: list[tuple[int, int]], year: int) -> list[date]:
 def parse_bet(t: str, year_hint=None, ref: date | None = None) -> dict | None:
     """One crawled ticket -> row. `year_hint` = year of the last leg; None infers it from `ref` (default today): the newest ticket cannot be more than ~2 weeks ahead of
     `ref` (it used to be hard-coded 2026, which would date January 2027 tickets 11 months in the past)."""
-    m = re.search(r"Cuotas \| ([0-9.,]+) \| Apuesta \| ([0-9.,]+) \| Pago \| ([0-9.,]+)", t)
+    # boosted tickets print two prices ('Cuotas | 4,91 | 5,28') or a 'Multi Boost +5% | x' line before 'Pago'; both used to drop the whole ticket
+    m = re.search(r"Cuotas \| (?:[0-9.,]+ \| )?([0-9.,]+) \| Apuesta \| ([0-9.,]+)(?: \| Multi Boost[^|]*\| [0-9.,]+)? \| Pago \| ([0-9.,]+)", t)
     if not m: return None
     odds, stake, pay = _num(m.group(1)), _num(m.group(2)), _num(m.group(3))
     status = _status(t, pay)
     sgm = re.match(r"\s*Multi apuesta del mismo partido \((\d+)", t); multi = re.match(r"\s*(\d+) Multi tramo", t)
     btype, legs = ("sgm", int(sgm.group(1))) if sgm else ("multi", int(multi.group(1))) if multi else ("single", 1)
-    md = [(MON[mon.lower()], int(d_)) for d_, mon in re.findall(r"(?:lun|mar|mié|jue|vie|sáb|dom)\.?,? (\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sept|sep|oct|nov|dic)\b", t, flags=re.I)]
+    # a future settles on an explicit-year date ('Dom, 30 May 2027') that says nothing about when it was bet: leave it undated (inherits its neighbour)
+    futures = bool(re.search(r"\b\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sept|sep|oct|nov|dic)\.? 20\d\d\b", t, flags=re.I))
+    md = [] if futures else [(MON[mon.lower()], int(d_)) for d_, mon in re.findall(r"(?:lun|mar|mié|jue|vie|sáb|dom)\.?,? (\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sept|sep|oct|nov|dic)\b", t, flags=re.I)]
     if year_hint is None:
         ref = ref or date.today()
         ds = _resolve_dates(md, ref.year)                              # resolve the straddle FIRST, then judge the chronologically last leg against ref
