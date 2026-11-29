@@ -1,0 +1,36 @@
+{
+ "n": 10980,
+ "sd_resid": 6.4065404922537965,
+ "efectos": {
+  "t": {
+   "juegos_por +10C (max diario)": 0.0053570744540624125,
+   "se": 0.1133380885892607,
+   "p": 0.9623009701761802,
+   "anos_mismo_signo": 0.6363636363636364
+  },
+  "wind": {
+   "juegos_por +10 km/h (max diario)": -0.08927113023814015,
+   "se": 0.09225964455222112,
+   "p": 0.3332403964766013,
+   "anos_mismo_signo": 0.6363636363636364
+  },
+  "rain": {
+   "juegos_por +5 mm de lluvia en el dia": 0.1018278922828369,
+   "se": 0.06521388871317142,
+   "p": 0.11841882088346578,
+   "anos_mismo_signo": 0.7272727272727273
+  },
+  "rh": {
+   "juegos_por +20 pts de humedad": -0.057127698502185666,
+   "se": 0.10416440803667062,
+   "p": 0.5833913292157908,
+   "anos_mismo_signo": 0.5454545454545454
+  }
+ },
+ "conclusion": {
+  "t": "no mueve",
+  "wind": "no mueve",
+  "rain": "no mueve",
+  "rh": "no mueve"
+ }
+}

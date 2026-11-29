@@ -1,0 +1,2427 @@
+{
+ "Ricoh Open": {
+  "ciudad": "'s-Hertogenbosch",
+  "n": 115,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 9.81,
+  "tiebreak_per_set": 0.189,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 7.0,
+  "country": "The Netherlands",
+  "speed_pctl": 0.7
+ },
+ "Rosmalen Grass Court Championships": {
+  "ciudad": "'s-Hertogenbosch",
+  "n": 285,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 9.91,
+  "tiebreak_per_set": 0.183,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 7.0,
+  "country": "The Netherlands",
+  "speed_pctl": 0.72
+ },
+ "Topshelf Open": {
+  "ciudad": "'s-Hertogenbosch",
+  "n": 171,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 9.91,
+  "tiebreak_per_set": 0.195,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 7.0,
+  "country": "The Netherlands",
+  "speed_pctl": 0.75
+ },
+ "Abu Dhabi WTA Women's Tennis Open": {
+  "ciudad": "Abu Dhabi",
+  "n": 139,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.45,
+  "tiebreak_per_set": 0.122,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 6.0,
+  "country": "United Arab Emirates",
+  "speed_pctl": 0.32
+ },
+ "Abierto Mexicano": {
+  "ciudad": "Acapulco",
+  "n": 553,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.58,
+  "tiebreak_per_set": 0.145,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 16.0,
+  "country": "Mexico",
+  "speed_pctl": 0.47
+ },
+ "Adelaide International": {
+  "ciudad": "Adelaide",
+  "n": 186,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.76,
+  "tiebreak_per_set": 0.155,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 59.0,
+  "country": "Australia",
+  "speed_pctl": 0.59
+ },
+ "Adelaide International 1": {
+  "ciudad": "Adelaide",
+  "n": 141,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.64,
+  "tiebreak_per_set": 0.149,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 59.0,
+  "country": "Australia",
+  "speed_pctl": 0.51
+ },
+ "Adelaide International 2": {
+  "ciudad": "Adelaide",
+  "n": 77,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 10.08,
+  "tiebreak_per_set": 0.187,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 59.0,
+  "country": "Australia",
+  "speed_pctl": 0.79
+ },
+ "Antalya Open": {
+  "ciudad": "Antalya",
+  "n": 105,
+  "surface": "Grass",
+  "indoor_share": 0.26,
+  "games_per_set": 10.18,
+  "tiebreak_per_set": 0.241,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 61.0,
+  "country": "Republic of Türkiye",
+  "speed_pctl": 0.93
+ },
+ "European Open": {
+  "ciudad": "Hamburg",
+  "n": 201,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.52,
+  "tiebreak_per_set": 0.132,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 9.0,
+  "country": "Germany",
+  "speed_pctl": 0.39
+ },
+ "Atlanta Open": {
+  "ciudad": "Atlanta",
+  "n": 80,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.98,
+  "tiebreak_per_set": 0.2,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 320.0,
+  "country": "United States",
+  "speed_pctl": 0.78
+ },
+ "BB&T Atlanta Open": {
+  "ciudad": "Atlanta",
+  "n": 185,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 10.21,
+  "tiebreak_per_set": 0.245,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 320.0,
+  "country": "United States",
+  "speed_pctl": 0.94
+ },
+ "ASB Classic": {
+  "ciudad": "Auckland",
+  "n": 503,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.66,
+  "tiebreak_per_set": 0.158,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 43.0,
+  "country": "New Zealand",
+  "speed_pctl": 0.56
+ },
+ "ATX Open": {
+  "ciudad": "Austin",
+  "n": 90,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.66,
+  "tiebreak_per_set": 0.142,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 149.0,
+  "country": "United States",
+  "speed_pctl": 0.51
+ },
+ "Bad Homburg Open": {
+  "ciudad": "Bad Homburg",
+  "n": 144,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 9.38,
+  "tiebreak_per_set": 0.121,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 186.0,
+  "country": "Germany",
+  "speed_pctl": 0.28
+ },
+ "Barcelona Open": {
+  "ciudad": "Barcelona",
+  "n": 209,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.55,
+  "tiebreak_per_set": 0.113,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 15.0,
+  "country": "Spain",
+  "speed_pctl": 0.33
+ },
+ "Open Banco Sabadell": {
+  "ciudad": "Barcelona",
+  "n": 139,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.68,
+  "tiebreak_per_set": 0.15,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 15.0,
+  "country": "Spain",
+  "speed_pctl": 0.55
+ },
+ "Swiss Indoors": {
+  "ciudad": "Basel",
+  "n": 298,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 10.13,
+  "tiebreak_per_set": 0.243,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 279.0,
+  "country": "Switzerland",
+  "speed_pctl": 0.92
+ },
+ "Nordea Open": {
+  "ciudad": "Bastad",
+  "n": 132,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.64,
+  "tiebreak_per_set": 0.122,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 14.0,
+  "country": "Sweden",
+  "speed_pctl": 0.42
+ },
+ "SkiStar Swedish Open": {
+  "ciudad": "Bastad",
+  "n": 156,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.5,
+  "tiebreak_per_set": 0.091,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 14.0,
+  "country": "Sweden",
+  "speed_pctl": 0.21
+ },
+ "China Open": {
+  "ciudad": "Beijing",
+  "n": 842,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.43,
+  "tiebreak_per_set": 0.119,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 49.0,
+  "country": "China",
+  "speed_pctl": 0.28
+ },
+ "German Open": {
+  "ciudad": "Berlin",
+  "n": 76,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 9.74,
+  "tiebreak_per_set": 0.194,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 74.0,
+  "country": "Germany",
+  "speed_pctl": 0.68
+ },
+ "AEGON Classic": {
+  "ciudad": "Birmingham",
+  "n": 195,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 9.58,
+  "tiebreak_per_set": 0.145,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 149.0,
+  "country": "United Kingdom",
+  "speed_pctl": 0.47
+ },
+ "Rothesay Classic": {
+  "ciudad": "Birmingham",
+  "n": 90,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 9.77,
+  "tiebreak_per_set": 0.147,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 149.0,
+  "country": "United Kingdom",
+  "speed_pctl": 0.58
+ },
+ "Copa Claro Colsanitas": {
+  "ciudad": "Bogota",
+  "n": 185,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.27,
+  "tiebreak_per_set": 0.101,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 2582.0,
+  "country": "Colombia",
+  "speed_pctl": 0.14
+ },
+ "Copa Colsanitas": {
+  "ciudad": "Bogota",
+  "n": 152,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.23,
+  "tiebreak_per_set": 0.099,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 2582.0,
+  "country": "Colombia",
+  "speed_pctl": 0.11
+ },
+ "Brisbane International": {
+  "ciudad": "Brisbane",
+  "n": 503,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.72,
+  "tiebreak_per_set": 0.158,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 27.0,
+  "country": "Australia",
+  "speed_pctl": 0.59
+ },
+ "BRD Nastase Tiriac Trophy": {
+  "ciudad": "Bucharest",
+  "n": 80,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.62,
+  "tiebreak_per_set": 0.173,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 83.0,
+  "country": "Romania",
+  "speed_pctl": 0.58
+ },
+ "Bucharest Open": {
+  "ciudad": "Bucharest",
+  "n": 178,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.17,
+  "tiebreak_per_set": 0.085,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 83.0,
+  "country": "Romania",
+  "speed_pctl": 0.04
+ },
+ "Budapest Open": {
+  "ciudad": "Budapest",
+  "n": 117,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.44,
+  "tiebreak_per_set": 0.1,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 104.0,
+  "country": "Hungary",
+  "speed_pctl": 0.22
+ },
+ "Hungarian Ladies Open": {
+  "ciudad": "Budapest",
+  "n": 93,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 9.21,
+  "tiebreak_per_set": 0.084,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 104.0,
+  "country": "Hungary",
+  "speed_pctl": 0.05
+ },
+ "Argentina Open": {
+  "ciudad": "Buenos Aires",
+  "n": 292,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.66,
+  "tiebreak_per_set": 0.145,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 31.0,
+  "country": "Argentina",
+  "speed_pctl": 0.51
+ },
+ "Charleston Open": {
+  "ciudad": "Charleston",
+  "n": 199,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.23,
+  "tiebreak_per_set": 0.096,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 6.0,
+  "country": "United States",
+  "speed_pctl": 0.11
+ },
+ "Family Circle Cup": {
+  "ciudad": "Charleston",
+  "n": 316,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.35,
+  "tiebreak_per_set": 0.109,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 6.0,
+  "country": "United States",
+  "speed_pctl": 0.21
+ },
+ "Chengdu Open": {
+  "ciudad": "Chengdu",
+  "n": 183,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 10.06,
+  "tiebreak_per_set": 0.212,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 499.0,
+  "country": "China",
+  "speed_pctl": 0.83
+ },
+ "Chennai Open": {
+  "ciudad": "Chennai",
+  "n": 158,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.56,
+  "tiebreak_per_set": 0.139,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 14.0,
+  "country": "India",
+  "speed_pctl": 0.43
+ },
+ "Western & Southern Financial Group Masters": {
+  "ciudad": "Cincinnati",
+  "n": 622,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 10.1,
+  "tiebreak_per_set": 0.215,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 191.0,
+  "country": "United States",
+  "speed_pctl": 0.87
+ },
+ "Western & Southern Financial Group Women's Open": {
+  "ciudad": "Cincinnati",
+  "n": 611,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.46,
+  "tiebreak_per_set": 0.116,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 191.0,
+  "country": "United States",
+  "speed_pctl": 0.29
+ },
+ "Tennis in the Land": {
+  "ciudad": "Cleveland",
+  "n": 147,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.23,
+  "tiebreak_per_set": 0.088,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 199.0,
+  "country": "United States",
+  "speed_pctl": 0.07
+ },
+ "Transylvania Open": {
+  "ciudad": "Cluj-Napoca",
+  "n": 152,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 9.43,
+  "tiebreak_per_set": 0.105,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 352.0,
+  "country": "Romania",
+  "speed_pctl": 0.22
+ },
+ "Cordoba Open": {
+  "ciudad": "Cordoba",
+  "n": 156,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.61,
+  "tiebreak_per_set": 0.154,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 378.0,
+  "country": "Argentina",
+  "speed_pctl": 0.52
+ },
+ "Dallas Open": {
+  "ciudad": "Dallas",
+  "n": 108,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 10.08,
+  "tiebreak_per_set": 0.243,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 128.0,
+  "country": "United States",
+  "speed_pctl": 0.89
+ },
+ "Delray Beach Open": {
+  "ciudad": "Delray Beach",
+  "n": 336,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.85,
+  "tiebreak_per_set": 0.181,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 5.0,
+  "country": "United States",
+  "speed_pctl": 0.69
+ },
+ "Qatar Exxon Mobil Open": {
+  "ciudad": "Doha",
+  "n": 342,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.91,
+  "tiebreak_per_set": 0.196,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 11.0,
+  "country": "Qatar",
+  "speed_pctl": 0.75
+ },
+ "Qatar Open": {
+  "ciudad": "Doha",
+  "n": 183,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.36,
+  "tiebreak_per_set": 0.113,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 11.0,
+  "country": "Qatar",
+  "speed_pctl": 0.23
+ },
+ "Qatar Total Open": {
+  "ciudad": "Doha",
+  "n": 312,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.24,
+  "tiebreak_per_set": 0.099,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 11.0,
+  "country": "Qatar",
+  "speed_pctl": 0.12
+ },
+ "Dubai Duty Free Tennis Championships": {
+  "ciudad": "Dubai",
+  "n": 507,
+  "surface": "Hard",
+  "indoor_share": 0.05,
+  "games_per_set": 9.36,
+  "tiebreak_per_set": 0.107,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 24.0,
+  "country": "United Arab Emirates",
+  "speed_pctl": 0.2
+ },
+ "Dubai Tennis Championships": {
+  "ciudad": "Dubai",
+  "n": 368,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.81,
+  "tiebreak_per_set": 0.159,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 24.0,
+  "country": "United Arab Emirates",
+  "speed_pctl": 0.63
+ },
+ "AEGON International": {
+  "ciudad": "Eastbourne",
+  "n": 214,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 9.67,
+  "tiebreak_per_set": 0.152,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 8.0,
+  "country": "United Kingdom",
+  "speed_pctl": 0.55
+ },
+ "Eastbourne International": {
+  "ciudad": "Eastbourne",
+  "n": 328,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 9.78,
+  "tiebreak_per_set": 0.167,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 8.0,
+  "country": "United Kingdom",
+  "speed_pctl": 0.64
+ },
+ "Millenium Estoril Open": {
+  "ciudad": "Estoril",
+  "n": 79,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.66,
+  "tiebreak_per_set": 0.155,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 24.0,
+  "country": "Portugal",
+  "speed_pctl": 0.55
+ },
+ "Millennium Estoril Open": {
+  "ciudad": "Estoril",
+  "n": 104,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.73,
+  "tiebreak_per_set": 0.166,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 24.0,
+  "country": "Portugal",
+  "speed_pctl": 0.61
+ },
+ "Brasil Tennis Cup": {
+  "ciudad": "Florianopolis",
+  "n": 91,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.3,
+  "tiebreak_per_set": 0.105,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 26.0,
+  "country": "Brazil",
+  "speed_pctl": 0.17
+ },
+ "Geneva Open": {
+  "ciudad": "Geneva",
+  "n": 259,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.95,
+  "tiebreak_per_set": 0.182,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 400.0,
+  "country": "Switzerland",
+  "speed_pctl": 0.73
+ },
+ "Ladies Championship Gstaad": {
+  "ciudad": "Gstaad",
+  "n": 91,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.56,
+  "tiebreak_per_set": 0.139,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 1055.0,
+  "country": "Switzerland",
+  "speed_pctl": 0.43
+ },
+ "Suisse Open Gstaad": {
+  "ciudad": "Gstaad",
+  "n": 264,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.99,
+  "tiebreak_per_set": 0.219,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 1055.0,
+  "country": "Switzerland",
+  "speed_pctl": 0.84
+ },
+ "Guadalajara Open": {
+  "ciudad": "Guadalajara",
+  "n": 158,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.52,
+  "tiebreak_per_set": 0.134,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 1546.0,
+  "country": "Mexico",
+  "speed_pctl": 0.4
+ },
+ "Guangzhou Open": {
+  "ciudad": "Guangzhou",
+  "n": 268,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.27,
+  "tiebreak_per_set": 0.126,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 15.0,
+  "country": "China",
+  "speed_pctl": 0.24
+ },
+ "Gerry Weber Open": {
+  "ciudad": "Halle",
+  "n": 140,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 10.26,
+  "tiebreak_per_set": 0.241,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 114.0,
+  "country": "Germany",
+  "speed_pctl": 0.94
+ },
+ "Halle Open": {
+  "ciudad": "Halle",
+  "n": 180,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 10.39,
+  "tiebreak_per_set": 0.273,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 114.0,
+  "country": "Germany",
+  "speed_pctl": 0.98
+ },
+ "German Tennis Championships": {
+  "ciudad": "Hamburg",
+  "n": 151,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.79,
+  "tiebreak_per_set": 0.148,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 9.0,
+  "country": "Germany",
+  "speed_pctl": 0.58
+ },
+ "Hamburg Open": {
+  "ciudad": "Hamburg",
+  "n": 60,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.71,
+  "tiebreak_per_set": 0.165,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 9.0,
+  "country": "Germany",
+  "speed_pctl": 0.6
+ },
+ "bet-at-home Open": {
+  "ciudad": "Hamburg",
+  "n": 73,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.5,
+  "tiebreak_per_set": 0.14,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 9.0,
+  "country": "Germany",
+  "speed_pctl": 0.41
+ },
+ "Japan Women's Tennis Open": {
+  "ciudad": "Tokyo",
+  "n": 91,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.22,
+  "tiebreak_per_set": 0.056,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 44.0,
+  "country": "Japan",
+  "speed_pctl": 0.04
+ },
+ "Hobart International": {
+  "ciudad": "Hobart",
+  "n": 293,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.43,
+  "tiebreak_per_set": 0.103,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 19.0,
+  "country": "Australia",
+  "speed_pctl": 0.22
+ },
+ "Hong Kong Tennis Open": {
+  "ciudad": "Hong Kong",
+  "n": 140,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.58,
+  "tiebreak_per_set": 0.131,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 60.0,
+  "country": null,
+  "speed_pctl": 0.41
+ },
+ "Prudential Hong Kong Tennis Open": {
+  "ciudad": "Hong Kong",
+  "n": 150,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.12,
+  "tiebreak_per_set": 0.094,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 60.0,
+  "country": null,
+  "speed_pctl": 0.06
+ },
+ "U.S. Men's Clay Court Championships": {
+  "ciudad": "Houston",
+  "n": 234,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.95,
+  "tiebreak_per_set": 0.204,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 12.0,
+  "country": "United States",
+  "speed_pctl": 0.78
+ },
+ "Thailand Open": {
+  "ciudad": "Hua Hin",
+  "n": 119,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.16,
+  "tiebreak_per_set": 0.112,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 10.0,
+  "country": "Thailand",
+  "speed_pctl": 0.14
+ },
+ "BNP Paribas Open": {
+  "ciudad": "Indian Wells",
+  "n": 2023,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.59,
+  "tiebreak_per_set": 0.133,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 4.0,
+  "country": "United States",
+  "speed_pctl": 0.44
+ },
+ "Istanbul Cup": {
+  "ciudad": "Istanbul",
+  "n": 171,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.19,
+  "tiebreak_per_set": 0.088,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 39.0,
+  "country": "Republic of Türkiye",
+  "speed_pctl": 0.06
+ },
+ "Istanbul Open": {
+  "ciudad": "Istanbul",
+  "n": 106,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.69,
+  "tiebreak_per_set": 0.172,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 39.0,
+  "country": "Republic of Türkiye",
+  "speed_pctl": 0.61
+ },
+ "TEB BNP Paribas Istanbul Cup": {
+  "ciudad": "Istanbul",
+  "n": 90,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.12,
+  "tiebreak_per_set": 0.088,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 39.0,
+  "country": "Republic of Türkiye",
+  "speed_pctl": 0.03
+ },
+ "Katowice Open": {
+  "ciudad": "Katowice",
+  "n": 62,
+  "surface": "Clay",
+  "indoor_share": 1.0,
+  "games_per_set": 9.13,
+  "tiebreak_per_set": 0.091,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 276.0,
+  "country": "Poland",
+  "speed_pctl": 0.05
+ },
+ "Generali Open": {
+  "ciudad": "Kitzbuhel",
+  "n": 291,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.98,
+  "tiebreak_per_set": 0.189,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 751.0,
+  "country": "Austria",
+  "speed_pctl": 0.76
+ },
+ "Malaysia Open": {
+  "ciudad": "Kuala Lumpur",
+  "n": 121,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.26,
+  "tiebreak_per_set": 0.087,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 56.0,
+  "country": "Malaysia",
+  "speed_pctl": 0.08
+ },
+ "Ladies Open Lausanne": {
+  "ciudad": "Lausanne",
+  "n": 120,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.17,
+  "tiebreak_per_set": 0.076,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 453.0,
+  "country": "Switzerland",
+  "speed_pctl": 0.03
+ },
+ "Generali Ladies Linz": {
+  "ciudad": "Linz",
+  "n": 175,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 9.5,
+  "tiebreak_per_set": 0.117,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 266.0,
+  "country": "Austria",
+  "speed_pctl": 0.32
+ },
+ "Ladies Linz Open": {
+  "ciudad": "Linz",
+  "n": 84,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 9.51,
+  "tiebreak_per_set": 0.131,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 266.0,
+  "country": "Austria",
+  "speed_pctl": 0.37
+ },
+ "Masters Cup": {
+  "ciudad": "Turin",
+  "n": 73,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 10.29,
+  "tiebreak_per_set": 0.247,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 239.0,
+  "country": "Italy",
+  "speed_pctl": 0.96
+ },
+ "Wimbledon": {
+  "ciudad": "London",
+  "n": 2727,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 9.85,
+  "tiebreak_per_set": 0.163,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 25.0,
+  "country": "United Kingdom",
+  "speed_pctl": 0.65
+ },
+ "Abierto Mexicano Mifel": {
+  "ciudad": "Los Cabos",
+  "n": 105,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.6,
+  "tiebreak_per_set": 0.186,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 89.0,
+  "country": "Spain",
+  "speed_pctl": 0.6
+ },
+ "Los Cabos Open": {
+  "ciudad": "Los Cabos",
+  "n": 107,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.65,
+  "tiebreak_per_set": 0.156,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 89.0,
+  "country": "Spain",
+  "speed_pctl": 0.55
+ },
+ "Samsung Open": {
+  "ciudad": "Lugano",
+  "n": 60,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.48,
+  "tiebreak_per_set": 0.109,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 284.0,
+  "country": "Switzerland",
+  "speed_pctl": 0.28
+ },
+ "BGL BNP Paribas Luxembourg Open": {
+  "ciudad": "Luxembourg",
+  "n": 175,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 9.29,
+  "tiebreak_per_set": 0.112,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 406.0,
+  "country": "Luxembourg",
+  "speed_pctl": 0.2
+ },
+ "Lyon Open": {
+  "ciudad": "Lyon",
+  "n": 298,
+  "surface": "Clay",
+  "indoor_share": 0.4,
+  "games_per_set": 9.76,
+  "tiebreak_per_set": 0.159,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 173.0,
+  "country": "France",
+  "speed_pctl": 0.61
+ },
+ "Mutua Madrid Open": {
+  "ciudad": "Madrid",
+  "n": 1463,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.64,
+  "tiebreak_per_set": 0.14,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 665.0,
+  "country": "Spain",
+  "speed_pctl": 0.48
+ },
+ "Mallorca Championships": {
+  "ciudad": "Mallorca",
+  "n": 131,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 10.13,
+  "tiebreak_per_set": 0.201,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 201.0,
+  "country": "Spain",
+  "speed_pctl": 0.85
+ },
+ "Mallorca Open": {
+  "ciudad": "Mallorca",
+  "n": 121,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 9.57,
+  "tiebreak_per_set": 0.121,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 201.0,
+  "country": "Spain",
+  "speed_pctl": 0.37
+ },
+ "Grand Prix Hassan II": {
+  "ciudad": "Marrakech",
+  "n": 220,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.7,
+  "tiebreak_per_set": 0.153,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": null,
+  "speed_pctl": 0.57
+ },
+ "Open 13": {
+  "ciudad": "Marseille",
+  "n": 311,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 10.07,
+  "tiebreak_per_set": 0.198,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 28.0,
+  "country": "France",
+  "speed_pctl": 0.82
+ },
+ "Australian Open": {
+  "ciudad": "Melbourne",
+  "n": 2968,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.66,
+  "tiebreak_per_set": 0.152,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 25.0,
+  "country": "Australia",
+  "speed_pctl": 0.54
+ },
+ "Memphis Open": {
+  "ciudad": "Memphis",
+  "n": 80,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 10.13,
+  "tiebreak_per_set": 0.213,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 78.0,
+  "country": "United States",
+  "speed_pctl": 0.87
+ },
+ "Merida Open": {
+  "ciudad": "Merida",
+  "n": 80,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.23,
+  "tiebreak_per_set": 0.116,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 10.0,
+  "country": "Mexico",
+  "speed_pctl": 0.18
+ },
+ "Open de Moselle": {
+  "ciudad": "Metz",
+  "n": 285,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 10.13,
+  "tiebreak_per_set": 0.23,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 182.0,
+  "country": "France",
+  "speed_pctl": 0.9
+ },
+ "Miami Open": {
+  "ciudad": "Miami",
+  "n": 904,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.72,
+  "tiebreak_per_set": 0.156,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 2.0,
+  "country": "United States",
+  "speed_pctl": 0.58
+ },
+ "Sony Ericsson Open": {
+  "ciudad": "Miami",
+  "n": 1102,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.64,
+  "tiebreak_per_set": 0.152,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 2.0,
+  "country": "United States",
+  "speed_pctl": 0.52
+ },
+ "Jasmin Open": {
+  "ciudad": "Monastir",
+  "n": 90,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.14,
+  "tiebreak_per_set": 0.076,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 20.0,
+  "country": "Tunisia",
+  "speed_pctl": 0.02
+ },
+ "Monte Carlo Masters": {
+  "ciudad": "Monte Carlo",
+  "n": 587,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.59,
+  "tiebreak_per_set": 0.128,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 627.0,
+  "country": "Mexico",
+  "speed_pctl": 0.41
+ },
+ "Monterrey Open": {
+  "ciudad": "Monterrey",
+  "n": 353,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.5,
+  "tiebreak_per_set": 0.142,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 560.0,
+  "country": "Mexico",
+  "speed_pctl": 0.42
+ },
+ "Open Sud de France": {
+  "ciudad": "Montpellier",
+  "n": 309,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 10.1,
+  "tiebreak_per_set": 0.21,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 55.0,
+  "country": "France",
+  "speed_pctl": 0.85
+ },
+ "Canadian Open": {
+  "ciudad": "Toronto",
+  "n": 292,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.87,
+  "tiebreak_per_set": 0.173,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 161.0,
+  "country": "Canada",
+  "speed_pctl": 0.69
+ },
+ "Rogers Cup": {
+  "ciudad": "Toronto",
+  "n": 155,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.41,
+  "tiebreak_per_set": 0.112,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 161.0,
+  "country": "Canada",
+  "speed_pctl": 0.24
+ },
+ "Rogers Masters": {
+  "ciudad": "Toronto",
+  "n": 159,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 10.13,
+  "tiebreak_per_set": 0.222,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 161.0,
+  "country": "Canada",
+  "speed_pctl": 0.89
+ },
+ "Kremlin Cup": {
+  "ciudad": "Moscow",
+  "n": 355,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 9.62,
+  "tiebreak_per_set": 0.132,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 155.0,
+  "country": "Russia",
+  "speed_pctl": 0.44
+ },
+ "BMW Open": {
+  "ciudad": "Munich",
+  "n": 288,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.8,
+  "tiebreak_per_set": 0.175,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 524.0,
+  "country": "Germany",
+  "speed_pctl": 0.66
+ },
+ "Jiangxi Women's Tennis Open": {
+  "ciudad": "Nanchang",
+  "n": 118,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.12,
+  "tiebreak_per_set": 0.077,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 20.0,
+  "country": "China",
+  "speed_pctl": 0.01
+ },
+ "Connecticut Open": {
+  "ciudad": "New Haven",
+  "n": 136,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.35,
+  "tiebreak_per_set": 0.118,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 18.0,
+  "country": "United States",
+  "speed_pctl": 0.25
+ },
+ "New York Open": {
+  "ciudad": "New York",
+  "n": 79,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 10.14,
+  "tiebreak_per_set": 0.237,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 10.0,
+  "country": "United States",
+  "speed_pctl": 0.92
+ },
+ "US Open": {
+  "ciudad": "New York",
+  "n": 2928,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.57,
+  "tiebreak_per_set": 0.139,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 10.0,
+  "country": "United States",
+  "speed_pctl": 0.44
+ },
+ "Hall of Fame Championships": {
+  "ciudad": "Newport",
+  "n": 273,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 9.97,
+  "tiebreak_per_set": 0.216,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 16.0,
+  "country": "United Kingdom",
+  "speed_pctl": 0.82
+ },
+ "Open de Nice Côte d’Azur": {
+  "ciudad": "Nice",
+  "n": 78,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.81,
+  "tiebreak_per_set": 0.169,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 25.0,
+  "country": "France",
+  "speed_pctl": 0.65
+ },
+ "Ningbo Open": {
+  "ciudad": "Ningbo",
+  "n": 79,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.22,
+  "tiebreak_per_set": 0.097,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 15.0,
+  "country": "China",
+  "speed_pctl": 0.1
+ },
+ "AEGON Open": {
+  "ciudad": "Nottingham",
+  "n": 92,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 10.06,
+  "tiebreak_per_set": 0.252,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 46.0,
+  "country": "United Kingdom",
+  "speed_pctl": 0.9
+ },
+ "Aegon Open": {
+  "ciudad": "Nottingham",
+  "n": 120,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 9.45,
+  "tiebreak_per_set": 0.131,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 46.0,
+  "country": "United Kingdom",
+  "speed_pctl": 0.34
+ },
+ "Nottingham Open": {
+  "ciudad": "Nottingham",
+  "n": 196,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 9.75,
+  "tiebreak_per_set": 0.14,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 46.0,
+  "country": "United Kingdom",
+  "speed_pctl": 0.54
+ },
+ "Astana Open": {
+  "ciudad": "Nur-Sultan",
+  "n": 138,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 9.83,
+  "tiebreak_per_set": 0.177,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": null,
+  "speed_pctl": 0.68
+ },
+ "Nürnberger Versicherungscup": {
+  "ciudad": "Nürnberg",
+  "n": 171,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.47,
+  "tiebreak_per_set": 0.14,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 300.0,
+  "country": "Germany",
+  "speed_pctl": 0.39
+ },
+ "Japan Open": {
+  "ciudad": "Osaka",
+  "n": 91,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.28,
+  "tiebreak_per_set": 0.107,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 4.0,
+  "country": "Japan",
+  "speed_pctl": 0.17
+ },
+ "Ostrava Open": {
+  "ciudad": "Ostrava",
+  "n": 78,
+  "surface": "Clay",
+  "indoor_share": 1.0,
+  "games_per_set": 9.53,
+  "tiebreak_per_set": 0.137,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 211.0,
+  "country": "Czechia",
+  "speed_pctl": 0.41
+ },
+ "Internazionali Femminili di Palermo": {
+  "ciudad": "Palermo",
+  "n": 180,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.28,
+  "tiebreak_per_set": 0.092,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 14.0,
+  "country": "Italy",
+  "speed_pctl": 0.12
+ },
+ "BNP Paribas Masters": {
+  "ciudad": "Paris",
+  "n": 588,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 10.09,
+  "tiebreak_per_set": 0.213,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 42.0,
+  "country": "France",
+  "speed_pctl": 0.86
+ },
+ "French Open": {
+  "ciudad": "Paris",
+  "n": 2961,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.47,
+  "tiebreak_per_set": 0.122,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 42.0,
+  "country": "France",
+  "speed_pctl": 0.33
+ },
+ "J&T Banka Prague Open": {
+  "ciudad": "Prague",
+  "n": 180,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.42,
+  "tiebreak_per_set": 0.107,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 202.0,
+  "country": "Czechia",
+  "speed_pctl": 0.23
+ },
+ "Prague Open": {
+  "ciudad": "Prague",
+  "n": 146,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.14,
+  "tiebreak_per_set": 0.093,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 202.0,
+  "country": "Czechia",
+  "speed_pctl": 0.06
+ },
+ "Maharashtra Open": {
+  "ciudad": "Pune",
+  "n": 106,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 10.22,
+  "tiebreak_per_set": 0.267,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 554.0,
+  "country": "India",
+  "speed_pctl": 0.96
+ },
+ "Coupe Banque Nationale": {
+  "ciudad": "Quebec",
+  "n": 152,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 9.52,
+  "tiebreak_per_set": 0.12,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 54.0,
+  "country": "Canada",
+  "speed_pctl": 0.35
+ },
+ "AEGON Championships": {
+  "ciudad": "Queens Club",
+  "n": 172,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 10.46,
+  "tiebreak_per_set": 0.299,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": null,
+  "speed_pctl": 0.99
+ },
+ "Queen's Club Championships": {
+  "ciudad": "Queens Club",
+  "n": 207,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 10.16,
+  "tiebreak_per_set": 0.215,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": null,
+  "speed_pctl": 0.89
+ },
+ "Ecuador Open": {
+  "ciudad": "Quito",
+  "n": 106,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 10.26,
+  "tiebreak_per_set": 0.253,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 2854.0,
+  "country": "Ecuador",
+  "speed_pctl": 0.96
+ },
+ "Grand Prix SAR Lalla Meryem": {
+  "ciudad": "Rabat",
+  "n": 150,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.19,
+  "tiebreak_per_set": 0.1,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 46.0,
+  "country": "Morocco",
+  "speed_pctl": 0.1
+ },
+ "Morocco Open": {
+  "ciudad": "Rabat",
+  "n": 87,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.41,
+  "tiebreak_per_set": 0.119,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 46.0,
+  "country": "Morocco",
+  "speed_pctl": 0.27
+ },
+ "Rio Open": {
+  "ciudad": "Rio de Janeiro",
+  "n": 406,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.6,
+  "tiebreak_per_set": 0.131,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 12.0,
+  "country": "Brazil",
+  "speed_pctl": 0.42
+ },
+ "Internazionali BNL d'Italia": {
+  "ciudad": "Rome",
+  "n": 1490,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.53,
+  "tiebreak_per_set": 0.137,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 20.0,
+  "country": "Italy",
+  "speed_pctl": 0.41
+ },
+ "ABN AMRO World Tennis Tournament": {
+  "ciudad": "Rotterdam",
+  "n": 363,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 10.01,
+  "tiebreak_per_set": 0.222,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 9.0,
+  "country": "The Netherlands",
+  "speed_pctl": 0.85
+ },
+ "Open de Rouen": {
+  "ciudad": "Rouen",
+  "n": 61,
+  "surface": "Clay",
+  "indoor_share": 1.0,
+  "games_per_set": 9.1,
+  "tiebreak_per_set": 0.09,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 21.0,
+  "country": "France",
+  "speed_pctl": 0.04
+ },
+ "San Diego Open": {
+  "ciudad": "San Diego",
+  "n": 131,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.43,
+  "tiebreak_per_set": 0.101,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 20.0,
+  "country": "United States",
+  "speed_pctl": 0.21
+ },
+ "Mubadala Silicon Valley Classic": {
+  "ciudad": "San Jose",
+  "n": 107,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.34,
+  "tiebreak_per_set": 0.094,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 26.0,
+  "country": "United States",
+  "speed_pctl": 0.15
+ },
+ "Chile Open": {
+  "ciudad": "Santiago",
+  "n": 160,
+  "surface": "Clay",
+  "indoor_share": 1.0,
+  "games_per_set": 9.85,
+  "tiebreak_per_set": 0.175,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 556.0,
+  "country": "Chile",
+  "speed_pctl": 0.68
+ },
+ "Brasil Open": {
+  "ciudad": "Sao Paulo",
+  "n": 157,
+  "surface": "Clay",
+  "indoor_share": 1.0,
+  "games_per_set": 9.94,
+  "tiebreak_per_set": 0.189,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 769.0,
+  "country": "Brazil",
+  "speed_pctl": 0.75
+ },
+ "Korea Open": {
+  "ciudad": "Seoul",
+  "n": 256,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.31,
+  "tiebreak_per_set": 0.095,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 38.0,
+  "country": "South Korea",
+  "speed_pctl": 0.15
+ },
+ "Shanghai Masters": {
+  "ciudad": "Shanghai",
+  "n": 595,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 10.03,
+  "tiebreak_per_set": 0.212,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 12.0,
+  "country": "China",
+  "speed_pctl": 0.82
+ },
+ "Shenzhen Open": {
+  "ciudad": "Shenzhen",
+  "n": 126,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 10.04,
+  "tiebreak_per_set": 0.224,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 4.0,
+  "country": "China",
+  "speed_pctl": 0.87
+ },
+ "Garanti Koza Sofia Open": {
+  "ciudad": "Sofia",
+  "n": 80,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 9.99,
+  "tiebreak_per_set": 0.212,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 562.0,
+  "country": "Bulgaria",
+  "speed_pctl": 0.81
+ },
+ "Sofia Open": {
+  "ciudad": "Sofia",
+  "n": 131,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 10.02,
+  "tiebreak_per_set": 0.212,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 562.0,
+  "country": "Bulgaria",
+  "speed_pctl": 0.82
+ },
+ "Ladies Trophy": {
+  "ciudad": "St. Petersburg",
+  "n": 185,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 9.47,
+  "tiebreak_per_set": 0.122,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 13.0,
+  "country": "United States",
+  "speed_pctl": 0.33
+ },
+ "St. Petersburg Open": {
+  "ciudad": "St. Petersburg",
+  "n": 187,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 9.85,
+  "tiebreak_per_set": 0.169,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 13.0,
+  "country": "United States",
+  "speed_pctl": 0.67
+ },
+ "Bank of the West Classic": {
+  "ciudad": "Stanford",
+  "n": 103,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.24,
+  "tiebreak_per_set": 0.082,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 15.0,
+  "country": "United States",
+  "speed_pctl": 0.07
+ },
+ "Nordic Open": {
+  "ciudad": "Stockholm",
+  "n": 78,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 10.1,
+  "tiebreak_per_set": 0.215,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 17.0,
+  "country": "Sweden",
+  "speed_pctl": 0.87
+ },
+ "Stockholm Open": {
+  "ciudad": "Stockholm",
+  "n": 212,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 10.11,
+  "tiebreak_per_set": 0.204,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 17.0,
+  "country": "Sweden",
+  "speed_pctl": 0.85
+ },
+ "Internationaux de Strasbourg": {
+  "ciudad": "Strasbourg",
+  "n": 341,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.33,
+  "tiebreak_per_set": 0.105,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 147.0,
+  "country": "France",
+  "speed_pctl": 0.18
+ },
+ "Mercedes Cup": {
+  "ciudad": "Stuttgart",
+  "n": 207,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 10.4,
+  "tiebreak_per_set": 0.281,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 252.0,
+  "country": "Germany",
+  "speed_pctl": 0.98
+ },
+ "Porsche Tennis Grand Prix": {
+  "ciudad": "Stuttgart",
+  "n": 282,
+  "surface": "Clay",
+  "indoor_share": 0.62,
+  "games_per_set": 9.48,
+  "tiebreak_per_set": 0.128,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 252.0,
+  "country": "Germany",
+  "speed_pctl": 0.35
+ },
+ "Stuttgart Open": {
+  "ciudad": "Stuttgart",
+  "n": 77,
+  "surface": "Grass",
+  "indoor_share": 0.0,
+  "games_per_set": 10.68,
+  "tiebreak_per_set": 0.298,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 252.0,
+  "country": "Germany",
+  "speed_pctl": 0.99
+ },
+ "Apai International": {
+  "ciudad": "Sydney",
+  "n": 109,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.42,
+  "tiebreak_per_set": 0.137,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 58.0,
+  "country": "Australia",
+  "speed_pctl": 0.34
+ },
+ "Apia International": {
+  "ciudad": "Sydney",
+  "n": 101,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.85,
+  "tiebreak_per_set": 0.197,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 58.0,
+  "country": "Australia",
+  "speed_pctl": 0.73
+ },
+ "Sydney International": {
+  "ciudad": "Sydney",
+  "n": 106,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.76,
+  "tiebreak_per_set": 0.168,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 58.0,
+  "country": "Australia",
+  "speed_pctl": 0.63
+ },
+ "Tashkent Open": {
+  "ciudad": "Tashkent",
+  "n": 181,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.34,
+  "tiebreak_per_set": 0.084,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 424.0,
+  "country": "Uzbekistan",
+  "speed_pctl": 0.11
+ },
+ "Tianjin Open": {
+  "ciudad": "Tianjin",
+  "n": 175,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.28,
+  "tiebreak_per_set": 0.114,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 11.0,
+  "country": "China",
+  "speed_pctl": 0.2
+ },
+ "Japan Open Tennis Championships": {
+  "ciudad": "Tokyo",
+  "n": 91,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.98,
+  "tiebreak_per_set": 0.206,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 44.0,
+  "country": "Japan",
+  "speed_pctl": 0.8
+ },
+ "Rakuten Japan Open Tennis Championships": {
+  "ciudad": "Tokyo",
+  "n": 206,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.85,
+  "tiebreak_per_set": 0.183,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 44.0,
+  "country": "Japan",
+  "speed_pctl": 0.7
+ },
+ "Toray Pan Pacific Open": {
+  "ciudad": "Tokyo",
+  "n": 131,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.38,
+  "tiebreak_per_set": 0.107,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 44.0,
+  "country": "Japan",
+  "speed_pctl": 0.21
+ },
+ "Toray Pan Pacific Open Tennis Tournament": {
+  "ciudad": "Tokyo",
+  "n": 100,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.36,
+  "tiebreak_per_set": 0.133,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 44.0,
+  "country": "Japan",
+  "speed_pctl": 0.31
+ },
+ "Croatia Open": {
+  "ciudad": "Umag",
+  "n": 211,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.57,
+  "tiebreak_per_set": 0.12,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 4.0,
+  "country": "Croatia",
+  "speed_pctl": 0.37
+ },
+ "Erste Bank Open": {
+  "ciudad": "Vienna",
+  "n": 201,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 10.21,
+  "tiebreak_per_set": 0.231,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 171.0,
+  "country": "Austria",
+  "speed_pctl": 0.93
+ },
+ "Vienna Open": {
+  "ciudad": "Vienna",
+  "n": 151,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 10.01,
+  "tiebreak_per_set": 0.188,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 171.0,
+  "country": "Austria",
+  "speed_pctl": 0.77
+ },
+ "Poland Open": {
+  "ciudad": "Warsaw",
+  "n": 61,
+  "surface": "Clay",
+  "indoor_share": 0.0,
+  "games_per_set": 9.29,
+  "tiebreak_per_set": 0.091,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 113.0,
+  "country": "Poland",
+  "speed_pctl": 0.12
+ },
+ "Citi Open": {
+  "ciudad": "Washington",
+  "n": 783,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.9,
+  "tiebreak_per_set": 0.178,
+  "tours": [
+   "ATP",
+   "WTA"
+  ],
+  "elevation_m": 7.0,
+  "country": "United States",
+  "speed_pctl": 0.71
+ },
+ "Winston-Salem Open at Wake Forest University": {
+  "ciudad": "Winston-Salem",
+  "n": 494,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.84,
+  "tiebreak_per_set": 0.187,
+  "tours": [
+   "ATP"
+  ],
+  "elevation_m": 293.0,
+  "country": "United States",
+  "speed_pctl": 0.7
+ },
+ "Wuhan Open": {
+  "ciudad": "Wuhan",
+  "n": 406,
+  "surface": "Hard",
+  "indoor_share": 0.0,
+  "games_per_set": 9.44,
+  "tiebreak_per_set": 0.116,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 20.0,
+  "country": "China",
+  "speed_pctl": 0.28
+ },
+ "WTA Elite Trophy": {
+  "ciudad": "Zhuhai",
+  "n": 87,
+  "surface": "Hard",
+  "indoor_share": 1.0,
+  "games_per_set": 9.3,
+  "tiebreak_per_set": 0.109,
+  "tours": [
+   "WTA"
+  ],
+  "elevation_m": 35.0,
+  "country": "China",
+  "speed_pctl": 0.19
+ }
+}

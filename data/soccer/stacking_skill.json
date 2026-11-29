@@ -1,0 +1,84 @@
+{
+ "window_from": "2025-11-01",
+ "algorithm": "xgboost",
+ "n_games": 1693,
+ "stacked_used_pct": 0.3999,
+ "poisson_only": {
+  "accuracy": 0.5168,
+  "rps": 0.2084
+ },
+ "stacked": {
+  "accuracy": 0.492,
+  "rps": 0.2237
+ },
+ "stacked_beats_poisson": false,
+ "per_month": [
+  {
+   "month": "2025-11",
+   "n": 260,
+   "poisson_hits": 134,
+   "stacked_hits": 134,
+   "leagues_with_meta": 0
+  },
+  {
+   "month": "2025-12",
+   "n": 206,
+   "poisson_hits": 111,
+   "stacked_hits": 111,
+   "leagues_with_meta": 0
+  },
+  {
+   "month": "2026-01",
+   "n": 295,
+   "poisson_hits": 152,
+   "stacked_hits": 152,
+   "leagues_with_meta": 0
+  },
+  {
+   "month": "2026-02",
+   "n": 225,
+   "poisson_hits": 120,
+   "stacked_hits": 115,
+   "leagues_with_meta": 1
+  },
+  {
+   "month": "2026-03",
+   "n": 198,
+   "poisson_hits": 101,
+   "stacked_hits": 91,
+   "leagues_with_meta": 4
+  },
+  {
+   "month": "2026-04",
+   "n": 201,
+   "poisson_hits": 102,
+   "stacked_hits": 89,
+   "leagues_with_meta": 6
+  },
+  {
+   "month": "2026-05",
+   "n": 193,
+   "poisson_hits": 89,
+   "stacked_hits": 88,
+   "leagues_with_meta": 6
+  },
+  {
+   "month": "2026-08",
+   "n": 76,
+   "poisson_hits": 48,
+   "stacked_hits": 37,
+   "leagues_with_meta": 6
+  },
+  {
+   "month": "2026-09",
+   "n": 39,
+   "poisson_hits": 18,
+   "stacked_hits": 16,
+   "leagues_with_meta": 6
+  }
+ ],
+ "notes": [
+  "walk-forward: monthly refits, meta-model trained only on prior months",
+  "verdict gate: one-sided 95% test vs Poisson-only, same standard as soccer_backtest.save_skill"
+ ]
+}

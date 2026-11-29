@@ -1,0 +1,326 @@
+{
+ "liga": [
+  {
+   "metrica": "puntos_por_juego_equipo",
+   "2026": 23.12,
+   "2023-25": 22.56,
+   "dif": 0.55,
+   "z": null
+  },
+  {
+   "metrica": "total_por_juego",
+   "2026": 46.23,
+   "2023-25": 45.13,
+   "dif": 1.11,
+   "z": null
+  },
+  {
+   "metrica": "jugadas_por_juego",
+   "2026": 128.88,
+   "2023-25": 128.51,
+   "dif": 0.37,
+   "z": null
+  },
+  {
+   "metrica": "pase_neutral_pct",
+   "2026": 54.4,
+   "2023-25": 54.64,
+   "dif": -0.24,
+   "z": null
+  },
+  {
+   "metrica": "epa_por_jugada",
+   "2026": 0.01,
+   "2023-25": 0.0,
+   "dif": 0.0,
+   "z": null
+  },
+  {
+   "metrica": "epa_pase",
+   "2026": 0.08,
+   "2023-25": 0.05,
+   "dif": 0.03,
+   "z": null
+  },
+  {
+   "metrica": "epa_carrera",
+   "2026": -0.11,
+   "2023-25": -0.07,
+   "dif": -0.03,
+   "z": null
+  },
+  {
+   "metrica": "exito_pct",
+   "2026": 43.62,
+   "2023-25": 43.79,
+   "dif": -0.17,
+   "z": -0.32
+  },
+  {
+   "metrica": "sack_pct_dropbacks",
+   "2026": 5.7,
+   "2023-25": 6.25,
+   "dif": -0.54,
+   "z": -1.69
+  },
+  {
+   "metrica": "int_pct_pases",
+   "2026": 1.75,
+   "2023-25": 1.86,
+   "dif": -0.11,
+   "z": -0.61
+  },
+  {
+   "metrica": "fumble_perdido_pct",
+   "2026": 0.78,
+   "2023-25": 0.69,
+   "dif": 0.08,
+   "z": 0.96
+  },
+  {
+   "metrica": "castigos_por_juego",
+   "2026": 14.96,
+   "2023-25": 12.33,
+   "dif": 2.63,
+   "z": null
+  },
+  {
+   "metrica": "explosivas_pase_pct",
+   "2026": 7.66,
+   "2023-25": 7.69,
+   "dif": -0.03,
+   "z": -0.09
+  },
+  {
+   "metrica": "explosivas_carrera_pct",
+   "2026": 8.99,
+   "2023-25": 10.01,
+   "dif": -1.01,
+   "z": null
+  },
+  {
+   "metrica": "completos_pct",
+   "2026": 56.78,
+   "2023-25": 57.56,
+   "dif": -0.78,
+   "z": null
+  },
+  {
+   "metrica": "aire_yds_por_pase",
+   "2026": 7.99,
+   "2023-25": 7.74,
+   "dif": 0.25,
+   "z": null
+  },
+  {
+   "metrica": "yac_por_recepcion",
+   "2026": 4.98,
+   "2023-25": 5.22,
+   "dif": -0.24,
+   "z": null
+  },
+  {
+   "metrica": "FG_pct",
+   "2026": 84.94,
+   "2023-25": 85.17,
+   "dif": -0.23,
+   "z": -0.11
+  },
+  {
+   "metrica": "FG_intentos_por_juego",
+   "2026": 4.05,
+   "2023-25": 4.0,
+   "dif": 0.05,
+   "z": null
+  },
+  {
+   "metrica": "XP_pct",
+   "2026": 94.52,
+   "2023-25": 95.57,
+   "dif": -1.05,
+   "z": null
+  },
+  {
+   "metrica": "2pt_intentos_por_juego",
+   "2026": 0.4,
+   "2023-25": 0.48,
+   "dif": -0.08,
+   "z": null
+  },
+  {
+   "metrica": "2pt_conv_pct",
+   "2026": 58.06,
+   "2023-25": 47.18,
+   "dif": 10.89,
+   "z": null
+  },
+  {
+   "metrica": "punts_por_juego",
+   "2026": 7.66,
+   "2023-25": 7.65,
+   "dif": 0.01,
+   "z": null
+  },
+  {
+   "metrica": "kickoff_touchback_pct",
+   "2026": 15.78,
+   "2023-25": 52.4,
+   "dif": -36.62,
+   "z": null
+  },
+  {
+   "metrica": "kickoff_largo_prom",
+   "2026": 60.02,
+   "2023-25": 62.0,
+   "dif": -1.98,
+   "z": null
+  },
+  {
+   "metrica": "zona_roja_TD_pct",
+   "2026": 18.94,
+   "2023-25": 18.18,
+   "dif": 0.75,
+   "z": null
+  },
+  {
+   "metrica": "3a_conv_pct",
+   "2026": 37.37,
+   "2023-25": 37.52,
+   "dif": -0.15,
+   "z": null
+  },
+  {
+   "metrica": "4a_ir_por_pct",
+   "2026": 33.49,
+   "2023-25": 40.39,
+   "dif": -6.9,
+   "z": -1.98
+  },
+  {
+   "metrica": "qb_hit_pct",
+   "2026": 14.55,
+   "2023-25": 13.66,
+   "dif": 0.89,
+   "z": 1.93
+  }
+ ],
+ "mercado_por_semana": [
+  {
+   "week": 1,
+   "juegos": 16,
+   "total_medio": 49.44,
+   "linea_media": 45.06,
+   "res_total": 4.38,
+   "overs": 9,
+   "unders": 7,
+   "local_cubre": 7,
+   "visita_cubre": 8
+  },
+  {
+   "week": 2,
+   "juegos": 16,
+   "total_medio": 40.44,
+   "linea_media": 45.12,
+   "res_total": -4.69,
+   "overs": 6,
+   "unders": 10,
+   "local_cubre": 8,
+   "visita_cubre": 8
+  },
+  {
+   "week": 3,
+   "juegos": 16,
+   "total_medio": 47.25,
+   "linea_media": 44.56,
+   "res_total": 2.69,
+   "overs": 8,
+   "unders": 8,
+   "local_cubre": 9,
+   "visita_cubre": 5
+  },
+  {
+   "week": 4,
+   "juegos": 16,
+   "total_medio": 47.75,
+   "linea_media": 45.19,
+   "res_total": 2.56,
+   "overs": 9,
+   "unders": 7,
+   "local_cubre": 6,
+   "visita_cubre": 8
+  },
+  {
+   "week": 5,
+   "juegos": 1,
+   "total_medio": 40.0,
+   "linea_media": 49.5,
+   "res_total": -9.5,
+   "overs": 0,
+   "unders": 1,
+   "local_cubre": 0,
+   "visita_cubre": 1
+  }
+ ],
+ "equipos": {
+  "LA": {
+   "juegos": 4,
+   "ATAQUE": {
+    "epa_jugada": 0.006,
+    "epa_pase": 0.056,
+    "epa_carrera": -0.086,
+    "exito_pct": 46.316,
+    "pase_neutral_pct": 62.4,
+    "sack_pct": 3.243,
+    "qb_hit_pct": 15.676,
+    "aire_yds": 9.568,
+    "yac": 4.683,
+    "explosivas_pase_pct": 8.649,
+    "jugadas_por_juego": 71.25,
+    "castigos_por_juego": 6.25,
+    "zona_roja_TD_pct": 19.512,
+    "3a_conv_pct": 41.509
+   },
+   "DEFENSA": {
+    "epa_jugada": -0.098,
+    "epa_pase": -0.075,
+    "epa_carrera": -0.13,
+    "sack_pct": 4.762,
+    "qb_hit_pct": 12.925,
+    "int_pct": 2.041,
+    "explosivas_pase_permitidas_pct": 3.401,
+    "zona_roja_TD_pct_permitido": 15.556,
+    "3a_conv_permitida_pct": 30.909
+   }
+  },
+  "BUF": {
+   "juegos": 4,
+   "ATAQUE": {
+    "epa_jugada": 0.195,
+    "epa_pase": 0.27,
+    "epa_carrera": 0.081,
+    "exito_pct": 47.809,
+    "pase_neutral_pct": 57.047,
+    "sack_pct": 5.96,
+    "qb_hit_pct": 13.907,
+    "aire_yds": 9.782,
+    "yac": 5.354,
+    "explosivas_pase_pct": 11.921,
+    "jugadas_por_juego": 62.75,
+    "castigos_por_juego": 6.75,
+    "zona_roja_TD_pct": 22.449,
+    "3a_conv_pct": 52.174
+   },
+   "DEFENSA": {
+    "epa_jugada": 0.117,
+    "epa_pase": 0.215,
+    "epa_carrera": -0.05,
+    "sack_pct": 5.525,
+    "qb_hit_pct": 17.68,
+    "int_pct": 1.105,
+    "explosivas_pase_permitidas_pct": 9.945,
+    "zona_roja_TD_pct_permitido": 21.569,
+    "3a_conv_permitida_pct": 37.931
+   }
+  }
+ }
+}

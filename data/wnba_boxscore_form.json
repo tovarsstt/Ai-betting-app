@@ -1,0 +1,128 @@
+{
+ "teams": {
+  "Atlanta Dream": {
+   "gp": 44,
+   "efg_pct": 0.5052,
+   "efg_pct_allowed": 0.5311,
+   "reb_diff_pg": 4.61,
+   "ast_to_tov": 1.707,
+   "pace_proxy": 94.73
+  },
+  "New York Liberty": {
+   "gp": 45,
+   "efg_pct": 0.5355,
+   "efg_pct_allowed": 0.5105,
+   "reb_diff_pg": 4.18,
+   "ast_to_tov": 1.521,
+   "pace_proxy": 90.08
+  },
+  "Dallas Wings": {
+   "gp": 44,
+   "efg_pct": 0.5262,
+   "efg_pct_allowed": 0.5062,
+   "reb_diff_pg": 1.32,
+   "ast_to_tov": 2.014,
+   "pace_proxy": 90.25
+  },
+  "Seattle Storm": {
+   "gp": 44,
+   "efg_pct": 0.484,
+   "efg_pct_allowed": 0.5031,
+   "reb_diff_pg": -2.36,
+   "ast_to_tov": 1.353,
+   "pace_proxy": 92.02
+  },
+  "Connecticut Sun": {
+   "gp": 43,
+   "efg_pct": 0.4662,
+   "efg_pct_allowed": 0.5298,
+   "reb_diff_pg": -1.37,
+   "ast_to_tov": 1.385,
+   "pace_proxy": 91.32
+  },
+  "Washington Mystics": {
+   "gp": 43,
+   "efg_pct": 0.5004,
+   "efg_pct_allowed": 0.4909,
+   "reb_diff_pg": 7.4,
+   "ast_to_tov": 1.345,
+   "pace_proxy": 91.03
+  },
+  "Minnesota Lynx": {
+   "gp": 43,
+   "efg_pct": 0.542,
+   "efg_pct_allowed": 0.5053,
+   "reb_diff_pg": 1.35,
+   "ast_to_tov": 1.72,
+   "pace_proxy": 91.04
+  },
+  "Indiana Fever": {
+   "gp": 43,
+   "efg_pct": 0.5661,
+   "efg_pct_allowed": 0.5158,
+   "reb_diff_pg": 1.56,
+   "ast_to_tov": 1.568,
+   "pace_proxy": 92.39
+  },
+  "Toronto Tempo": {
+   "gp": 43,
+   "efg_pct": 0.5074,
+   "efg_pct_allowed": 0.5472,
+   "reb_diff_pg": -2.65,
+   "ast_to_tov": 1.407,
+   "pace_proxy": 91.1
+  },
+  "Chicago Sky": {
+   "gp": 43,
+   "efg_pct": 0.4963,
+   "efg_pct_allowed": 0.5057,
+   "reb_diff_pg": -3.86,
+   "ast_to_tov": 1.678,
+   "pace_proxy": 92.51
+  },
+  "Los Angeles Sparks": {
+   "gp": 43,
+   "efg_pct": 0.5276,
+   "efg_pct_allowed": 0.5372,
+   "reb_diff_pg": -4.51,
+   "ast_to_tov": 1.508,
+   "pace_proxy": 91.34
+  },
+  "Las Vegas Aces": {
+   "gp": 44,
+   "efg_pct": 0.546,
+   "efg_pct_allowed": 0.5072,
+   "reb_diff_pg": -0.23,
+   "ast_to_tov": 1.843,
+   "pace_proxy": 89.21
+  },
+  "Golden State Valkyries": {
+   "gp": 43,
+   "efg_pct": 0.5007,
+   "efg_pct_allowed": 0.4776,
+   "reb_diff_pg": 0.56,
+   "ast_to_tov": 1.875,
+   "pace_proxy": 86.48
+  },
+  "Portland Fire": {
+   "gp": 44,
+   "efg_pct": 0.5238,
+   "efg_pct_allowed": 0.533,
+   "reb_diff_pg": -3.75,
+   "ast_to_tov": 1.439,
+   "pace_proxy": 90.32
+  },
+  "Phoenix Mercury": {
+   "gp": 43,
+   "efg_pct": 0.5048,
+   "efg_pct_allowed": 0.5324,
+   "reb_diff_pg": -2.42,
+   "ast_to_tov": 1.575,
+   "pace_proxy": 88.54
+  }
+ },
+ "built": "2026-09-25",
+ "source": "sportsdataverse (ESPN box scores)",
+ "season": 2026,
+ "n_teams": 15
+}

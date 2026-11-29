@@ -1,0 +1,12 @@
+{
+ "n_tomas": 1399,
+ "n_juegos": 68,
+ "brier_p_mkt": 0.18134725922472547,
+ "logloss_p_mkt": 0.5659013526741179,
+ "brier_p_spread": 0.18338605197003638,
+ "logloss_p_spread": 0.5827590251335644,
+ "brier_p_state": 0.21386270606645547,
+ "logloss_p_state": 0.6406574980573145,
+ "concluir": true,
+ "nota": "muestra suficiente: usar para ajustar la dispersion y el peso del simulador"
+}

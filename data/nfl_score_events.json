@@ -1,0 +1,489 @@
+{
+ "teams": {
+  "Arizona Cardinals": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 1.5,
+    "fg_per_game": 2.0,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 3.0,
+    "fg_allowed_per_game": 0.5
+   }
+  },
+  "Atlanta Falcons": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 1.5,
+    "fg_per_game": 1.5,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 2.0,
+    "fg_allowed_per_game": 2.0
+   }
+  },
+  "Baltimore Ravens": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 3.5,
+    "fg_per_game": 1.5,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 2.5,
+    "fg_allowed_per_game": 2.0
+   }
+  },
+  "Buffalo Bills": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 5.0,
+    "fg_per_game": 1.5,
+    "xp_pct": 0.889,
+    "two_pt_attempt_rate": 0.1,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 4.0,
+    "fg_allowed_per_game": 1.0
+   }
+  },
+  "Carolina Panthers": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 4.0,
+    "fg_per_game": 1.5,
+    "xp_pct": 0.889,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 4.5,
+    "fg_allowed_per_game": 1.0
+   }
+  },
+  "Chicago Bears": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 4.0,
+    "fg_per_game": 1.0,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 2.5,
+    "fg_allowed_per_game": 2.0
+   }
+  },
+  "Cincinnati Bengals": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 2.5,
+    "fg_per_game": 3.0,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 1.5,
+    "fg_allowed_per_game": 2.0
+   }
+  },
+  "Cleveland Browns": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 1.5,
+    "fg_per_game": 2.0,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 2.5,
+    "fg_allowed_per_game": 3.0
+   }
+  },
+  "Dallas Cowboys": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 3.5,
+    "fg_per_game": 1.5,
+    "xp_pct": 0.857,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 3.0,
+    "fg_allowed_per_game": 1.0
+   }
+  },
+  "Denver Broncos": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 1.5,
+    "fg_per_game": 1.5,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 2.5,
+    "fg_allowed_per_game": 1.5
+   }
+  },
+  "Detroit Lions": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 4.0,
+    "fg_per_game": 1.0,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 5.0,
+    "fg_allowed_per_game": 0.5
+   }
+  },
+  "Green Bay Packers": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 2.0,
+    "fg_per_game": 2.5,
+    "xp_pct": 0.75,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 3.5,
+    "fg_allowed_per_game": 1.0
+   }
+  },
+  "Houston Texans": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 2.0,
+    "fg_per_game": 1.5,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 3.0,
+    "fg_allowed_per_game": 2.5
+   }
+  },
+  "Indianapolis Colts": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 3.0,
+    "fg_per_game": 2.0,
+    "xp_pct": 0.833,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 4.0,
+    "fg_allowed_per_game": 3.0
+   }
+  },
+  "Jacksonville Jaguars": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 2.5,
+    "fg_per_game": 2.0,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 1.5,
+    "fg_allowed_per_game": 1.5
+   }
+  },
+  "Kansas City Chiefs": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 3.5,
+    "fg_per_game": 2.5,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 2.0,
+    "fg_allowed_per_game": 2.0
+   }
+  },
+  "Los Angeles Rams": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 2.5,
+    "fg_per_game": 0.0,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 1.5,
+    "fg_allowed_per_game": 2.0
+   }
+  },
+  "Los Angeles Chargers": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 2.0,
+    "fg_per_game": 0.0,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 2.5,
+    "fg_allowed_per_game": 2.5
+   }
+  },
+  "Las Vegas Raiders": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 3.0,
+    "fg_per_game": 1.5,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 1.5,
+    "fg_allowed_per_game": 1.0
+   }
+  },
+  "Miami Dolphins": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 1.0,
+    "fg_per_game": 2.0,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 4.0,
+    "fg_allowed_per_game": 1.0
+   }
+  },
+  "Minnesota Vikings": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 2.5,
+    "fg_per_game": 2.0,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.2,
+    "two_pt_pct": 1.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 1.0,
+    "fg_allowed_per_game": 2.0
+   }
+  },
+  "New England Patriots": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 1.0,
+    "fg_per_game": 1.5,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 1.0,
+    "fg_allowed_per_game": 1.5
+   }
+  },
+  "New Orleans Saints": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 3.0,
+    "fg_per_game": 2.0,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.333,
+    "two_pt_pct": 0.5
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 3.0,
+    "fg_allowed_per_game": 1.0
+   }
+  },
+  "New York Giants": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 2.0,
+    "fg_per_game": 1.0,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 3.5,
+    "fg_allowed_per_game": 0.0
+   }
+  },
+  "New York Jets": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 2.0,
+    "fg_per_game": 2.0,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 1.5,
+    "fg_allowed_per_game": 1.5
+   }
+  },
+  "Philadelphia Eagles": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 3.0,
+    "fg_per_game": 1.0,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 2.5,
+    "fg_allowed_per_game": 1.5
+   }
+  },
+  "Pittsburgh Steelers": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 1.0,
+    "fg_per_game": 1.5,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 1.5,
+    "fg_allowed_per_game": 2.0
+   }
+  },
+  "Seattle Seahawks": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 2.5,
+    "fg_per_game": 1.5,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 1.0,
+    "fg_allowed_per_game": 0.5
+   }
+  },
+  "San Francisco 49ers": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 4.0,
+    "fg_per_game": 1.0,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 1.0,
+    "fg_allowed_per_game": 1.0
+   }
+  },
+  "Tampa Bay Buccaneers": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 2.0,
+    "fg_per_game": 3.0,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 2.5,
+    "fg_allowed_per_game": 3.5
+   }
+  },
+  "Tennessee Titans": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 1.5,
+    "fg_per_game": 1.5,
+    "xp_pct": 1.0,
+    "two_pt_attempt_rate": 0.0,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 2.5,
+    "fg_allowed_per_game": 2.0
+   }
+  },
+  "Washington Commanders": {
+   "offense": {
+    "games": 2,
+    "td_per_game": 2.5,
+    "fg_per_game": 1.5,
+    "xp_pct": 0.75,
+    "two_pt_attempt_rate": 0.2,
+    "two_pt_pct": 0.0
+   },
+   "defense": {
+    "games": 2,
+    "td_allowed_per_game": 3.5,
+    "fg_allowed_per_game": 2.0
+   }
+  }
+ },
+ "season": 2026,
+ "weeks_included": 2,
+ "n_teams": 32,
+ "generated_at": "2026-09-25T22:39:39+00:00",
+ "source": "nflverse play-by-play (sportsdataverse.nfl.load_nfl_pbp)"
+}

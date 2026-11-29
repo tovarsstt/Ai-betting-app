@@ -37,22 +37,22 @@
    "mean_fav_prob_model_same_rows": 0.6565000817587628
   },
   "2026": {
-   "n": 4898,
-   "model_ll": 0.6085293369706047,
-   "model_brier": 0.21098804032781995,
-   "model_slope": 1.0616134729892983,
-   "old_points_ll": 0.6258007367514407,
-   "old_points_brier": 0.21780018486049882,
-   "old_points_slope": 0.8440840668262353,
-   "mean_fav_prob_model": 0.6559803074309598,
-   "mean_fav_prob_old": 0.6667854608227601,
-   "n_mkt": 4897,
-   "market_ll": 0.5837289747803396,
-   "market_brier": 0.2001843768874641,
-   "market_slope": 1.1470190055283223,
-   "model_ll_same_rows": 0.6084976798106748,
-   "mean_fav_prob_market": 0.6722909742563019,
-   "mean_fav_prob_model_same_rows": 0.6560052180678162
+   "n": 4938,
+   "model_ll": 0.6087513328876272,
+   "model_brier": 0.2110754648143941,
+   "model_slope": 1.0618584771984647,
+   "old_points_ll": 0.6261444007813295,
+   "old_points_brier": 0.21791962661129605,
+   "old_points_slope": 0.8424637787393598,
+   "mean_fav_prob_model": 0.6557804011261071,
+   "mean_fav_prob_old": 0.6665333210929902,
+   "n_mkt": 4937,
+   "market_ll": 0.5839443932469626,
+   "market_brier": 0.20027477472471056,
+   "market_slope": 1.1468218838961202,
+   "model_ll_same_rows": 0.6087199771824907,
+   "mean_fav_prob_market": 0.6721894568090901,
+   "mean_fav_prob_model_same_rows": 0.6558050694433809
   }
  },
  "feats": [
@@ -70,24 +70,24 @@
   "coef_model": -0.09265460454812784,
   "coef_market": 1.1286459691691948,
   "fit_years": "2023-2025",
-  "test_2026_ll_blend": 0.5829744450291097,
-  "test_2026_ll_market": 0.5837289747803396,
-  "test_2026_ll_model": 0.6085117110156476,
-  "n_test": 4897
+  "test_2026_ll_blend": 0.5831885235643576,
+  "test_2026_ll_market": 0.5839443932469626,
+  "test_2026_ll_model": 0.6087300273432337,
+  "n_test": 4937
  },
- "n_matches": 30551,
- "data_through": "2026-11-08",
- "built": "2026-11-09",
+ "n_matches": 30593,
+ "data_through": "2026-11-15",
+ "built": "2026-11-20",
  "coef": {
-  "lpts": -0.0048,
-  "lrank": 0.2451,
-  "elo": 0.1851,
+  "lpts": -0.0056,
+  "lrank": 0.246,
+  "elo": 0.1855,
   "selo": 0.127,
-  "form": -0.4367,
-  "rest": -0.1586,
-  "load": 0.186,
-  "h2h": 0.2387,
+  "form": -0.4417,
+  "rest": -0.1589,
+  "load": 0.1857,
+  "h2h": 0.2277,
   "elo_bo5": 0.1115
  },
- "n_train": 24633
+ "n_train": 24673
 }

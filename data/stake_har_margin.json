@@ -1,0 +1,479 @@
+{
+ "fixture": "47378bcf-a394-43b5-9df4-3633c42eb1d2",
+ "n_filas": 2740,
+ "n_stats": 74,
+ "hold_balanceadas_global": 0.09,
+ "hold_todas_global": 0.1109,
+ "por_stat_balanceadas": [
+  {
+   "stat": "anytime touchdown",
+   "n": 21,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "tackles",
+   "n": 17,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "longest reception",
+   "n": 15,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "receiving touchdowns",
+   "n": 15,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "receiving yards",
+   "n": 15,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st half receiving yards",
+   "n": 15,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st half anytime touchdown",
+   "n": 14,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "receptions",
+   "n": 14,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st half receptions",
+   "n": 14,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st half receiving touchdowns",
+   "n": 10,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st quarter receiving yards",
+   "n": 9,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "defensive interceptions",
+   "n": 9,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st quarter anytime touchdown",
+   "n": 8,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "last touchdown",
+   "n": 8,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "fumbles",
+   "n": 7,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "first touchdown",
+   "n": 6,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "rushing attempts",
+   "n": 5,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st half rushing attempts",
+   "n": 5,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "longest rush",
+   "n": 5,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "sacks",
+   "n": 5,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "rushing yards",
+   "n": 5,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "rushing touchdowns",
+   "n": 4,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st quarter rushing attempts",
+   "n": 4,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st quarter rushing yards",
+   "n": 4,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st half rushing yards",
+   "n": 4,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st half passing completions",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st half passing attempts",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "kicking points",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "interceptions",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st quarter passing yards",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st quarter passing attempts",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st half passing yards",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st quarter passing completions",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "field goal made",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "extra point made",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "team defense or special team touchdown",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "team first touchdown",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "match passing attempts",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "match offense yards",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "match 2 pt attempts",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "longest passing completion",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "match fumbles",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "match 2 pt made",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "passing+rushing yards",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "passing yards",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "passing touchdowns",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "passing completions",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "passing attempts",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "moneyline",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "match total touchdowns",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "match rushing yards",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "team passing touchdowns",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "team receiving yards",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "team offense yards",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "team last touchdown",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "totals",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "team rushing and receiving yards",
+   "n": 2,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st half passing touchdowns",
+   "n": 1,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "1st quarter passing touchdowns",
+   "n": 1,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "team defensive tackles",
+   "n": 1,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "team fumbles",
+   "n": 1,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "team rush touchdowns",
+   "n": 1,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "team receptions",
+   "n": 1,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "team rushing attempts",
+   "n": 1,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "team rushing yards",
+   "n": 1,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "team sacks",
+   "n": 1,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  },
+  {
+   "stat": "team total touchdowns",
+   "n": 1,
+   "hold_medio": 0.09,
+   "hold_min": 0.09,
+   "hold_max": 0.09
+  }
+ ],
+ "hold_escalera_extrema_(over>4)": 0.1322
+}

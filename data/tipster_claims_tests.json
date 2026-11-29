@@ -1,0 +1,53 @@
+{
+ "nota": "Medido 2026-10-22 con scripts inline (no guardados); numeros copiados de memoria reference_ig_tipsters_20261022 y project_stake_sgm_pricing_20261022",
+ "linemaker_nba_total": {
+  "mae_metodo": 15.75,
+  "mae_liga": 16.58,
+  "mae_cierre": 13.9,
+  "n": 1130
+ },
+ "dan_screen_70pct": {
+  "hit_over_screen": 0.42,
+  "hit_over_base": 0.471,
+  "n": 88
+ },
+ "linemaker_kicker_over35": {
+  "base_rate": 0.855,
+  "hit_filtro": 0.853,
+  "n_base": 1282,
+  "n_filtro": 197
+ },
+ "nba_key_numbers_3_5_6_7": {
+  "exceso_max_abs_pct": 8.5,
+  "n": 3966,
+  "se_aprox_pct": 8.0
+ },
+ "qb_yds_comp_x_ypc": {
+  "mae_metodo": 60.7,
+  "mae_promedio6": 59.6,
+  "n": 1136
+ },
+ "stake_sgm_tnf": {
+  "ev_burden_u45rec_u575yds": -0.07,
+  "ev_odunze_u35_pats_p35": -0.08,
+  "n_combos_medidos": 2
+ },
+ "invisible_insider_road_dogs": {
+  "ats_2015_2025": 0.527,
+  "n_2015_2025": 1017,
+  "week2_2015_2025": 0.653,
+  "week2_n": 75,
+  "week2_2000_2014": 0.541,
+  "week2_2000_2014_n": 98,
+  "week2_2026": 0.5,
+  "week2_2026_n": 8,
+  "p_best_of_18_weeks_by_luck": 0.088,
+  "nota": "nflverse games.csv spread_line, road dogs +3..+7.5, medido 2026-10-22"
+ },
+ "dan_slips_oct2026": {
+  "slips": 30,
+  "won": 5,
+  "expected_unboosted": 4.49,
+  "nota": "dan_slips.py + dan_grader.py en scratchpad"
+ }
+}

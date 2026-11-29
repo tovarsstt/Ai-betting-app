@@ -1,0 +1,230 @@
+{
+ "dia": "2026-10-11",
+ "n_juegos": 13,
+ "n_series": 279,
+ "juegos": [
+  {
+   "juego": "PHI @ JAX",
+   "ot": false,
+   "marcador": "17-19",
+   "margen_real": 2,
+   "total_real": 36,
+   "margen_sim": 0.42,
+   "total_sim": 44.0,
+   "p_local_sim": 0.5075,
+   "spread_mercado": -7.5,
+   "total_mercado": 41.5
+  },
+  {
+   "juego": "CHI @ GB",
+   "ot": false,
+   "marcador": "7-31",
+   "margen_real": 24,
+   "total_real": 38,
+   "margen_sim": 3.49,
+   "total_sim": 46.9,
+   "p_local_sim": 0.6075,
+   "spread_mercado": 1.5,
+   "total_mercado": 46.5
+  },
+  {
+   "juego": "HOU @ TEN",
+   "ot": false,
+   "marcador": "26-3",
+   "margen_real": -23,
+   "total_real": 29,
+   "margen_sim": -3.14,
+   "total_sim": 40.8,
+   "p_local_sim": 0.4093,
+   "spread_mercado": 7.0,
+   "total_mercado": 37.5
+  },
+  {
+   "juego": "CIN @ MIA",
+   "ot": false,
+   "marcador": "31-24",
+   "margen_real": -7,
+   "total_real": 55,
+   "margen_sim": 1.95,
+   "total_sim": 46.5,
+   "p_local_sim": 0.5611,
+   "spread_mercado": 7.0,
+   "total_mercado": 43.5
+  },
+  {
+   "juego": "LV @ NE",
+   "ot": false,
+   "marcador": "17-45",
+   "margen_real": 28,
+   "total_real": 62,
+   "margen_sim": 4.84,
+   "total_sim": 42.6,
+   "p_local_sim": 0.6482,
+   "spread_mercado": -3.5,
+   "total_mercado": 45.5
+  },
+  {
+   "juego": "MIN @ NO",
+   "ot": false,
+   "marcador": "23-13",
+   "margen_real": -10,
+   "total_real": 36,
+   "margen_sim": -0.5,
+   "total_sim": 41.5,
+   "p_local_sim": 0.4885,
+   "spread_mercado": 2.5,
+   "total_mercado": 41.5
+  },
+  {
+   "juego": "CLE @ NYJ",
+   "ot": false,
+   "marcador": "12-17",
+   "margen_real": 5,
+   "total_real": 29,
+   "margen_sim": 2.22,
+   "total_sim": 37.3,
+   "p_local_sim": 0.5712,
+   "spread_mercado": -2.5,
+   "total_mercado": 39.5
+  },
+  {
+   "juego": "IND @ PIT",
+   "ot": false,
+   "marcador": "22-34",
+   "margen_real": 12,
+   "total_real": 56,
+   "margen_sim": 0.39,
+   "total_sim": 46.5,
+   "p_local_sim": 0.5052,
+   "spread_mercado": -2.5,
+   "total_mercado": 43.5
+  },
+  {
+   "juego": "NYG @ WAS",
+   "ot": true,
+   "marcador": "27-27",
+   "margen_real": 0,
+   "total_real": 54,
+   "margen_sim": 2.01,
+   "total_sim": 44.5,
+   "p_local_sim": 0.5577,
+   "spread_mercado": -3.5,
+   "total_mercado": 41.5
+  },
+  {
+   "juego": "DEN @ LAC",
+   "ot": false,
+   "marcador": "23-17",
+   "margen_real": -6,
+   "total_real": 40,
+   "margen_sim": 4.82,
+   "total_sim": 45.9,
+   "p_local_sim": 0.6508,
+   "spread_mercado": 3.5,
+   "total_mercado": 41.5
+  },
+  {
+   "juego": "DET @ ARI",
+   "ot": false,
+   "marcador": "45-21",
+   "margen_real": -24,
+   "total_real": 66,
+   "margen_sim": -5.3,
+   "total_sim": 48.8,
+   "p_local_sim": 0.3444,
+   "spread_mercado": 5.5,
+   "total_mercado": 54.5
+  },
+  {
+   "juego": "SF @ SEA",
+   "ot": false,
+   "marcador": "32-29",
+   "margen_real": -3,
+   "total_real": 61,
+   "margen_sim": 1.12,
+   "total_sim": 47.1,
+   "p_local_sim": 0.5387,
+   "spread_mercado": -3.0,
+   "total_mercado": 45.5
+  },
+  {
+   "juego": "BAL @ ATL",
+   "ot": true,
+   "marcador": "30-23",
+   "margen_real": -7,
+   "total_real": 53,
+   "margen_sim": 4.25,
+   "total_sim": 47.7,
+   "p_local_sim": 0.6252,
+   "spread_mercado": -3.0,
+   "total_mercado": 43.5
+  }
+ ],
+ "series_real_vs_sim": {
+  "DEF_TD": {
+   "real": 3,
+   "sim": 2.3,
+   "z": 0.46,
+   "nota": "ESPN etiqueta 'FUMBLE RETURN TD'; el script lo contaba aparte"
+  },
+  "DOWNS": {
+   "real": 15,
+   "sim": 15.7,
+   "z": -0.17
+  },
+  "FG": {
+   "real": 47,
+   "sim": 44.6,
+   "z": 0.4
+  },
+  "MISSED_FG": {
+   "real": 10,
+   "sim": 7.7,
+   "z": 0.85
+  },
+  "PUNT": {
+   "real": 104,
+   "sim": 100.6,
+   "z": 0.42
+  },
+  "PUNT_TD": {
+   "real": 0,
+   "sim": 0.5,
+   "z": -0.68
+  },
+  "SAFETY": {
+   "real": 0,
+   "sim": 0.8,
+   "z": -0.88
+  },
+  "TD": {
+   "real": 65,
+   "sim": 60.0,
+   "z": 0.74
+  },
+  "TURNOVER": {
+   "real": 35,
+   "sim": 26.6,
+   "z": 1.72
+  }
+ },
+ "resumen": {
+  "MAE_margen_sim": 11.14,
+  "MAE_margen_mercado": 10.12,
+  "MAE_total_sim": 10.13,
+  "MAE_total_mercado": 9.96,
+  "sesgo_total_sim": -2.68,
+  "sesgo_total_mercado": -3.81,
+  "total_real_medio": 47.3,
+  "total_sim_medio": 44.6,
+  "favoritos_cubrieron": "7/13",
+  "perritos_ganaron": "3/13"
+ },
+ "jugadas": {
+  "total": 2449,
+  "pase": 906,
+  "carrera": 677,
+  "penales": 182,
+  "perdidas": 36
+ }
+}

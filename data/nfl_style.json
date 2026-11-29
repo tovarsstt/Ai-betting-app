@@ -1,0 +1,713 @@
+{
+ "teams": {
+  "Arizona Cardinals": {
+   "offense": {
+    "plays": 116,
+    "pass_rate": 0.586,
+    "rush_rate": 0.414,
+    "shotgun_rate": 0.569,
+    "epa_per_play": -0.046,
+    "success_rate": 0.422,
+    "explosive_pass_rate": 0.029,
+    "explosive_rush_rate": 0.083,
+    "third_down_conv_rate": 0.4,
+    "red_zone_pass_rate": 0.5
+   },
+   "defense": {
+    "plays": 118,
+    "pass_rate_faced": 0.483,
+    "rush_rate_faced": 0.517,
+    "epa_allowed_per_play": -0.0296,
+    "success_rate_allowed": 0.432
+   },
+   "coach": "Jonathan Gannon"
+  },
+  "Atlanta Falcons": {
+   "offense": {
+    "plays": 189,
+    "pass_rate": 0.46,
+    "rush_rate": 0.54,
+    "shotgun_rate": 0.529,
+    "epa_per_play": -0.1505,
+    "success_rate": 0.466,
+    "explosive_pass_rate": 0.069,
+    "explosive_rush_rate": 0.108,
+    "third_down_conv_rate": 0.371,
+    "red_zone_pass_rate": 0.143
+   },
+   "defense": {
+    "plays": 183,
+    "pass_rate_faced": 0.738,
+    "rush_rate_faced": 0.262,
+    "epa_allowed_per_play": -0.0504,
+    "success_rate_allowed": 0.388
+   },
+   "coach": "Raheem Morris"
+  },
+  "Baltimore Ravens": {
+   "offense": {
+    "plays": 115,
+    "pass_rate": 0.513,
+    "rush_rate": 0.487,
+    "shotgun_rate": 0.539,
+    "epa_per_play": 0.2233,
+    "success_rate": 0.565,
+    "explosive_pass_rate": 0.102,
+    "explosive_rush_rate": 0.143,
+    "third_down_conv_rate": 0.412,
+    "red_zone_pass_rate": 0.333
+   },
+   "defense": {
+    "plays": 117,
+    "pass_rate_faced": 0.598,
+    "rush_rate_faced": 0.402,
+    "epa_allowed_per_play": -0.0277,
+    "success_rate_allowed": 0.436
+   },
+   "coach": "Jesse Minter"
+  },
+  "Buffalo Bills": {
+   "offense": {
+    "plays": 118,
+    "pass_rate": 0.551,
+    "rush_rate": 0.449,
+    "shotgun_rate": 0.415,
+    "epa_per_play": 0.3441,
+    "success_rate": 0.5,
+    "explosive_pass_rate": 0.138,
+    "explosive_rush_rate": 0.208,
+    "third_down_conv_rate": 0.65,
+    "red_zone_pass_rate": 0.5
+   },
+   "defense": {
+    "plays": 135,
+    "pass_rate_faced": 0.615,
+    "rush_rate_faced": 0.385,
+    "epa_allowed_per_play": 0.144,
+    "success_rate_allowed": 0.474
+   },
+   "coach": "Sean McDermott"
+  },
+  "Carolina Panthers": {
+   "offense": {
+    "plays": 121,
+    "pass_rate": 0.645,
+    "rush_rate": 0.355,
+    "shotgun_rate": 0.653,
+    "epa_per_play": 0.1623,
+    "success_rate": 0.463,
+    "explosive_pass_rate": 0.128,
+    "explosive_rush_rate": 0.093,
+    "third_down_conv_rate": 0.478,
+    "red_zone_pass_rate": 0.647
+   },
+   "defense": {
+    "plays": 137,
+    "pass_rate_faced": 0.482,
+    "rush_rate_faced": 0.518,
+    "epa_allowed_per_play": -0.0223,
+    "success_rate_allowed": 0.453
+   },
+   "coach": "Dave Canales"
+  },
+  "Chicago Bears": {
+   "offense": {
+    "plays": 139,
+    "pass_rate": 0.496,
+    "rush_rate": 0.504,
+    "shotgun_rate": 0.475,
+    "epa_per_play": 0.1439,
+    "success_rate": 0.432,
+    "explosive_pass_rate": 0.087,
+    "explosive_rush_rate": 0.157,
+    "third_down_conv_rate": 0.517,
+    "red_zone_pass_rate": 0.5
+   },
+   "defense": {
+    "plays": 113,
+    "pass_rate_faced": 0.558,
+    "rush_rate_faced": 0.442,
+    "epa_allowed_per_play": 0.0645,
+    "success_rate_allowed": 0.416
+   },
+   "coach": "Ben Johnson"
+  },
+  "Cincinnati Bengals": {
+   "offense": {
+    "plays": 120,
+    "pass_rate": 0.6,
+    "rush_rate": 0.4,
+    "shotgun_rate": 0.667,
+    "epa_per_play": -0.0452,
+    "success_rate": 0.392,
+    "explosive_pass_rate": 0.097,
+    "explosive_rush_rate": 0.125,
+    "third_down_conv_rate": 0.448,
+    "red_zone_pass_rate": 0.412
+   },
+   "defense": {
+    "plays": 127,
+    "pass_rate_faced": 0.709,
+    "rush_rate_faced": 0.291,
+    "epa_allowed_per_play": -0.2224,
+    "success_rate_allowed": 0.386
+   },
+   "coach": "Zac Taylor"
+  },
+  "Cleveland Browns": {
+   "offense": {
+    "plays": 102,
+    "pass_rate": 0.578,
+    "rush_rate": 0.422,
+    "shotgun_rate": 0.627,
+    "epa_per_play": -0.0837,
+    "success_rate": 0.441,
+    "explosive_pass_rate": 0.085,
+    "explosive_rush_rate": 0.023,
+    "third_down_conv_rate": 0.333,
+    "red_zone_pass_rate": 0.615
+   },
+   "defense": {
+    "plays": 115,
+    "pass_rate_faced": 0.53,
+    "rush_rate_faced": 0.47,
+    "epa_allowed_per_play": 0.0771,
+    "success_rate_allowed": 0.487
+   },
+   "coach": "Todd Monken"
+  },
+  "Dallas Cowboys": {
+   "offense": {
+    "plays": 106,
+    "pass_rate": 0.632,
+    "rush_rate": 0.368,
+    "shotgun_rate": 0.698,
+    "epa_per_play": 0.2237,
+    "success_rate": 0.509,
+    "explosive_pass_rate": 0.06,
+    "explosive_rush_rate": 0.051,
+    "third_down_conv_rate": 0.636,
+    "red_zone_pass_rate": 0.526
+   },
+   "defense": {
+    "plays": 132,
+    "pass_rate_faced": 0.5,
+    "rush_rate_faced": 0.5,
+    "epa_allowed_per_play": 0.2165,
+    "success_rate_allowed": 0.553
+   },
+   "coach": "Brian Schottenheimer"
+  },
+  "Denver Broncos": {
+   "offense": {
+    "plays": 102,
+    "pass_rate": 0.618,
+    "rush_rate": 0.382,
+    "shotgun_rate": 0.676,
+    "epa_per_play": -0.0867,
+    "success_rate": 0.431,
+    "explosive_pass_rate": 0.079,
+    "explosive_rush_rate": 0.128,
+    "third_down_conv_rate": 0.364,
+    "red_zone_pass_rate": 0.533
+   },
+   "defense": {
+    "plays": 119,
+    "pass_rate_faced": 0.504,
+    "rush_rate_faced": 0.496,
+    "epa_allowed_per_play": 0.0664,
+    "success_rate_allowed": 0.429
+   },
+   "coach": "Sean Payton"
+  },
+  "Detroit Lions": {
+   "offense": {
+    "plays": 135,
+    "pass_rate": 0.607,
+    "rush_rate": 0.393,
+    "shotgun_rate": 0.459,
+    "epa_per_play": 0.107,
+    "success_rate": 0.467,
+    "explosive_pass_rate": 0.073,
+    "explosive_rush_rate": 0.17,
+    "third_down_conv_rate": 0.375,
+    "red_zone_pass_rate": 0.536
+   },
+   "defense": {
+    "plays": 152,
+    "pass_rate_faced": 0.618,
+    "rush_rate_faced": 0.382,
+    "epa_allowed_per_play": 0.1714,
+    "success_rate_allowed": 0.487
+   },
+   "coach": "Dan Campbell"
+  },
+  "Green Bay Packers": {
+   "offense": {
+    "plays": 180,
+    "pass_rate": 0.733,
+    "rush_rate": 0.267,
+    "shotgun_rate": 0.678,
+    "epa_per_play": -0.122,
+    "success_rate": 0.372,
+    "explosive_pass_rate": 0.091,
+    "explosive_rush_rate": 0.083,
+    "third_down_conv_rate": 0.278,
+    "red_zone_pass_rate": 0.621
+   },
+   "defense": {
+    "plays": 195,
+    "pass_rate_faced": 0.503,
+    "rush_rate_faced": 0.497,
+    "epa_allowed_per_play": 0.066,
+    "success_rate_allowed": 0.462
+   },
+   "coach": "Matt LaFleur"
+  },
+  "Houston Texans": {
+   "offense": {
+    "plays": 149,
+    "pass_rate": 0.664,
+    "rush_rate": 0.336,
+    "shotgun_rate": 0.745,
+    "epa_per_play": -0.0924,
+    "success_rate": 0.396,
+    "explosive_pass_rate": 0.091,
+    "explosive_rush_rate": 0.14,
+    "third_down_conv_rate": 0.394,
+    "red_zone_pass_rate": 0.667
+   },
+   "defense": {
+    "plays": 110,
+    "pass_rate_faced": 0.618,
+    "rush_rate_faced": 0.382,
+    "epa_allowed_per_play": 0.0599,
+    "success_rate_allowed": 0.355
+   },
+   "coach": "DeMeco Ryans"
+  },
+  "Indianapolis Colts": {
+   "offense": {
+    "plays": 116,
+    "pass_rate": 0.552,
+    "rush_rate": 0.448,
+    "shotgun_rate": 0.526,
+    "epa_per_play": -0.0263,
+    "success_rate": 0.448,
+    "explosive_pass_rate": 0.062,
+    "explosive_rush_rate": 0.173,
+    "third_down_conv_rate": 0.364,
+    "red_zone_pass_rate": 0.389
+   },
+   "defense": {
+    "plays": 138,
+    "pass_rate_faced": 0.543,
+    "rush_rate_faced": 0.457,
+    "epa_allowed_per_play": 0.2692,
+    "success_rate_allowed": 0.529
+   },
+   "coach": "Shane Steichen"
+  },
+  "Jacksonville Jaguars": {
+   "offense": {
+    "plays": 108,
+    "pass_rate": 0.509,
+    "rush_rate": 0.491,
+    "shotgun_rate": 0.556,
+    "epa_per_play": 0.1417,
+    "success_rate": 0.519,
+    "explosive_pass_rate": 0.127,
+    "explosive_rush_rate": 0.132,
+    "third_down_conv_rate": 0.524,
+    "red_zone_pass_rate": 0.556
+   },
+   "defense": {
+    "plays": 105,
+    "pass_rate_faced": 0.552,
+    "rush_rate_faced": 0.448,
+    "epa_allowed_per_play": -0.0196,
+    "success_rate_allowed": 0.467
+   },
+   "coach": "Liam Coen"
+  },
+  "Kansas City Chiefs": {
+   "offense": {
+    "plays": 142,
+    "pass_rate": 0.549,
+    "rush_rate": 0.451,
+    "shotgun_rate": 0.655,
+    "epa_per_play": 0.1999,
+    "success_rate": 0.493,
+    "explosive_pass_rate": 0.09,
+    "explosive_rush_rate": 0.141,
+    "third_down_conv_rate": 0.483,
+    "red_zone_pass_rate": 0.56
+   },
+   "defense": {
+    "plays": 109,
+    "pass_rate_faced": 0.578,
+    "rush_rate_faced": 0.422,
+    "epa_allowed_per_play": -0.0558,
+    "success_rate_allowed": 0.431
+   },
+   "coach": "Andy Reid"
+  },
+  "Los Angeles Rams": {
+   "offense": {
+    "plays": 112,
+    "pass_rate": 0.527,
+    "rush_rate": 0.473,
+    "shotgun_rate": 0.464,
+    "epa_per_play": 0.0127,
+    "success_rate": 0.491,
+    "explosive_pass_rate": 0.119,
+    "explosive_rush_rate": 0.151,
+    "third_down_conv_rate": 0.412,
+    "red_zone_pass_rate": 0.4
+   },
+   "defense": {
+    "plays": 119,
+    "pass_rate_faced": 0.571,
+    "rush_rate_faced": 0.429,
+    "epa_allowed_per_play": -0.1022,
+    "success_rate_allowed": 0.429
+   },
+   "coach": "Sean McVay"
+  },
+  "Los Angeles Chargers": {
+   "offense": {
+    "plays": 113,
+    "pass_rate": 0.531,
+    "rush_rate": 0.469,
+    "shotgun_rate": 0.735,
+    "epa_per_play": -0.2534,
+    "success_rate": 0.372,
+    "explosive_pass_rate": 0.05,
+    "explosive_rush_rate": 0.094,
+    "third_down_conv_rate": 0.364,
+    "red_zone_pass_rate": 0.333
+   },
+   "defense": {
+    "plays": 126,
+    "pass_rate_faced": 0.548,
+    "rush_rate_faced": 0.452,
+    "epa_allowed_per_play": 0.0353,
+    "success_rate_allowed": 0.429
+   },
+   "coach": "Jim Harbaugh"
+  },
+  "Las Vegas Raiders": {
+   "offense": {
+    "plays": 121,
+    "pass_rate": 0.504,
+    "rush_rate": 0.496,
+    "shotgun_rate": 0.455,
+    "epa_per_play": -0.0662,
+    "success_rate": 0.388,
+    "explosive_pass_rate": 0.082,
+    "explosive_rush_rate": 0.067,
+    "third_down_conv_rate": 0.4,
+    "red_zone_pass_rate": 0.5
+   },
+   "defense": {
+    "plays": 112,
+    "pass_rate_faced": 0.554,
+    "rush_rate_faced": 0.446,
+    "epa_allowed_per_play": -0.2498,
+    "success_rate_allowed": 0.348
+   },
+   "coach": "Klint Kubliak"
+  },
+  "Miami Dolphins": {
+   "offense": {
+    "plays": 106,
+    "pass_rate": 0.557,
+    "rush_rate": 0.443,
+    "shotgun_rate": 0.585,
+    "epa_per_play": -0.1118,
+    "success_rate": 0.377,
+    "explosive_pass_rate": 0.119,
+    "explosive_rush_rate": 0.064,
+    "third_down_conv_rate": 0.48,
+    "red_zone_pass_rate": 0.294
+   },
+   "defense": {
+    "plays": 111,
+    "pass_rate_faced": 0.468,
+    "rush_rate_faced": 0.532,
+    "epa_allowed_per_play": 0.1724,
+    "success_rate_allowed": 0.486
+   },
+   "coach": "Jeff Hafley"
+  },
+  "Minnesota Vikings": {
+   "offense": {
+    "plays": 110,
+    "pass_rate": 0.464,
+    "rush_rate": 0.536,
+    "shotgun_rate": 0.527,
+    "epa_per_play": -0.0466,
+    "success_rate": 0.345,
+    "explosive_pass_rate": 0.059,
+    "explosive_rush_rate": 0.051,
+    "third_down_conv_rate": 0.519,
+    "red_zone_pass_rate": 0.467
+   },
+   "defense": {
+    "plays": 136,
+    "pass_rate_faced": 0.618,
+    "rush_rate_faced": 0.382,
+    "epa_allowed_per_play": -0.1497,
+    "success_rate_allowed": 0.353
+   },
+   "coach": "Kevin O'Connell"
+  },
+  "New England Patriots": {
+   "offense": {
+    "plays": 118,
+    "pass_rate": 0.517,
+    "rush_rate": 0.483,
+    "shotgun_rate": 0.508,
+    "epa_per_play": -0.0924,
+    "success_rate": 0.415,
+    "explosive_pass_rate": 0.066,
+    "explosive_rush_rate": 0.123,
+    "third_down_conv_rate": 0.393,
+    "red_zone_pass_rate": 1.0
+   },
+   "defense": {
+    "plays": 114,
+    "pass_rate_faced": 0.614,
+    "rush_rate_faced": 0.386,
+    "epa_allowed_per_play": -0.182,
+    "success_rate_allowed": 0.386
+   },
+   "coach": "Mike Vrabel"
+  },
+  "New Orleans Saints": {
+   "offense": {
+    "plays": 150,
+    "pass_rate": 0.653,
+    "rush_rate": 0.347,
+    "shotgun_rate": 0.667,
+    "epa_per_play": 0.046,
+    "success_rate": 0.433,
+    "explosive_pass_rate": 0.112,
+    "explosive_rush_rate": 0.058,
+    "third_down_conv_rate": 0.5,
+    "red_zone_pass_rate": 0.545
+   },
+   "defense": {
+    "plays": 128,
+    "pass_rate_faced": 0.57,
+    "rush_rate_faced": 0.43,
+    "epa_allowed_per_play": 0.0502,
+    "success_rate_allowed": 0.531
+   },
+   "coach": "Kellen Moore"
+  },
+  "New York Giants": {
+   "offense": {
+    "plays": 120,
+    "pass_rate": 0.542,
+    "rush_rate": 0.458,
+    "shotgun_rate": 0.575,
+    "epa_per_play": 0.0031,
+    "success_rate": 0.45,
+    "explosive_pass_rate": 0.015,
+    "explosive_rush_rate": 0.073,
+    "third_down_conv_rate": 0.5,
+    "red_zone_pass_rate": 0.5
+   },
+   "defense": {
+    "plays": 108,
+    "pass_rate_faced": 0.602,
+    "rush_rate_faced": 0.398,
+    "epa_allowed_per_play": 0.2566,
+    "success_rate_allowed": 0.509
+   },
+   "coach": "John Harbaugh"
+  },
+  "New York Jets": {
+   "offense": {
+    "plays": 131,
+    "pass_rate": 0.519,
+    "rush_rate": 0.481,
+    "shotgun_rate": 0.58,
+    "epa_per_play": 0.0196,
+    "success_rate": 0.435,
+    "explosive_pass_rate": 0.074,
+    "explosive_rush_rate": 0.079,
+    "third_down_conv_rate": 0.467,
+    "red_zone_pass_rate": 0.467
+   },
+   "defense": {
+    "plays": 99,
+    "pass_rate_faced": 0.677,
+    "rush_rate_faced": 0.323,
+    "epa_allowed_per_play": -0.1709,
+    "success_rate_allowed": 0.384
+   },
+   "coach": "Aaron Glenn"
+  },
+  "Philadelphia Eagles": {
+   "offense": {
+    "plays": 123,
+    "pass_rate": 0.553,
+    "rush_rate": 0.447,
+    "shotgun_rate": 0.683,
+    "epa_per_play": 0.0523,
+    "success_rate": 0.382,
+    "explosive_pass_rate": 0.103,
+    "explosive_rush_rate": 0.055,
+    "third_down_conv_rate": 0.562,
+    "red_zone_pass_rate": 0.412
+   },
+   "defense": {
+    "plays": 119,
+    "pass_rate_faced": 0.487,
+    "rush_rate_faced": 0.513,
+    "epa_allowed_per_play": 0.0664,
+    "success_rate_allowed": 0.429
+   },
+   "coach": "Nick Sirianni"
+  },
+  "Pittsburgh Steelers": {
+   "offense": {
+    "plays": 128,
+    "pass_rate": 0.68,
+    "rush_rate": 0.32,
+    "shotgun_rate": 0.648,
+    "epa_per_play": -0.3305,
+    "success_rate": 0.352,
+    "explosive_pass_rate": 0.046,
+    "explosive_rush_rate": 0.073,
+    "third_down_conv_rate": 0.208,
+    "red_zone_pass_rate": 0.875
+   },
+   "defense": {
+    "plays": 108,
+    "pass_rate_faced": 0.472,
+    "rush_rate_faced": 0.528,
+    "epa_allowed_per_play": -0.2023,
+    "success_rate_allowed": 0.398
+   },
+   "coach": "Mike McCarthy"
+  },
+  "Seattle Seahawks": {
+   "offense": {
+    "plays": 114,
+    "pass_rate": 0.465,
+    "rush_rate": 0.535,
+    "shotgun_rate": 0.43,
+    "epa_per_play": 0.1056,
+    "success_rate": 0.439,
+    "explosive_pass_rate": 0.094,
+    "explosive_rush_rate": 0.115,
+    "third_down_conv_rate": 0.458,
+    "red_zone_pass_rate": 0.333
+   },
+   "defense": {
+    "plays": 114,
+    "pass_rate_faced": 0.579,
+    "rush_rate_faced": 0.421,
+    "epa_allowed_per_play": -0.1985,
+    "success_rate_allowed": 0.377
+   },
+   "coach": "Mike Macdonald"
+  },
+  "San Francisco 49ers": {
+   "offense": {
+    "plays": 111,
+    "pass_rate": 0.505,
+    "rush_rate": 0.495,
+    "shotgun_rate": 0.396,
+    "epa_per_play": 0.298,
+    "success_rate": 0.568,
+    "explosive_pass_rate": 0.107,
+    "explosive_rush_rate": 0.127,
+    "third_down_conv_rate": 0.632,
+    "red_zone_pass_rate": 0.591
+   },
+   "defense": {
+    "plays": 112,
+    "pass_rate_faced": 0.491,
+    "rush_rate_faced": 0.509,
+    "epa_allowed_per_play": -0.1328,
+    "success_rate_allowed": 0.42
+   },
+   "coach": "Kyle Shanahan"
+  },
+  "Tampa Bay Buccaneers": {
+   "offense": {
+    "plays": 113,
+    "pass_rate": 0.611,
+    "rush_rate": 0.389,
+    "shotgun_rate": 0.584,
+    "epa_per_play": -0.1637,
+    "success_rate": 0.425,
+    "explosive_pass_rate": 0.072,
+    "explosive_rush_rate": 0.114,
+    "third_down_conv_rate": 0.462,
+    "red_zone_pass_rate": 0.591
+   },
+   "defense": {
+    "plays": 115,
+    "pass_rate_faced": 0.591,
+    "rush_rate_faced": 0.409,
+    "epa_allowed_per_play": 0.0035,
+    "success_rate_allowed": 0.452
+   },
+   "coach": "Todd Bowles"
+  },
+  "Tennessee Titans": {
+   "offense": {
+    "plays": 100,
+    "pass_rate": 0.57,
+    "rush_rate": 0.43,
+    "shotgun_rate": 0.63,
+    "epa_per_play": -0.0199,
+    "success_rate": 0.44,
+    "explosive_pass_rate": 0.07,
+    "explosive_rush_rate": 0.116,
+    "third_down_conv_rate": 0.52,
+    "red_zone_pass_rate": 0.353
+   },
+   "defense": {
+    "plays": 132,
+    "pass_rate_faced": 0.485,
+    "rush_rate_faced": 0.515,
+    "epa_allowed_per_play": 0.0978,
+    "success_rate_allowed": 0.447
+   },
+   "coach": "Robert Saleh"
+  },
+  "Washington Commanders": {
+   "offense": {
+    "plays": 135,
+    "pass_rate": 0.526,
+    "rush_rate": 0.474,
+    "shotgun_rate": 0.681,
+    "epa_per_play": 0.0643,
+    "success_rate": 0.467,
+    "explosive_pass_rate": 0.056,
+    "explosive_rush_rate": 0.125,
+    "third_down_conv_rate": 0.483,
+    "red_zone_pass_rate": 0.556
+   },
+   "defense": {
+    "plays": 105,
+    "pass_rate_faced": 0.581,
+    "rush_rate_faced": 0.419,
+    "epa_allowed_per_play": 0.1511,
+    "success_rate_allowed": 0.457
+   },
+   "coach": "Dan Quinn"
+  }
+ },
+ "season": 2026,
+ "weeks_included": 3,
+ "n_teams": 32,
+ "generated_at": "2026-09-25T10:24:17+00:00",
+ "source": "nflverse play-by-play (sportsdataverse.nfl.load_nfl_pbp)"
+}

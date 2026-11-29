@@ -1,0 +1,228 @@
+{
+ "nfl": {
+  "n_games": 1468,
+  "tests": 24,
+  "pasa_BH_descubrimiento": 2,
+  "confirman": [],
+  "mas_cercanos": [
+   {
+    "feature": "rest",
+    "target": "total",
+    "p_desc": 0.0041,
+    "p_conf": 0.6027,
+    "slope_desc": -0.5133,
+    "slope_conf": -0.1053
+   },
+   {
+    "feature": "g7",
+    "target": "total",
+    "p_desc": 0.0069,
+    "p_conf": 0.1727,
+    "slope_desc": 1.4959,
+    "slope_conf": 0.8438
+   },
+   {
+    "feature": "pa",
+    "target": "total",
+    "p_desc": 0.0163,
+    "p_conf": 0.3668,
+    "slope_desc": -0.2074,
+    "slope_conf": -0.0907
+   }
+  ]
+ },
+ "cfb": {
+  "n_games": 5287,
+  "tests": 24,
+  "pasa_BH_descubrimiento": 1,
+  "confirman": [
+   {
+    "feature": "pace",
+    "target": "total",
+    "disc": {
+     "n": 2398,
+     "slope": -0.08394570535432916,
+     "p": 0.001965626977733799,
+     "r": -0.06318025315915463
+    },
+    "conf": {
+     "n": 2047,
+     "slope": -0.07186501818807639,
+     "p": 0.03413802338570612,
+     "r": -0.046825651002691066
+    }
+   }
+  ],
+  "mas_cercanos": [
+   {
+    "feature": "pace",
+    "target": "total",
+    "p_desc": 0.002,
+    "p_conf": 0.0341,
+    "slope_desc": -0.0839,
+    "slope_conf": -0.0719
+   },
+   {
+    "feature": "over_mom",
+    "target": "cover",
+    "p_desc": 0.0387,
+    "p_conf": 0.0596,
+    "slope_desc": -0.0672,
+    "slope_conf": 0.0636
+   },
+   {
+    "feature": "pa",
+    "target": "total",
+    "p_desc": 0.0436,
+    "p_conf": 0.4687,
+    "slope_desc": -0.0641,
+    "slope_conf": 0.0229
+   }
+  ]
+ },
+ "nba": {
+  "n_games": 5382,
+  "tests": 26,
+  "pasa_BH_descubrimiento": 1,
+  "confirman": [],
+  "mas_cercanos": [
+   {
+    "feature": "prev_margin",
+    "target": "total",
+    "p_desc": 0.0036,
+    "p_conf": 0.647,
+    "slope_desc": -0.0494,
+    "slope_conf": -0.01
+   },
+   {
+    "feature": "ats_mom",
+    "target": "total",
+    "p_desc": 0.0293,
+    "p_conf": 0.6545,
+    "slope_desc": -0.095,
+    "slope_conf": -0.0247
+   },
+   {
+    "feature": "same_venue_run",
+    "target": "total",
+    "p_desc": 0.044,
+    "p_conf": 0.4998,
+    "slope_desc": -0.3599,
+    "slope_conf": 0.1753
+   }
+  ]
+ },
+ "nhl": {
+  "n_games": 5851,
+  "tests": 13,
+  "pasa_BH_descubrimiento": 0,
+  "confirman": [],
+  "mas_cercanos": [
+   {
+    "feature": "streak",
+    "target": "total",
+    "p_desc": 0.0198,
+    "p_conf": 0.5639,
+    "slope_desc": -0.0251,
+    "slope_conf": -0.0077
+   },
+   {
+    "feature": "prev_margin",
+    "target": "total",
+    "p_desc": 0.0713,
+    "p_conf": 0.668,
+    "slope_desc": -0.0199,
+    "slope_conf": 0.0058
+   },
+   {
+    "feature": "b2b",
+    "target": "total",
+    "p_desc": 0.1361,
+    "p_conf": 0.0467,
+    "slope_desc": -0.1109,
+    "slope_conf": -0.1739
+   }
+  ]
+ },
+ "mlb": {
+  "n_games": 13147,
+  "tests": 13,
+  "pasa_BH_descubrimiento": 7,
+  "confirman": [
+   {
+    "feature": "same_venue_run",
+    "target": "total",
+    "disc": {
+     "n": 7723,
+     "slope": -0.08947131780398127,
+     "p": 1.2414823264366862e-09,
+     "r": -0.0690541776748108
+    },
+    "conf": {
+     "n": 5149,
+     "slope": -0.043308589104460816,
+     "p": 0.018085304346407684,
+     "r": -0.03294193989445694
+    }
+   }
+  ],
+  "mas_cercanos": [
+   {
+    "feature": "over_mom",
+    "target": "total",
+    "p_desc": 0.0,
+    "p_conf": 0.519,
+    "slope_desc": 0.2019,
+    "slope_conf": 0.0125
+   },
+   {
+    "feature": "same_venue_run",
+    "target": "total",
+    "p_desc": 0.0,
+    "p_conf": 0.0181,
+    "slope_desc": -0.0895,
+    "slope_conf": -0.0433
+   },
+   {
+    "feature": "pace",
+    "target": "total",
+    "p_desc": 0.0,
+    "p_conf": 0.1642,
+    "slope_desc": 0.0904,
+    "slope_conf": 0.0337
+   }
+  ]
+ },
+ "wnba": {
+  "n_games": 1475,
+  "tests": 26,
+  "pasa_BH_descubrimiento": 0,
+  "confirman": [],
+  "mas_cercanos": [
+   {
+    "feature": "streak",
+    "target": "cover",
+    "p_desc": 0.0138,
+    "p_conf": 0.5741,
+    "slope_desc": -0.2139,
+    "slope_conf": -0.0644
+   },
+   {
+    "feature": "pf",
+    "target": "total",
+    "p_desc": 0.0378,
+    "p_conf": 0.1221,
+    "slope_desc": -0.1826,
+    "slope_conf": -0.1345
+   },
+   {
+    "feature": "pace",
+    "target": "cover",
+    "p_desc": 0.0403,
+    "p_conf": 0.6464,
+    "slope_desc": -0.0836,
+    "slope_conf": -0.0222
+   }
+  ]
+ }
+}

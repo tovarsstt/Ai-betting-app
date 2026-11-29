@@ -1,0 +1,183 @@
+{
+ "generated_at": "2026-09-25T09:46:30+00:00",
+ "source": "ESPN NFL scoreboard (free)",
+ "n_games": 16,
+ "games": [
+  {
+   "home": "Buffalo Bills",
+   "away": "Los Angeles Chargers",
+   "date": "2026-09-27T17:00Z",
+   "venue": {
+    "name": "Highmark Stadium",
+    "city": "Orchard Park",
+    "state": "NY",
+    "indoor": false
+   }
+  },
+  {
+   "home": "Cleveland Browns",
+   "away": "Carolina Panthers",
+   "date": "2026-09-27T17:00Z",
+   "venue": {
+    "name": "Huntington Bank Field",
+    "city": "Cleveland",
+    "state": "OH",
+    "indoor": false
+   }
+  },
+  {
+   "home": "Detroit Lions",
+   "away": "New York Jets",
+   "date": "2026-09-27T17:00Z",
+   "venue": {
+    "name": "Ford Field",
+    "city": "Detroit",
+    "state": "MI",
+    "indoor": true
+   }
+  },
+  {
+   "home": "Indianapolis Colts",
+   "away": "Houston Texans",
+   "date": "2026-09-27T17:00Z",
+   "venue": {
+    "name": "Lucas Oil Stadium",
+    "city": "Indianapolis",
+    "state": "IN",
+    "indoor": true
+   }
+  },
+  {
+   "home": "Miami Dolphins",
+   "away": "Kansas City Chiefs",
+   "date": "2026-09-27T17:00Z",
+   "venue": {
+    "name": "Hard Rock Stadium",
+    "city": "Miami Gardens",
+    "state": "FL",
+    "indoor": false
+   }
+  },
+  {
+   "home": "New York Giants",
+   "away": "Tennessee Titans",
+   "date": "2026-09-27T17:00Z",
+   "venue": {
+    "name": "MetLife Stadium",
+    "city": "East Rutherford",
+    "state": "NJ",
+    "indoor": false
+   }
+  },
+  {
+   "home": "Pittsburgh Steelers",
+   "away": "Cincinnati Bengals",
+   "date": "2026-09-27T17:00Z",
+   "venue": {
+    "name": "Acrisure Stadium",
+    "city": "Pittsburgh",
+    "state": "PA",
+    "indoor": false
+   }
+  },
+  {
+   "home": "Washington Commanders",
+   "away": "Seattle Seahawks",
+   "date": "2026-09-27T17:00Z",
+   "venue": {
+    "name": "Northwest Stadium",
+    "city": "Landover",
+    "state": "MD",
+    "indoor": false
+   }
+  },
+  {
+   "home": "Jacksonville Jaguars",
+   "away": "New England Patriots",
+   "date": "2026-09-27T17:00Z",
+   "venue": {
+    "name": "EverBank Stadium",
+    "city": "Jacksonville",
+    "state": "FL",
+    "indoor": false
+   }
+  },
+  {
+   "home": "San Francisco 49ers",
+   "away": "Arizona Cardinals",
+   "date": "2026-09-27T20:05Z",
+   "venue": {
+    "name": "Levi's Stadium",
+    "city": "Santa Clara",
+    "state": "CA",
+    "indoor": false
+   }
+  },
+  {
+   "home": "Tampa Bay Buccaneers",
+   "away": "Minnesota Vikings",
+   "date": "2026-09-27T20:05Z",
+   "venue": {
+    "name": "Raymond James Stadium",
+    "city": "Tampa",
+    "state": "FL",
+    "indoor": false
+   }
+  },
+  {
+   "home": "Dallas Cowboys",
+   "away": "Baltimore Ravens",
+   "date": "2026-09-27T20:25Z",
+   "venue": {
+    "name": "Maracan\u00e3 Stadium",
+    "city": "Rio De Janeiro",
+    "state": null,
+    "indoor": false
+   }
+  },
+  {
+   "home": "New Orleans Saints",
+   "away": "Las Vegas Raiders",
+   "date": "2026-09-27T20:25Z",
+   "venue": {
+    "name": "Caesars Superdome",
+    "city": "New Orleans",
+    "state": "LA",
+    "indoor": true
+   }
+  },
+  {
+   "home": "Denver Broncos",
+   "away": "Los Angeles Rams",
+   "date": "2026-09-28T00:20Z",
+   "venue": {
+    "name": "Empower Field at Mile High",
+    "city": "Denver",
+    "state": "CO",
+    "indoor": false
+   }
+  },
+  {
+   "home": "Chicago Bears",
+   "away": "Philadelphia Eagles",
+   "date": "2026-09-29T00:15Z",
+   "venue": {
+    "name": "Soldier Field",
+    "city": "Chicago",
+    "state": "IL",
+    "indoor": false
+   }
+  },
+  {
+   "home": "Cleveland Browns",
+   "away": "Pittsburgh Steelers",
+   "date": "2026-10-02T00:15Z",
+   "venue": {
+    "name": "Huntington Bank Field",
+    "city": "Cleveland",
+    "state": "OH",
+    "indoor": false
+   }
+  }
+ ]
+}

@@ -1,107 +1,107 @@
 {
- "asof": "2026-11-22",
+ "asof": "2026-11-29",
  "periods": {
   "Ultimos 7 dias": {
-   "n": 4.0,
-   "apostado": 54.05,
-   "devuelto": 0.0,
-   "neto": -54.05,
-   "ROI%": -100.0,
-   "aciertos%": 0.0
+   "n": 14.0,
+   "apostado": 164.25,
+   "devuelto": 28.37,
+   "neto": -135.87,
+   "ROI%": -82.7,
+   "aciertos%": 7.0
   },
   "Semana NFL (mar-hoy)": {
-   "n": 2.0,
-   "apostado": 20.05,
-   "devuelto": 0.0,
-   "neto": -20.05,
-   "ROI%": -100.0,
-   "aciertos%": 0.0
+   "n": 14.0,
+   "apostado": 164.25,
+   "devuelto": 28.37,
+   "neto": -135.87,
+   "ROI%": -82.7,
+   "aciertos%": 7.0
   },
   "Esta semana (lun-hoy)": {
-   "n": 4.0,
-   "apostado": 54.05,
+   "n": 14.0,
+   "apostado": 164.25,
+   "devuelto": 28.37,
+   "neto": -135.87,
+   "ROI%": -82.7,
+   "aciertos%": 7.0
+  },
+  "Semana pasada": {
+   "n": 6.0,
+   "apostado": 80.82,
    "devuelto": 0.0,
-   "neto": -54.05,
+   "neto": -80.82,
    "ROI%": -100.0,
    "aciertos%": 0.0
   },
-  "Semana pasada": {
-   "n": 35.0,
-   "apostado": 233.67,
-   "devuelto": 185.55,
-   "neto": -48.12,
-   "ROI%": -20.6,
-   "aciertos%": 20.0
-  },
   "Este mes (Nov)": {
-   "n": 95.0,
-   "apostado": 772.96,
-   "devuelto": 775.85,
-   "neto": 2.88,
-   "ROI%": 0.4,
-   "aciertos%": 19.0
+   "n": 111.0,
+   "apostado": 963.98,
+   "devuelto": 804.22,
+   "neto": -159.76,
+   "ROI%": -16.6,
+   "aciertos%": 16.0
   },
   "Ultimos 2 meses": {
-   "n": 277.0,
-   "apostado": 2466.32,
-   "devuelto": 2441.6,
-   "neto": -24.72,
-   "ROI%": -1.0,
-   "aciertos%": 22.0
+   "n": 281.0,
+   "apostado": 2578.43,
+   "devuelto": 2410.19,
+   "neto": -168.25,
+   "ROI%": -6.5,
+   "aciertos%": 21.0
   },
   "Ultimos 3 meses": {
-   "n": 408.0,
-   "apostado": 4188.62,
-   "devuelto": 4240.23,
-   "neto": 51.62,
-   "ROI%": 1.2,
-   "aciertos%": 27.0
+   "n": 417.0,
+   "apostado": 4263.66,
+   "devuelto": 4150.08,
+   "neto": -113.58,
+   "ROI%": -2.7,
+   "aciertos%": 23.0
   },
   "Lifetime": {
-   "n": 1032.0,
-   "apostado": 10570.8,
-   "devuelto": 10719.96,
-   "neto": 149.17,
-   "ROI%": 1.4,
-   "aciertos%": 30.0
+   "n": 1051.0,
+   "apostado": 10786.81,
+   "devuelto": 10838.04,
+   "neto": 51.22,
+   "ROI%": 0.5,
+   "aciertos%": 27.0
   }
  },
  "3m_sport2": [
   {
    "sport2": "NCAA",
-   "n": 53.0,
-   "apostado": 479.53,
-   "devuelto": 301.69,
-   "neto": -177.84,
-   "ROI%": -37.1,
-   "aciertos%": 15.0
-  },
-  {
-   "sport2": "Tenis",
-   "n": 133.0,
-   "apostado": 1419.91,
-   "devuelto": 1297.5,
-   "neto": -122.42,
-   "ROI%": -8.6,
-   "aciertos%": 35.0
+   "n": 51.0,
+   "apostado": 427.78,
+   "devuelto": 213.94,
+   "neto": -213.84,
+   "ROI%": -50.0,
+   "aciertos%": 12.0
   },
   {
    "sport2": "Baloncesto",
    "n": 49.0,
-   "apostado": 339.63,
+   "apostado": 342.63,
    "devuelto": 234.95,
-   "neto": -104.68,
-   "ROI%": -30.8,
+   "neto": -107.68,
+   "ROI%": -31.4,
    "aciertos%": 14.0
+  },
+  {
+   "sport2": "Tenis",
+   "n": 129.0,
+   "apostado": 1374.91,
+   "devuelto": 1297.5,
+   "neto": -77.42,
+   "ROI%": -5.6,
+   "aciertos%": 29.0
   },
   {
    "sport2": "Otro",
    "n": 2.0,
    "apostado": 20.23,
-   "devuelto": 37.0,
-   "neto": 16.77,
-   "ROI%": 82.9,
-   "aciertos%": 50.0
+   "devuelto": 0.0,
+   "neto": -20.23,
+   "ROI%": -100.0,
+   "aciertos%": 0.0
   },
   {
    "sport2": "B\u00e9isbol",
@@ -114,41 +114,41 @@
   },
   {
    "sport2": "F\u00fatbol",
-   "n": 50.0,
-   "apostado": 482.29,
-   "devuelto": 609.93,
-   "neto": 127.64,
-   "ROI%": 26.5,
-   "aciertos%": 34.0
+   "n": 54.0,
+   "apostado": 517.29,
+   "devuelto": 612.94,
+   "neto": 95.65,
+   "ROI%": 18.5,
+   "aciertos%": 26.0
   },
   {
    "sport2": "NFL",
-   "n": 114.0,
-   "apostado": 1335.03,
-   "devuelto": 1622.71,
-   "neto": 287.68,
-   "ROI%": 21.5,
-   "aciertos%": 24.0
+   "n": 125.0,
+   "apostado": 1468.82,
+   "devuelto": 1654.29,
+   "neto": 185.46,
+   "ROI%": 12.6,
+   "aciertos%": 22.0
   }
  ],
  "life_sport2": [
   {
    "sport2": "Baloncesto",
-   "n": 149.0,
-   "apostado": 1108.43,
+   "n": 150.0,
+   "apostado": 1113.43,
    "devuelto": 795.22,
-   "neto": -313.2,
-   "ROI%": -28.3,
+   "neto": -318.2,
+   "ROI%": -28.6,
    "aciertos%": 21.0
   },
   {
    "sport2": "NCAA",
-   "n": 59.0,
-   "apostado": 539.53,
+   "n": 60.0,
+   "apostado": 546.75,
    "devuelto": 381.08,
-   "neto": -158.45,
-   "ROI%": -29.4,
-   "aciertos%": 19.0
+   "neto": -165.67,
+   "ROI%": -30.3,
+   "aciertos%": 18.0
   },
   {
    "sport2": "Tenis",
@@ -157,7 +157,7 @@
    "devuelto": 3933.85,
    "neto": -99.31,
    "ROI%": -2.5,
-   "aciertos%": 31.0
+   "aciertos%": 27.0
   },
   {
    "sport2": "Cricket",
@@ -179,12 +179,12 @@
   },
   {
    "sport2": "Otro",
-   "n": 7.0,
-   "apostado": 79.23,
+   "n": 8.0,
+   "apostado": 99.23,
    "devuelto": 91.3,
-   "neto": 12.07,
-   "ROI%": 15.2,
-   "aciertos%": 57.0
+   "neto": -7.93,
+   "ROI%": -8.0,
+   "aciertos%": 38.0
   },
   {
    "sport2": "B\u00e9isbol",
@@ -193,70 +193,79 @@
    "devuelto": 519.66,
    "neto": 35.68,
    "ROI%": 7.4,
-   "aciertos%": 31.0
+   "aciertos%": 27.0
   },
   {
    "sport2": "NFL",
-   "n": 117.0,
-   "apostado": 1352.03,
-   "devuelto": 1625.91,
-   "neto": 273.89,
-   "ROI%": 20.3,
-   "aciertos%": 24.0
+   "n": 127.0,
+   "apostado": 1480.82,
+   "devuelto": 1654.29,
+   "neto": 173.46,
+   "ROI%": 11.7,
+   "aciertos%": 22.0
   },
   {
    "sport2": "F\u00fatbol",
-   "n": 237.0,
-   "apostado": 2916.45,
-   "devuelto": 3344.04,
-   "neto": 427.59,
-   "ROI%": 14.7,
-   "aciertos%": 38.0
+   "n": 243.0,
+   "apostado": 2971.45,
+   "devuelto": 3433.74,
+   "neto": 462.29,
+   "ROI%": 15.6,
+   "aciertos%": 35.0
   }
  ],
  "3m_league": [
   {
    "league": "NCAAF",
-   "n": 53.0,
-   "apostado": 479.53,
-   "devuelto": 301.69,
-   "neto": -177.84,
-   "ROI%": -37.1,
-   "aciertos%": 15.0
-  },
-  {
-   "league": "Tenis (ATP/WTA)",
-   "n": 133.0,
-   "apostado": 1419.91,
-   "devuelto": 1297.5,
-   "neto": -122.42,
-   "ROI%": -8.6,
-   "aciertos%": 35.0
+   "n": 51.0,
+   "apostado": 427.78,
+   "devuelto": 213.94,
+   "neto": -213.84,
+   "ROI%": -50.0,
+   "aciertos%": 12.0
   },
   {
    "league": "NBA",
-   "n": 47.0,
-   "apostado": 332.63,
+   "n": 48.0,
+   "apostado": 337.63,
    "devuelto": 234.95,
-   "neto": -97.68,
-   "ROI%": -29.4,
+   "neto": -102.68,
+   "ROI%": -30.4,
    "aciertos%": 15.0
   },
   {
    "league": "Premier League",
-   "n": 36.0,
-   "apostado": 292.38,
-   "devuelto": 222.6,
-   "neto": -69.78,
-   "ROI%": -23.9,
-   "aciertos%": 22.0
+   "n": 39.0,
+   "apostado": 317.38,
+   "devuelto": 225.61,
+   "neto": -91.77,
+   "ROI%": -28.9,
+   "aciertos%": 15.0
+  },
+  {
+   "league": "Tenis (ATP/WTA)",
+   "n": 129.0,
+   "apostado": 1374.91,
+   "devuelto": 1297.5,
+   "neto": -77.42,
+   "ROI%": -5.6,
+   "aciertos%": 29.0
+  },
+  {
+   "league": "Otro / sin clasificar",
+   "n": 2.0,
+   "apostado": 20.23,
+   "devuelto": 0.0,
+   "neto": -20.23,
+   "ROI%": -100.0,
+   "aciertos%": 0.0
   },
   {
    "league": "WNBA",
-   "n": 2.0,
-   "apostado": 7.0,
+   "n": 1.0,
+   "apostado": 5.0,
    "devuelto": 0.0,
-   "neto": -7.0,
+   "neto": -5.0,
    "ROI%": -100.0,
    "aciertos%": 0.0
   },
@@ -276,7 +285,7 @@
    "devuelto": 62.51,
    "neto": 10.27,
    "ROI%": 19.7,
-   "aciertos%": 75.0
+   "aciertos%": 50.0
   },
   {
    "league": "Serie A",
@@ -285,15 +294,6 @@
    "devuelto": 62.79,
    "neto": 15.79,
    "ROI%": 33.6,
-   "aciertos%": 50.0
-  },
-  {
-   "league": "Otro / sin clasificar",
-   "n": 2.0,
-   "apostado": 20.23,
-   "devuelto": 37.0,
-   "neto": 16.77,
-   "ROI%": 82.9,
    "aciertos%": 50.0
   },
   {
@@ -316,40 +316,40 @@
   },
   {
    "league": "F\u00fatbol selecciones / Mundial",
-   "n": 6.0,
-   "apostado": 74.9,
+   "n": 7.0,
+   "apostado": 84.9,
    "devuelto": 213.38,
-   "neto": 138.48,
-   "ROI%": 184.9,
-   "aciertos%": 67.0
+   "neto": 128.48,
+   "ROI%": 151.3,
+   "aciertos%": 57.0
   },
   {
    "league": "NFL",
-   "n": 114.0,
-   "apostado": 1335.03,
-   "devuelto": 1622.71,
-   "neto": 287.68,
-   "ROI%": 21.5,
-   "aciertos%": 24.0
+   "n": 125.0,
+   "apostado": 1468.82,
+   "devuelto": 1654.29,
+   "neto": 185.46,
+   "ROI%": 12.6,
+   "aciertos%": 22.0
   }
  ],
  "life_league": [
   {
    "league": "NBA",
-   "n": 138.0,
-   "apostado": 1001.43,
+   "n": 139.0,
+   "apostado": 1006.43,
    "devuelto": 677.04,
-   "neto": -324.39,
-   "ROI%": -32.4,
+   "neto": -329.39,
+   "ROI%": -32.7,
    "aciertos%": 19.0
   },
   {
    "league": "NCAAF",
-   "n": 53.0,
-   "apostado": 479.53,
+   "n": 54.0,
+   "apostado": 486.75,
    "devuelto": 301.69,
-   "neto": -177.84,
-   "ROI%": -37.1,
+   "neto": -185.06,
+   "ROI%": -38.0,
    "aciertos%": 15.0
   },
   {
@@ -359,7 +359,7 @@
    "devuelto": 3933.85,
    "neto": -99.31,
    "ROI%": -2.5,
-   "aciertos%": 31.0
+   "aciertos%": 27.0
   },
   {
    "league": "Cricket",
@@ -380,6 +380,15 @@
    "aciertos%": 0.0
   },
   {
+   "league": "Otro / sin clasificar",
+   "n": 8.0,
+   "apostado": 99.23,
+   "devuelto": 91.3,
+   "neto": -7.93,
+   "ROI%": -8.0,
+   "aciertos%": 38.0
+  },
+  {
    "league": "MLS/otras",
    "n": 1.0,
    "apostado": 0.77,
@@ -398,22 +407,22 @@
    "aciertos%": 100.0
   },
   {
-   "league": "MLB",
-   "n": 54.0,
-   "apostado": 473.98,
-   "devuelto": 485.16,
-   "neto": 11.18,
-   "ROI%": 2.4,
-   "aciertos%": 30.0
-  },
-  {
    "league": "WNBA",
    "n": 11.0,
    "apostado": 107.0,
    "devuelto": 118.18,
    "neto": 11.18,
    "ROI%": 10.5,
-   "aciertos%": 55.0
+   "aciertos%": 45.0
+  },
+  {
+   "league": "MLB",
+   "n": 54.0,
+   "apostado": 473.98,
+   "devuelto": 485.16,
+   "neto": 11.18,
+   "ROI%": 2.4,
+   "aciertos%": 26.0
   },
   {
    "league": "Serie A",
@@ -425,13 +434,13 @@
    "aciertos%": 50.0
   },
   {
-   "league": "Otro / sin clasificar",
-   "n": 7.0,
-   "apostado": 79.23,
-   "devuelto": 91.3,
-   "neto": 12.07,
-   "ROI%": 15.2,
-   "aciertos%": 57.0
+   "league": "Premier League",
+   "n": 56.0,
+   "apostado": 482.7,
+   "devuelto": 496.91,
+   "neto": 14.22,
+   "ROI%": 2.9,
+   "aciertos%": 23.0
   },
   {
    "league": "NCAAB",
@@ -461,22 +470,22 @@
    "aciertos%": 100.0
   },
   {
-   "league": "Premier League",
-   "n": 54.0,
-   "apostado": 462.7,
-   "devuelto": 496.91,
-   "neto": 34.22,
-   "ROI%": 7.4,
-   "aciertos%": 30.0
+   "league": "NFL",
+   "n": 127.0,
+   "apostado": 1480.82,
+   "devuelto": 1654.29,
+   "neto": 173.46,
+   "ROI%": 11.7,
+   "aciertos%": 22.0
   },
   {
    "league": "F\u00fatbol selecciones / Mundial",
-   "n": 156.0,
-   "apostado": 2161.15,
-   "devuelto": 2301.17,
-   "neto": 140.01,
-   "ROI%": 6.5,
-   "aciertos%": 38.0
+   "n": 160.0,
+   "apostado": 2196.15,
+   "devuelto": 2390.87,
+   "neto": 194.71,
+   "ROI%": 8.9,
+   "aciertos%": 36.0
   },
   {
    "league": "La Liga",
@@ -485,16 +494,7 @@
    "devuelto": 404.32,
    "neto": 204.49,
    "ROI%": 102.3,
-   "aciertos%": 55.0
-  },
-  {
-   "league": "NFL",
-   "n": 117.0,
-   "apostado": 1352.03,
-   "devuelto": 1625.91,
-   "neto": 273.89,
-   "ROI%": 20.3,
-   "aciertos%": 24.0
+   "aciertos%": 50.0
   }
  ],
  "dow_Ultimos 3 meses": [
@@ -505,7 +505,7 @@
    "devuelto": 977.17,
    "neto": 170.85,
    "ROI%": 21.2,
-   "aciertos%": 46.0
+   "aciertos%": 41.0
   },
   {
    "dow": "Tue",
@@ -514,63 +514,63 @@
    "devuelto": 444.19,
    "neto": -177.7,
    "ROI%": -28.6,
-   "aciertos%": 28.0
+   "aciertos%": 20.0
   },
   {
    "dow": "Wed",
-   "n": 66.0,
-   "apostado": 745.45,
+   "n": 70.0,
+   "apostado": 780.45,
    "devuelto": 637.91,
-   "neto": -107.54,
-   "ROI%": -14.4,
-   "aciertos%": 29.0
-  },
-  {
-   "dow": "Thu",
-   "n": 44.0,
-   "apostado": 492.01,
-   "devuelto": 337.15,
-   "neto": -154.86,
-   "ROI%": -31.5,
+   "neto": -142.54,
+   "ROI%": -18.3,
    "aciertos%": 23.0
   },
   {
+   "dow": "Thu",
+   "n": 46.0,
+   "apostado": 537.01,
+   "devuelto": 337.15,
+   "neto": -199.86,
+   "ROI%": -37.2,
+   "aciertos%": 20.0
+  },
+  {
    "dow": "Fri",
-   "n": 35.0,
-   "apostado": 264.29,
-   "devuelto": 252.12,
-   "neto": -12.17,
-   "ROI%": -4.6,
+   "n": 40.0,
+   "apostado": 344.72,
+   "devuelto": 280.49,
+   "neto": -64.23,
+   "ROI%": -18.6,
    "aciertos%": 20.0
   },
   {
    "dow": "Sat",
-   "n": 65.0,
-   "apostado": 547.72,
-   "devuelto": 334.31,
-   "neto": -213.4,
-   "ROI%": -39.0,
-   "aciertos%": 15.0
+   "n": 58.0,
+   "apostado": 428.75,
+   "devuelto": 212.77,
+   "neto": -215.97,
+   "ROI%": -50.4,
+   "aciertos%": 10.0
   },
   {
    "dow": "Sun",
-   "n": 82.0,
-   "apostado": 710.95,
-   "devuelto": 1257.39,
-   "neto": 546.44,
-   "ROI%": 76.9,
-   "aciertos%": 27.0
+   "n": 87.0,
+   "apostado": 744.53,
+   "devuelto": 1260.4,
+   "neto": 515.87,
+   "ROI%": 69.3,
+   "aciertos%": 25.0
   }
  ],
  "dow_Lifetime": [
   {
    "dow": "Mon",
-   "n": 127.0,
-   "apostado": 1521.51,
-   "devuelto": 1864.55,
-   "neto": 343.04,
-   "ROI%": 22.5,
-   "aciertos%": 41.0
+   "n": 126.0,
+   "apostado": 1532.51,
+   "devuelto": 1886.55,
+   "neto": 354.04,
+   "ROI%": 23.1,
+   "aciertos%": 39.0
   },
   {
    "dow": "Tue",
@@ -579,52 +579,52 @@
    "devuelto": 1468.29,
    "neto": -147.08,
    "ROI%": -9.1,
-   "aciertos%": 30.0
+   "aciertos%": 23.0
   },
   {
    "dow": "Wed",
-   "n": 171.0,
-   "apostado": 1898.43,
-   "devuelto": 2016.18,
-   "neto": 117.74,
-   "ROI%": 6.2,
-   "aciertos%": 33.0
+   "n": 176.0,
+   "apostado": 1943.43,
+   "devuelto": 2049.38,
+   "neto": 105.94,
+   "ROI%": 5.5,
+   "aciertos%": 27.0
   },
   {
    "dow": "Thu",
-   "n": 129.0,
-   "apostado": 1583.48,
-   "devuelto": 1300.36,
-   "neto": -283.11,
-   "ROI%": -17.9,
-   "aciertos%": 29.0
+   "n": 130.0,
+   "apostado": 1606.48,
+   "devuelto": 1278.36,
+   "neto": -328.11,
+   "ROI%": -20.4,
+   "aciertos%": 28.0
   },
   {
    "dow": "Fri",
-   "n": 112.0,
-   "apostado": 1001.61,
-   "devuelto": 935.74,
-   "neto": -65.87,
-   "ROI%": -6.6,
+   "n": 118.0,
+   "apostado": 1084.05,
+   "devuelto": 964.12,
+   "neto": -119.93,
+   "ROI%": -11.1,
    "aciertos%": 23.0
   },
   {
    "dow": "Sat",
-   "n": 187.0,
-   "apostado": 1622.61,
-   "devuelto": 1248.99,
-   "neto": -373.62,
-   "ROI%": -23.0,
-   "aciertos%": 25.0
+   "n": 189.0,
+   "apostado": 1637.61,
+   "devuelto": 1305.69,
+   "neto": -331.93,
+   "ROI%": -20.3,
+   "aciertos%": 23.0
   },
   {
    "dow": "Sun",
-   "n": 152.0,
-   "apostado": 1327.79,
-   "devuelto": 1885.86,
-   "neto": 558.06,
-   "ROI%": 42.0,
-   "aciertos%": 29.0
+   "n": 158.0,
+   "apostado": 1367.37,
+   "devuelto": 1885.66,
+   "neto": 518.29,
+   "ROI%": 37.9,
+   "aciertos%": 26.0
   }
  ]
 }

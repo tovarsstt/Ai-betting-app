@@ -2333,5 +2333,2155 @@
     }
    }
   }
+ },
+ {
+  "from": "2026-08-31T17:34:22+00:00",
+  "to": "2026-09-08T16:28:12+00:00",
+  "teams": {
+   "Arizona Cardinals": {
+    "added": [
+     "Cam Horsley",
+     "Cameron Robertson",
+     "D'Shawn Jamison",
+     "Damonic Williams",
+     "Demontrey Jacobs",
+     "Eugene Asante",
+     "Evan Hull",
+     "Harrison Wallace III",
+     "Ihmir Smith-Marsette",
+     "Jared Harrison-Hunte",
+     "Kalen King",
+     "Matt Pryor",
+     "Shawn Bowman",
+     "Starling Thomas V",
+     "Teagan Quitoriano",
+     "Valentin Senn",
+     "Vershon Lee"
+    ],
+    "removed": [],
+    "churn_share": 0.212
+   },
+   "Atlanta Falcons": {
+    "added": [
+     "Antwane Wells Jr.",
+     "Bralen Trice",
+     "Cameron Williams",
+     "Carlos Allen Jr.",
+     "Cash Jones",
+     "Darnay Holmes",
+     "Dylan Drummond",
+     "Jack Velling",
+     "James Brockermeyer",
+     "Jared Ivey",
+     "Josh Thompson",
+     "Josh Woods",
+     "Kam Dewberry",
+     "Nick Muse",
+     "Riley Mahlman",
+     "Tyler Goodson",
+     "Vinny Anthony II",
+     "Yasir Abdullah"
+    ],
+    "removed": [
+     "Natrone Brooks"
+    ],
+    "churn_share": 0.241
+   },
+   "Baltimore Ravens": {
+    "added": [
+     "AJ Arcuri",
+     "Adisa Isaac",
+     "Carl Jones",
+     "Chris Moore",
+     "Chuma Edoga",
+     "David Olajiga",
+     "Dexter Moody",
+     "Dominic DeLuca",
+     "Gerad Lichtenhan",
+     "Jonathan Ward",
+     "K'Von Wallace",
+     "Kaimon Rucker",
+     "Lardarius Webb Jr.",
+     "Nick Vannett",
+     "Rayshaun Benny",
+     "Ty Pezza",
+     "Xavier Guillory"
+    ],
+    "removed": [],
+    "churn_share": 0.227
+   },
+   "Buffalo Bills": {
+    "added": [
+     "Andre Jones Jr.",
+     "Anthony Kendall",
+     "Chase Lundt",
+     "Frank Gore Jr.",
+     "Geno Stone",
+     "Greg Dortch",
+     "Ja'Mori Maclin",
+     "Jedrick Wills Jr.",
+     "Kani Walker",
+     "Keonta Jenkins",
+     "Nick Broeker",
+     "Shane Buechele",
+     "Shaq Thompson",
+     "Stephen Gosnell",
+     "Te'Cory Couch",
+     "Travis Clayton",
+     "Trent Sherfield"
+    ],
+    "removed": [
+     "Demetrius Flannigan-Fowles"
+    ],
+    "churn_share": 0.24,
+    "qb_changes": {
+     "in": [
+      "Shane Buechele"
+     ],
+     "out": []
+    }
+   },
+   "Carolina Panthers": {
+    "added": [
+     "Ahmani Marshall",
+     "Anthony Goodlow",
+     "Anthony Tyus III",
+     "Cam Gill",
+     "Casey Washington",
+     "Corey Bullock",
+     "Corey Thornton",
+     "David Moore",
+     "DeVonta Smith",
+     "Isaiah Simmons",
+     "Ja'seem Reed",
+     "Jake Curhan",
+     "Mapalo Mwansa",
+     "Parker Petersen",
+     "Torricelli Simpkins III",
+     "Tyrel Dodson",
+     "Zion Childress"
+    ],
+    "removed": [
+     "Ryan Hayes"
+    ],
+    "churn_share": 0.228
+   },
+   "Chicago Bears": {
+    "added": [
+     "Buddy Johnson",
+     "Caden Barnett",
+     "Christian Jones",
+     "Deantre Prince",
+     "JP Richardson",
+     "Jack Sanborn",
+     "James Lynch",
+     "Kaden Davis",
+     "Kyle Hergel",
+     "Marcus Davenport",
+     "Marlen Sewell",
+     "Qadir Ismail",
+     "Salvon Ahmed",
+     "Scotty Miller",
+     "Stephen Carlson",
+     "Wayne Matthews III",
+     "Zavier Scott"
+    ],
+    "removed": [
+     "Dontae Manning",
+     "Ray-Ray McCloud III"
+    ],
+    "churn_share": 0.226
+   },
+   "Cincinnati Bengals": {
+    "added": [
+     "Blake Freeland",
+     "Bralyn Lux",
+     "Garmon Randolph",
+     "Howard Cross III",
+     "Isaiah Foskey",
+     "Joe Giles-Harris",
+     "Jordan Moore",
+     "Josh Johnson",
+     "Kendall Milton",
+     "Kentrel Bullock",
+     "Myles Hinton",
+     "Noah Thomas",
+     "Russ Yeast",
+     "Sean Clifford",
+     "Shaka Heyward",
+     "Trikweze Bridges"
+    ],
+    "removed": [],
+    "churn_share": 0.225,
+    "qb_changes": {
+     "in": [
+      "Josh Johnson",
+      "Sean Clifford"
+     ],
+     "out": []
+    }
+   },
+   "Cleveland Browns": {
+    "added": [
+     "Bryce Oliver",
+     "Chris Williams",
+     "D'Angelo Ross",
+     "Edefuan Ulofoshio",
+     "Elijah Chatman",
+     "Jaleel McLaughlin",
+     "KT Leveston",
+     "Khordae Sydnor",
+     "Kole Wilson",
+     "Logan Fano",
+     "Messiah Swinson",
+     "Myles Bryant",
+     "Nathaniel Watson",
+     "Noah Igbinoghene",
+     "Sam Kamara",
+     "Sam Williams",
+     "Toriano Pride Jr.",
+     "Travis Bell",
+     "Wes Pahl",
+     "Zion Logue",
+     "Zion Washington"
+    ],
+    "removed": [
+     "Julian Okwara"
+    ],
+    "churn_share": 0.272
+   },
+   "Dallas Cowboys": {
+    "added": [
+     "Adedayo Odeleye",
+     "Anthony Smith",
+     "Curtis Robinson",
+     "DJ Rogers",
+     "Derion Kendrick",
+     "Elijah Garcia",
+     "Emari Demercado",
+     "Isaiah Land",
+     "Israel Abanikanda",
+     "James Mitchell",
+     "Jordan Hudson",
+     "Justin Barron",
+     "Marcellus Johnson",
+     "Michael Trigg",
+     "Nick Leverett",
+     "Reddy Steward",
+     "Tommy Dunn Jr.",
+     "Wanya Morris"
+    ],
+    "removed": [],
+    "churn_share": 0.237
+   },
+   "Denver Broncos": {
+    "added": [
+     "Adam Prentice",
+     "Brent Austin",
+     "Calvin Throckmorton",
+     "Cody Schrader",
+     "Dane Key",
+     "David Ebuka Agoha",
+     "Gavin Ortega",
+     "Johnny Walker",
+     "Kolbe Katsis",
+     "Lucas Krull",
+     "Michael Bandy",
+     "Miles Scott",
+     "Mitchell Fraboni",
+     "Red Murdock",
+     "Sean Fresch",
+     "Taylor Rapp",
+     "Tyler Miller"
+    ],
+    "removed": [],
+    "churn_share": 0.218
+   },
+   "Detroit Lions": {
+    "added": [
+     "Aamaris Brown",
+     "Amen Ogbongbemiga",
+     "Anthony Lucas",
+     "Ben Stille",
+     "Chris Smith",
+     "Devin Cochran",
+     "Dominic Lovett",
+     "Elijah Klein",
+     "Joe Bachie",
+     "Lucky Jackson",
+     "Luke Altmyer",
+     "Mason Miller",
+     "Michael Niese",
+     "Nick Whiteside",
+     "Thomas Gordon",
+     "Tom Kennedy",
+     "Tyler Conklin",
+     "Tyre West"
+    ],
+    "removed": [],
+    "churn_share": 0.228,
+    "qb_changes": {
+     "in": [
+      "Luke Altmyer"
+     ],
+     "out": []
+    }
+   },
+   "Green Bay Packers": {
+    "added": [
+     "Arron Mosby",
+     "Chris Hilton Jr.",
+     "Dalton Cooper",
+     "Dillon Wade",
+     "Domani Jackson",
+     "Drake Dabney",
+     "Isaiah Neyor",
+     "Josh Gesky",
+     "Kedon Slovis",
+     "Kristian Welch",
+     "Lenny Krieg",
+     "Murvin Kenion III",
+     "Nyjalik Kelly",
+     "Pierre Strong Jr.",
+     "Scott Daly",
+     "Trey Dean III"
+    ],
+    "removed": [],
+    "churn_share": 0.208,
+    "qb_changes": {
+     "in": [
+      "Kedon Slovis"
+     ],
+     "out": []
+    }
+   },
+   "Houston Texans": {
+    "added": [
+     "Alijah Huzzie",
+     "Brevin Jordan",
+     "Bryce Hall",
+     "Chris Braswell",
+     "Daniel Sobkowicz",
+     "Dominic Bailey",
+     "Dominique Robinson",
+     "George Odum",
+     "Jamal Hill",
+     "James Neal III",
+     "Jawhar Jordan",
+     "Josh Kelly",
+     "Junior Tafuna",
+     "Ka'ena De Cambra",
+     "Kyonte Hamilton",
+     "Lewis Bond",
+     "Max Pircher",
+     "Mitchell Tinsley",
+     "Noah Whittington",
+     "Solomon Byrd",
+     "Zaire Mitchell-Paden"
+    ],
+    "removed": [
+     "Marte Mapu"
+    ],
+    "churn_share": 0.262
+   },
+   "Indianapolis Colts": {
+    "added": [
+     "Anderson Castle",
+     "Anthony Gould",
+     "Cameron Ball",
+     "Daniel Scott",
+     "Davon Booth",
+     "Josh Sills",
+     "Kapena Gushiken",
+     "Kenneth Harris",
+     "Mitchell Melton",
+     "Nick Westbrook-Ikhine",
+     "Nolan Rucci",
+     "Pharaoh Brown",
+     "Reid Holskey",
+     "Rob Carter Jr.",
+     "Roy Mbaeteka",
+     "Trey Washington",
+     "Ulysses Bentley IV",
+     "West Weeks"
+    ],
+    "removed": [
+     "Coleman Owen"
+    ],
+    "churn_share": 0.244
+   },
+   "Jacksonville Jaguars": {
+    "added": [
+     "Austin Trammell",
+     "Cam'Ron Silmon-Craig",
+     "Eli Cox",
+     "Geron Christian",
+     "Hayden Rucci",
+     "J'Mari Taylor",
+     "Jabbar Muhammad",
+     "Jack Kiser",
+     "Jalen McLeod",
+     "Jimto Obidegwu",
+     "Joey Aguilar",
+     "Kaevon Merriweather",
+     "Kilian Zierer",
+     "Michael Wortham",
+     "Nick Mullens",
+     "T.J. Bollers",
+     "Tim Jones",
+     "Trebor Pena"
+    ],
+    "removed": [
+     "Carter Bradley",
+     "Keivie Rose"
+    ],
+    "churn_share": 0.25,
+    "qb_changes": {
+     "in": [
+      "Joey Aguilar",
+      "Nick Mullens"
+     ],
+     "out": [
+      "Carter Bradley"
+     ]
+    }
+   },
+   "Kansas City Chiefs": {
+    "added": [
+     "Andrew Armstrong",
+     "Ben VanSumeren",
+     "Bryson Eason",
+     "Cam Jones",
+     "Cole Christiansen",
+     "D'Arco Perkins-McAllister",
+     "DeShon Singleton",
+     "Emmanuel Ogbah",
+     "Ethan Driskell",
+     "Jack Pyburn",
+     "Jaydn Ott",
+     "Kader Kohou",
+     "Nathan Carter",
+     "Omari Evans",
+     "Pete Nygra",
+     "Tanner McCalister",
+     "Thomas Odukoya",
+     "Tyreke Smith"
+    ],
+    "removed": [
+     "C.J. Hanson",
+     "Chris Oladokun",
+     "EJ Smith",
+     "Kevin Knowles"
+    ],
+    "churn_share": 0.275,
+    "qb_changes": {
+     "in": [],
+     "out": [
+      "Chris Oladokun"
+     ]
+    }
+   },
+   "Las Vegas Raiders": {
+    "added": [
+     "Azeez Ojulari",
+     "Brandon Cleveland",
+     "Cameron McGrone",
+     "Chris Myarick",
+     "Cian Slone",
+     "Cody White",
+     "Dare Ogunbowale",
+     "Darrell Luter Jr.",
+     "Deven Thompkins",
+     "Evan Neal",
+     "Greedy Vance",
+     "Kansei Matsuzawa",
+     "Niklas Henning",
+     "Patrick Gurd",
+     "Roman Hemby",
+     "Ronnie Bell",
+     "Segun Olubi",
+     "Tim Keenan III",
+     "Will Putnam"
+    ],
+    "removed": [
+     "Chase Roberts",
+     "Decamerion Richardson"
+    ],
+    "churn_share": 0.259
+   },
+   "Los Angeles Chargers": {
+    "added": [
+     "Amar Johnson",
+     "Andre Carter II",
+     "Caleb Murphy",
+     "DJ Uiagalelei",
+     "Evan Svoboda",
+     "Greg Desrosiers Jr.",
+     "Isas Waxter",
+     "JK Scott",
+     "Jordan Jefferson",
+     "Josh Kaltenberger",
+     "Junior Colson",
+     "Kaiir Elam",
+     "Laekin Vakalahi",
+     "Lander Barton",
+     "Nikko Reed",
+     "Patrick Herbert",
+     "Terry Webb",
+     "Theo Wease Jr."
+    ],
+    "removed": [
+     "Kyle Kennard",
+     "Sincere Brown"
+    ],
+    "churn_share": 0.256,
+    "qb_changes": {
+     "in": [
+      "DJ Uiagalelei"
+     ],
+     "out": []
+    }
+   },
+   "Los Angeles Rams": {
+    "added": [
+     "Alex Bachman",
+     "Alex Johnson",
+     "Austin Blaske",
+     "Bill Norton",
+     "Blake Hance",
+     "Brennan Presley",
+     "Cam Lampkin",
+     "Dan Villari",
+     "Darryl Peterson III",
+     "Dean Connors",
+     "Elias Neal",
+     "Jack Bouwmeester",
+     "Jamie Sheriff",
+     "Jordan Waters",
+     "Larrell Murchison",
+     "Nick Andersen",
+     "Nyzier Fourqurean",
+     "Tanner Ingle"
+    ],
+    "removed": [],
+    "churn_share": 0.231
+   },
+   "Miami Dolphins": {
+    "added": [
+     "Amari Gainer",
+     "Brady Cook",
+     "Carlos Washington Jr.",
+     "Chukwuebuka Godrick",
+     "Gottlieb Ayedze",
+     "Jalen Reagor",
+     "Jarquez Hunter",
+     "Jarrett Kingston",
+     "Jaylin Simpson",
+     "Jordan Miller",
+     "Julius Wood",
+     "Justin Joly",
+     "Liam Anderson",
+     "Major Burns",
+     "Malik Herring",
+     "Marcellas Dial Jr.",
+     "Mazi Smith",
+     "Reese Taylor",
+     "Rodney McGraw",
+     "Tre Watson",
+     "Will Sheppard"
+    ],
+    "removed": [
+     "A.J. Green III",
+     "AJ Henning",
+     "Carter Warren",
+     "Josh Priebe",
+     "Marques Cox"
+    ],
+    "churn_share": 0.317,
+    "qb_changes": {
+     "in": [
+      "Brady Cook"
+     ],
+     "out": []
+    }
+   },
+   "Minnesota Vikings": {
+    "added": [
+     "Bangally Kamara",
+     "Bryce Phillips",
+     "Cam Grandy",
+     "Da'Veawn Armstead",
+     "DeeJay Dallas",
+     "Harrison Smith",
+     "Henry Byrd",
+     "Jack Nelson",
+     "Jahvaree Ritzie",
+     "Kyle Van Noy",
+     "Michael Briscoe",
+     "Naquan Jones",
+     "Nick Samac",
+     "Tavierre Thomas",
+     "Trayvon Rudolph",
+     "Trevor Keegan"
+    ],
+    "removed": [
+     "Bryson Nesbit",
+     "Dontae Fleming",
+     "Jacob Roberts"
+    ],
+    "churn_share": 0.237
+   },
+   "New England Patriots": {
+    "added": [
+     "Cameron Dorner",
+     "Cameron Latu",
+     "Darius Muasau",
+     "Elliott Davison",
+     "Eric Gregory",
+     "Erick Hunter",
+     "Hassan Haskins",
+     "Isaiah Iton",
+     "Jacob Rizy",
+     "Jake Kubas",
+     "Jeremiah Pharms Jr.",
+     "Jose Ramirez",
+     "Kindle Vildor",
+     "Kyle Dixon",
+     "Lan Larison",
+     "Lorenz Metz",
+     "Mitch Wishnowsky",
+     "Riley Wilson",
+     "Shane Zylstra"
+    ],
+    "removed": [
+     "Jimmy Kibble"
+    ],
+    "churn_share": 0.25
+   },
+   "New Orleans Saints": {
+    "added": [
+     "Alan Herron",
+     "Alex Wollschlaeger",
+     "CJ Donaldson",
+     "Cedric Tillman",
+     "Charlie Smyth",
+     "Colby Wooden",
+     "David Long Jr.",
+     "Decamerion Richardson",
+     "Easton Kilty",
+     "Fadil Diggs",
+     "Jackson Sirmon",
+     "Jalen Moreno-Cropper",
+     "Jay'viar Suggs",
+     "Jonah Williams",
+     "Mason Murphy",
+     "Stone Smartt",
+     "TJ Hall Jr.",
+     "Trey Palmer",
+     "Zamir White"
+    ],
+    "removed": [
+     "Kahlil Saunders"
+    ],
+    "churn_share": 0.241
+   },
+   "New York Giants": {
+    "added": [
+     "Braxton Berrios",
+     "Chandler Martin",
+     "Charlie Jones",
+     "Dalen Cambre",
+     "Darian Kinnard",
+     "Elijah Jones",
+     "Geno VanDeMark",
+     "Grant Finley",
+     "Jake Haener",
+     "Jalin Hyatt",
+     "Jarrod Gray",
+     "Josh Tupou",
+     "Kingsley Eguakun",
+     "Malik Harrison",
+     "Raheem Layne",
+     "Ryan Schernecke",
+     "Trace Ford"
+    ],
+    "removed": [
+     "Anfernee Orji",
+     "Brenden Jaimes",
+     "Damon Bankston",
+     "Darius Slayton",
+     "Isaiah Hodgins",
+     "Josiah Deguara",
+     "Kobe Prentice",
+     "Leki Fotu",
+     "Ugo Amadi"
+    ],
+    "churn_share": 0.302,
+    "qb_changes": {
+     "in": [
+      "Jake Haener"
+     ],
+     "out": []
+    }
+   },
+   "New York Jets": {
+    "added": [
+     "Al-Jay Henderson",
+     "Bailey Zappe",
+     "Blake Grupe",
+     "Brant Banks",
+     "Jack Heflin",
+     "Jaden Keller",
+     "Jamaal Pritchett",
+     "Jordan Clark",
+     "Malik McClain",
+     "Mory Bamba",
+     "Nate Lynn",
+     "Paschal Ekeji",
+     "Payton Page",
+     "Samuel Womack III",
+     "Trevin Wallace",
+     "Troy Reeder",
+     "Xavier Newman"
+    ],
+    "removed": [
+     "Mykal Walker"
+    ],
+    "churn_share": 0.231,
+    "qb_changes": {
+     "in": [
+      "Bailey Zappe"
+     ],
+     "out": []
+    }
+   },
+   "Philadelphia Eagles": {
+    "added": [
+     "Andre' Sam",
+     "Britain Covey",
+     "Carson Steele",
+     "Chance Campbell",
+     "Cole Wisniewski",
+     "Dameon Pierce",
+     "Danny Gray",
+     "Gabe Hall",
+     "Jake Majors",
+     "Jaydon Blue",
+     "John Ojukwu",
+     "Joshua Weru",
+     "Keyshawn James-Newby",
+     "Kiran Amegadjie",
+     "Mason Reiger",
+     "Maximus Pulley",
+     "Robert Longerbeam",
+     "Uar Bernard"
+    ],
+    "removed": [
+     "Ja'Quinden Jackson"
+    ],
+    "churn_share": 0.247
+   },
+   "Pittsburgh Steelers": {
+    "added": [
+     "Bishop Fitzgerald",
+     "Bradyn Swinson",
+     "Brandon Johnson",
+     "Brandon Smith",
+     "Car'lin Vigers",
+     "Doneiko Slaughter",
+     "Doug Nester",
+     "Esezi Otomewo",
+     "Jacoby Windmon",
+     "Julius Welschof",
+     "Kyler Baugh",
+     "Lake McRee",
+     "Lew Nichols",
+     "Max Hurleman",
+     "Sebastian Castro",
+     "Steven Jones",
+     "Travis Homer"
+    ],
+    "removed": [],
+    "churn_share": 0.224
+   },
+   "San Francisco 49ers": {
+    "added": [
+     "Ashtyn Davis",
+     "Brandon Codrington",
+     "Corliss Waitman",
+     "Drake Nugent",
+     "Foster Sarell",
+     "Isaac Alarcon",
+     "Jakob Robinson",
+     "Jalen Graham",
+     "Jalen Stroman",
+     "Jon Weeks",
+     "Kevin Givens",
+     "KhaDarel Hodge",
+     "Khalid Kareem",
+     "Khalil Dinkins",
+     "Ogbo Okoronkwo",
+     "Sebastian Valdez",
+     "Sincere McCormick",
+     "Vincent Anthony Jr.",
+     "Wesley Grimes",
+     "Will Pauling"
+    ],
+    "removed": [
+     "Victor Dimukeje"
+    ],
+    "churn_share": 0.247
+   },
+   "Seattle Seahawks": {
+    "added": [
+     "AJ Finley",
+     "Aidan Hubbard",
+     "Andre Fuller",
+     "Bobby Hart",
+     "D'Anthony Bell",
+     "Deven Eastern",
+     "Emmanuel Henderson Jr.",
+     "Federico Maranges",
+     "Jacardia Wright",
+     "Julian Hicks",
+     "Logan Brown",
+     "Maxen Hook",
+     "Michael Dansby",
+     "Ricky White III",
+     "Rodney Thomas II",
+     "Trevon Diggs",
+     "Velus Jones Jr."
+    ],
+    "removed": [
+     "Amari Kight",
+     "Chris Paul Jr.",
+     "Power Echols"
+    ],
+    "churn_share": 0.244
+   },
+   "Tampa Bay Buccaneers": {
+    "added": [
+     "Ben Scott",
+     "CJ Dippre",
+     "Dean Patterson",
+     "Easton Stick",
+     "Eric Rivers Jr.",
+     "Garrett Greene",
+     "Henry Lutovsky",
+     "Ifeatu Melifonwu",
+     "JJ Roberts",
+     "Javin Wright",
+     "Jayson Jones",
+     "Josh Williams",
+     "Kevin Knowles",
+     "Mohamed Kamara",
+     "Paul Rubelt",
+     "Sean Murphy-Bunting",
+     "Silas Walters",
+     "Yasir Holmes"
+    ],
+    "removed": [
+     "Damarion Williams"
+    ],
+    "churn_share": 0.253,
+    "qb_changes": {
+     "in": [
+      "Easton Stick"
+     ],
+     "out": []
+    }
+   },
+   "Tennessee Titans": {
+    "added": [
+     "Drew Moss",
+     "Hendon Hooker",
+     "Isaiah Oliver",
+     "Jalen McMurray",
+     "Jalyn Holmes",
+     "James Hudson III",
+     "Joel Wilson",
+     "K.J. Osborn",
+     "Kalel Mullings",
+     "Kendell Brooks",
+     "Laki Tasi",
+     "Mario Goodrich III",
+     "Melvin Smith Jr.",
+     "Michael Carter",
+     "Nazir Stackhouse",
+     "Owen Pappoe",
+     "Rasheed Miller",
+     "Shemar Bartholomew",
+     "Terrell Burgess",
+     "Timmy Horne",
+     "Tyren Montgomery"
+    ],
+    "removed": [
+     "Austin Deculus",
+     "Dominique Hampton",
+     "Jerrick Reed II",
+     "Nazeeh Johnson"
+    ],
+    "churn_share": 0.301,
+    "qb_changes": {
+     "in": [
+      "Hendon Hooker"
+     ],
+     "out": []
+    }
+   },
+   "Washington Commanders": {
+    "added": [
+     "Ale Kaho",
+     "Byron Cowart",
+     "Craig Reynolds",
+     "Curtis Jacobs",
+     "D.J. Johnson",
+     "Darius Rush",
+     "Esa Pole",
+     "Fabian Moreau",
+     "Fred Davis II",
+     "Isaac Yiadom",
+     "Jack Westover",
+     "Jacoby Jones",
+     "Jaden Bradley",
+     "Jeffrey M'ba",
+     "Julian Good-Jones",
+     "Quentin Moore",
+     "Robert Henry Jr.",
+     "Sam Hartman",
+     "Shy Tuttle",
+     "Terell Smith",
+     "Trent Scott",
+     "Van Jefferson"
+    ],
+    "removed": [
+     "Drake Jackson",
+     "Malik Spencer"
+    ],
+    "churn_share": 0.296,
+    "qb_changes": {
+     "in": [
+      "Sam Hartman"
+     ],
+     "out": []
+    }
+   }
+  }
+ },
+ {
+  "from": "2026-09-08T16:28:12+00:00",
+  "to": "2026-11-09T17:30:42+00:00",
+  "teams": {
+   "Arizona Cardinals": {
+    "added": [
+     "Albert Reese IV",
+     "Art Green",
+     "Austin Deculus",
+     "Bradyn Swinson",
+     "James Proche II",
+     "Jedrick Wills Jr.",
+     "Jermar Jefferson",
+     "Jerome Ford",
+     "Kenny Yeboah",
+     "Kingsley Eguakun",
+     "Riley Wilson",
+     "Rivaldo Fairweather",
+     "Shedrick Jackson",
+     "Zay Jones"
+    ],
+    "removed": [
+     "Cam Horsley",
+     "D'Shawn Jamison",
+     "Eugene Asante",
+     "Ihmir Smith-Marsette",
+     "Jacoby Brissett",
+     "Jameson Geers",
+     "Marvin Harrison Jr.",
+     "Matt Pryor",
+     "Vershon Lee"
+    ],
+    "churn_share": 0.245,
+    "qb_changes": {
+     "in": [],
+     "out": [
+      "Jacoby Brissett"
+     ]
+    }
+   },
+   "Atlanta Falcons": {
+    "added": [
+     "Andy Dalton",
+     "Brian Asamoah II",
+     "Charles Snowden",
+     "Drake Jackson",
+     "E.J. Jenkins",
+     "Jalon Walker",
+     "Jam Miller",
+     "Khalil Herbert",
+     "Robert Longerbeam",
+     "TJ Quinn",
+     "Zacch Pickens"
+    ],
+    "removed": [
+     "Bralen Trice",
+     "Carlos Allen Jr.",
+     "Cash Jones",
+     "Cooper Rush",
+     "Jack Velling",
+     "James Brockermeyer",
+     "Jessie Bates III",
+     "Keshawn Banks",
+     "Malcolm DeWalt IV",
+     "Malik Verdon",
+     "Tyler Goodson"
+    ],
+    "churn_share": 0.247,
+    "qb_changes": {
+     "in": [
+      "Andy Dalton"
+     ],
+     "out": [
+      "Cooper Rush"
+     ]
+    }
+   },
+   "Baltimore Ravens": {
+    "added": [
+     "Amani Oruwariye",
+     "Austin Reed",
+     "Cam Jurgens",
+     "Gage Larvadain",
+     "Jacoby Brissett",
+     "Jake Moody",
+     "Kedon Slovis",
+     "Kyle Hergel",
+     "Matt Hibner",
+     "Michael Jordan",
+     "Rayshawn Jenkins"
+    ],
+    "removed": [
+     "Dexter Moody",
+     "Dominic DeLuca",
+     "Jonathan Ward",
+     "Matthew Hibner",
+     "Xavier Guillory"
+    ],
+    "churn_share": 0.186,
+    "qb_changes": {
+     "in": [
+      "Austin Reed",
+      "Jacoby Brissett",
+      "Kedon Slovis"
+     ],
+     "out": []
+    }
+   },
+   "Buffalo Bills": {
+    "added": [
+     "A.J. Woods",
+     "Brock Lampe",
+     "Kader Kohou",
+     "Tre'Davious White"
+    ],
+    "removed": [
+     "Andre Jones Jr.",
+     "Anthony Kendall",
+     "C.J. Gardner-Johnson",
+     "Jedrick Wills Jr.",
+     "Nick Broeker"
+    ],
+    "churn_share": 0.115
+   },
+   "Carolina Panthers": {
+    "added": [
+     "Caelen Carson",
+     "Da'Metrius Weatherspoon",
+     "Ihmir Smith-Marsette",
+     "Ja'Markis Weston",
+     "Jakorian Bennett",
+     "Jeremiah Moon",
+     "Keith Cooper Jr.",
+     "Malcolm DeWalt IV",
+     "Marco Wilson",
+     "Mohamoud Diabate",
+     "Nick Hampton",
+     "Saahdiq Charles"
+    ],
+    "removed": [
+     "Albert Reese IV",
+     "Anthony Goodlow",
+     "Cam Gill",
+     "Chandler Zavala",
+     "Claudin Cherelus",
+     "Jimmy Horn Jr.",
+     "Zion Childress"
+    ],
+    "churn_share": 0.211
+   },
+   "Chicago Bears": {
+    "added": [
+     "Earnest Brown IV",
+     "Elijah Jones",
+     "Jeffery Simmons",
+     "Josh Butler",
+     "Keidron Smith",
+     "Malik Muhammad II",
+     "Miller Moss",
+     "Scott Daly",
+     "Tyrique Stevenson Sr."
+    ],
+    "removed": [
+     "Beanie Bishop Jr.",
+     "Deantre Prince",
+     "Jamree Kromah",
+     "Jaylon Jones",
+     "Jonathan Garvin",
+     "Kyle Hergel",
+     "Malik Muhammad",
+     "Tyrique Stevenson",
+     "Xavier Woods"
+    ],
+    "churn_share": 0.198,
+    "qb_changes": {
+     "in": [
+      "Miller Moss"
+     ],
+     "out": []
+    }
+   },
+   "Cincinnati Bengals": {
+    "added": [
+     "Beau Brade",
+     "Caden Prieskorn",
+     "Cam Grandy",
+     "Emany Johnson",
+     "Jack Kiser",
+     "Josh Kattus",
+     "Mitchell Tinsley"
+    ],
+    "removed": [
+     "Blake Freeland",
+     "Shaka Heyward"
+    ],
+    "churn_share": 0.115
+   },
+   "Cleveland Browns": {
+    "added": [
+     "Austin Blaske",
+     "Eric Johnson II",
+     "Hassan Haskins",
+     "Jimmy Horn Jr.",
+     "John FitzPatrick",
+     "Krys Barnes",
+     "Nadame Tucker",
+     "Obinna Eze",
+     "Xavier Guillory",
+     "Xavier Truss"
+    ],
+    "removed": [
+     "Bryce Oliver",
+     "D'Angelo Ross",
+     "Jamari Thrash",
+     "Kendrick Green",
+     "Kole Wilson",
+     "Messiah Swinson",
+     "Myles Bryant",
+     "Travis Bell",
+     "Wes Pahl",
+     "Zion Logue"
+    ],
+    "churn_share": 0.222
+   },
+   "Dallas Cowboys": {
+    "added": [
+     "Jashaun Corbin",
+     "Joey Porter Jr.",
+     "Juanyeh Thomas",
+     "Kyle Trask",
+     "Tyler Goodson",
+     "Tyrek Funderburk"
+    ],
+    "removed": [
+     "Caelen Carson",
+     "DJ Rogers",
+     "Emari Demercado",
+     "Joe Milton III"
+    ],
+    "churn_share": 0.122,
+    "qb_changes": {
+     "in": [
+      "Kyle Trask"
+     ],
+     "out": [
+      "Joe Milton III"
+     ]
+    }
+   },
+   "Denver Broncos": {
+    "added": [
+     "Jahfari Harvey",
+     "Jaret Patterson",
+     "Jordan Miller",
+     "Ugo Amadi"
+    ],
+    "removed": [
+     "Drew Sanders"
+    ],
+    "churn_share": 0.061
+   },
+   "Detroit Lions": {
+    "added": [
+     "Aidan Keanaaina",
+     "DeAndre Carter",
+     "Jeffrey M'ba",
+     "K.J. Britt",
+     "Miles Kitselman",
+     "Myles Bryant",
+     "Owen Pappoe"
+    ],
+    "removed": [
+     "Chris Smith",
+     "Michael Niese",
+     "Tyre West"
+    ],
+    "churn_share": 0.116
+   },
+   "Green Bay Packers": {
+    "added": [
+     "Cam Miller",
+     "Coleman Owen",
+     "DJ Johnson",
+     "David Blay Jr.",
+     "Elijah Culp",
+     "John Saunders Jr.",
+     "Kevin Zeitler",
+     "Laken Tomlinson",
+     "Mazi Smith",
+     "Mekhi Becton",
+     "Quincy Skinner Jr."
+    ],
+    "removed": [
+     "Chris Hilton Jr.",
+     "Josh Gesky",
+     "Kedon Slovis",
+     "Murvin Kenion III",
+     "Scott Daly",
+     "Trey Dean III"
+    ],
+    "churn_share": 0.193,
+    "qb_changes": {
+     "in": [
+      "Cam Miller"
+     ],
+     "out": [
+      "Kedon Slovis"
+     ]
+    }
+   },
+   "Houston Texans": {
+    "added": [
+     "Bryce Oliver",
+     "Caleb Johnson",
+     "Chad Muma",
+     "Dare Ogunbowale",
+     "Jaden Crumedy",
+     "Jaden Davis",
+     "Josh Pitsenberger",
+     "Kenneth Murray Jr.",
+     "Marvin Harrison Jr.",
+     "Naquan Jones",
+     "Treyvhon Saunders"
+    ],
+    "removed": [
+     "Aiden Fisher",
+     "Alijah Huzzie",
+     "Dominic Bailey",
+     "Jamal Hill",
+     "Jared Wayne",
+     "Ka'ena De Cambra",
+     "Kyonte Hamilton",
+     "Mitchell Tinsley",
+     "Zaire Mitchell-Paden"
+    ],
+    "churn_share": 0.213
+   },
+   "Indianapolis Colts": {
+    "added": [
+     "Carl Lawson",
+     "Charlie Heck",
+     "Joshua Gray",
+     "Kevin Givens",
+     "Mecole Hardman Jr.",
+     "Natrone Brooks",
+     "Quez Watkins",
+     "Shemar Bartholomew"
+    ],
+    "removed": [
+     "Anderson Castle",
+     "DeForest Buckner",
+     "Jaylon Jones",
+     "Josh Sills",
+     "Quenton Nelson",
+     "Rob Carter Jr.",
+     "Ulysses Bentley IV"
+    ],
+    "churn_share": 0.176
+   },
+   "Jacksonville Jaguars": {
+    "added": [
+     "Alijah Huzzie",
+     "Austin Johnson",
+     "BJ Ojulari",
+     "Brenden Bates",
+     "Jamal Hill",
+     "Jaylon Jones",
+     "Jessie Bates III"
+    ],
+    "removed": [
+     "Christian Braswell",
+     "Hayden Rucci",
+     "Jack Kiser"
+    ],
+    "churn_share": 0.118
+   },
+   "Kansas City Chiefs": {
+    "added": [
+     "Aiden Fisher",
+     "Bub Means",
+     "Jacob De Jesus",
+     "Justin Tucker",
+     "Justin Watson",
+     "Melvin Smith Jr.",
+     "Michael Heldman",
+     "Nate Carter"
+    ],
+    "removed": [
+     "Cam Jones",
+     "Kader Kohou",
+     "Nathan Carter",
+     "Tanner McCalister",
+     "Thomas Odukoya"
+    ],
+    "churn_share": 0.155
+   },
+   "Las Vegas Raiders": {
+    "added": [
+     "Anthony Goodlow",
+     "Bryce Cabeldue",
+     "Owen Wright",
+     "Tyler Scott"
+    ],
+    "removed": [
+     "Atonio Mafi",
+     "Corey Rucker",
+     "Dare Ogunbowale",
+     "Evan Neal",
+     "Jonah Laulu",
+     "Justin Shorter",
+     "Ronnie Bell"
+    ],
+    "churn_share": 0.133
+   },
+   "Los Angeles Chargers": {
+    "added": [
+     "Daniel Brunskill",
+     "Gary Jennings",
+     "Hayden Rucci",
+     "Jake Browning",
+     "Jalyn Armour-Davis",
+     "Luke Grimm",
+     "Myles Adams",
+     "Tejhaun Palmer"
+    ],
+    "removed": [
+     "Dalevon Campbell",
+     "Greg Desrosiers Jr.",
+     "Jordan Jefferson",
+     "Nikko Reed"
+    ],
+    "churn_share": 0.143,
+    "qb_changes": {
+     "in": [
+      "Jake Browning"
+     ],
+     "out": []
+    }
+   },
+   "Los Angeles Rams": {
+    "added": [
+     "Blake Grupe",
+     "Brandon McManus",
+     "Damarion Williams",
+     "David Long Jr.",
+     "Eric Kendricks",
+     "Jake McQuaide",
+     "Jalen Hunt",
+     "Jaxson Moi",
+     "Jon Rhattigan",
+     "Joshua Karty",
+     "Maximus Pulley"
+    ],
+    "removed": [
+     "Alex Bachman",
+     "Alex Johnson",
+     "Austin Blaske",
+     "Elias Neal",
+     "Harrison Mevis",
+     "Jamie Sheriff",
+     "Xavier Smith"
+    ],
+    "churn_share": 0.202
+   },
+   "Miami Dolphins": {
+    "added": [
+     "AJ Henning",
+     "Christian Haynes",
+     "Eric Watts",
+     "Jamree Kromah",
+     "Jared Wayne",
+     "Jordan Jefferson",
+     "Kaytron Allen",
+     "Shaka Heyward",
+     "Zane Gonzalez"
+    ],
+    "removed": [
+     "Ben Sims",
+     "Clelin Ferrell",
+     "Gottlieb Ayedze",
+     "Jarquez Hunter",
+     "Jordan Miller",
+     "Keith Cooper Jr.",
+     "Mazi Smith",
+     "Riley Patterson",
+     "Robert Beal Jr.",
+     "Ryan Miller",
+     "Storm Duck"
+    ],
+    "churn_share": 0.233
+   },
+   "Minnesota Vikings": {
+    "added": [
+     "C.J. Hanson",
+     "Corey Robinson II",
+     "Devin Culp",
+     "Jihad Ward",
+     "Josh Priebe",
+     "Keshawn Banks",
+     "Maceo Beard-Aigret",
+     "Odell Beckham Jr.",
+     "Taki Taimani"
+    ],
+    "removed": [
+     "Bryce Phillips",
+     "Cam Grandy",
+     "J.J. McCarthy",
+     "Jermar Jefferson",
+     "Marcus Allen",
+     "Naquan Jones",
+     "Trayvon Rudolph",
+     "Trevor Keegan"
+    ],
+    "churn_share": 0.198,
+    "qb_changes": {
+     "in": [],
+     "out": [
+      "J.J. McCarthy"
+     ]
+    }
+   },
+   "New England Patriots": {
+    "added": [
+     "Al'zillion Hamilton",
+     "Andrew Rupcich",
+     "Benton Whitley",
+     "Chandler Brayboy",
+     "DaQuan Jones",
+     "Elias Neal",
+     "Matt Pryor",
+     "Mike Brown",
+     "Ryan Miller",
+     "Tanner Conner",
+     "Terrell Jennings",
+     "Xavier Holmes",
+     "Xavier Newman-Johnson"
+    ],
+    "removed": [
+     "Bryce Baringer",
+     "Cameron Dorner",
+     "Hassan Haskins",
+     "Isaiah Iton",
+     "Jacob Rizy",
+     "Jake Kubas",
+     "Jeremiah Webb",
+     "K.J. Britt",
+     "Riley Wilson",
+     "Shane Zylstra"
+    ],
+    "churn_share": 0.25
+   },
+   "New Orleans Saints": {
+    "added": [
+     "David Ojabo",
+     "Jarquez Hunter"
+    ],
+    "removed": [
+     "Brock Rechsteiner",
+     "Daniel Carlson",
+     "David Long Jr.",
+     "Kendre Miller",
+     "Trey Palmer",
+     "Treyton Welch"
+    ],
+    "churn_share": 0.095
+   },
+   "New York Giants": {
+    "added": [
+     "C.J. Ravenell",
+     "Dawuane Smoot",
+     "Dontae Fleming",
+     "Eric Gray",
+     "Greg Desrosiers Jr.",
+     "J.J. McCarthy",
+     "Jaden Robinson",
+     "Jason Brownlee",
+     "Josh Gesky",
+     "Josh Sills",
+     "Kendrick Green",
+     "Nikko Reed",
+     "Phil Mafah"
+    ],
+    "removed": [
+     "Darian Kinnard",
+     "Elijah Jones",
+     "Josh Tupou",
+     "Kingsley Eguakun",
+     "Najee Harris",
+     "Odell Beckham Jr."
+    ],
+    "churn_share": 0.211,
+    "qb_changes": {
+     "in": [
+      "J.J. McCarthy"
+     ],
+     "out": []
+    }
+   },
+   "New York Jets": {
+    "added": [
+     "Amari McNeill",
+     "Blake Freeland",
+     "Cody Hardy",
+     "Isaiahh Loudermilk",
+     "Jimmy Morrissey",
+     "Joseph Manjack IV",
+     "Nathan Voorhis",
+     "Nick Dawkins",
+     "Quinton Bell",
+     "Sterling Shepard",
+     "Will Levis"
+    ],
+    "removed": [
+     "Bailey Zappe",
+     "Blake Grupe",
+     "Tre Brown",
+     "Xavier Newman"
+    ],
+    "churn_share": 0.17,
+    "qb_changes": {
+     "in": [
+      "Will Levis"
+     ],
+     "out": [
+      "Bailey Zappe"
+     ]
+    }
+   },
+   "Philadelphia Eagles": {
+    "added": [
+     "Anfernee Orji",
+     "Christian Braswell",
+     "Elijah Mitchell",
+     "Erik Ezukanma",
+     "Evan Neal",
+     "Joe Milton",
+     "Kenny Moore II",
+     "Xavier Gipson",
+     "Zach Ertz",
+     "Zion Wilson"
+    ],
+    "removed": [
+     "Andy Dalton",
+     "Cam Jurgens",
+     "Carson Steele",
+     "Danny Gray",
+     "E.J. Jenkins",
+     "Jakorian Bennett",
+     "Maximus Pulley",
+     "Robert Longerbeam"
+    ],
+    "churn_share": 0.209,
+    "qb_changes": {
+     "in": [
+      "Joe Milton"
+     ],
+     "out": [
+      "Andy Dalton"
+     ]
+    }
+   },
+   "Pittsburgh Steelers": {
+    "added": [
+     "Darius Rush",
+     "Elandon Roberts",
+     "Isaiah Hodgins",
+     "KJ Henry",
+     "Marquez Valdes-Scantling",
+     "Marte Mapu",
+     "Sean Murphy-Bunting",
+     "Terell Smith"
+    ],
+    "removed": [
+     "Bishop Fitzgerald",
+     "Bradyn Swinson",
+     "Joey Porter Jr.",
+     "Rayshawn Jenkins"
+    ],
+    "churn_share": 0.143
+   },
+   "San Francisco 49ers": {
+    "added": [
+     "Brandin Cooks",
+     "DeForest Buckner",
+     "Jack Stoll",
+     "McKinnley Jackson",
+     "Robert Beal Jr.",
+     "Viliami Fehoko Jr.",
+     "Xavier Smith"
+    ],
+    "removed": [
+     "Jack Jones",
+     "Jakob Robinson",
+     "Kevin Givens"
+    ],
+    "churn_share": 0.11
+   },
+   "Seattle Seahawks": {
+    "added": [
+     "Adrian Martinez",
+     "Ben Sims",
+     "Gary Smith III",
+     "Jamie Sheriff",
+     "Quenton Nelson",
+     "Uso Seumalo"
+    ],
+    "removed": [
+     "Aaron Smith",
+     "Brock Lampe",
+     "Bryce Cabeldue",
+     "Christian Haynes"
+    ],
+    "churn_share": 0.118,
+    "qb_changes": {
+     "in": [
+      "Adrian Martinez"
+     ],
+     "out": []
+    }
+   },
+   "Tampa Bay Buccaneers": {
+    "added": [
+     "Barika Kpeenu",
+     "Brandon Johnson",
+     "Trevor Keegan"
+    ],
+    "removed": [
+     "Deshawn McKnight",
+     "Luke Haggard",
+     "Sean Murphy-Bunting"
+    ],
+    "churn_share": 0.078
+   },
+   "Tennessee Titans": {
+    "added": [
+     "Atonio Mafi",
+     "Chandler Zavala",
+     "Derrick Canteen",
+     "Dominique Hampton",
+     "Jakob Robinson",
+     "Jaylon Jones",
+     "Jonah Laulu",
+     "Nick Broeker",
+     "Thomas Morstead"
+    ],
+    "removed": [
+     "Andre James",
+     "Jeffery Simmons",
+     "Jordan Elliott",
+     "Melvin Smith Jr.",
+     "Mohamoud Diabate",
+     "Owen Pappoe",
+     "Shemar Bartholomew"
+    ],
+    "churn_share": 0.182
+   },
+   "Washington Commanders": {
+    "added": [
+     "Austin Ekeler",
+     "Austin Keys",
+     "Daniel Ekuale",
+     "Darren Hall",
+     "Devin Neal",
+     "Kyle Kennard",
+     "Lucas Patrick",
+     "Nick DeGennaro",
+     "T.J. Maguranyanga"
+    ],
+    "removed": [
+     "Curtis Jacobs",
+     "D.J. Humphries",
+     "D.J. Johnson",
+     "Darius Rush",
+     "Jacoby Jones",
+     "Jeffrey M'ba",
+     "Kaytron Allen",
+     "Terell Smith"
+    ],
+    "churn_share": 0.193
+   }
+  }
+ },
+ {
+  "from": "2026-11-09T17:30:42+00:00",
+  "to": "2026-11-20T05:30:05+00:00",
+  "teams": {
+   "Arizona Cardinals": {
+    "added": [
+     "Bub Means",
+     "Jamaree Salyer",
+     "Jerrick Reed II",
+     "Joey Aguilar",
+     "Josh Johnson",
+     "Phillip Dorsett II",
+     "Ronnie Bell"
+    ],
+    "removed": [
+     "Albert Reese IV",
+     "James Proche II",
+     "Jermar Jefferson",
+     "Rivaldo Fairweather"
+    ],
+    "churn_share": 0.12,
+    "qb_changes": {
+     "in": [
+      "Joey Aguilar",
+      "Josh Johnson"
+     ],
+     "out": []
+    }
+   },
+   "Atlanta Falcons": {
+    "added": [
+     "Andrew Vorhees",
+     "Delarrin Turner-Yell",
+     "Gus Hartwig",
+     "Jake Moody"
+    ],
+    "removed": [
+     "Drake Jackson",
+     "Nick Folk",
+     "Ryan Neuzil"
+    ],
+    "churn_share": 0.085
+   },
+   "Baltimore Ravens": {
+    "added": [
+     "Harrison Mevis",
+     "Lucas Scott",
+     "Riley Patterson",
+     "Ryan Neuzil"
+    ],
+    "removed": [
+     "Andrew Vorhees",
+     "Austin Reed",
+     "Jake Moody",
+     "Kyle Hergel"
+    ],
+    "churn_share": 0.094,
+    "qb_changes": {
+     "in": [],
+     "out": [
+      "Austin Reed"
+     ]
+    }
+   },
+   "Buffalo Bills": {
+    "added": [
+     "Amani Hooker",
+     "Nick Broeker"
+    ],
+    "removed": [
+     "A.J. Woods"
+    ],
+    "churn_share": 0.04
+   },
+   "Carolina Panthers": {
+    "added": [
+     "Albert Reese IV",
+     "Cam Horsley",
+     "Claudin Cherelus",
+     "Joshua Simon"
+    ],
+    "removed": [
+     "Da'Metrius Weatherspoon",
+     "Ihmir Smith-Marsette",
+     "Keith Cooper Jr.",
+     "Mohamoud Diabate"
+    ],
+    "churn_share": 0.092
+   },
+   "Cincinnati Bengals": {
+    "added": [],
+    "removed": [
+     "Josh Johnson"
+    ],
+    "churn_share": 0.013,
+    "qb_changes": {
+     "in": [],
+     "out": [
+      "Josh Johnson"
+     ]
+    }
+   },
+   "Cleveland Browns": {
+    "added": [
+     "Jamree Kromah",
+     "Wes Pahl",
+     "Zaire Mitchell-Paden"
+    ],
+    "removed": [
+     "Chris Williams",
+     "Elijah Chatman",
+     "Eric Johnson II",
+     "John FitzPatrick"
+    ],
+    "churn_share": 0.084
+   },
+   "Dallas Cowboys": {
+    "added": [
+     "Bralen Trice",
+     "Jake Kubas",
+     "Kendre Miller"
+    ],
+    "removed": [
+     "Ajani Cornelius",
+     "Reddy Steward",
+     "Tyrus Wheat"
+    ],
+    "churn_share": 0.074
+   },
+   "Denver Broncos": {
+    "added": [],
+    "removed": [
+     "Ugo Amadi"
+    ],
+    "churn_share": 0.012
+   },
+   "Detroit Lions": {
+    "added": [
+     "Andre Cisco",
+     "Tyrus Wheat"
+    ],
+    "removed": [],
+    "churn_share": 0.024
+   },
+   "Green Bay Packers": {
+    "added": [
+     "Haggai Ndubuisi",
+     "Kenny Fletcher Jr."
+    ],
+    "removed": [
+     "Lenny Krieg",
+     "Pierre Strong Jr."
+    ],
+    "churn_share": 0.048
+   },
+   "Houston Texans": {
+    "added": [
+     "Emari Demercado",
+     "Nikko Remigio"
+    ],
+    "removed": [
+     "Daniel Sobkowicz",
+     "Junior Tafuna"
+    ],
+    "churn_share": 0.046
+   },
+   "Indianapolis Colts": {
+    "added": [
+     "Harrison Bryant",
+     "Jacob Bobenmoyer",
+     "Samori Toure"
+    ],
+    "removed": [
+     "Josh Downs",
+     "Keenan Allen"
+    ],
+    "churn_share": 0.062
+   },
+   "Jacksonville Jaguars": {
+    "added": [
+     "Davon Godchaux",
+     "Jordan Davis"
+    ],
+    "removed": [
+     "Joey Aguilar"
+    ],
+    "churn_share": 0.036,
+    "qb_changes": {
+     "in": [],
+     "out": [
+      "Joey Aguilar"
+     ]
+    }
+   },
+   "Kansas City Chiefs": {
+    "added": [
+     "EJ Smith",
+     "Fred Johnson",
+     "John FitzPatrick",
+     "Josh Downs"
+    ],
+    "removed": [
+     "Bub Means",
+     "Cole Christiansen",
+     "Jack Pyburn",
+     "Nikko Remigio"
+    ],
+    "churn_share": 0.096
+   },
+   "Las Vegas Raiders": {
+    "added": [
+     "Brett Rypien",
+     "Chris Williams"
+    ],
+    "removed": [
+     "Chris Collier",
+     "Kirk Cousins",
+     "Tyler Scott"
+    ],
+    "churn_share": 0.064,
+    "qb_changes": {
+     "in": [
+      "Brett Rypien"
+     ],
+     "out": [
+      "Kirk Cousins"
+     ]
+    }
+   },
+   "Los Angeles Chargers": {
+    "added": [
+     "Josiah Deguara",
+     "Kyu Blu Kelly",
+     "Zion Childress"
+    ],
+    "removed": [
+     "Daniel Brunskill",
+     "Evan Svoboda",
+     "Gary Jennings",
+     "Hayden Rucci"
+    ],
+    "churn_share": 0.084
+   },
+   "Los Angeles Rams": {
+    "added": [
+     "Tyler Scott",
+     "Xavier Smith"
+    ],
+    "removed": [
+     "Jalen Hunt"
+    ],
+    "churn_share": 0.036
+   },
+   "Miami Dolphins": {
+    "added": [
+     "Brady Boyd",
+     "Chris Smith",
+     "Daniel Carlson",
+     "Jack Browning",
+     "Keith Cooper Jr.",
+     "Matthew Butler"
+    ],
+    "removed": [
+     "Jamree Kromah",
+     "Reese Taylor",
+     "Zane Gonzalez"
+    ],
+    "churn_share": 0.111
+   },
+   "Minnesota Vikings": {
+    "added": [
+     "D'Anthony Bell",
+     "Damon Bankston",
+     "Dee Eskridge",
+     "Josh Ross",
+     "Kirk Cousins",
+     "Matt Lauter"
+    ],
+    "removed": [
+     "C.J. Hanson",
+     "Corey Robinson II",
+     "Tavierre Thomas"
+    ],
+    "churn_share": 0.107,
+    "qb_changes": {
+     "in": [
+      "Kirk Cousins"
+     ],
+     "out": []
+    }
+   },
+   "New England Patriots": {
+    "added": [],
+    "removed": [
+     "Jalen Hurd",
+     "Jose Ramirez"
+    ],
+    "churn_share": 0.024
+   },
+   "New Orleans Saints": {
+    "added": [
+     "Colby Sorsdal",
+     "Treyton Welch"
+    ],
+    "removed": [
+     "Davon Godchaux",
+     "Jarquez Hunter",
+     "Justin Reid",
+     "Stone Smartt"
+    ],
+    "churn_share": 0.075
+   },
+   "New York Giants": {
+    "added": [
+     "Tavierre Thomas",
+     "Xavier Gipson"
+    ],
+    "removed": [
+     "Geno VanDeMark",
+     "Jason Brownlee"
+    ],
+    "churn_share": 0.047
+   },
+   "New York Jets": {
+    "added": [
+     "Mykal Walker"
+    ],
+    "removed": [
+     "Andre Cisco"
+    ],
+    "churn_share": 0.024
+   },
+   "Philadelphia Eagles": {
+    "added": [
+     "Ajani Cornelius",
+     "Hayden Rucci",
+     "Leki Fotu",
+     "Quentin Skinner"
+    ],
+    "removed": [
+     "Fred Johnson",
+     "Hollywood Brown",
+     "Jordan Davis",
+     "Lane Johnson",
+     "Xavier Gipson"
+    ],
+    "churn_share": 0.11
+   },
+   "Pittsburgh Steelers": {
+    "added": [
+     "AJ Finley"
+    ],
+    "removed": [
+     "Brandon Smith",
+     "Isaiah Hodgins",
+     "Terell Smith"
+    ],
+    "churn_share": 0.049
+   },
+   "San Francisco 49ers": {
+    "added": [
+     "Jack Jones",
+     "Keenan Allen"
+    ],
+    "removed": [
+     "Xavier Smith"
+    ],
+    "churn_share": 0.033
+   },
+   "Seattle Seahawks": {
+    "added": [
+     "Cole Brevard",
+     "Cordell Volson",
+     "Jimmy Ciarlo"
+    ],
+    "removed": [
+     "AJ Finley",
+     "Adrian Martinez",
+     "D'Anthony Bell",
+     "Gary Smith III"
+    ],
+    "churn_share": 0.083,
+    "qb_changes": {
+     "in": [],
+     "out": [
+      "Adrian Martinez"
+     ]
+    }
+   },
+   "Tampa Bay Buccaneers": {
+    "added": [
+     "Cooper Rush",
+     "Luke Haggard"
+    ],
+    "removed": [
+     "Barika Kpeenu",
+     "David Sills V"
+    ],
+    "churn_share": 0.053,
+    "qb_changes": {
+     "in": [
+      "Cooper Rush"
+     ],
+     "out": []
+    }
+   },
+   "Tennessee Titans": {
+    "added": [
+     "Bishop Fitzgerald",
+     "Jamari Thrash",
+     "Jason Brownlee",
+     "Mohamoud Diabate"
+    ],
+    "removed": [
+     "Amani Hooker",
+     "Derrick Canteen",
+     "Nick Broeker"
+    ],
+    "churn_share": 0.082
+   },
+   "Washington Commanders": {
+    "added": [
+     "Malik Heath"
+    ],
+    "removed": [],
+    "churn_share": 0.012
+   }
+  }
+ },
+ {
+  "from": "2026-11-20T05:30:05+00:00",
+  "to": "2026-11-20T05:30:17+00:00",
+  "teams": {}
  }
 ]

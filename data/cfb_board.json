@@ -1,1903 +1,31 @@
 {
- "generated_at": "2026-08-31T19:09:58+00:00",
+ "generated_at": "2026-11-26T10:35:42+00:00",
  "source": "ESPN college-football scoreboard (free)",
- "week": 1,
- "n_games": 99,
+ "week": 13,
+ "n_games": 69,
  "games": [
   {
-   "name": "San Jos\u00e9 State Spartans at USC Trojans",
-   "date": "2026-08-29T19:00Z",
-   "status": "Final",
-   "home": {
-    "team": "USC Trojans",
-    "rank": 14,
-    "record": "1-0",
-    "score": "42"
-   },
-   "away": {
-    "team": "San Jos\u00e9 State Spartans",
-    "rank": null,
-    "record": "0-1",
-    "score": "26"
-   },
-   "odds": null,
-   "venue": {
-    "name": "Los Angeles Memorial Coliseum",
-    "city": "Los Angeles",
-    "state": "CA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "North Carolina Tar Heels at TCU Horned Frogs",
-   "date": "2026-08-29T16:00Z",
-   "status": "Final",
-   "home": {
-    "team": "TCU Horned Frogs",
-    "rank": null,
-    "record": "0-1",
-    "score": "10"
-   },
-   "away": {
-    "team": "North Carolina Tar Heels",
-    "rank": null,
-    "record": "1-0",
-    "score": "15"
-   },
-   "odds": null,
-   "venue": {
-    "name": "Aviva Stadium",
-    "city": "Dublin",
-    "state": null,
-    "indoor": false
-   }
-  },
-  {
-   "name": "NC State Wolfpack at Virginia Cavaliers",
-   "date": "2026-08-29T19:30Z",
-   "status": "Final",
-   "home": {
-    "team": "Virginia Cavaliers",
-    "rank": null,
-    "record": "1-0",
-    "score": "34"
-   },
-   "away": {
-    "team": "NC State Wolfpack",
-    "rank": null,
-    "record": "0-1",
-    "score": "8"
-   },
-   "odds": null,
-   "venue": {
-    "name": "Scott Stadium",
-    "city": "Charlottesville",
-    "state": "VA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Jacksonville State Gamecocks at North Dakota State Bison",
-   "date": "2026-08-29T21:30Z",
-   "status": "Final",
-   "home": {
-    "team": "North Dakota State Bison",
-    "rank": null,
-    "record": "1-0",
-    "score": "33"
-   },
-   "away": {
-    "team": "Jacksonville State Gamecocks",
-    "rank": null,
-    "record": "0-1",
-    "score": "7"
-   },
-   "odds": null,
-   "venue": {
-    "name": "Fargodome",
-    "city": "Fargo",
-    "state": "ND",
-    "indoor": true
-   }
-  },
-  {
-   "name": "Sacramento State Hornets at Eastern Michigan Eagles",
-   "date": "2026-08-29T22:30Z",
-   "status": "Final",
-   "home": {
-    "team": "Eastern Michigan Eagles",
-    "rank": null,
-    "record": "1-0",
-    "score": "28"
-   },
-   "away": {
-    "team": "Sacramento State Hornets",
-    "rank": null,
-    "record": "0-1",
-    "score": "17"
-   },
-   "odds": null,
-   "venue": {
-    "name": "Rynearson Stadium",
-    "city": "Ypsilanti",
-    "state": "MI",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Hawai'i Rainbow Warriors at Stanford Cardinal",
-   "date": "2026-08-29T23:00Z",
-   "status": "Final",
-   "home": {
-    "team": "Stanford Cardinal",
-    "rank": null,
-    "record": "1-0",
-    "score": "37"
-   },
-   "away": {
-    "team": "Hawai'i Rainbow Warriors",
-    "rank": null,
-    "record": "0-1",
-    "score": "27"
-   },
-   "odds": null,
-   "venue": {
-    "name": "Stanford Stadium",
-    "city": "Stanford",
-    "state": "CA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "New Mexico State Aggies at Florida State Seminoles",
-   "date": "2026-08-29T23:00Z",
-   "status": "Final",
-   "home": {
-    "team": "Florida State Seminoles",
-    "rank": null,
-    "record": "1-0",
-    "score": "34"
-   },
-   "away": {
-    "team": "New Mexico State Aggies",
-    "rank": null,
-    "record": "0-1",
-    "score": "17"
-   },
-   "odds": null,
-   "venue": {
-    "name": "Doak Campbell Stadium",
-    "city": "Tallahassee",
-    "state": "FL",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Memphis Tigers at UNLV Rebels",
-   "date": "2026-08-30T02:00Z",
-   "status": "Final",
-   "home": {
-    "team": "UNLV Rebels",
-    "rank": null,
-    "record": "0-1",
-    "score": "21"
-   },
-   "away": {
-    "team": "Memphis Tigers",
-    "rank": null,
-    "record": "1-0",
-    "score": "27"
-   },
-   "odds": null,
-   "venue": {
-    "name": "Allegiant Stadium",
-    "city": "Las Vegas",
-    "state": "NV",
-    "indoor": true
-   }
-  },
-  {
-   "name": "Massachusetts Minutemen at Rutgers Scarlet Knights",
-   "date": "2026-09-03T22:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Rutgers Scarlet Knights",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Massachusetts Minutemen",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "RUTG -28.5",
-    "over_under": 51.5,
-    "home_ml": "-8000",
-    "away_ml": "+2200"
-   },
-   "venue": {
-    "name": "SHI Stadium",
-    "city": "Piscataway",
-    "state": "NJ",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Bethune-Cookman Wildcats at UCF Knights",
-   "date": "2026-09-03T23:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "UCF Knights",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Bethune-Cookman Wildcats",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "UCF -42.5",
-    "over_under": 57.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Acrisure Bounce House",
-    "city": "Orlando",
-    "state": "FL",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Akron Zips at Wake Forest Demon Deacons",
-   "date": "2026-09-03T23:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Wake Forest Demon Deacons",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Akron Zips",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "WAKE -24.5",
-    "over_under": 48.5,
-    "home_ml": "-3200",
-    "away_ml": "+1400"
-   },
-   "venue": {
-    "name": "Allegacy Federal Credit Union Stadium",
-    "city": "Winston-Salem",
-    "state": "NC",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Merrimack Warriors at Delaware Blue Hens",
-   "date": "2026-09-03T23:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Delaware Blue Hens",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Merrimack Warriors",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "DEL -28.5",
-    "over_under": 55.5,
-    "home_ml": "-20000",
-    "away_ml": "+3500"
-   },
-   "venue": {
-    "name": "Delaware Stadium",
-    "city": "Newark",
-    "state": "DE",
-    "indoor": false
-   }
-  },
-  {
-   "name": "West Georgia Wolves at Kennesaw State Owls",
-   "date": "2026-09-03T23:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Kennesaw State Owls",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "West Georgia Wolves",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "KENN -23.5",
-    "over_under": 51.5,
-    "home_ml": "-6500",
-    "away_ml": "+2000"
-   },
-   "venue": {
-    "name": "Walens Family Field at Fifth Third Stadium",
-    "city": "Kennesaw",
-    "state": "GA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "UAlbany Great Danes at Buffalo Bulls",
-   "date": "2026-09-03T23:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Buffalo Bulls",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "UAlbany Great Danes",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "BUF -24.5",
-    "over_under": 48.5,
-    "home_ml": "-5000",
-    "away_ml": "+1800"
-   },
-   "venue": {
-    "name": "Broadview Stadium",
-    "city": "Buffalo",
-    "state": "NY",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Arkansas-Pine Bluff Golden Lions at Missouri Tigers",
-   "date": "2026-09-04T00:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Missouri Tigers",
-    "rank": 25,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Arkansas-Pine Bluff Golden Lions",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "MIZ -54.5",
-    "over_under": 60.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Memorial Stadium",
-    "city": "Columbia",
-    "state": "MO",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Colorado Buffaloes at Georgia Tech Yellow Jackets",
-   "date": "2026-09-04T00:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Georgia Tech Yellow Jackets",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Colorado Buffaloes",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "GT -6.5",
-    "over_under": 51.5,
-    "home_ml": "-245",
-    "away_ml": "+200"
-   },
-   "venue": {
-    "name": "Bobby Dodd Stadium",
-    "city": "Atlanta",
-    "state": "GA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Eastern Illinois Panthers at Minnesota Golden Gophers",
-   "date": "2026-09-04T00:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Minnesota Golden Gophers",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Eastern Illinois Panthers",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "MINN -42.5",
-    "over_under": 50.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Huntington Bank Stadium",
-    "city": "Minneapolis",
-    "state": "MN",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Idaho Vandals at Utah Utes",
-   "date": "2026-09-04T01:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Utah Utes",
-    "rank": 21,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Idaho Vandals",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "UTAH -34.5",
-    "over_under": 57.5,
-    "home_ml": "-20000",
-    "away_ml": "+3500"
-   },
-   "venue": {
-    "name": "Rice-Eccles Stadium",
-    "city": "Salt Lake City",
-    "state": "UT",
-    "indoor": false
-   }
-  },
-  {
-   "name": "UAB Blazers at Illinois Fighting Illini",
-   "date": "2026-09-04T01:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Illinois Fighting Illini",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "UAB Blazers",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "ILL -27.5",
-    "over_under": 55.5,
-    "home_ml": "-6500",
-    "away_ml": "+2000"
-   },
-   "venue": {
-    "name": "Gies Memorial Stadium",
-    "city": "Champaign",
-    "state": "IL",
-    "indoor": false
-   }
-  },
-  {
-   "name": "San Jos\u00e9 State Spartans at Eastern Michigan Eagles",
-   "date": "2026-09-04T22:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Eastern Michigan Eagles",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "San Jos\u00e9 State Spartans",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "EMU -3.5",
-    "over_under": 55.5,
-    "home_ml": "-175",
-    "away_ml": "+145"
-   },
-   "venue": {
-    "name": "Rynearson Stadium",
-    "city": "Ypsilanti",
-    "state": "MI",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Indiana State Sycamores at Purdue Boilermakers",
-   "date": "2026-09-04T23:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Purdue Boilermakers",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Indiana State Sycamores",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "PUR -35.5",
-    "over_under": 56.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Ross-Ade Stadium",
-    "city": "West Lafayette",
-    "state": "IN",
-    "indoor": false
-   }
-  },
-  {
-   "name": "North Carolina A&T Aggies at Georgia State Panthers",
-   "date": "2026-09-04T23:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Georgia State Panthers",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "North Carolina A&T Aggies",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "GAST -28.5",
-    "over_under": 63.5,
-    "home_ml": "-6500",
-    "away_ml": "+2000"
-   },
-   "venue": {
-    "name": "Center Parc Stadium",
-    "city": "Atlanta",
-    "state": "GA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "UTEP Miners at Oklahoma Sooners",
-   "date": "2026-09-05T00:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Oklahoma Sooners",
-    "rank": 10,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "UTEP Miners",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "OU -41.5",
-    "over_under": 50.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Memorial Stadium (Norman, OK)",
-    "city": "Norman",
-    "state": "OK",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Long Island University Sharks at Kansas Jayhawks",
-   "date": "2026-09-05T00:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Kansas Jayhawks",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Long Island University Sharks",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "KU -39.5",
-    "over_under": 53.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "David Booth Kansas Memorial Stadium",
-    "city": "Lawrence",
-    "state": "KS",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Toledo Rockets at Michigan State Spartans",
-   "date": "2026-09-05T00:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Michigan State Spartans",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Toledo Rockets",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "MSU -10",
-    "over_under": 47.5,
-    "home_ml": "-425",
-    "away_ml": "+330"
-   },
-   "venue": {
-    "name": "Spartan Stadium",
-    "city": "East Lansing",
-    "state": "MI",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Miami Hurricanes at Stanford Cardinal",
-   "date": "2026-09-05T01:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Stanford Cardinal",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Miami Hurricanes",
-    "rank": 7,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "MIA -24.5",
-    "over_under": 47.5,
-    "home_ml": "+1500",
-    "away_ml": "-3600"
-   },
-   "venue": {
-    "name": "Stanford Stadium",
-    "city": "Stanford",
-    "state": "CA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Fresno State Bulldogs at USC Trojans",
-   "date": "2026-09-05T01:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "USC Trojans",
-    "rank": 14,
-    "record": "1-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Fresno State Bulldogs",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "USC -22.5",
-    "over_under": 51.5,
-    "home_ml": "-2800",
-    "away_ml": "+1300"
-   },
-   "venue": {
-    "name": "Los Angeles Memorial Coliseum",
-    "city": "Los Angeles",
-    "state": "CA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "North Texas Mean Green at Indiana Hoosiers",
-   "date": "2026-09-05T16:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Indiana Hoosiers",
-    "rank": 6,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "North Texas Mean Green",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "IU -40.5",
-    "over_under": 55.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Memorial Stadium (Bloomington, IN)",
-    "city": "Bloomington",
-    "state": "IN",
-    "indoor": false
-   }
-  },
-  {
-   "name": "East Carolina Pirates at Alabama Crimson Tide",
-   "date": "2026-09-05T16:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Alabama Crimson Tide",
-    "rank": 13,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "East Carolina Pirates",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "ALA -28.5",
-    "over_under": 52.5,
-    "home_ml": "-10000",
-    "away_ml": "+3000"
-   },
-   "venue": {
-    "name": "Bryant-Denny Stadium",
-    "city": "Tuscaloosa",
-    "state": "AL",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Oregon State Beavers at Houston Cougars",
-   "date": "2026-09-05T16:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Houston Cougars",
-    "rank": 23,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Oregon State Beavers",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "HOU -20.5",
-    "over_under": 49.5,
-    "home_ml": "-1800",
-    "away_ml": "+1000"
-   },
-   "venue": {
-    "name": "TDECU Stadium",
-    "city": "Houston",
-    "state": "TX",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Coastal Carolina Chanticleers at West Virginia Mountaineers",
-   "date": "2026-09-05T16:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "West Virginia Mountaineers",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Coastal Carolina Chanticleers",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "WVU -21.5",
-    "over_under": 55.5,
-    "home_ml": "-1800",
-    "away_ml": "+1000"
-   },
-   "venue": {
-    "name": "Milan Puskar Stadium",
-    "city": "Morgantown",
-    "state": "WV",
-    "indoor": false
-   }
-  },
-  {
-   "name": "New Hampshire Wildcats at Syracuse Orange",
-   "date": "2026-09-05T16:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Syracuse Orange",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "New Hampshire Wildcats",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "SYR -33.5",
-    "over_under": 55.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "JMA Wireless Dome",
-    "city": "Syracuse",
-    "state": "NY",
-    "indoor": true
-   }
-  },
-  {
-   "name": "Ohio Bobcats at Nebraska Cornhuskers",
-   "date": "2026-09-05T16:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Nebraska Cornhuskers",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Ohio Bobcats",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "NEB -24.5",
-    "over_under": 46.5,
-    "home_ml": "-2800",
-    "away_ml": "+1300"
-   },
-   "venue": {
-    "name": "Memorial Stadium (Lincoln, NE)",
-    "city": "Lincoln",
-    "state": "NE",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Lafayette Leopards at UConn Huskies",
-   "date": "2026-09-05T16:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "UConn Huskies",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Lafayette Leopards",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "CONN -19.5",
-    "over_under": 57.5,
-    "home_ml": "-1350",
-    "away_ml": "+800"
-   },
-   "venue": {
-    "name": "Pratt & Whitney Stadium",
-    "city": "East Hartford",
-    "state": "CT",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Bryant Bulldogs at Army Black Knights",
-   "date": "2026-09-05T16:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Army Black Knights",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Bryant Bulldogs",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "ARMY -36.5",
-    "over_under": 51.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Michie Stadium",
-    "city": "West Point",
-    "state": "NY",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Tarleton State Texans at Bowling Green Falcons",
-   "date": "2026-09-05T16:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Bowling Green Falcons",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Tarleton State Texans",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "BGSU -2.5",
-    "over_under": 47.5,
-    "home_ml": "-142",
-    "away_ml": "+120"
-   },
-   "venue": {
-    "name": "Doyt L. Perry Stadium",
-    "city": "Bowling Green",
-    "state": "OH",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Liberty Flames at James Madison Dukes",
-   "date": "2026-09-05T16:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "James Madison Dukes",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Liberty Flames",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "JMU -6.5",
-    "over_under": 51.5,
-    "home_ml": "-245",
-    "away_ml": "+200"
-   },
-   "venue": {
-    "name": "Bridgeforth Stadium",
-    "city": "Harrisonburg",
-    "state": "VA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Ball State Cardinals at Ohio State Buckeyes",
-   "date": "2026-09-05T16:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Ohio State Buckeyes",
-    "rank": 1,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Ball State Cardinals",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "OSU -50.5",
-    "over_under": 56.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Ohio Stadium",
-    "city": "Columbus",
-    "state": "OH",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Miami (OH) RedHawks at Pittsburgh Panthers",
-   "date": "2026-09-05T16:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Pittsburgh Panthers",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Miami (OH) RedHawks",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "PITT -16.5",
-    "over_under": 48.5,
-    "home_ml": "-850",
-    "away_ml": "+575"
-   },
-   "venue": {
-    "name": "Acrisure Stadium",
-    "city": "Pittsburgh",
-    "state": "PA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Kent State Golden Flashes at South Carolina Gamecocks",
-   "date": "2026-09-05T16:45Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "South Carolina Gamecocks",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Kent State Golden Flashes",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "SC -36.5",
-    "over_under": 53.5,
-    "home_ml": "-100000",
-    "away_ml": "+5000"
-   },
-   "venue": {
-    "name": "Williams-Brice Stadium",
-    "city": "Columbia",
-    "state": "SC",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Youngstown State Penguins at Kentucky Wildcats",
-   "date": "2026-09-05T17:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Kentucky Wildcats",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Youngstown State Penguins",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "UK -23.5",
-    "over_under": 62.5,
-    "home_ml": "-3600",
-    "away_ml": "+1500"
-   },
-   "venue": {
-    "name": "Kroger Field",
-    "city": "Lexington",
-    "state": "KY",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Southeast Missouri State Redhawks at Iowa State Cyclones",
-   "date": "2026-09-05T17:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Iowa State Cyclones",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Southeast Missouri State Redhawks",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "ISU -29.5",
-    "over_under": 53.5,
-    "home_ml": "-20000",
-    "away_ml": "+3500"
-   },
-   "venue": {
-    "name": "Jack Trice Stadium",
-    "city": "Ames",
-    "state": "IA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Duquesne Dukes at Air Force Falcons",
-   "date": "2026-09-05T17:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Air Force Falcons",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Duquesne Dukes",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "AF -28.5",
-    "over_under": 57.5,
-    "home_ml": "-100000",
-    "away_ml": "+5000"
-   },
-   "venue": {
-    "name": "Falcon Stadium",
-    "city": "USAF Academy",
-    "state": "CO",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Rhode Island Rams at Temple Owls",
-   "date": "2026-09-05T18:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Temple Owls",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Rhode Island Rams",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "TEM -9.5",
-    "over_under": 51.5,
-    "home_ml": "-440",
-    "away_ml": "+340"
-   },
-   "venue": {
-    "name": "Lincoln Financial Field",
-    "city": "Philadelphia",
-    "state": "PA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Tennessee State Tigers at Georgia Bulldogs",
-   "date": "2026-09-05T19:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Georgia Bulldogs",
-    "rank": 3,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Tennessee State Tigers",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "UGA -46.5",
-    "over_under": 56.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Sanford Stadium",
-    "city": "Athens",
-    "state": "GA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Boise State Broncos at Oregon Ducks",
-   "date": "2026-09-05T19:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Oregon Ducks",
-    "rank": 2,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Boise State Broncos",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "ORE -24.5",
-    "over_under": 51.5,
-    "home_ml": "-4000",
-    "away_ml": "+1600"
-   },
-   "venue": {
-    "name": "Autzen Stadium",
-    "city": "Eugene",
-    "state": "OR",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Texas State Bobcats at Texas Longhorns",
-   "date": "2026-09-05T19:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Texas Longhorns",
-    "rank": 5,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Texas State Bobcats",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "TEX -30.5",
-    "over_under": 59.5,
-    "home_ml": "-10000",
-    "away_ml": "+3000"
-   },
-   "venue": {
-    "name": "DKR-Texas Memorial Stadium",
-    "city": "Austin",
-    "state": "TX",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Marshall Thundering Herd at Penn State Nittany Lions",
-   "date": "2026-09-05T19:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Penn State Nittany Lions",
-    "rank": 18,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Marshall Thundering Herd",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "PSU -24.5",
-    "over_under": 52.5,
-    "home_ml": "-4000",
-    "away_ml": "+1600"
-   },
-   "venue": {
-    "name": "Beaver Stadium",
-    "city": "University Park",
-    "state": "PA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Furman Paladins at Tennessee Volunteers",
-   "date": "2026-09-05T19:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Tennessee Volunteers",
-    "rank": 20,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Furman Paladins",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "TENN -46.5",
-    "over_under": 66.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Neyland Stadium",
-    "city": "Knoxville",
-    "state": "TN",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Baylor Bears at Auburn Tigers",
-   "date": "2026-09-05T19:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Auburn Tigers",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Baylor Bears",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "AUB -7",
-    "over_under": 59.5,
-    "home_ml": "-298",
-    "away_ml": "+240"
-   },
-   "venue": {
-    "name": "Mercedes-Benz Stadium",
-    "city": "Atlanta",
-    "state": "GA",
-    "indoor": true
-   }
-  },
-  {
-   "name": "Boston College Eagles at Cincinnati Bearcats",
-   "date": "2026-09-05T19:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Cincinnati Bearcats",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Boston College Eagles",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "CIN -7.5",
-    "over_under": 49.5,
-    "home_ml": "-298",
-    "away_ml": "+240"
-   },
-   "venue": {
-    "name": "Nippert Stadium",
-    "city": "Cincinnati",
-    "state": "OH",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Tulane Green Wave at Duke Blue Devils",
-   "date": "2026-09-05T19:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Duke Blue Devils",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Tulane Green Wave",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "DUKE -8.5",
-    "over_under": 50.5,
-    "home_ml": "-380",
-    "away_ml": "+300"
-   },
-   "venue": {
-    "name": "Wallace Wade Stadium",
-    "city": "Durham",
-    "state": "NC",
-    "indoor": false
-   }
-  },
-  {
-   "name": "The Citadel Bulldogs at Charlotte 49ers",
-   "date": "2026-09-05T19:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Charlotte 49ers",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "The Citadel Bulldogs",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "CLT -19.5",
-    "over_under": 46.5,
-    "home_ml": "-2800",
-    "away_ml": "+1300"
-   },
-   "venue": {
-    "name": "Jerry Richardson Stadium",
-    "city": "Charlotte",
-    "state": "NC",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Towson Tigers at Navy Midshipmen",
-   "date": "2026-09-05T19:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Navy Midshipmen",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Towson Tigers",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "NAVY -30.5",
-    "over_under": 52.5,
-    "home_ml": "-50000",
-    "away_ml": "+4000"
-   },
-   "venue": {
-    "name": "Navy-Marine Corps Memorial Stadium",
-    "city": "Annapolis",
-    "state": "MD",
-    "indoor": false
-   }
-  },
-  {
-   "name": "UT Rio Grande Valley Vaqueros at UTSA Roadrunners",
-   "date": "2026-09-05T19:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "UTSA Roadrunners",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "UT Rio Grande Valley Vaqueros",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "UTSA -28.5",
-    "over_under": 59.5,
-    "home_ml": "-9000",
-    "away_ml": "+2500"
-   },
-   "venue": {
-    "name": "Alamodome",
-    "city": "San Antonio",
-    "state": "TX",
-    "indoor": true
-   }
-  },
-  {
-   "name": "Fordham Rams at North Dakota State Bison",
-   "date": "2026-09-05T19:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "North Dakota State Bison",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Fordham Rams",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "NDSU -39.5",
-    "over_under": 57.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Fargodome",
-    "city": "Fargo",
-    "state": "ND",
-    "indoor": true
-   }
-  },
-  {
-   "name": "Maine Black Bears at App State Mountaineers",
-   "date": "2026-09-05T19:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "App State Mountaineers",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Maine Black Bears",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "APP -18.5",
-    "over_under": 53.5,
-    "home_ml": "-1050",
-    "away_ml": "+675"
-   },
-   "venue": {
-    "name": "Kidd Brewer Stadium",
-    "city": "Boone",
-    "state": "NC",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Oklahoma State Cowboys at Tulsa Golden Hurricane",
-   "date": "2026-09-05T19:45Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Tulsa Golden Hurricane",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Oklahoma State Cowboys",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "OKST -14",
-    "over_under": 57.5,
-    "home_ml": "+440",
-    "away_ml": "-600"
-   },
-   "venue": {
-    "name": "H. A. Chapman Stadium",
-    "city": "Tulsa",
-    "state": "OK",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Northern Illinois Huskies at Iowa Hawkeyes",
-   "date": "2026-09-05T20:15Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Iowa Hawkeyes",
-    "rank": 22,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Northern Illinois Huskies",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "IOWA -31.5",
-    "over_under": 44.5,
-    "home_ml": "-100000",
-    "away_ml": "+5000"
-   },
-   "venue": {
-    "name": "Kinnick Stadium",
-    "city": "Iowa City",
-    "state": "IA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "North Alabama Lions at Arkansas Razorbacks",
-   "date": "2026-09-05T20:15Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Arkansas Razorbacks",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "North Alabama Lions",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "ARK -40.5",
-    "over_under": 63.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Donald W. Reynolds Razorback Stadium",
-    "city": "Fayetteville",
-    "state": "AR",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Alcorn State Braves at Southern Miss Golden Eagles",
-   "date": "2026-09-05T21:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Southern Miss Golden Eagles",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Alcorn State Braves",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "USM -21.5",
-    "over_under": 50.5,
-    "home_ml": "-3200",
-    "away_ml": "+1400"
-   },
-   "venue": {
-    "name": "M. M. Roberts Stadium",
-    "city": "Hattiesburg",
-    "state": "MS",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Wyoming Cowboys at Colorado State Rams",
-   "date": "2026-09-05T22:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Colorado State Rams",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Wyoming Cowboys",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "CSU -3",
-    "over_under": 46.5,
-    "home_ml": "-162",
-    "away_ml": "+136"
-   },
-   "venue": {
-    "name": "Canvas Stadium",
-    "city": "Fort Collins",
-    "state": "CO",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Norfolk State Spartans at Old Dominion Monarchs",
-   "date": "2026-09-05T22:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Old Dominion Monarchs",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Norfolk State Spartans",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "ODU -41.5",
-    "over_under": 54.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "S.B. Ballard Stadium",
-    "city": "Norfolk",
-    "state": "VA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Missouri State Bears at Texas A&M Aggies",
-   "date": "2026-09-05T23:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Texas A&M Aggies",
-    "rank": 8,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Missouri State Bears",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "TA&M -41.5",
-    "over_under": 53.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Kyle Field",
-    "city": "College Station",
-    "state": "TX",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Abilene Christian Wildcats at Texas Tech Red Raiders",
-   "date": "2026-09-05T23:00Z",
+   "name": "TCU Horned Frogs at Texas Tech Red Raiders",
+   "date": "2026-11-27T01:00Z",
    "status": "Scheduled",
    "home": {
     "team": "Texas Tech Red Raiders",
-    "rank": 12,
-    "record": "0-0",
+    "rank": 11,
+    "record": "10-1",
     "score": "0"
    },
    "away": {
-    "team": "Abilene Christian Wildcats",
+    "team": "TCU Horned Frogs",
     "rank": null,
-    "record": "0-1",
+    "record": "5-6",
     "score": "0"
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "TTU -42.5",
-    "over_under": 59.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
+    "details": "TTU -15.5",
+    "over_under": 46.5,
+    "home_ml": "-700",
+    "away_ml": "+500"
    },
    "venue": {
     "name": "Galaxy Stadium",
@@ -1907,297 +35,225 @@
    }
   },
   {
-   "name": "Austin Peay Governors at Vanderbilt Commodores",
-   "date": "2026-09-05T23:00Z",
-   "status": "Scheduled",
+   "name": "Kent State Golden Flashes at Eastern Michigan Eagles",
+   "date": "2026-11-25T00:00Z",
+   "status": "Final",
    "home": {
-    "team": "Vanderbilt Commodores",
+    "team": "Eastern Michigan Eagles",
     "rank": null,
-    "record": "0-0",
-    "score": "0"
+    "record": "5-7",
+    "score": "17"
    },
    "away": {
-    "team": "Austin Peay Governors",
+    "team": "Kent State Golden Flashes",
     "rank": null,
-    "record": "1-0",
-    "score": "0"
+    "record": "3-9",
+    "score": "12"
    },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "VAN -30.5",
-    "over_under": 60.5,
-    "home_ml": "-9000",
-    "away_ml": "+2500"
-   },
+   "odds": null,
    "venue": {
-    "name": "FirstBank Stadium",
-    "city": "Nashville",
-    "state": "TN",
+    "name": "Rynearson Stadium",
+    "city": "Ypsilanti",
+    "state": "MI",
     "indoor": false
    }
   },
   {
-   "name": "Nicholls Colonels at Kansas State Wildcats",
-   "date": "2026-09-05T23:00Z",
-   "status": "Scheduled",
+   "name": "Miami (OH) RedHawks at Western Michigan Broncos",
+   "date": "2026-11-25T00:00Z",
+   "status": "Final",
    "home": {
-    "team": "Kansas State Wildcats",
+    "team": "Western Michigan Broncos",
     "rank": null,
-    "record": "0-0",
-    "score": "0"
+    "record": "8-4",
+    "score": "24"
    },
    "away": {
-    "team": "Nicholls Colonels",
+    "team": "Miami (OH) RedHawks",
     "rank": null,
-    "record": "1-0",
-    "score": "0"
+    "record": "8-4",
+    "score": "28"
    },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "KSU -40.5",
-    "over_under": 55.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
+   "odds": null,
    "venue": {
-    "name": "Bill Snyder Family Stadium",
-    "city": "Manhattan",
-    "state": "KS",
+    "name": "Waldo Stadium",
+    "city": "Kalamazoo",
+    "state": "MI",
     "indoor": false
    }
   },
   {
-   "name": "Idaho State Bengals at Utah State Aggies",
-   "date": "2026-09-05T23:00Z",
+   "name": "Nebraska Cornhuskers at Iowa Hawkeyes",
+   "date": "2026-11-27T17:00Z",
    "status": "Scheduled",
    "home": {
-    "team": "Utah State Aggies",
-    "rank": null,
-    "record": "0-0",
+    "team": "Iowa Hawkeyes",
+    "rank": 13,
+    "record": "9-2",
     "score": "0"
    },
    "away": {
-    "team": "Idaho State Bengals",
-    "rank": null,
-    "record": "1-0",
+    "team": "Nebraska Cornhuskers",
+    "rank": 25,
+    "record": "7-4",
     "score": "0"
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "USU -12.5",
-    "over_under": 62.5,
-    "home_ml": "-550",
-    "away_ml": "+410"
+    "details": "IOWA -4.5",
+    "over_under": 40.5,
+    "home_ml": "-205",
+    "away_ml": "+170"
    },
    "venue": {
-    "name": "Maverik Stadium",
-    "city": "Logan",
-    "state": "UT",
+    "name": "Kinnick Stadium",
+    "city": "Iowa City",
+    "state": "IA",
     "indoor": false
    }
   },
   {
-   "name": "Arkansas State Red Wolves at Memphis Tigers",
-   "date": "2026-09-05T23:00Z",
+   "name": "Mississippi State Bulldogs at Ole Miss Rebels",
+   "date": "2026-11-27T17:00Z",
    "status": "Scheduled",
    "home": {
-    "team": "Memphis Tigers",
-    "rank": null,
-    "record": "1-0",
+    "team": "Ole Miss Rebels",
+    "rank": 22,
+    "record": "7-4",
     "score": "0"
    },
    "away": {
-    "team": "Arkansas State Red Wolves",
+    "team": "Mississippi State Bulldogs",
     "rank": null,
-    "record": "0-0",
+    "record": "5-6",
     "score": "0"
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "MEM -10.5",
-    "over_under": 52.5,
-    "home_ml": "-395",
-    "away_ml": "+310"
+    "details": "MISS -18.5",
+    "over_under": 56.5,
+    "home_ml": "-1050",
+    "away_ml": "+675"
    },
    "venue": {
-    "name": "Simmons Bank Liberty Stadium",
-    "city": "Memphis",
-    "state": "TN",
+    "name": "Vaught-Hemingway Stadium",
+    "city": "Oxford",
+    "state": "MS",
     "indoor": false
    }
   },
   {
-   "name": "Houston Christian Huskies at Rice Owls",
-   "date": "2026-09-05T23:00Z",
+   "name": "Tulsa Golden Hurricane at UTSA Roadrunners",
+   "date": "2026-11-27T17:00Z",
    "status": "Scheduled",
    "home": {
-    "team": "Rice Owls",
+    "team": "UTSA Roadrunners",
     "rank": null,
-    "record": "0-0",
+    "record": "9-2",
     "score": "0"
    },
    "away": {
-    "team": "Houston Christian Huskies",
+    "team": "Tulsa Golden Hurricane",
     "rank": null,
-    "record": "1-0",
+    "record": "7-4",
     "score": "0"
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "RICE -22.5",
-    "over_under": 47.5,
-    "home_ml": "-1450",
-    "away_ml": "+850"
+    "details": "UTSA -1.5",
+    "over_under": 57.5,
+    "home_ml": "-115",
+    "away_ml": "-105"
    },
    "venue": {
-    "name": "Rice Stadium",
-    "city": "Houston",
+    "name": "Alamodome",
+    "city": "San Antonio",
     "state": "TX",
-    "indoor": false
+    "indoor": true
    }
   },
   {
-   "name": "Florida International Panthers at South Florida Bulls",
-   "date": "2026-09-05T23:00Z",
+   "name": "Buffalo Bulls at Akron Zips",
+   "date": "2026-11-27T17:00Z",
    "status": "Scheduled",
    "home": {
-    "team": "South Florida Bulls",
+    "team": "Akron Zips",
     "rank": null,
-    "record": "0-0",
+    "record": "2-9",
     "score": "0"
    },
    "away": {
-    "team": "Florida International Panthers",
+    "team": "Buffalo Bulls",
     "rank": null,
-    "record": "0-0",
+    "record": "8-3",
     "score": "0"
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "USF -13.5",
-    "over_under": 52.5,
-    "home_ml": "-575",
-    "away_ml": "+425"
+    "details": "BUF -7.5",
+    "over_under": 47.5,
+    "home_ml": "+245",
+    "away_ml": "-305"
    },
    "venue": {
-    "name": "Raymond James Stadium",
-    "city": "Tampa",
-    "state": "FL",
+    "name": "InfoCision Stadium",
+    "city": "Akron",
+    "state": "OH",
     "indoor": false
    }
   },
   {
-   "name": "Murray State Racers at Middle Tennessee Blue Raiders",
-   "date": "2026-09-05T23:00Z",
+   "name": "Toledo Rockets at Ohio Bobcats",
+   "date": "2026-11-27T17:00Z",
    "status": "Scheduled",
    "home": {
-    "team": "Middle Tennessee Blue Raiders",
+    "team": "Ohio Bobcats",
     "rank": null,
-    "record": "0-0",
+    "record": "8-3",
     "score": "0"
    },
    "away": {
-    "team": "Murray State Racers",
+    "team": "Toledo Rockets",
     "rank": null,
-    "record": "0-1",
+    "record": "9-2",
     "score": "0"
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "MTSU -20.5",
-    "over_under": 59.5,
-    "home_ml": "-1650",
-    "away_ml": "+950"
+    "details": "TOL -3",
+    "over_under": 45.5,
+    "home_ml": "+130",
+    "away_ml": "-155"
    },
    "venue": {
-    "name": "Johnny \"Red\" Floyd Stadium",
-    "city": "Murfreesboro",
-    "state": "TN",
+    "name": "Peden Stadium",
+    "city": "Athens",
+    "state": "OH",
     "indoor": false
    }
   },
   {
-   "name": "Eastern Kentucky Colonels at Jacksonville State Gamecocks",
-   "date": "2026-09-05T23:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Jacksonville State Gamecocks",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "away": {
-    "team": "Eastern Kentucky Colonels",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "JXST -20.5",
-    "over_under": 54.5,
-    "home_ml": "-2400",
-    "away_ml": "+1200"
-   },
-   "venue": {
-    "name": "AmFirst Stadium",
-    "city": "Jacksonville",
-    "state": "AL",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Charleston Southern Buccaneers at Georgia Southern Eagles",
-   "date": "2026-09-05T23:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Georgia Southern Eagles",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Charleston Southern Buccaneers",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "GASO -25.5",
-    "over_under": 51.5,
-    "home_ml": "-4500",
-    "away_ml": "+1700"
-   },
-   "venue": {
-    "name": "Allen E. Paulson Stadium",
-    "city": "Statesboro",
-    "state": "GA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "SE Louisiana Lions at South Alabama Jaguars",
-   "date": "2026-09-05T23:00Z",
+   "name": "App State Mountaineers at South Alabama Jaguars",
+   "date": "2026-11-27T20:00Z",
    "status": "Scheduled",
    "home": {
     "team": "South Alabama Jaguars",
     "rank": null,
-    "record": "0-0",
+    "record": "6-5",
     "score": "0"
    },
    "away": {
-    "team": "SE Louisiana Lions",
+    "team": "App State Mountaineers",
     "rank": null,
-    "record": "0-1",
+    "record": "7-4",
     "score": "0"
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "USA -12.5",
-    "over_under": 52.5,
-    "home_ml": "-600",
-    "away_ml": "+440"
+    "details": "USA -3.5",
+    "over_under": 56.5,
+    "home_ml": "-166",
+    "away_ml": "+140"
    },
    "venue": {
     "name": "Hancock Whitney Stadium",
@@ -2207,507 +263,117 @@
    }
   },
   {
-   "name": "Sam Houston Bearkats at Troy Trojans",
-   "date": "2026-09-05T23:00Z",
+   "name": "Florida Gators at Florida State Seminoles",
+   "date": "2026-11-27T20:30Z",
    "status": "Scheduled",
    "home": {
-    "team": "Troy Trojans",
+    "team": "Florida State Seminoles",
     "rank": null,
-    "record": "0-0",
+    "record": "5-6",
     "score": "0"
    },
    "away": {
-    "team": "Sam Houston Bearkats",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "TROY -16.5",
-    "over_under": 53.5,
-    "home_ml": "-1000",
-    "away_ml": "+650"
-   },
-   "venue": {
-    "name": "Veterans Memorial Stadium (AL)",
-    "city": "Troy",
-    "state": "AL",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Clemson Tigers at LSU Tigers",
-   "date": "2026-09-05T23:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "LSU Tigers",
-    "rank": 11,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Clemson Tigers",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "LSU -10.5",
-    "over_under": 51.5,
-    "home_ml": "-380",
-    "away_ml": "+300"
-   },
-   "venue": {
-    "name": "Tiger Stadium (LA)",
-    "city": "Baton Rouge",
-    "state": "LA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Western Michigan Broncos at Michigan Wolverines",
-   "date": "2026-09-05T23:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Michigan Wolverines",
-    "rank": 16,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Western Michigan Broncos",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "MICH -27.5",
-    "over_under": 48.5,
-    "home_ml": "-5000",
-    "away_ml": "+1800"
-   },
-   "venue": {
-    "name": "Michigan Stadium",
-    "city": "Ann Arbor",
-    "state": "MI",
-    "indoor": false
-   }
-  },
-  {
-   "name": "UL Monroe Warhawks at Mississippi State Bulldogs",
-   "date": "2026-09-05T23:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Mississippi State Bulldogs",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "UL Monroe Warhawks",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "MSST -28.5",
-    "over_under": 54.5,
-    "home_ml": "-6500",
-    "away_ml": "+2000"
-   },
-   "venue": {
-    "name": "Davis Wade Stadium",
-    "city": "Starkville",
-    "state": "MS",
-    "indoor": false
-   }
-  },
-  {
-   "name": "VMI Keydets at Virginia Tech Hokies",
-   "date": "2026-09-05T23:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Virginia Tech Hokies",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "VMI Keydets",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "VT -55.5",
-    "over_under": 61.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Lane Stadium",
-    "city": "Blacksburg",
-    "state": "VA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Northwestern State Demons at Louisiana Tech Bulldogs",
-   "date": "2026-09-05T23:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Louisiana Tech Bulldogs",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Northwestern State Demons",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "LT -44.5",
-    "over_under": 55.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Joe Aillet Stadium",
-    "city": "Ruston",
-    "state": "LA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Florida Atlantic Owls at Florida Gators",
-   "date": "2026-09-05T23:45Z",
-   "status": "Scheduled",
-   "home": {
     "team": "Florida Gators",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Florida Atlantic Owls",
-    "rank": null,
-    "record": "0-0",
+    "rank": 20,
+    "record": "7-4",
     "score": "0"
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "FLA -27.5",
-    "over_under": 59.5,
-    "home_ml": "-5000",
-    "away_ml": "+1800"
+    "details": "FLA -6.5",
+    "over_under": 53.5,
+    "home_ml": "+195",
+    "away_ml": "-238"
    },
    "venue": {
-    "name": "Ben Hill Griffin Stadium",
-    "city": "Gainesville",
+    "name": "Doak Campbell Stadium",
+    "city": "Tallahassee",
     "state": "FL",
     "indoor": false
    }
   },
   {
-   "name": "Utah Tech Trailblazers at BYU Cougars",
-   "date": "2026-09-06T00:00Z",
+   "name": "Temple Owls at Memphis Tigers",
+   "date": "2026-11-27T20:30Z",
    "status": "Scheduled",
    "home": {
-    "team": "BYU Cougars",
-    "rank": 14,
-    "record": "0-0",
+    "team": "Memphis Tigers",
+    "rank": null,
+    "record": "8-3",
     "score": "0"
    },
    "away": {
-    "team": "Utah Tech Trailblazers",
+    "team": "Temple Owls",
     "rank": null,
-    "record": "0-1",
+    "record": "2-9",
     "score": "0"
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "BYU -51.5",
-    "over_under": 59.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
+    "details": "MEM -18.5",
+    "over_under": 66.5,
+    "home_ml": "-1000",
+    "away_ml": "+650"
    },
    "venue": {
-    "name": "LaVell Edwards Stadium",
-    "city": "Provo",
-    "state": "UT",
+    "name": "Simmons Bank Liberty Stadium",
+    "city": "Memphis",
+    "state": "TN",
     "indoor": false
    }
   },
   {
-   "name": "Hampton Pirates at Maryland Terrapins",
-   "date": "2026-09-06T00:00Z",
+   "name": "North Dakota State Bison at San Jos\u00e9 State Spartans",
+   "date": "2026-11-27T20:30Z",
    "status": "Scheduled",
    "home": {
-    "team": "Maryland Terrapins",
+    "team": "San Jos\u00e9 State Spartans",
     "rank": null,
-    "record": "0-0",
+    "record": "5-7",
     "score": "0"
    },
    "away": {
-    "team": "Hampton Pirates",
+    "team": "North Dakota State Bison",
     "rank": null,
-    "record": "1-0",
+    "record": "9-2",
     "score": "0"
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "MD -45.5",
-    "over_under": 56.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
+    "details": "NDSU -7.5",
+    "over_under": 40.5,
+    "home_ml": "+275",
+    "away_ml": "-345"
    },
    "venue": {
-    "name": "SECU Stadium",
-    "city": "College Park",
-    "state": "MD",
-    "indoor": false
-   }
-  },
-  {
-   "name": "South Dakota State Jackrabbits at Northwestern Wildcats",
-   "date": "2026-09-06T00:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Northwestern Wildcats",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "South Dakota State Jackrabbits",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "NU -12.5",
-    "over_under": 46.5,
-    "home_ml": "-625",
-    "away_ml": "+455"
-   },
-   "venue": {
-    "name": "Northwestern Medicine Field at Martin Stadium",
-    "city": "Evanston",
-    "state": "IL",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Lamar Cardinals at Louisiana Ragin' Cajuns",
-   "date": "2026-09-06T00:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Louisiana Ragin' Cajuns",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Lamar Cardinals",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "UL -20.5",
-    "over_under": 48.5,
-    "home_ml": "-1200",
-    "away_ml": "+750"
-   },
-   "venue": {
-    "name": "Our Lady of Lourdes Stadium",
-    "city": "Lafayette",
-    "state": "LA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Mercyhurst Lakers at New Mexico State Aggies",
-   "date": "2026-09-06T01:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "New Mexico State Aggies",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "away": {
-    "team": "Mercyhurst Lakers",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "NMSU -28.5",
-    "over_under": 51.5,
-    "home_ml": "-10000",
-    "away_ml": "+3000"
-   },
-   "venue": {
-    "name": "Aggie Memorial Stadium",
-    "city": "Las Cruces",
-    "state": "NM",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Northern Arizona Lumberjacks at Arizona Wildcats",
-   "date": "2026-09-06T01:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Arizona Wildcats",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Northern Arizona Lumberjacks",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "ARIZ -31.5",
-    "over_under": 56.5,
-    "home_ml": "-8000",
-    "away_ml": "+2200"
-   },
-   "venue": {
-    "name": "Casino Del Sol Stadium",
-    "city": "Tucson",
-    "state": "AZ",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Portland State Vikings at San Diego State Aztecs",
-   "date": "2026-09-06T01:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "San Diego State Aztecs",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Portland State Vikings",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "SDSU -40.5",
-    "over_under": 61.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Snapdragon Stadium",
-    "city": "San Diego",
+    "name": "CEFCU Stadium",
+    "city": "San Jose",
     "state": "CA",
     "indoor": false
    }
   },
   {
-   "name": "Morgan State Bears at Arizona State Sun Devils",
-   "date": "2026-09-06T02:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Arizona State Sun Devils",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Morgan State Bears",
-    "rank": null,
-    "record": "1-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "ASU -43.5",
-    "over_under": 52.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
-   },
-   "venue": {
-    "name": "Mountain America Stadium",
-    "city": "Tempe",
-    "state": "AZ",
-    "indoor": false
-   }
-  },
-  {
-   "name": "UNLV Rebels at Hawai'i Rainbow Warriors",
-   "date": "2026-09-06T02:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Hawai'i Rainbow Warriors",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "away": {
-    "team": "UNLV Rebels",
-    "rank": null,
-    "record": "0-1",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "UNLV -3",
-    "over_under": 58.5,
-    "home_ml": "+124",
-    "away_ml": "-148"
-   },
-   "venue": {
-    "name": "Clarence T.C. Ching Athletics Complex",
-    "city": "Honolulu",
-    "state": "HI",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Central Michigan Chippewas at New Mexico Lobos",
-   "date": "2026-09-06T02:00Z",
+   "name": "Air Force Falcons at New Mexico Lobos",
+   "date": "2026-11-27T21:30Z",
    "status": "Scheduled",
    "home": {
     "team": "New Mexico Lobos",
     "rank": null,
-    "record": "0-0",
+    "record": "9-2",
     "score": "0"
    },
    "away": {
-    "team": "Central Michigan Chippewas",
+    "team": "Air Force Falcons",
     "rank": null,
-    "record": "0-0",
+    "record": "9-2",
     "score": "0"
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "UNM -10",
-    "over_under": 46.5,
-    "home_ml": "-410",
-    "away_ml": "+320"
+    "details": "UNM -6.5",
+    "over_under": 42.5,
+    "home_ml": "-258",
+    "away_ml": "+210"
    },
    "venue": {
     "name": "University Stadium (NM)",
@@ -2717,57 +383,1497 @@
    }
   },
   {
-   "name": "Mississippi Valley State Delta Devils at Sacramento State Hornets",
-   "date": "2026-09-06T02:00Z",
+   "name": "Texas Longhorns at Texas A&M Aggies",
+   "date": "2026-11-28T00:30Z",
    "status": "Scheduled",
    "home": {
-    "team": "Sacramento State Hornets",
+    "team": "Texas A&M Aggies",
     "rank": null,
-    "record": "0-1",
+    "record": "4-7",
     "score": "0"
    },
    "away": {
-    "team": "Mississippi Valley State Delta Devils",
-    "rank": null,
-    "record": "0-1",
+    "team": "Texas Longhorns",
+    "rank": 3,
+    "record": "9-2",
     "score": "0"
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "SAC -35.5",
-    "over_under": 56.5,
-    "home_ml": "OFF",
-    "away_ml": "OFF"
+    "details": "TEX -10.5",
+    "over_under": 40.5,
+    "home_ml": "+350",
+    "away_ml": "-455"
    },
    "venue": {
-    "name": "Hornet Stadium",
-    "city": "Sacramento",
+    "name": "Kyle Field",
+    "city": "College Station",
+    "state": "TX",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Minnesota Golden Gophers at Wisconsin Badgers",
+   "date": "2026-11-28T00:30Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Wisconsin Badgers",
+    "rank": null,
+    "record": "7-4",
+    "score": "0"
+   },
+   "away": {
+    "team": "Minnesota Golden Gophers",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "WIS -8.5",
+    "over_under": 37.5,
+    "home_ml": "-305",
+    "away_ml": "+245"
+   },
+   "venue": {
+    "name": "Camp Randall Stadium",
+    "city": "Madison",
+    "state": "WI",
+    "indoor": false
+   }
+  },
+  {
+   "name": "West Virginia Mountaineers at Utah Utes",
+   "date": "2026-11-28T02:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Utah Utes",
+    "rank": 2,
+    "record": "11-0",
+    "score": "0"
+   },
+   "away": {
+    "team": "West Virginia Mountaineers",
+    "rank": null,
+    "record": "5-6",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "UTAH -26.5",
+    "over_under": 66.5,
+    "home_ml": "-2800",
+    "away_ml": "+1300"
+   },
+   "venue": {
+    "name": "Rice-Eccles Stadium",
+    "city": "Salt Lake City",
+    "state": "UT",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Notre Dame Fighting Irish at Syracuse Orange",
+   "date": "2026-11-28T17:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Syracuse Orange",
+    "rank": null,
+    "record": "5-6",
+    "score": "0"
+   },
+   "away": {
+    "team": "Notre Dame Fighting Irish",
+    "rank": 4,
+    "record": "10-1",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "ND -25.5",
+    "over_under": 52.5,
+    "home_ml": "+1300",
+    "away_ml": "-2800"
+   },
+   "venue": {
+    "name": "JMA Wireless Dome",
+    "city": "Syracuse",
+    "state": "NY",
+    "indoor": true
+   }
+  },
+  {
+   "name": "Boston College Eagles at Miami Hurricanes",
+   "date": "2026-11-28T17:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Miami Hurricanes",
+    "rank": 7,
+    "record": "10-1",
+    "score": "0"
+   },
+   "away": {
+    "team": "Boston College Eagles",
+    "rank": null,
+    "record": "5-6",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "MIA -25.5",
+    "over_under": 53.5,
+    "home_ml": "-2800",
+    "away_ml": "+1300"
+   },
+   "venue": {
+    "name": "Hard Rock Stadium",
+    "city": "Miami Gardens",
+    "state": "FL",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Louisville Cardinals at Kentucky Wildcats",
+   "date": "2026-11-28T17:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Kentucky Wildcats",
+    "rank": null,
+    "record": "7-4",
+    "score": "0"
+   },
+   "away": {
+    "team": "Louisville Cardinals",
+    "rank": 19,
+    "record": "8-3",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "LOU -3",
+    "over_under": 54.5,
+    "home_ml": "+120",
+    "away_ml": "-142"
+   },
+   "venue": {
+    "name": "Kroger Field",
+    "city": "Lexington",
+    "state": "KY",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Michigan Wolverines at Ohio State Buckeyes",
+   "date": "2026-11-28T17:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Ohio State Buckeyes",
+    "rank": 21,
+    "record": "7-4",
+    "score": "0"
+   },
+   "away": {
+    "team": "Michigan Wolverines",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "OSU -10.5",
+    "over_under": 37.5,
+    "home_ml": "-425",
+    "away_ml": "+330"
+   },
+   "venue": {
+    "name": "Ohio Stadium",
+    "city": "Columbus",
+    "state": "OH",
+    "indoor": false
+   }
+  },
+  {
+   "name": "NC State Wolfpack at North Carolina Tar Heels",
+   "date": "2026-11-28T17:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "North Carolina Tar Heels",
+    "rank": null,
+    "record": "5-6",
+    "score": "0"
+   },
+   "away": {
+    "team": "NC State Wolfpack",
+    "rank": null,
+    "record": "5-6",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "UNC -6",
+    "over_under": 54.5,
+    "home_ml": "-225",
+    "away_ml": "+185"
+   },
+   "venue": {
+    "name": "Kenan Stadium",
+    "city": "Chapel Hill",
+    "state": "NC",
+    "indoor": false
+   }
+  },
+  {
+   "name": "UConn Huskies at Wyoming Cowboys",
+   "date": "2026-11-28T17:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Wyoming Cowboys",
+    "rank": null,
+    "record": "7-4",
+    "score": "0"
+   },
+   "away": {
+    "team": "UConn Huskies",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "CONN -3",
+    "over_under": 45.5,
+    "home_ml": "+130",
+    "away_ml": "-155"
+   },
+   "venue": {
+    "name": "War Memorial Stadium",
+    "city": "Laramie",
+    "state": "WY",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Navy Midshipmen at Charlotte 49ers",
+   "date": "2026-11-28T17:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Charlotte 49ers",
+    "rank": null,
+    "record": "1-10",
+    "score": "0"
+   },
+   "away": {
+    "team": "Navy Midshipmen",
+    "rank": null,
+    "record": "4-6",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "NAVY -16.5",
+    "over_under": 54.5,
+    "home_ml": "+575",
+    "away_ml": "-850"
+   },
+   "venue": {
+    "name": "Jerry Richardson Stadium",
+    "city": "Charlotte",
+    "state": "NC",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Central Michigan Chippewas at Ball State Cardinals",
+   "date": "2026-11-28T17:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Ball State Cardinals",
+    "rank": null,
+    "record": "3-8",
+    "score": "0"
+   },
+   "away": {
+    "team": "Central Michigan Chippewas",
+    "rank": null,
+    "record": "5-6",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "CMU -4",
+    "over_under": 50.5,
+    "home_ml": "+160",
+    "away_ml": "-192"
+   },
+   "venue": {
+    "name": "Scheumann Stadium",
+    "city": "Muncie",
+    "state": "IN",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Louisiana Tech Bulldogs at Georgia Southern Eagles",
+   "date": "2026-11-28T17:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Georgia Southern Eagles",
+    "rank": null,
+    "record": "7-4",
+    "score": "0"
+   },
+   "away": {
+    "team": "Louisiana Tech Bulldogs",
+    "rank": null,
+    "record": "9-2",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "GASO -2.5",
+    "over_under": 54.5,
+    "home_ml": "-135",
+    "away_ml": "+114"
+   },
+   "venue": {
+    "name": "Allen E. Paulson Stadium",
+    "city": "Statesboro",
+    "state": "GA",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Illinois Fighting Illini at Northwestern Wildcats",
+   "date": "2026-11-28T17:30Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Northwestern Wildcats",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "away": {
+    "team": "Illinois Fighting Illini",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "NU -2.5",
+    "over_under": 50.5,
+    "home_ml": "-142",
+    "away_ml": "+120"
+   },
+   "venue": {
+    "name": "Ryan Field",
+    "city": "Evanston",
+    "state": "IL",
+    "indoor": false
+   }
+  },
+  {
+   "name": "LSU Tigers at Arkansas Razorbacks",
+   "date": "2026-11-28T17:45Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Arkansas Razorbacks",
+    "rank": null,
+    "record": "4-7",
+    "score": "0"
+   },
+   "away": {
+    "team": "LSU Tigers",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "LSU -14.5",
+    "over_under": 49.5,
+    "home_ml": "+455",
+    "away_ml": "-625"
+   },
+   "venue": {
+    "name": "Donald W. Reynolds Razorback Stadium",
+    "city": "Fayetteville",
+    "state": "AR",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Florida Atlantic Owls at East Carolina Pirates",
+   "date": "2026-11-28T18:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "East Carolina Pirates",
+    "rank": null,
+    "record": "7-4",
+    "score": "0"
+   },
+   "away": {
+    "team": "Florida Atlantic Owls",
+    "rank": null,
+    "record": "7-4",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "ECU -1.5",
+    "over_under": 57.5,
+    "home_ml": "-118",
+    "away_ml": "-102"
+   },
+   "venue": {
+    "name": "Dowdy-Ficklen Stadium",
+    "city": "Greenville",
+    "state": "NC",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Kennesaw State Owls at Western Kentucky Hilltoppers",
+   "date": "2026-11-28T18:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Western Kentucky Hilltoppers",
+    "rank": null,
+    "record": "4-7",
+    "score": "0"
+   },
+   "away": {
+    "team": "Kennesaw State Owls",
+    "rank": null,
+    "record": "5-6",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "KENN -3.5",
+    "over_under": 53.5,
+    "home_ml": "+142",
+    "away_ml": "-170"
+   },
+   "venue": {
+    "name": "Houchens Industries-L.T. Smith Stadium",
+    "city": "Bowling Green",
+    "state": "KY",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Marshall Thundering Herd at UL Monroe Warhawks",
+   "date": "2026-11-28T18:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "UL Monroe Warhawks",
+    "rank": null,
+    "record": "2-9",
+    "score": "0"
+   },
+   "away": {
+    "team": "Marshall Thundering Herd",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "MRSH -5.5",
+    "over_under": 51.5,
+    "home_ml": "+170",
+    "away_ml": "-205"
+   },
+   "venue": {
+    "name": "Malone Stadium",
+    "city": "Monroe",
+    "state": "LA",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Southern Miss Golden Eagles at Old Dominion Monarchs",
+   "date": "2026-11-28T18:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Old Dominion Monarchs",
+    "rank": null,
+    "record": "3-8",
+    "score": "0"
+   },
+   "away": {
+    "team": "Southern Miss Golden Eagles",
+    "rank": null,
+    "record": "3-8",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "ODU -6",
+    "over_under": 50.5,
+    "home_ml": "-230",
+    "away_ml": "+190"
+   },
+   "venue": {
+    "name": "S.B. Ballard Stadium",
+    "city": "Norfolk",
+    "state": "VA",
+    "indoor": false
+   }
+  },
+  {
+   "name": "UCF Knights at Colorado Buffaloes",
+   "date": "2026-11-28T19:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Colorado Buffaloes",
+    "rank": null,
+    "record": "4-7",
+    "score": "0"
+   },
+   "away": {
+    "team": "UCF Knights",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "COLO -2.5",
+    "over_under": 49.5,
+    "home_ml": "-125",
+    "away_ml": "+105"
+   },
+   "venue": {
+    "name": "Folsom Field",
+    "city": "Boulder",
+    "state": "CO",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Kansas State Wildcats at Iowa State Cyclones",
+   "date": "2026-11-28T19:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Iowa State Cyclones",
+    "rank": null,
+    "record": "5-6",
+    "score": "0"
+   },
+   "away": {
+    "team": "Kansas State Wildcats",
+    "rank": null,
+    "record": "4-7",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "ISU -3.5",
+    "over_under": 53.5,
+    "home_ml": "-185",
+    "away_ml": "+154"
+   },
+   "venue": {
+    "name": "Jack Trice Stadium",
+    "city": "Ames",
+    "state": "IA",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Army Black Knights at Rice Owls",
+   "date": "2026-11-28T19:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Rice Owls",
+    "rank": null,
+    "record": "2-9",
+    "score": "0"
+   },
+   "away": {
+    "team": "Army Black Knights",
+    "rank": null,
+    "record": "5-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "ARMY -6",
+    "over_under": 47.5,
+    "home_ml": "+170",
+    "away_ml": "-205"
+   },
+   "venue": {
+    "name": "First Community Stadium",
+    "city": "Houston",
+    "state": "TX",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Coastal Carolina Chanticleers at James Madison Dukes",
+   "date": "2026-11-28T19:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "James Madison Dukes",
+    "rank": null,
+    "record": "8-3",
+    "score": "0"
+   },
+   "away": {
+    "team": "Coastal Carolina Chanticleers",
+    "rank": null,
+    "record": "4-7",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "JMU -17.5",
+    "over_under": 54.5,
+    "home_ml": "-850",
+    "away_ml": "+575"
+   },
+   "venue": {
+    "name": "Bridgeforth Stadium",
+    "city": "Harrisonburg",
+    "state": "VA",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Louisiana Ragin' Cajuns at Georgia State Panthers",
+   "date": "2026-11-28T19:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Georgia State Panthers",
+    "rank": null,
+    "record": "5-6",
+    "score": "0"
+   },
+   "away": {
+    "team": "Louisiana Ragin' Cajuns",
+    "rank": null,
+    "record": "8-3",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "UL -5.5",
+    "over_under": 55.5,
+    "home_ml": "+170",
+    "away_ml": "-205"
+   },
+   "venue": {
+    "name": "Center Parc Stadium",
+    "city": "Atlanta",
+    "state": "GA",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Liberty Flames at Missouri State Bears",
+   "date": "2026-11-28T19:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Missouri State Bears",
+    "rank": null,
+    "record": "4-7",
+    "score": "0"
+   },
+   "away": {
+    "team": "Liberty Flames",
+    "rank": null,
+    "record": "10-1",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "LIB -17.5",
+    "over_under": 53.5,
+    "home_ml": "+600",
+    "away_ml": "-900"
+   },
+   "venue": {
+    "name": "Robert W. Plaster Stadium",
+    "city": "Springfield",
+    "state": "MO",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Sam Houston Bearkats at Florida International Panthers",
+   "date": "2026-11-28T19:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Florida International Panthers",
+    "rank": null,
+    "record": "4-7",
+    "score": "0"
+   },
+   "away": {
+    "team": "Sam Houston Bearkats",
+    "rank": null,
+    "record": "1-10",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "FIU -11.5",
+    "over_under": 41.5,
+    "home_ml": "-455",
+    "away_ml": "+350"
+   },
+   "venue": {
+    "name": "Pitbull Stadium",
+    "city": "Miami",
+    "state": "FL",
+    "indoor": false
+   }
+  },
+  {
+   "name": "New Mexico State Aggies at Middle Tennessee Blue Raiders",
+   "date": "2026-11-28T19:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Middle Tennessee Blue Raiders",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "away": {
+    "team": "New Mexico State Aggies",
+    "rank": null,
+    "record": "3-8",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "MTSU -3",
+    "over_under": 51.5,
+    "home_ml": "-162",
+    "away_ml": "+136"
+   },
+   "venue": {
+    "name": "Johnny \"Red\" Floyd Stadium",
+    "city": "Murfreesboro",
+    "state": "TN",
+    "indoor": false
+   }
+  },
+  {
+   "name": "South Carolina Gamecocks at Clemson Tigers",
+   "date": "2026-11-28T20:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Clemson Tigers",
+    "rank": null,
+    "record": "7-4",
+    "score": "0"
+   },
+   "away": {
+    "team": "South Carolina Gamecocks",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "SC -6",
+    "over_under": 41.5,
+    "home_ml": "+190",
+    "away_ml": "-230"
+   },
+   "venue": {
+    "name": "Memorial Stadium (Clemson, SC)",
+    "city": "Clemson",
+    "state": "SC",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Virginia Cavaliers at Virginia Tech Hokies",
+   "date": "2026-11-28T20:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Virginia Tech Hokies",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "away": {
+    "team": "Virginia Cavaliers",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "VT -3",
+    "over_under": 50.5,
+    "home_ml": "-155",
+    "away_ml": "+130"
+   },
+   "venue": {
+    "name": "Lane Stadium",
+    "city": "Blacksburg",
+    "state": "VA",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Troy Trojans at Arkansas State Red Wolves",
+   "date": "2026-11-28T20:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Arkansas State Red Wolves",
+    "rank": null,
+    "record": "4-7",
+    "score": "0"
+   },
+   "away": {
+    "team": "Troy Trojans",
+    "rank": null,
+    "record": "4-7",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "ARST -3.5",
+    "over_under": 46.5,
+    "home_ml": "-185",
+    "away_ml": "+154"
+   },
+   "venue": {
+    "name": "Centennial Bank Stadium",
+    "city": "Jonesboro",
+    "state": "AR",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Georgia Tech Yellow Jackets at Georgia Bulldogs",
+   "date": "2026-11-28T20:30Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Georgia Bulldogs",
+    "rank": 1,
+    "record": "10-1",
+    "score": "0"
+   },
+   "away": {
+    "team": "Georgia Tech Yellow Jackets",
+    "rank": null,
+    "record": "3-8",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "UGA -35.5",
+    "over_under": 55.5,
+    "home_ml": "-8000",
+    "away_ml": "+2200"
+   },
+   "venue": {
+    "name": "Sanford Stadium",
+    "city": "Athens",
+    "state": "GA",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Duke Blue Devils at Wake Forest Demon Deacons",
+   "date": "2026-11-28T20:30Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Wake Forest Demon Deacons",
+    "rank": 8,
+    "record": "10-1",
+    "score": "0"
+   },
+   "away": {
+    "team": "Duke Blue Devils",
+    "rank": null,
+    "record": "7-4",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "WAKE -14.5",
+    "over_under": 55.5,
+    "home_ml": "-650",
+    "away_ml": "+470"
+   },
+   "venue": {
+    "name": "Allegacy Federal Credit Union Stadium",
+    "city": "Winston-Salem",
+    "state": "NC",
+    "indoor": false
+   }
+  },
+  {
+   "name": "USC Trojans at UCLA Bruins",
+   "date": "2026-11-28T20:30Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "UCLA Bruins",
+    "rank": 9,
+    "record": "10-1",
+    "score": "0"
+   },
+   "away": {
+    "team": "USC Trojans",
+    "rank": 15,
+    "record": "8-3",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "USC -6.5",
+    "over_under": 45.5,
+    "home_ml": "+205",
+    "away_ml": "-250"
+   },
+   "venue": {
+    "name": "Rose Bowl",
+    "city": "Pasadena",
     "state": "CA",
     "indoor": false
    }
   },
   {
-   "name": "UCLA Bruins at California Golden Bears",
-   "date": "2026-09-06T02:30Z",
+   "name": "Cincinnati Bearcats at BYU Cougars",
+   "date": "2026-11-28T20:30Z",
    "status": "Scheduled",
    "home": {
-    "team": "California Golden Bears",
-    "rank": null,
-    "record": "0-0",
+    "team": "BYU Cougars",
+    "rank": 10,
+    "record": "9-2",
     "score": "0"
    },
    "away": {
-    "team": "UCLA Bruins",
+    "team": "Cincinnati Bearcats",
     "rank": null,
-    "record": "0-0",
+    "record": "6-5",
     "score": "0"
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "UCLA -1.5",
-    "over_under": 53.5,
-    "home_ml": "+100",
-    "away_ml": "-120"
+    "details": "BYU -15.5",
+    "over_under": 56.5,
+    "home_ml": "-700",
+    "away_ml": "+500"
+   },
+   "venue": {
+    "name": "LaVell Edwards Stadium",
+    "city": "Provo",
+    "state": "UT",
+    "indoor": false
+   }
+  },
+  {
+   "name": "SMU Mustangs at Stanford Cardinal",
+   "date": "2026-11-28T20:30Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Stanford Cardinal",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "away": {
+    "team": "SMU Mustangs",
+    "rank": null,
+    "record": "7-4",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "SMU -7.5",
+    "over_under": 61.5,
+    "home_ml": "+240",
+    "away_ml": "-298"
+   },
+   "venue": {
+    "name": "Stanford Stadium",
+    "city": "Stanford",
+    "state": "CA",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Penn State Nittany Lions at Maryland Terrapins",
+   "date": "2026-11-28T20:30Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Maryland Terrapins",
+    "rank": null,
+    "record": "4-7",
+    "score": "0"
+   },
+   "away": {
+    "team": "Penn State Nittany Lions",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "PSU -7",
+    "over_under": 48.5,
+    "home_ml": "+225",
+    "away_ml": "-278"
+   },
+   "venue": {
+    "name": "SECU Stadium",
+    "city": "College Park",
+    "state": "MD",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Tulane Green Wave at South Florida Bulls",
+   "date": "2026-11-28T20:30Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "South Florida Bulls",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "away": {
+    "team": "Tulane Green Wave",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "USF -6.5",
+    "over_under": 43.5,
+    "home_ml": "-238",
+    "away_ml": "+195"
+   },
+   "venue": {
+    "name": "Raymond James Stadium",
+    "city": "Tampa",
+    "state": "FL",
+    "indoor": false
+   }
+  },
+  {
+   "name": "UTEP Miners at Northern Illinois Huskies",
+   "date": "2026-11-28T20:30Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Northern Illinois Huskies",
+    "rank": null,
+    "record": "0-11",
+    "score": "0"
+   },
+   "away": {
+    "team": "UTEP Miners",
+    "rank": null,
+    "record": "1-10",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "NIU -4",
+    "over_under": 50.5,
+    "home_ml": "-192",
+    "away_ml": "+160"
+   },
+   "venue": {
+    "name": "Huskie Stadium",
+    "city": "Dekalb",
+    "state": "IL",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Massachusetts Minutemen at Bowling Green Falcons",
+   "date": "2026-11-28T20:30Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Bowling Green Falcons",
+    "rank": null,
+    "record": "3-8",
+    "score": "0"
+   },
+   "away": {
+    "team": "Massachusetts Minutemen",
+    "rank": null,
+    "record": "5-6",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "BGSU -3",
+    "over_under": 42.5,
+    "home_ml": "-162",
+    "away_ml": "+136"
+   },
+   "venue": {
+    "name": "Doyt L. Perry Stadium",
+    "city": "Bowling Green",
+    "state": "OH",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Jacksonville State Gamecocks at Delaware Blue Hens",
+   "date": "2026-11-28T20:30Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Delaware Blue Hens",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "away": {
+    "team": "Jacksonville State Gamecocks",
+    "rank": null,
+    "record": "8-3",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "DEL -2.5",
+    "over_under": 58.5,
+    "home_ml": "-142",
+    "away_ml": "+120"
+   },
+   "venue": {
+    "name": "Delaware Stadium",
+    "city": "Newark",
+    "state": "DE",
+    "indoor": false
+   }
+  },
+  {
+   "name": "UAB Blazers at North Texas Mean Green",
+   "date": "2026-11-28T21:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "North Texas Mean Green",
+    "rank": null,
+    "record": "7-4",
+    "score": "0"
+   },
+   "away": {
+    "team": "UAB Blazers",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "UNT -3",
+    "over_under": 45.5,
+    "home_ml": "-155",
+    "away_ml": "+130"
+   },
+   "venue": {
+    "name": "DATCU Stadium",
+    "city": "Denton",
+    "state": "TX",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Oklahoma Sooners at Missouri Tigers",
+   "date": "2026-11-28T21:15Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Missouri Tigers",
+    "rank": 23,
+    "record": "7-4",
+    "score": "0"
+   },
+   "away": {
+    "team": "Oklahoma Sooners",
+    "rank": 17,
+    "record": "7-4",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "MIZ -2.5",
+    "over_under": 41.5,
+    "home_ml": "-122",
+    "away_ml": "+102"
+   },
+   "venue": {
+    "name": "Memorial Stadium",
+    "city": "Columbia",
+    "state": "MO",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Michigan State Spartans at Rutgers Scarlet Knights",
+   "date": "2026-11-28T21:15Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Rutgers Scarlet Knights",
+    "rank": null,
+    "record": "3-8",
+    "score": "0"
+   },
+   "away": {
+    "team": "Michigan State Spartans",
+    "rank": null,
+    "record": "3-8",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "MSU -3",
+    "over_under": 46.5,
+    "home_ml": "+130",
+    "away_ml": "-155"
+   },
+   "venue": {
+    "name": "SHI Stadium",
+    "city": "Piscataway",
+    "state": "NJ",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Boise State Broncos at Colorado State Rams",
+   "date": "2026-11-28T23:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Colorado State Rams",
+    "rank": null,
+    "record": "3-8",
+    "score": "0"
+   },
+   "away": {
+    "team": "Boise State Broncos",
+    "rank": null,
+    "record": "9-2",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "BOIS -21",
+    "over_under": 76.5,
+    "home_ml": "+1000",
+    "away_ml": "-1800"
+   },
+   "venue": {
+    "name": "Canvas Stadium",
+    "city": "Fort Collins",
+    "state": "CO",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Kansas Jayhawks at Oklahoma State Cowboys",
+   "date": "2026-11-28T23:15Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Oklahoma State Cowboys",
+    "rank": null,
+    "record": "7-4",
+    "score": "0"
+   },
+   "away": {
+    "team": "Kansas Jayhawks",
+    "rank": null,
+    "record": "4-7",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "OKST -6.5",
+    "over_under": 64.5,
+    "home_ml": "-230",
+    "away_ml": "+190"
+   },
+   "venue": {
+    "name": "Boone Pickens Stadium",
+    "city": "Stillwater",
+    "state": "OK",
+    "indoor": false
+   }
+  },
+  {
+   "name": "San Diego State Aztecs at Washington State Cougars",
+   "date": "2026-11-28T23:30Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Washington State Cougars",
+    "rank": null,
+    "record": "2-9",
+    "score": "0"
+   },
+   "away": {
+    "team": "San Diego State Aztecs",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "WSU -2.5",
+    "over_under": 46.5,
+    "home_ml": "-142",
+    "away_ml": "+120"
+   },
+   "venue": {
+    "name": "Martin Stadium",
+    "city": "Pullman",
+    "state": "WA",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Tennessee Volunteers at Vanderbilt Commodores",
+   "date": "2026-11-29T00:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Vanderbilt Commodores",
+    "rank": null,
+    "record": "4-7",
+    "score": "0"
+   },
+   "away": {
+    "team": "Tennessee Volunteers",
+    "rank": 5,
+    "record": "9-2",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "TENN -13.5",
+    "over_under": 42.5,
+    "home_ml": "+410",
+    "away_ml": "-550"
+   },
+   "venue": {
+    "name": "FirstBank Stadium",
+    "city": "Nashville",
+    "state": "TN",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Purdue Boilermakers at Indiana Hoosiers",
+   "date": "2026-11-29T00:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Indiana Hoosiers",
+    "rank": 14,
+    "record": "9-2",
+    "score": "0"
+   },
+   "away": {
+    "team": "Purdue Boilermakers",
+    "rank": null,
+    "record": "3-8",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "IU -23.5",
+    "over_under": 52.5,
+    "home_ml": "-2100",
+    "away_ml": "+1100"
+   },
+   "venue": {
+    "name": "Memorial Stadium (Bloomington, IN)",
+    "city": "Bloomington",
+    "state": "IN",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Auburn Tigers at Alabama Crimson Tide",
+   "date": "2026-11-29T00:30Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Alabama Crimson Tide",
+    "rank": 6,
+    "record": "9-2",
+    "score": "0"
+   },
+   "away": {
+    "team": "Auburn Tigers",
+    "rank": null,
+    "record": "7-4",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "ALA -15.5",
+    "over_under": 49.5,
+    "home_ml": "-750",
+    "away_ml": "+525"
+   },
+   "venue": {
+    "name": "Bryant-Denny Stadium",
+    "city": "Tuscaloosa",
+    "state": "AL",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Washington Huskies at Oregon Ducks",
+   "date": "2026-11-29T00:30Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Oregon Ducks",
+    "rank": 12,
+    "record": "8-3",
+    "score": "0"
+   },
+   "away": {
+    "team": "Washington Huskies",
+    "rank": 24,
+    "record": "7-4",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "ORE -14",
+    "over_under": 50.5,
+    "home_ml": "-625",
+    "away_ml": "+455"
+   },
+   "venue": {
+    "name": "Autzen Stadium",
+    "city": "Eugene",
+    "state": "OR",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Pittsburgh Panthers at California Golden Bears",
+   "date": "2026-11-29T00:30Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "California Golden Bears",
+    "rank": null,
+    "record": "3-8",
+    "score": "0"
+   },
+   "away": {
+    "team": "Pittsburgh Panthers",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "PITT -9.5",
+    "over_under": 47.5,
+    "home_ml": "+280",
+    "away_ml": "-355"
    },
    "venue": {
     "name": "California Memorial Stadium",
@@ -2777,152 +1883,182 @@
    }
   },
   {
-   "name": "Western Kentucky Hilltoppers at Nevada Wolf Pack",
-   "date": "2026-09-06T02:30Z",
+   "name": "Arizona State Sun Devils at Arizona Wildcats",
+   "date": "2026-11-29T02:00Z",
    "status": "Scheduled",
    "home": {
+    "team": "Arizona Wildcats",
+    "rank": 16,
+    "record": "8-3",
+    "score": "0"
+   },
+   "away": {
+    "team": "Arizona State Sun Devils",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "ARIZ -8.5",
+    "over_under": 53.5,
+    "home_ml": "-325",
+    "away_ml": "+260"
+   },
+   "venue": {
+    "name": "Casino Del Sol Stadium",
+    "city": "Tucson",
+    "state": "AZ",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Nevada Wolf Pack at UNLV Rebels",
+   "date": "2026-11-29T02:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "UNLV Rebels",
+    "rank": null,
+    "record": "7-4",
+    "score": "0"
+   },
+   "away": {
     "team": "Nevada Wolf Pack",
     "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Western Kentucky Hilltoppers",
-    "rank": null,
-    "record": "0-0",
+    "record": "5-6",
     "score": "0"
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "WKU -2.5",
-    "over_under": 52.5,
-    "home_ml": "+110",
-    "away_ml": "-130"
+    "details": "UNLV -5.5",
+    "over_under": 44.5,
+    "home_ml": "-225",
+    "away_ml": "+185"
    },
    "venue": {
-    "name": "Mackay Stadium",
-    "city": "Reno",
+    "name": "Allegiant Stadium",
+    "city": "Las Vegas",
     "state": "NV",
-    "indoor": false
+    "indoor": true
    }
   },
   {
-   "name": "Washington State Cougars at Washington Huskies",
-   "date": "2026-09-06T20:00Z",
+   "name": "Baylor Bears at Houston Cougars",
+   "date": "2026-11-29T02:30Z",
    "status": "Scheduled",
    "home": {
-    "team": "Washington Huskies",
-    "rank": 17,
-    "record": "0-0",
+    "team": "Houston Cougars",
+    "rank": 18,
+    "record": "8-3",
     "score": "0"
    },
    "away": {
-    "team": "Washington State Cougars",
+    "team": "Baylor Bears",
     "rank": null,
-    "record": "0-0",
+    "record": "6-5",
     "score": "0"
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "WASH -23.5",
-    "over_under": 50.5,
-    "home_ml": "-2800",
-    "away_ml": "+1300"
-   },
-   "venue": {
-    "name": "Husky Stadium",
-    "city": "Seattle",
-    "state": "WA",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Wisconsin Badgers at Notre Dame Fighting Irish",
-   "date": "2026-09-06T23:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Notre Dame Fighting Irish",
-    "rank": 4,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Wisconsin Badgers",
-    "rank": null,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "ND -20.5",
-    "over_under": 47.5,
-    "home_ml": "-1800",
-    "away_ml": "+1000"
-   },
-   "venue": {
-    "name": "Lambeau Field",
-    "city": "Green Bay",
-    "state": "WI",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Louisville Cardinals at Ole Miss Rebels",
-   "date": "2026-09-06T23:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Ole Miss Rebels",
-    "rank": 9,
-    "record": "0-0",
-    "score": "0"
-   },
-   "away": {
-    "team": "Louisville Cardinals",
-    "rank": 24,
-    "record": "0-0",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "MISS -7",
+    "details": "HOU -4.5",
     "over_under": 55.5,
-    "home_ml": "-258",
-    "away_ml": "+210"
+    "home_ml": "-198",
+    "away_ml": "+164"
    },
    "venue": {
-    "name": "Nissan Stadium",
-    "city": "Nashville",
-    "state": "TN",
+    "name": "TDECU Stadium",
+    "city": "Houston",
+    "state": "TX",
     "indoor": false
    }
   },
   {
-   "name": "SMU Mustangs at Florida State Seminoles",
-   "date": "2026-09-07T23:30Z",
+   "name": "Texas State Bobcats at Utah State Aggies",
+   "date": "2026-11-29T02:30Z",
    "status": "Scheduled",
    "home": {
-    "team": "Florida State Seminoles",
+    "team": "Utah State Aggies",
     "rank": null,
-    "record": "1-0",
+    "record": "4-7",
     "score": "0"
    },
    "away": {
-    "team": "SMU Mustangs",
-    "rank": 19,
-    "record": "0-0",
+    "team": "Texas State Bobcats",
+    "rank": null,
+    "record": "7-4",
     "score": "0"
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "SMU -3",
-    "over_under": 53.5,
-    "home_ml": "+136",
-    "away_ml": "-162"
+    "details": "TXST -7",
+    "over_under": 52.5,
+    "home_ml": "+220",
+    "away_ml": "-270"
    },
    "venue": {
-    "name": "Doak Campbell Stadium",
-    "city": "Tallahassee",
-    "state": "FL",
+    "name": "Maverik Stadium",
+    "city": "Logan",
+    "state": "UT",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Oregon State Beavers at Fresno State Bulldogs",
+   "date": "2026-11-29T03:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Fresno State Bulldogs",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "away": {
+    "team": "Oregon State Beavers",
+    "rank": null,
+    "record": "6-5",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "FRES -3",
+    "over_under": 58.5,
+    "home_ml": "-155",
+    "away_ml": "+130"
+   },
+   "venue": {
+    "name": "Valley Children's Stadium",
+    "city": "Fresno",
+    "state": "CA",
+    "indoor": false
+   }
+  },
+  {
+   "name": "Sacramento State Hornets at Hawai'i Rainbow Warriors",
+   "date": "2026-11-29T04:00Z",
+   "status": "Scheduled",
+   "home": {
+    "team": "Hawai'i Rainbow Warriors",
+    "rank": null,
+    "record": "3-8",
+    "score": "0"
+   },
+   "away": {
+    "team": "Sacramento State Hornets",
+    "rank": null,
+    "record": "2-9",
+    "score": "0"
+   },
+   "odds": {
+    "provider": "DraftKings",
+    "details": "HAW -13.5",
+    "over_under": 39.5,
+    "home_ml": "-575",
+    "away_ml": "+425"
+   },
+   "venue": {
+    "name": "Clarence T.C. Ching Athletics Complex",
+    "city": "Honolulu",
+    "state": "HI",
     "indoor": false
    }
   }

@@ -1,0 +1,202 @@
+[
+ {
+  "id": "wind_forecast_15_dead",
+  "claim": "Con viento PRONOSTICADO >=15 mph el Under NO es edge (n=26, ROI -4.5%)",
+  "file": "data/wind_forecast_validation.json",
+  "path": "FORECAST_15.roi",
+  "op": "<=",
+  "value": 0,
+  "max_age_days": 120,
+  "evidence": "n=26, p=0.67"
+ },
+ {
+  "id": "wind_forecast_10_weak",
+  "claim": "Con viento pronosticado >=10 mph el Under no pasa p<0.05 (p=0.058)",
+  "file": "data/wind_forecast_validation.json",
+  "path": "FORECAST_10.p",
+  "op": ">=",
+  "value": 0.05,
+  "max_age_days": 120,
+  "evidence": "n=156"
+ },
+ {
+  "id": "wind_total_coef",
+  "claim": "El viento baja el total (coef hinge10 negativo y significativo en historial)",
+  "file": "data/nfl_wind_totals_model.json",
+  "path": "coef_pts_per_unit",
+  "op": "<",
+  "value": 0,
+  "max_age_days": 180,
+  "evidence": "n=5886, p=1.7e-9; pero el mercado ya lo mete en la linea"
+ },
+ {
+  "id": "nightly_ok",
+  "claim": "El mantenimiento nocturno termino sin errores",
+  "file": "data/maintenance_report.json",
+  "path": "todo_ok",
+  "op": "==",
+  "value": true,
+  "max_age_days": 2,
+  "evidence": "corre 5:00"
+ },
+ {
+  "id": "tennis_weather_no_effect",
+  "claim": "Calor/viento/lluvia/humedad NO mueven los juegos totales de tenis mas alla del ML (n=10,980 outdoor, todos p>0.1)",
+  "file": "data/tennis_weather_study.json",
+  "path": "efectos.t.p",
+  "op": ">=",
+  "value": 0.01,
+  "max_age_days": 365,
+  "evidence": "calor +10C = +0.005 juegos (se 0.11); viento -0.09 (se 0.09)"
+ },
+ {
+  "id": "slate_1011_series_calibrated",
+  "claim": "Slate NFL 2026-10-11 (13 juegos, 279 series): las tasas de resultados de series del simulador quedan dentro del ruido (|z|<2.5)",
+  "file": "data/slate_learning_2026-10-11.json",
+  "path": "series_real_vs_sim.TURNOVER.z",
+  "op": "<",
+  "value": 2.5,
+  "max_age_days": 365,
+  "evidence": "TURNOVER z=1.72, TD z=0.74, PUNT z=0.42; n pequeno: no se reajusta"
+ },
+ {
+  "id": "slate_1011_margin_sim_vs_market",
+  "claim": "Slate 2026-10-11: el margen del simulador puro sigue sin superar a la linea (MAE 11.1 vs 10.1)",
+  "file": "data/slate_learning_2026-10-11.json",
+  "path": "resumen.MAE_margen_sim",
+  "op": ">",
+  "value": 10.1,
+  "max_age_days": 365,
+  "evidence": "13 juegos"
+ },
+ {
+  "id": "ngs_qb_no_gain",
+  "claim": "Next Gen Stats NO mejoran la prediccion de yardas de pase de un QB sobre su historial (walk-forward 2025-26, n=633)",
+  "file": "data/ngs_test.json",
+  "path": "QB.ganancia_pct",
+  "op": "<",
+  "value": 1.0,
+  "max_age_days": 365,
+  "evidence": "ganancia -0.5% (IC90 -1.65 a +0.47)"
+ },
+ {
+  "id": "ngs_rb_no_gain",
+  "claim": "Next Gen Stats NO mejoran la prediccion de yardas de acarreo de un RB (n=629)",
+  "file": "data/ngs_test.json",
+  "path": "RB.ganancia_pct",
+  "op": "<",
+  "value": 1.0,
+  "max_age_days": 365,
+  "evidence": "ganancia -0.34% (IC90 -0.85 a +0.15)"
+ },
+ {
+  "id": "ngs_wr_tiny_gain",
+  "claim": "Next Gen Stats mejoran MUY poco las yardas de recepcion de WR/TE (+0.9% de MSE, IC90 +0.1 a +1.6, n=1370): contexto, no ajuste",
+  "file": "data/ngs_test.json",
+  "path": "WR.ganancia_pct",
+  "op": "<",
+  "value": 3.0,
+  "max_age_days": 365,
+  "evidence": "separacion, cushion, aire intencional, YAC sobre lo esperado"
+ },
+ {
+  "id": "penalty_team_persistence",
+  "claim": "Los castigos ofensivos por equipo persisten entre temporadas pero poco (r~0.19; factores finales 0.95-1.07); defensivos r~0.22; arbitros r~0.23 inestable",
+  "file": "data/penalty_effects.json",
+  "path": "persistencia.off_rate.corr_ano_a_ano_media",
+  "op": "<",
+  "value": 0.5,
+  "max_age_days": 365,
+  "evidence": "8 temporadas nflverse; el simulador ya tiene efectos ridge por equipo"
+ },
+ {
+  "id": "linemaker_nba_total_no_edge",
+  "claim": "Metodo Linemaker (off-eff x pace) para totales NBA NO bate al cierre: MAE 15.75 vs cierre ~13.9",
+  "file": "data/tipster_claims_tests.json",
+  "path": "linemaker_nba_total.mae_metodo",
+  "op": ">",
+  "value": 14.5,
+  "max_age_days": 365,
+  "evidence": "n=1,130 juegos 2025-26"
+ },
+ {
+  "id": "dan_70pct_screen_dead",
+  "claim": "Filtro 'hit >=70% ultimos 10' NO predice el over (42.0% vs 47.1% base)",
+  "file": "data/tipster_claims_tests.json",
+  "path": "dan_screen_70pct.hit_over_screen",
+  "op": "<",
+  "value": 0.5,
+  "max_age_days": 365,
+  "evidence": "n=88 lineas NFL DK 2026, SE ~5pts"
+ },
+ {
+  "id": "kicker_over35_is_base_rate",
+  "claim": "'NFL 90%' kicker Over 3.5: con filtros 85.3% = base rate 85.5%, cuota justa 1.17, sin edge",
+  "file": "data/tipster_claims_tests.json",
+  "path": "linemaker_kicker_over35.hit_filtro",
+  "op": "<=",
+  "value": 0.87,
+  "max_age_days": 365,
+  "evidence": "n=1,282 base / 197 filtro"
+ },
+ {
+  "id": "nba_key_numbers_unsupported",
+  "claim": "Numeros clave NBA 3,5,6,7 NO soportados (exceso max ~8.5% ~1 SE)",
+  "file": "data/tipster_claims_tests.json",
+  "path": "nba_key_numbers_3_5_6_7.exceso_max_abs_pct",
+  "op": "<=",
+  "value": 10,
+  "max_age_days": 365,
+  "evidence": "3,966 juegos 2023-26"
+ },
+ {
+  "id": "qb_yds_comp_x_ypc_no_edge",
+  "claim": "QB pass yds = comp x YPC permitido NO bate el promedio ultimos 6 (MAE 60.7 vs 59.6)",
+  "file": "data/tipster_claims_tests.json",
+  "path": "qb_yds_comp_x_ypc.mae_metodo",
+  "op": ">",
+  "value": 59.6,
+  "max_age_days": 365,
+  "evidence": "n=1,136 QB-juegos nflverse 2023-26"
+ },
+ {
+  "id": "stake_sgm_tnf_no_edge",
+  "claim": "SGM Stake con correlacion: 2 combos TNF medidos EV -7% y -8% vs P conjunta simulada; sin SGP +EV",
+  "file": "data/tipster_claims_tests.json",
+  "path": "stake_sgm_tnf.ev_burden_u45rec_u575yds",
+  "op": "<",
+  "value": 0,
+  "max_age_days": 30,
+  "evidence": "2 combos, Cuotas totales leidas en Stake sin apostar"
+ },
+ {
+  "id": "road_dogs_3_75_no_edge",
+  "claim": "Road dogs +3 a +7.5 ('rango perfecto' Invisible Insider): 52.7% ATS 2015-25 (n=1017), break-even a -110 = 52.4%: sin edge",
+  "file": "data/tipster_claims_tests.json",
+  "path": "invisible_insider_road_dogs.ats_2015_2025",
+  "op": "<",
+  "value": 0.54,
+  "max_age_days": 365,
+  "evidence": "nflverse games.csv"
+ },
+ {
+  "id": "week2_road_dogs_data_mined",
+  "claim": "'Semana 2 es la mas facil' (road dogs 65.3% 2015-25) es ruido: 54.1% en 2000-14, 4/8 en 2026, y el mejor de 18 semanas llega a ese nivel por azar 8.8%",
+  "file": "data/tipster_claims_tests.json",
+  "path": "invisible_insider_road_dogs.week2_2000_2014",
+  "op": "<",
+  "value": 0.58,
+  "max_age_days": 365,
+  "evidence": "fuera de muestra"
+ },
+ {
+  "id": "dan_slips_match_price",
+  "claim": "30 slips de Dan (oct 2026): 5 ganados vs 4.5 esperados por precio sin boost: sin ventaja detectable",
+  "file": "data/tipster_claims_tests.json",
+  "path": "dan_slips_oct2026.won",
+  "op": "<=",
+  "value": 8,
+  "max_age_days": 60,
+  "evidence": "n=30"
+ }
+]

@@ -1,18 +1,29 @@
 {
- "updated": "2026-11-22 12:10 ET",
+ "updated": "2026-11-22 16:25 ET",
  "how_to_update": "When the user says 'actualiza': (1) read Stake stake.com/es/my-bets/sports (Activas, then Finalizadas) in Chrome to sync stakes/status; (2) ESPN scoreboards NFL+NBA for every leg; (3) NFL live legs: python3 scripts/nfl_gameday.py live AWAY@HOME (+ box score props from ESPN summary) and price legs jointly from the sim (same game rows = correlations), pure sim headline + 30/70 anchored second; (4) report per ticket: P(win), legs hit/pending, net outcomes; Spanish, short; never place or change bets.",
  "bets": [
   {
-   "id": "multi4_1122",
+   "id": "A_1122",
    "type": "multi",
-   "odds": 8.2,
-   "stake": 10.05,
-   "payout": 82.42,
+   "odds": 5.45,
+   "stake": 6.0,
+   "payout": 32.68,
    "legs": [
-    "CHI -10.5 vs NO @1.80",
-    "DET -5.5 vs TB @1.80",
-    "PIT ML @PHI @1.43",
-    "JAX -4.5 @NYG @1.77"
+    "LAC team total Over 24.5 @1.97 (live, LAC 0-3 Q1 5')",
+    "JAX -6.5 @NYG @1.92 (4:25)",
+    "DEN -6.5 vs LV @1.44 (4:25)"
+   ]
+  },
+  {
+   "id": "B_1122",
+   "type": "multi",
+   "odds": 3.84,
+   "stake": 20.77,
+   "payout": 79.8,
+   "legs": [
+    "LAC ML vs NYJ @1.45 (live)",
+    "JAX -5.5 @NYG @1.84 (4:25)",
+    "DEN -6.5 vs LV @1.44 (4:25)"
    ]
   }
  ],
@@ -24,7 +35,8 @@
   "12:35 ET: 1pm games re-simmed with OFFICIAL inactives (ESPN page, Jordan Addison MIN inactive). Sim P: multi4 24.6%, multi5 22.2%, multi11 0.91%, multi8 2.21%. DET 35-10 3:28 Q4 -> DET legs won. SGM lost (Maye 48 yds; total 45 needs 51; LaPorta 16/30, Henry 22/25, AJ Brown 27/40). Late games still pregame sim; their inactives post ~14:30.",
   "2026-11-15 settled (ESPN finals): multi4 WON $44.32 on $6; multi5, multi11, multi8, SGM lost. Staked $14.32, returned $44.32, net +$30.00. Killer leg = HOU (sim 66%, CLE won 27-24).",
   "18:40 ET live sim: A 4.7% (Over 44.5 6.6%, LAR-27.5 76.8%, SF 92.4%), B 1.5% (LV+2.5 1.7%). SEA 21-10 Q4, LAR 34-6 Q4, SF 24-19 DAL? (SF 31-19 Q3).",
-  "2026-11-22 pregame sim (100k): multi4 10.3% (CHI-10.5 48.1, DET-5.5 52.8, PIT ML 69.7, JAX-4.5 58.1); needs 12.2%. PHI starts Joe Milton (2nd start). Official inactives: CHI/NO/PHI/PIT posted; DET partial; NYG not yet."
+  "2026-11-22 pregame sim (100k): multi4 10.3% (CHI-10.5 48.1, DET-5.5 52.8, PIT ML 69.7, JAX-4.5 58.1); needs 12.2%. PHI starts Joe Milton (2nd start). Official inactives: CHI/NO/PHI/PIT posted; DET partial; NYG not yet.",
+  "2026-11-22 URGENT: user says 'actualiza' = check ONLY these two tickets (A_1122, B_1122), only active games, 10k live sims, fast. Previous multi4 lost."
  ],
  "settled_20261109_12": [
   "sgm3_buf",
@@ -41,5 +53,8 @@
   "multi5_1115",
   "multi11_1115",
   "multi8_1115"
+ ],
+ "settled_20261122": [
+  "multi4_1122 LOST (PIT ML lost 16-19, CHI -10.5 failed 21-13; DET -5.5 won 31-21)"
  ]
 }
