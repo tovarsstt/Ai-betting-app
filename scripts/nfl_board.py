@@ -11,6 +11,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import line_model_service as lm
+import nfl_fair as nf
 import nfl_ticket as nt
 import nfl_sim_service as ns
 
@@ -23,7 +24,7 @@ def _cover(pmf, home_side, h):
 
 def game_sheet(h: str, a: str, hs: float, total, sim_pmf=None, w_sim: float | None = None) -> dict:
     w_sim = nt.W_SIM if w_sim is None else w_sim                    # un solo peso para todo el motor (nfl_ticket.W_SIM, validado walk-forward)
-    mk = nt.market_pmf(hs)
+    mk = nt.market_pmf(hs, total=total)
     pmf = {m: (1 - w_sim) * p + w_sim * sim_pmf.get(m, 0.0) for m, p in mk.items()} if sim_pmf else mk
     rows = []
     for d in (-6, -4.5, -3.5, -3, -2.5, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2.5, 3, 3.5, 4.5, 6):
@@ -42,11 +43,14 @@ def game_sheet(h: str, a: str, hs: float, total, sim_pmf=None, w_sim: float | No
     out = {"juego": f"{a} @ {h}", "mercado_local": hs, "total": total, "ml": {"p_local": round(pw, 4), "cuota_justa_local": round(1 / pw, 2), "p_visita": round(1 - pw, 4), "cuota_justa_visita": round(1 / (1 - pw), 2)},
            "spreads": rows}
     if total is not None:
-        M = lm._model("nfl")
-        if M:
-            rt = lm._pool(M["res_t"], M["res_t_ou"], total, 700); tots = total + rt
+        fair, M = nt._fair_params(), lm._model("nfl")
+        if fair or M:
+            if fair:                                             # exact distribution (nfl_fair); weights replace the old resampled pool
+                grid = nf.TOTALS; tp = nf.distributions(fair, -hs, total)[1][0]
+            else:
+                grid = total + lm._pool(M["res_t"], M["res_t_ou"], total, 700); tp = np.full(len(grid), 1 / len(grid))
             def _tot_row(L):
-                po, pu, pp = float(np.mean(tots > L)), float(np.mean(tots < L)), float(np.mean(tots == L))     # push exacto (linea entera): reembolso, no media victoria
+                po, pu, pp = float(tp[grid > L].sum()), float(tp[grid < L].sum()), float(tp[grid == L].sum())     # push exacto (linea entera): reembolso, no media victoria
                 return {"linea": L, "p_over": round(po + 0.5 * pp, 4), "cuota_justa_over": nt.fair_odds(max(po, 1e-6), pp), "p_under": round(pu + 0.5 * pp, 4), "cuota_justa_under": nt.fair_odds(max(pu, 1e-6), pp), "p_push": round(pp, 4)}
             out["totales"] = [_tot_row(L) for L in [total + d for d in (-6, -4, -3, -2, -1, 0, 1, 2, 3, 4, 6)]]
     return out

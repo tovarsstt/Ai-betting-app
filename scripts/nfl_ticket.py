@@ -17,6 +17,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import line_model_service as lm
+import nfl_fair
 import nfl_sim_service as ns
 
 W_SIM = 0.0   # wf_eval 2024-25 (388 juegos): peso optimo del sim sobre el cierre = 0 (MAE, Brier, logloss)
@@ -80,23 +81,32 @@ def fair_odds(p_win: float, p_push: float) -> float | None:
     return round((1.0 - p_push) / p_win, 2) if p_win > 0 else None
 
 
+def _fair_params():
+    """nfl_fair parameters (market-anchored margins and totals with learned key numbers, validated 2021-26); None -> the older curve is used."""
+    return json.loads(nfl_fair.PARAMS.read_text()) if nfl_fair.PARAMS.exists() else None
+
+
 def platt(p: float) -> float:
-    """recalibracion Platt del P(gana) (validada walk-forward: deciles dentro de 3.9 pp); solo para moneyline."""
+    """Old moneyline recalibration (it belongs to the older margin curve; the nfl_fair distribution is used as is)."""
     V = lm._nfl_v2()
-    if not V:
+    if _fair_params() or not V:
         return p
     lg = float(np.log(np.clip(p, 1e-4, 1 - 1e-4) / (1 - np.clip(p, 1e-4, 1 - 1e-4))))
     return float(1 / (1 + np.exp(-(V["platt"]["a"] * lg + V["platt"]["b"]))))
 
 
-def market_pmf(home_spread: float, absences=None) -> dict:
+def market_pmf(home_spread: float, absences=None, total: float = 44.0) -> dict:
     V = lm._nfl_v2()
-    mu = -float(home_spread) + sum(0 for _ in [0])                                   # nflverse: positivo = local favorito
-    coef = dict(zip(V["feature_cols"], V["coef"]))
+    mu = -float(home_spread)                                                          # nflverse: positivo = local favorito
+    coef = dict(zip(V["feature_cols"], V["coef"])) if V else {}
     adj = coef.get("hfa", 0.0)
-    for t in V["tiers"]:
+    for t in (V["tiers"] if V else []):
         h = float((absences or {}).get("home", {}).get(t, 0.0)); a = float((absences or {}).get("away", {}).get(t, 0.0))
         adj += coef.get(f"d_{t}", 0.0) * (a - h)
+    fair = _fair_params()
+    if fair:
+        margins, _ = nfl_fair.distributions(fair, mu + adj, float(total or 44.0))
+        return {int(g): float(x) for g, x in zip(nfl_fair.MARGINS, margins[0])}
     grid, p, sd = lm._nfl_pmf(V, mu + adj)
     return {int(g): float(x) for g, x in zip(grid, p)}
 
