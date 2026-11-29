@@ -18,6 +18,7 @@ interface SharpResult {
   steam_moves: SteamMove[];
   rlm: SteamMove[];
   best_ev_plays: EVPlay[];
+  note?: string;
   hash?: string;
 }
 
@@ -38,7 +39,7 @@ export default function SharpScannerPage() {
         <h1 className="text-4xl font-black tracking-tighter uppercase italic">
           Sharp <span className="text-primary">Scanner</span>
         </h1>
-        <p className="text-muted-foreground text-sm mt-1">Steam moves, reverse line movement, and CLV opportunities.</p>
+        <p className="text-muted-foreground text-sm mt-1">Precio de DraftKings contra Pinnacle sin margen, misma línea. Solo matemática.</p>
       </header>
 
       <div className="glass p-4 rounded-2xl flex flex-nowrap items-center gap-3 overflow-x-auto scrollbar-none">
@@ -72,6 +73,8 @@ export default function SharpScannerPage() {
 
       {data && (
         <div className="space-y-8 animate-in slide-in-from-bottom-8 duration-700">
+          {data.note && <p className="text-xs text-muted-foreground">{data.note}</p>}
+
           {/* Steam Moves */}
           <div className="space-y-4">
             <h2 className="text-lg font-black uppercase tracking-widest flex items-center gap-2">
@@ -99,7 +102,7 @@ export default function SharpScannerPage() {
                   </div>
                 </CardContent>
               </Card>
-            )) : <p className="text-sm text-muted-foreground italic">No steam moves detected.</p>}
+            )) : <p className="text-sm text-muted-foreground italic">Sin datos de línea de apertura: no se calcula.</p>}
           </div>
 
           {/* RLM */}
@@ -129,13 +132,13 @@ export default function SharpScannerPage() {
                   </div>
                 </CardContent>
               </Card>
-            )) : <p className="text-sm text-muted-foreground italic">No RLM signals detected.</p>}
+            )) : <p className="text-sm text-muted-foreground italic">Sin datos del público: no se calcula.</p>}
           </div>
 
-          {/* Best EV Plays */}
+          {/* Mejor precio vs Pinnacle */}
           <div className="space-y-4">
             <h2 className="text-lg font-black uppercase tracking-widest flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-primary" /> Best EV Plays
+              <TrendingUp className="w-5 h-5 text-primary" /> Mejor precio vs Pinnacle
             </h2>
             {data.best_ev_plays?.length ? data.best_ev_plays.map((p, i) => (
               <Card key={i} className="glass-card cave-border-ochre hover-elevate">
@@ -151,7 +154,7 @@ export default function SharpScannerPage() {
                   </div>
                 </CardContent>
               </Card>
-            )) : <p className="text-sm text-muted-foreground italic">No high-EV plays found.</p>}
+            )) : <p className="text-sm text-muted-foreground italic">Ningún precio de DraftKings supera a Pinnacle.</p>}
           </div>
         </div>
       )}

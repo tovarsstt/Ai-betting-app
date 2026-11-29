@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url';
 import { readFileSync, writeFileSync } from 'fs';
 import { impliedProb, devig, toDecimal, marginToWinProb, normalCDF } from './src/utils/mathUtils.js';
 import { parseJSON, parseOddsForTeams, parseMatchupsFromOdds, parseSelectionIdentity } from './src/utils/parsers.js';
+import { computeSharpGaps, formatSharpSignals, sharpScanPayload, type SharpGap } from './src/utils/sharpGaps.js';
 import { getCached, setCache } from './src/utils/cache.js';
 import { loadLedger, addPick, addPickUnique, settlePick, stampClosingOdds, computeStats, hasPendingDuplicate } from './src/utils/ledger.js';
 import { spawnPythonJson, runPythonText } from './src/utils/pythonBridge.js';
@@ -2268,45 +2269,21 @@ function fairMarketProbs(outcomes: Array<{ name: string; price: number }>): Map<
 // ── Synthetic Sharp Signal (Pinnacle vs soft-book fair-price gap) ─────────────
 // Pinnacle is the sharpest book. When its DEVIGGED fair price diverges from
 // DraftKings/FanDuel, that gap reveals where the sharp money is pointing.
-async function fetchSharpSignals(sport: string): Promise<string> {
-  if (!ODDS_API_KEY) return "";
+async function fetchSharpGaps(sport: string): Promise<SharpGap[]> {
+  if (!ODDS_API_KEY) return [];
   const sportKeys = SPORT_KEYS[sport.toUpperCase()] || [];
-  if (sportKeys.length === 0) return "";
-  const signals: string[] = [];
+  if (sportKeys.length === 0) return [];
   try {
     const url = `${ODDS_API_BASE}/sports/${sportKeys[0]}/odds?apiKey=${ODDS_API_KEY}&regions=us&markets=h2h,spreads&bookmakers=pinnacle,draftkings,fanduel&dateFormat=iso&oddsFormat=american`;
     const res = await oddsFetch(url, 6000);
-    if (!res.ok) return "";
+    if (!res.ok) return [];
     const events = await res.json() as OddsEvent[];
-    for (const ev of events.slice(0, 6)) {
-      const pinnacle = ev.bookmakers.find(b => b.key === "pinnacle");
-      const dk = ev.bookmakers.find(b => b.key === "draftkings");
-      if (!pinnacle || !dk) continue;
-      for (const market of pinnacle.markets) {
-        const dkMarket = dk.markets.find(m => m.key === market.key);
-        if (!dkMarket) continue;
-        const pinFair = fairMarketProbs(market.outcomes);
-        const dkFair = fairMarketProbs(dkMarket.outcomes);
-        if (!pinFair || !dkFair) continue;
-        for (const pinOut of market.outcomes) {
-          const dkOut = dkMarket.outcomes.find(o =>
-            o.name === pinOut.name && (market.key !== 'spreads' || o.point === pinOut.point));
-          if (!dkOut) continue;
-          const pf = pinFair.get(pinOut.name), df = dkFair.get(pinOut.name);
-          if (pf == null || df == null) continue;
-          // Devigged fair-prob gap (percentage points) — not biased by either
-          // book's juice. ≥3 pts = a real sharp/soft disagreement on the price.
-          const gap = Math.round((pf - df) * 1000) / 10;
-          if (Math.abs(gap) >= 3) {
-            const direction = gap > 0 ? "SHARP BACKING" : "SHARP FADING";
-            signals.push(`${ev.away_team} @ ${ev.home_team} | ${market.key.toUpperCase()} ${pinOut.name}: Pinnacle ${(pf * 100).toFixed(1)}% vs DK ${(df * 100).toFixed(1)}% fair → ${direction} ${pinOut.name} (${gap > 0 ? "+" : ""}${gap} pts)`);
-          }
-        }
-      }
-    }
-  } catch { return ""; }
-  if (signals.length === 0) return "";
-  return `SYNTHETIC SHARP SIGNALS (Pinnacle vs DraftKings, devigged fair-prob gap ≥3 pts):\n${signals.join("\n")}`;
+    return computeSharpGaps(events.slice(0, 6), fairMarketProbs);
+  } catch { return []; }
+}
+
+async function fetchSharpSignals(sport: string): Promise<string> {
+  return formatSharpSignals(await fetchSharpGaps(sport));
 }
 
 // ── Bet structure label — pure math from American odds ────────────────────────
@@ -2562,8 +2539,7 @@ Real player names, real team names. Every logic bullet must have a [SOURCE] tag.
         const aiWinProb = typeof parsed.win_prob === 'number' ? parsed.win_prob as number : null;
         // The LLM's win_prob feeds calibration + the edge: a 62 (percent) or NaN here would make edge_pct 6000%.
         if (aiWinProb !== null && aiWinProb > 0 && aiWinProb < 1) {
-          predictedProb = aiWinProb;
-          edge_pct = Math.round((aiWinProb - implied_prob / 100) * 1000) / 10;
+          predictedProb = aiWinProb;   // logged only, to grade the AI against results; it is NOT shown as an edge
         }
       }
     } catch { /* non-blocking */ }
@@ -2590,7 +2566,7 @@ Real player names, real team names. Every logic bullet must have a [SOURCE] tag.
       implied_prob,    // math only — never hallucinated
       devigged_prob,   // math only — never hallucinated
       payout_100,      // math only — never hallucinated
-      edge_pct,        // math only — never hallucinated
+      edge_pct,        // always null here: there is no validated model for this pick, and an AI guess is not an edge
       upset_alert,     // math only — fires when pick's fair win prob < 45%
       lint,            // pre-bet gate verdict on this pick's price band
       hash: "Σ_" + Math.random().toString(36).substring(7).toUpperCase(),
@@ -3851,21 +3827,14 @@ ${pitcherCtx ? `REAL PITCHER STATS — MLB Official API (cite these exact number
 ${weatherCtx ? `WEATHER DATA — wttr.in real-time:\n${weatherCtx}\n` : ''}
 ${newsCtx ? `LATEST NEWS — ESPN live:\n${newsCtx}\n` : ''}
 ${historicalCtx ? `${historicalCtx}\n` : ''}
-📐 MATH ENGINE — use these formulas when computing EV and Kelly in your rationale:
-- Implied prob already devigged: see "→ Implied(devigged)" lines in LIVE ODDS above.
-- EV = (your_win_prob × (decimal_odds − 1)) − (1 − your_win_prob)
-  decimal_odds: americanOdds ≥ 0 → odds/100+1 | americanOdds < 0 → 100/|odds|+1
-- Half-Kelly units = max(0, (b×p − (1−p)) / b / 2)  where b = decimal_odds − 1, p = win_prob
-- NBA model total/margin: see "Model Expected Total" and "Model Win Prob" above.
-- Edge = your win_prob − devigged market probability. Positive edge = bet has value.
-- Cite: "Model: 54.3% | Market(devigged): 51.8% | Edge: +2.5% | EV: +3.1% | Half-Kelly: 0.6u"
-⚠️ If model stats block is present, your win_prob MUST align with the model within ±15%. Do not wildly deviate without explaining why.
+📐 NUMBERS: the implied (devigged) probability is in the "→ Implied(devigged)" lines in LIVE ODDS above. You may quote it.
+⚠️ Do NOT state an edge, EV or Kelly stake anywhere, including the rationale: there is no validated probability model for this pick.
 SHARP SIGNALS (Pinnacle vs DK line gap — directional signal only):
 ${sharpCtx || "No significant line gap detected."}
 
 ⚠️ HONESTY RULES — NON-NEGOTIABLE:
 - win_prob: your calibrated estimate based on available data. Do NOT output >0.82 — real sharp bettors rarely see edge that clean.
-- EV: label as "est." — we have no true probability model. Only output EV if you can ground it in the real stats/odds above.
+- No EV or edge figures anywhere in the output.
 - If a stat block is missing (no player stats, no pitcher data), say so in game_summary. Do NOT invent replacement numbers.
 - rationale must cite at least one real number from the data blocks above or from the live odds. No narrative-only rationale accepted.
 
@@ -4021,189 +3990,19 @@ Output ONLY raw JSON — no markdown:
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// SHARP MONEY — AI steam moves, RLM, best EV plays for a sport/game
+// SHARP SCANNER — pure math, no LLM (/api/sharp-money kept as an alias)
 // ─────────────────────────────────────────────────────────────────────────────
-app.get('/api/sharp-money', async (req: express.Request, res: express.Response) => {
+app.get(['/api/sharp-scanner', '/api/sharp-money'], async (req: express.Request, res: express.Response) => {
   if (rateLimit(req, 5, 60_000)) return res.status(429).json({ error: "RATE_LIMIT" });
-
-  try {
-    const sport = ((req.query.sport as string) || 'NBA').toUpperCase();
-    const game = (req.query.game as string || '').trim();
-    const today = todayStr();
-    const gameCtx = game ? `Focus on: "${game}". ` : `Cover tonight's top ${sport} games. `;
-    const betCtx = getSportBetContext(sport);
-
-    const sharpCacheKey = `sharp:${sport}:${game || 'slate'}`;
-    const sharpCached = getCached(sharpCacheKey);
-    if (sharpCached) { res.json(sharpCached); return; }
-
-    // Use short heuristics for sharp-money — saves ~1600 tokens per call (Fix #3)
-    const sharpHeuristics = getShortHeuristics(sport);
-    const [sharpOdds, sharpNba, sharpInjuries, sharpSignals] = await Promise.all([
-      fetchLiveOdds(sport, game || undefined),
-      sport === 'NBA' || sport === 'WNBA' ? fetchNBAScheduleToday() : fetchESPNScoreboard(sport),
-      fetchInjuries(sport, game || undefined),
-      fetchSharpSignals(sport),
-    ]);
-    const sharpOddsBlock = [
-      `\nLIVE ODDS (Pinnacle/DraftKings — use for CLV and line movement):\n${sharpOdds}`,
-      sharpNba || '',
-      sharpInjuries ? `\n${sharpInjuries}` : '',
-      sharpSignals ? `\n${sharpSignals}` : '',
-    ].filter(Boolean).join('\n');
-
-    const prompt = `
-${SHARP_IDENTITY()}
-
-You are a sharp money tracking analyst. Today is ${today}. Sport: ${sport}.
-${gameCtx}${betCtx}
-${sharpOddsBlock}
-${sharpHeuristics}
-
-Using the above heuristics, identify real sharp action. Specifically look for:
-- CLV opportunities (lines better than opening)
-- RLM (line moves against public — CONTRARIAN_SIGNAL)
-- Steam moves (sharp syndicate action causing fast line movement)
-- Derivative market value (softer lines in 1H/1Q/team totals/F5)
-- Injury context that moves EV but market hasn't fully adjusted
-
-⛔ DO NOT output ev percentages — math engine computes those. Do NOT invent line moves; only cite lines in LIVE ODDS.
-Output ONLY this raw JSON:
-{
-  "sport": "${sport}",
-  "steam_moves": [
-    {
-      "game": "Team A vs Team B — TIME ET",
-      "bet": "Exact bet from LIVE ODDS e.g. Celtics -4.5",
-      "opening_line": "e.g. -3",
-      "current_line": "e.g. -4.5",
-      "move": "e.g. 1.5 points",
-      "direction": "STEAM",
-      "why": "[LIVE ODDS] Sharp hammered this side. Line moved fast with low public %"
-    }
-  ],
-  "rlm": [
-    {
-      "game": "Team C vs Team D — TIME ET",
-      "bet": "Exact bet from LIVE ODDS",
-      "opening_line": "opening",
-      "current_line": "current",
-      "move": "moved description",
-      "direction": "RLM",
-      "why": "[LIVE ODDS] Public majority on Team C but line moved to Team D — sharps on opposite side"
-    }
-  ],
-  "best_ev_plays": [
-    {
-      "game": "Game — TIME ET",
-      "bet": "Best value pick from LIVE ODDS",
-      "odds": "-110",
-      "why": "[SOURCE] Specific sourced reason why this line has value"
-    },
-    {
-      "game": "Game — TIME ET",
-      "bet": "Second best from LIVE ODDS",
-      "odds": "+130",
-      "why": "[SOURCE] Specific sourced reason"
-    },
-    {
-      "game": "Game — TIME ET",
-      "bet": "Third best from LIVE ODDS",
-      "odds": "-105",
-      "why": "[SOURCE] Specific sourced reason"
-    }
-  ],
-  "hash": "Σ_${Math.random().toString(36).substring(7).toUpperCase()}",
-  "timestamp": "${new Date().toLocaleTimeString()}"
-}
-
-Rules:
-- ${sport} ONLY. Real games tonight.
-- steam_moves: 2-3 entries. Lines that moved sharply.
-- rlm: 1-2 entries. Public on one side, line moves opposite.
-- best_ev_plays: exactly 3. Best +EV bets on the slate.
-- No filler. Raw JSON only.
-`.trim();
-
-    const raw = await ask(prompt);
-    const parsed = parseJSON(raw) as Record<string, unknown>;
-    if (!parsed || typeof parsed !== 'object') {
-      return res.status(500).json({ error: "PARSE_FAILED", message: "AI returned invalid data. Try again." });
-    }
-    const sharpResult = { ...parsed, sport, timestamp: new Date().toLocaleTimeString() };
-    setCache(sharpCacheKey, sharpResult);
-    res.json(sharpResult);
-
-  } catch (e: unknown) {
-    const msg = e instanceof Error ? e.message : String(e);
-    console.error("SHARP_MONEY_FAILURE:", msg);
-    res.status(500).json({ error: "SHARP_MONEY_FAILURE", message: msg });
-  }
-});
-
-// ─────────────────────────────────────────────────────────────────────────────
-// SHARP SCANNER — alias for /api/sharp-money (matches frontend route)
-// ─────────────────────────────────────────────────────────────────────────────
-app.get('/api/sharp-scanner', async (req: express.Request, res: express.Response) => {
-  if (rateLimit(req, 5, 60_000)) return res.status(429).json({ error: "RATE_LIMIT" });
-
-  try {
-    const sport = ((req.query.sport as string) || 'NBA').toUpperCase();
-    const cacheKey = `sharp:${sport}:slate`;
-    const cached = getCached(cacheKey);
-    if (cached) { res.json(cached); return; }
-
-    const betCtx = getSportBetContext(sport);
-    const sharpHeuristics = getShortHeuristics(sport);
-    const today = todayStr();
-    const [odds, schedule, injuries, signals] = await Promise.all([
-      fetchLiveOdds(sport),
-      sport === 'NBA' || sport === 'WNBA' ? fetchNBAScheduleToday() : fetchESPNScoreboard(sport),
-      fetchInjuries(sport),
-      fetchSharpSignals(sport),
-    ]);
-    const ctx = [
-      `\nLIVE ODDS:\n${odds}`,
-      schedule || '',
-      injuries ? `\n${injuries}` : '',
-      signals ? `\n${signals}` : '',
-    ].filter(Boolean).join('\n');
-
-    const seed = Math.random().toString(36).substring(7).toUpperCase();
-    const ts = new Date().toLocaleTimeString();
-    const prompt = `
-${SHARP_IDENTITY()}
-You are a sharp money tracking analyst. Today is ${today}. Sport: ${sport}.
-${betCtx}
-${ctx}
-${sharpHeuristics}
-
-Output ONLY raw JSON:
-{
-  "sport": "${sport}",
-  "steam_moves": [{"game":"...","bet":"...","opening_line":"...","current_line":"...","move":"...","direction":"STEAM","why":"...","ev":"..."}],
-  "rlm": [{"game":"...","bet":"...","opening_line":"...","current_line":"...","move":"...","direction":"RLM","why":"...","ev":"..."}],
-  "best_ev_plays": [{"game":"...","bet":"...","odds":"...","ev":"...","why":"..."}],
-  "hash": "Σ_${seed}",
-  "timestamp": "${ts}"
-}
-
-Rules: ${sport} ONLY. Real games tonight. steam_moves 2-3. rlm 1-2. best_ev_plays exactly 3. Raw JSON only.
-CRITICAL — "ev" fields: NEVER compute or invent a number. Only quote an implied-probability gap that appears verbatim in the data blocks above (e.g. "Pinnacle 54.2% vs DK 49.8%"). If no gap is shown in the data, write "N/A".
-`.trim();
-
-    const raw = await ask(prompt);
-    const parsed = parseJSON(raw) as Record<string, unknown>;
-    if (!parsed || typeof parsed !== 'object') {
-      return res.status(500).json({ error: "PARSE_FAILED" });
-    }
-    const result = { ...parsed, sport, timestamp: ts };
-    setCache(cacheKey, result);
-    res.json(result);
-  } catch (e: unknown) {
-    const msg = e instanceof Error ? e.message : String(e);
-    res.status(500).json({ error: "SHARP_SCANNER_FAILURE", message: msg });
-  }
+  const sport = normalizeKnownSport(req.query.sport ?? 'NBA', SPORT_KEYS);
+  if (!sport) return res.status(400).json({ error: 'UNKNOWN_SPORT', known: Object.keys(SPORT_KEYS) });
+  if (!ODDS_API_KEY) return res.status(503).json({ error: "ODDS_API_NOT_CONFIGURED" });
+  const cacheKey = `sharpmath:${sport}`;
+  const cached = getCached(cacheKey);
+  if (cached) { res.json(cached); return; }
+  const result = { ...sharpScanPayload(sport, await fetchSharpGaps(sport)), timestamp: new Date().toLocaleTimeString() };
+  setCache(cacheKey, result);
+  res.json(result);
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
