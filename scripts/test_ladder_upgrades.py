@@ -11,13 +11,22 @@ ea.load_all()
 
 
 # ── Tennis fusion ─────────────────────────────────────────────────────────────
+def _rublev_darderi(odds):
+    return ea.predict(ea.PredictReq(sport="TENNIS", home_team="Andrey Rublev", away_team="Luciano Darderi",
+                                    home_odds=odds, away_odds=odds, surface="Clay"))
+
+
 def test_tennis_headline_prob_is_the_fuse_when_serve_stats_exist():
-    out = ea.predict(ea.PredictReq(sport="TENNIS", home_team="Andrey Rublev",
-                                   away_team="Luciano Darderi",
-                                   home_odds=-100, away_odds=-100, surface="Clay"))
+    out = _rublev_darderi(-110)                    # -110/-110 = no market: v4 + 25% serve engine
     pts, srv = out["points_model_home_prob"], out["serve_model_home_prob"]
-    assert abs(out["home_cover_prob"] - (pts + srv) / 2) < 1e-3  # fields rounded to 3dp
+    assert abs(out["home_cover_prob"] - (0.75 * pts + 0.25 * srv)) < 1e-3  # fields rounded to 3dp
     assert "+ServeFused" in out["method"]
+
+
+def test_tennis_market_anchor_gives_the_serve_engine_no_weight():
+    out = _rublev_darderi(-100)                    # real prices: the backtested anchor is the headline
+    assert abs(out["home_cover_prob"] - out["points_model_home_prob"]) < 1e-3
+    assert "+MarketAnchor" in out["method"] and "+ServeFused" not in out["method"]
 
 
 def test_tennis_split_router_still_fires_on_raw_lens_gap():

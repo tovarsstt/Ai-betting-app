@@ -81,6 +81,8 @@ def season_key(utc: str) -> int:
 
 def hist_starters() -> dict:
     """team -> chronological list of (season, starting-QB id) (2012-2025 from the study files)."""
+    if not (KG / "espn_nfl_events.jsonl").exists() or not (KG / "espn_nfl_box.jsonl").exists():
+        return {}                                              # /tmp was wiped: backup_flag only looks at the same season, which the ledger replays
     ev = {json.loads(l)["id"]: json.loads(l) for l in (KG / "espn_nfl_events.jsonl").open()}
     rows = []
     for l in (KG / "espn_nfl_box.jsonl").open():
@@ -116,9 +118,11 @@ def wind_mph(city: str, utc: str) -> float | None:
         return None
 
 
-def indoor_home_teams() -> set:
+def indoor_home_teams(ledger_games: dict | None = None) -> set:
     """ESPN gives no reliable roof flag, so derive it: home teams whose games were indoor/closed-roof in >=70% of 2018+ games (spreadspoke weather_detail/stadium)."""
     import pandas as pd
+    if not (KG / "nfl_spreadspoke/spreadspoke_scores.csv").exists():    # wiped from /tmp: reuse the flags already frozen in the ledger
+        return {g["home"] for g in (ledger_games or {}).values() if g.get("indoor")}
     d = pd.read_csv(KG / "nfl_spreadspoke/spreadspoke_scores.csv")
     d = d[d.schedule_season >= 2018]
     ind = d.weather_detail.fillna("").str.contains("indoor|retractable \\(closed", case=False) | d.stadium.fillna("").str.contains("dome", case=False)
@@ -132,7 +136,7 @@ def update() -> dict:
     seen = set(led["games"])
     ev = [e for e in new_events(FREEZE_FROM) if str(e["id"]) not in seen]
     hist = hist_starters()
-    domes = indoor_home_teams()
+    domes = indoor_home_teams(led["games"])
     # replay already-ledgered 2026 games into the history so flags stay past-only and ordered
     for gid, g in sorted(led["games"].items(), key=lambda kv: kv[1]["utc"]):
         for team, q in g["starters"].items():

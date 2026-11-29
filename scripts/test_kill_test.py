@@ -27,7 +27,9 @@ def test_split_match_emits_router_not_bare_no_bet():
 
 
 def test_darderi_retro_floors_give_the_winning_answer():
-    r = _predict("Andrey Rublev", "Luciano Darderi", surface="Clay")["split_robust_markets"]
+    # -110/-110 = "no market given": with real odds v4 anchors to the market and the floors stop being the model's own
+    r = ea.predict(ea.PredictReq(sport="TENNIS", home_team="Andrey Rublev", away_team="Luciano Darderi",
+                                 home_odds=-110, away_odds=-110, surface="Clay"))["split_robust_markets"]
     # offered that morning: Rublev ML 1.68, Darderi wins-a-set 1.42
     assert 1.68 >= r["home_ml"]["blend_floor_odds"]     # Rublev ML was the play (won)
     assert 1.42 < r["away_wins_a_set"]["blend_floor_odds"]  # Darderi set leg fails (lost)
