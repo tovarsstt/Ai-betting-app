@@ -170,6 +170,18 @@ def _prices(side: dict | None) -> dict:
             "value": cur.get("value")}
 
 
+def same_line(side: dict | None, line: Any) -> bool:
+    """True when this book's side is quoted at the trend's line. Books mix lines inside one market (over 0.5 next to over 1.5) and a different
+    line is a different bet. Markets without a line (moneylines) have nothing to mismatch."""
+    value = _prices(side)["value"]
+    if line is None or value is None:
+        return True
+    try:
+        return abs(float(value) - float(line)) < 1e-9
+    except (TypeError, ValueError):
+        return False
+
+
 def _opening(side: dict | None) -> dict:
     op = (side or {}).get("opening") or {}
     odds = op.get("odds") or {}
@@ -214,6 +226,8 @@ def trends(league: str) -> list[dict]:
         best_book, best_dec, open_dec = None, None, None
         for name, sides in books.items():
             if not isinstance(sides, dict):
+                continue
+            if not same_line(sides.get(outcome), t.get("line")):
                 continue
             p = _prices(sides.get(outcome))
             if p["decimal"] and (best_dec is None or p["decimal"] > best_dec):

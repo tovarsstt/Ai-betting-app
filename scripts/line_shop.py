@@ -75,6 +75,8 @@ def scan_market(trend: dict, min_books: int = MIN_BOOKS,
     for name, sides in books.items():
         if not isinstance(sides, dict):
             continue
+        if not (lmt.same_line(sides.get(side), trend.get("line")) and lmt.same_line(sides.get(other), trend.get("line"))):
+            continue                           # another line is another bet: it was reported as a +29 point "edge"
         a, b = _dec(sides.get(side)), _dec(sides.get(other))
         f = devig_pair(a, b)
         if f is None:
