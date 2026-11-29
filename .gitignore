@@ -81,6 +81,7 @@ data/.refresh_all.lock
 data/nfl_drive_sim_params.pkl*
 data/nfl_drive_sim_params.week.json
 data/prop_lines*.jsonl
+data/prop_prices_linemate.jsonl
 data/*_history.jsonl
 data/line_snapshots.jsonl
 data/live_snapshots.jsonl
