@@ -1,6 +1,6 @@
 import { useState } from "react";
+import { AiNotice } from "@/components/AiNotice";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, Trophy, GitMerge, TrendingUp, Target, Zap, AlertTriangle } from "lucide-react";
@@ -10,10 +10,11 @@ import { useMutation } from "@tanstack/react-query";
 const SPORTS = ["NBA", "WNBA", "NFL", "MLB", "SOCCER", "TENNIS", "F1", "ALL"];
 
 interface ParlayLeg { pick: string; odds: string; why: string; game?: string; }
-interface ParlayBlock { legs: ParlayLeg[]; combined_odds: string; why: string; ev: string; game?: string; }
+interface ParlayBlock { legs: ParlayLeg[]; combined_odds: string; why: string; game?: string; }
 interface ParlaysResult {
+  ai_notice?: string;
   sport: string;
-  best_pick: { selection: string; odds: string; why: string; ev: string; units: string; game: string; };
+  best_pick: { selection: string; odds: string; why: string; game: string; };
   sgp: ParlayBlock;
   multi_parlay: ParlayBlock;
   ev_parlay: ParlayBlock;
@@ -31,7 +32,6 @@ function ParlayCard({ title, icon: Icon, block, color }: { title: string; icon: 
             <Icon className={cn("w-4 h-4", color)} />
             <span className="text-[11px] font-black uppercase tracking-[0.15em] text-muted-foreground">{title}</span>
           </div>
-          <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[11px] font-black">{block.ev}</Badge>
         </div>
         <div className="mt-3 flex items-center gap-4">
           <div className="text-3xl font-black text-primary">{block.combined_odds}</div>
@@ -115,6 +115,8 @@ export default function ParlaysPage() {
 
       {data && (
         <div className="space-y-8 animate-in slide-in-from-bottom-8 duration-700">
+          <AiNotice text={data.ai_notice} />
+
           {/* Best Pick */}
           <Card className="glass-card cave-border-profit overflow-hidden">
             <CardHeader className="bg-emerald-500/5 border-b border-emerald-500/20 px-6 py-4">
@@ -134,11 +136,6 @@ export default function ParlaysPage() {
                     <div className="text-3xl font-black text-primary">{data.best_pick.odds}</div>
                     <div className="text-[11px] font-mono text-muted-foreground uppercase">Odds</div>
                   </div>
-                  <div className="text-center">
-                    <div className="text-xl font-black text-emerald-400">{data.best_pick.ev}</div>
-                    <div className="text-[11px] font-mono text-muted-foreground uppercase">EV</div>
-                  </div>
-                  <Badge className="bg-primary/10 text-primary font-black text-xs">{data.best_pick.units}</Badge>
                 </div>
               </div>
             </CardContent>

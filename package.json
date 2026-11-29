@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "test": "python3 -m pytest",
     "test:js": "node --import tsx --test src/utils/*.test.ts",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc -p tsconfig.server.json"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.92.0",

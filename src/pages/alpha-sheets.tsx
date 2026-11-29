@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AiNotice } from "@/components/AiNotice";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,6 +23,7 @@ interface AlphaItem {
 }
 
 interface AlphaSheet {
+  ai_notice?: string;
   title: string;
   subtitle: string;
   data: AlphaItem[];
@@ -145,6 +147,8 @@ export default function AlphaSheetsPage() {
             <h2 className="text-2xl font-black tracking-tighter uppercase">{data.title}</h2>
             <p className="text-xs text-muted-foreground">{data.subtitle}</p>
           </div>
+
+          <AiNotice text={data.ai_notice} />
 
           {data.data.length === 0 ? (
             <Card className="glass-card p-8 text-center">

@@ -192,12 +192,14 @@ export interface ParlayBlock {
 
 export interface ParlaysPayload {
   sport: string;
+  hash?: string;
+  timestamp?: string;
   best_pick: {
     selection: string;
     odds: string;
     why: string;
-    // REMOVED: ev (AI-invented)
-    units: string;
+    // REMOVED: ev and units (AI-invented; stripped by utils/aiPicks.ts)
+    units?: string;
     game: string;
   };
   sgp: ParlayBlock;

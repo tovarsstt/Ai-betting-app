@@ -1,5 +1,4 @@
 import express from 'express';
-// @ts-expect-error - no types
 import cors from 'cors';
 import dotenv from 'dotenv';
 import Anthropic from '@anthropic-ai/sdk';
@@ -10,6 +9,8 @@ import { fileURLToPath } from 'url';
 import { readFileSync, writeFileSync } from 'fs';
 import { impliedProb, devig, toDecimal, marginToWinProb, normalCDF } from './src/utils/mathUtils.js';
 import { parseJSON, parseOddsForTeams, parseMatchupsFromOdds, parseSelectionIdentity } from './src/utils/parsers.js';
+import { bindHost, isAllowedOrigin } from './src/utils/netGuard.js';
+import { stripAiNumbers, AI_STAMP } from './src/utils/aiPicks.js';
 import { computeSharpGaps, formatSharpSignals, sharpScanPayload, type SharpGap } from './src/utils/sharpGaps.js';
 import { getCached, setCache } from './src/utils/cache.js';
 import { loadLedger, addPick, addPickUnique, settlePick, stampClosingOdds, computeStats, hasPendingDuplicate } from './src/utils/ledger.js';
@@ -51,7 +52,7 @@ setInterval(() => { MODEL_WEIGHTS = loadModelWeights(); }, 30 * 60 * 1000);
 const app = express();
 const port = Number(process.env.PORT) || 3001;
 
-app.use(cors());
+app.use(cors({ origin: (origin, done) => done(null, isAllowedOrigin(origin)) }));
 app.use(express.json({ limit: '1mb' }));
 
 // ── Remote-access gate (phone away from home wifi) ───────────────────────────
@@ -71,7 +72,7 @@ function cookieVal(req: express.Request, name: string): string | null {
   return null;
 }
 app.get('/unlock', (req: express.Request, res: express.Response) => {
-  if (!APP_TOKEN) return res.status(200).send('no APP_TOKEN set — app is open on LAN');
+  if (!APP_TOKEN) return res.status(200).send('no APP_TOKEN set — the app only answers this Mac');
   if (req.query.token !== APP_TOKEN) return res.status(401).send('wrong token');
   res.setHeader('Set-Cookie',
     `${TOKEN_COOKIE}=${encodeURIComponent(APP_TOKEN)}; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax`);
@@ -625,6 +626,7 @@ interface OddsEvent {
   away_team: string;
   bookmakers: Array<{
     key: string;
+    title: string;           // the odds API sends it; the line-gap and arbitrage code read it
     markets: Array<{
       key: string;
       outcomes: Array<{ name: string; price: number; point?: number }>;
@@ -2369,7 +2371,8 @@ async function ask(prompt: string, model = "claude-fable-5"): Promise<string> {
       betas: ["server-side-fallback-2026-06-01"],
       fallbacks: [{ model: "claude-opus-4-8" }],
       messages: [{ role: "user", content: prompt }],
-    });
+    // `fallbacks` is newer than the installed SDK types; the API accepts it with the beta header above
+    } as unknown as Anthropic.Beta.Messages.MessageCreateParamsNonStreaming);
     // Whole fallback chain refused → treat like a provider failure below.
     if (msg.stop_reason === "refusal") throw new Error("CLAUDE_REFUSAL");
     // Always-on thinking puts a thinking block first — never read content[0].
@@ -2514,10 +2517,11 @@ Real player names, real team names. Every logic bullet must have a [SOURCE] tag.
     if (prophetCached) { res.json(prophetCached); return; }
 
     const raw = await ask(prompt);
-    const parsed = parseJSON(raw) as Record<string, unknown>;
-    if (!parsed || typeof parsed !== 'object') {
+    const aiRaw = parseJSON(raw) as Record<string, unknown>;
+    if (!aiRaw || typeof aiRaw !== 'object') {
       return res.status(500).json({ error: "PARSE_FAILED", message: "AI returned invalid data. Try again." });
     }
+    const parsed = stripAiNumbers(aiRaw);   // aiRaw.win_prob is read once below, only to grade the AI later
 
     // ── Math-computed fields (ground truth — not AI) ──────────────────────────
     let implied_prob: number | null = null;
@@ -2536,7 +2540,7 @@ Real player names, real team names. Every logic bullet must have a [SOURCE] tag.
         devigged_prob = Math.round((implied_prob / TYPICAL_OVERROUND) * 10) / 10;
         const dec = toDecimal(oddsNum);
         payout_100 = Math.round((dec - 1) * 100 * 10) / 10;                 // net profit on $100 bet
-        const aiWinProb = typeof parsed.win_prob === 'number' ? parsed.win_prob as number : null;
+        const aiWinProb = typeof aiRaw.win_prob === 'number' ? aiRaw.win_prob : null;
         // The LLM's win_prob feeds calibration + the edge: a 62 (percent) or NaN here would make edge_pct 6000%.
         if (aiWinProb !== null && aiWinProb > 0 && aiWinProb < 1) {
           predictedProb = aiWinProb;   // logged only, to grade the AI against results; it is NOT shown as an edge
@@ -2569,6 +2573,7 @@ Real player names, real team names. Every logic bullet must have a [SOURCE] tag.
       edge_pct,        // always null here: there is no validated model for this pick, and an AI guess is not an edge
       upset_alert,     // math only — fires when pick's fair win prob < 45%
       lint,            // pre-bet gate verdict on this pick's price band
+      ...AI_STAMP,
       hash: "Σ_" + Math.random().toString(36).substring(7).toUpperCase(),
     };
     // 60 min — slates don't reprice fast; halves repeat LLM cost without pick staleness
@@ -2922,7 +2927,6 @@ app.post('/api/analyze-unified', async (req: express.Request, res: express.Respo
             most_likely_pick?: LadderRow;
             model_gate?: { standalone_allowed: boolean; reason?: string } | null;
             model_skill?: ModelSkill | null;
-            profile?: ClubProfilePayload | null;
             markets?: {
               totals?: Record<string, { over: number; under: number }>;
               btts?: { yes: number; no: number };
@@ -2949,10 +2953,11 @@ app.post('/api/analyze-unified', async (req: express.Request, res: express.Respo
             market_recommendation?: { primary_pick?: { market: string; side: string; model_prob: number };
               win_draw_lose?: { win: number; draw: number; lose: number };
               double_chance?: { fav_or_draw: number }; draw_no_bet?: { fav: number }; favorite?: string };
-            profile?: {
+            // one field, two consumers: the page takes it as ClubProfilePayload, the prompt reads the team form inside it
+            profile?: (ClubProfilePayload & {
               home?: SoccerTeamForm; away?: SoccerTeamForm;
               h2h?: { n: number; w: number; d: number; l: number; gf: number; ga: number; last: string };
-            };
+            }) | null;
           };
           // Engine blocks the page renders as data (rule 24): the ladder was
           // being computed and never leaving the server.
@@ -3183,7 +3188,7 @@ Output ONLY this raw JSON (no markdown):
     if (cached) { res.json(cached); return; }
 
     const unifiedRaw = await ask(unifiedPrompt);
-    const unified = parseJSON(unifiedRaw) as Record<string, unknown>;
+    const unified = stripAiNumbers(parseJSON(unifiedRaw) as Record<string, unknown>);
 
     if (!unified || typeof unified !== 'object') {
       return res.status(500).json({ error: "PARSE_FAILED", message: "AI returned invalid data. Try again." });
@@ -3228,9 +3233,10 @@ Output ONLY this raw JSON (no markdown):
     const topOddsNum = parseInt(topOddsStr.replace(/[^-\d]/g, ''), 10);
     const topImp = impliedPct(topOddsNum);
 
-    const exec = unified as SwarmAgentData;
-    const payload: SwarmFinalPayload = {
+    const exec = unified as unknown as SwarmAgentData;
+    const payload: SwarmFinalPayload & typeof AI_STAMP = {
       ...exec,
+      ...AI_STAMP,
       bet_structure: getBetStructure(topOddsNum),
       implied_prob: topImp ?? undefined,
       model_prob: resolveModelProb(String(exec.primary_single ?? '')),
@@ -3340,7 +3346,7 @@ Output ONLY raw JSON array:
 `.trim();
 
   const raw = await ask(prompt);
-  const rawData = parseJSON(raw) as Array<Record<string, unknown>>;
+  const rawData = stripAiNumbers(parseJSON(raw) as Array<Record<string, unknown>>);
 
   // Server-side math — never trust AI for numbers
   const data: AlphaSheetItem[] = (Array.isArray(rawData) ? rawData : []).map((item, idx) => {
@@ -3383,9 +3389,10 @@ Output ONLY raw JSON array:
     F1:     "F1 DRIVER PROP SHEET",
   };
 
-  const result: AlphaSheetContainer = {
+  const result: AlphaSheetContainer & typeof AI_STAMP = {
     title: titles[s] || `${s} PROP SHEET`,
-    subtitle: `Caveman Locks AI Edge — ${today}`,
+    subtitle: `Ordenado por probabilidad del mercado — ${today}`,
+    ...AI_STAMP,
     data: ranked,
     timestamp: new Date().toLocaleDateString()
   };
@@ -3549,7 +3556,7 @@ Rules:
     if (parlayCached) { res.json(parlayCached); return; }
 
     const raw = await ask(prompt);
-    const parsed = parseJSON(raw) as Omit<ParlaysPayload, 'sport' | 'hash' | 'timestamp'>;
+    const parsed = stripAiNumbers(parseJSON(raw) as Omit<ParlaysPayload, 'sport' | 'hash' | 'timestamp'>);
     if (!parsed || typeof parsed !== 'object') {
       return res.status(500).json({ error: "PARSE_FAILED", message: "AI returned invalid data. Try again." });
     }
@@ -3585,8 +3592,9 @@ Rules:
         : null,
     } : bp;
 
-    const payload: ParlaysPayload = {
+    const payload: ParlaysPayload & typeof AI_STAMP = {
       ...parsed,
+      ...AI_STAMP,
       best_pick: enrichedBestPick as ParlaysPayload['best_pick'],
       sgp: withMathCombined(parsed.sgp) as ParlaysPayload['sgp'],
       multi_parlay: withMathCombined(parsed.multi_parlay) as ParlaysPayload['multi_parlay'],
@@ -3611,7 +3619,7 @@ Rules:
           game: bpGame,
           selection: bpSel,
           odds: bpOddsNum,
-          stake_units: /2\s*UNIT/i.test(String(bp?.units ?? '')) ? 2 : 1,
+          stake_units: 1,   // flat: an AI does not get to size a bet
           source: 'parlays',
           ...parseSelectionIdentity(bpSel, bpGame),  // structured identity for CLV capture
         });
@@ -3695,10 +3703,11 @@ Be specific. Real data. No filler.
 `.trim();
 
     const raw = await ask(prompt);
-    const parsed = parseJSON(raw);
-    if (!parsed || typeof parsed !== 'object') {
+    const aiOut = parseJSON(raw);
+    if (!aiOut || typeof aiOut !== 'object') {
       return res.status(500).json({ error: "PARSE_FAILED", message: "AI returned invalid data. Try again." });
     }
+    const parsed = { ...stripAiNumbers(aiOut as Record<string, unknown>), ...AI_STAMP };
     setCache(quantumCacheKey, parsed);
     res.json(parsed);
 
@@ -3942,7 +3951,7 @@ Output ONLY raw JSON — no markdown:
     try {
       const g = parseJSON(gameRaw);
       if (!g || typeof g !== 'object' || Array.isArray(g)) throw new Error("not an object");
-      game = g as Record<string, unknown>;
+      game = stripAiNumbers(g as Record<string, unknown>);
     } catch {
       return res.status(500).json({ error: "PARSE_FAILED", message: "AI returned invalid game data. Try again." });
     }
@@ -3950,7 +3959,7 @@ Output ONLY raw JSON — no markdown:
     let daily: Record<string, unknown> = {};
     try {
       const d = parseJSON(dailyRaw);
-      if (d && typeof d === 'object' && !Array.isArray(d)) daily = d as Record<string, unknown>;
+      if (d && typeof d === 'object' && !Array.isArray(d)) daily = stripAiNumbers(d as Record<string, unknown>);
     } catch { /* daily picks are optional — continue without them */ }
 
     // Server-side math — compute implied_prob + bet_structure for every pick
@@ -3978,6 +3987,7 @@ Output ONLY raw JSON — no markdown:
       ...enrichedGame,
       pick_of_day: enrichPick(daily.pick_of_day as Record<string, unknown>),
       parlay_of_day: daily.parlay_of_day,
+      ...AI_STAMP,
       hash: "FB_" + Math.random().toString(36).substring(7).toUpperCase(),
     };
     setCache(cacheKey, payload, 20 * 60 * 1000);
@@ -5305,6 +5315,7 @@ if (process.env.DISABLE_FEED_HEALTH !== 'true') {
   console.info('[FEEDS] upstream health watchdog scheduled — daily 06:30 + on boot');
 }
 
-app.listen(port, '0.0.0.0', () => {
+app.listen(port, bindHost(APP_TOKEN), () => {
+  if (!APP_TOKEN) console.info('Only this Mac can reach the app. To open it on your Wi-Fi, set APP_TOKEN in .env.');
   console.info(`CTE LOCKS Engine live → http://localhost:${port}`);
 });

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AiNotice } from "@/components/AiNotice";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -165,6 +166,7 @@ interface AnalyzeResult {
 }
 
 interface ProphetResult {
+  ai_notice?: string;
   selection: string;
   odds: string;
   game_name: string;
@@ -1597,6 +1599,8 @@ export default function GameBreakdown() {
             </div>
           </div>
         )}
+
+        {(swarmData || prophetData) && <AiNotice text={(swarmData as { ai_notice?: string } | undefined)?.ai_notice ?? prophetData?.ai_notice} />}
 
         {/* ── Prophet Result ── */}
         {prophetData && !swarmData && (

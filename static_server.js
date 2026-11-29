@@ -2,6 +2,7 @@ import http from 'http';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import dotenv from 'dotenv';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -66,6 +67,8 @@ const server = http.createServer((req, res) => {
     });
 });
 
-server.listen(5173, '0.0.0.0', () => {
+dotenv.config({ path: path.join(__dirname, '.env') });
+// same rule as the API (src/utils/netGuard.ts): this server proxies /api, so it only opens to the Wi-Fi when APP_TOKEN protects it
+server.listen(5173, process.env.APP_TOKEN ? '0.0.0.0' : '127.0.0.1', () => {
     console.log('✅ Zero-Dep Production Server active at http://localhost:5173');
 });
