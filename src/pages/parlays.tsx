@@ -121,7 +121,7 @@ export default function ParlaysPage() {
           <Card className="glass-card cave-border-profit overflow-hidden">
             <CardHeader className="bg-emerald-500/5 border-b border-emerald-500/20 px-6 py-4">
               <CardTitle className="text-xs font-black uppercase tracking-[0.3em] text-emerald-400 flex items-center gap-2">
-                <Trophy className="w-4 h-4" /> Best Single Bet Tonight
+                <Trophy className="w-4 h-4" /> Selección de la IA (sin validar)
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">

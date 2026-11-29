@@ -74,3 +74,10 @@ Yardas: razón real/sustituta de jugadores con línea parecida, reescalada para 
 **Nada se ajusta con 2026.** Prueba: líneas reales 2026 guardadas (semanas 5-11), Brier en la línea y en líneas alternas (yardas ×0.5/0.75/1.25/1.5; conteos ±1/±2).
 Rivales: (a) curva simple (normal en yardas, Poisson en conteos) centrada en la línea, (b) el método de props que la app usa hoy (`line_model_service.prop_price`) donde exista.
 Pasa si la mejora media tiene intervalo 95% (bootstrap por juego) sin incluir 0.
+
+Nota: tras la prueba se corrigió el cálculo de puntos por equipo (el margen ahora queda exacto). Con la corrección, contra el método anterior quedan IGUAL (+0.00066, IC95 [-0.00009,+0.00140]);
+contra el simulador siguen MEJOR.
+
+### Resultado de la sexta familia (3,442 líneas 2026)
+Líneas alternas vs curva simple: MEJORA (+0.00141, IC95 [+0.00075,+0.00206]). Por mercado: yardas de pase, carrera y recepción mejoran; completions EMPEORA; el resto igual.
+Línea principal vs método anterior de la app: MEJORA.

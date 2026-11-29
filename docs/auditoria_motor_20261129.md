@@ -17,6 +17,22 @@ Reglas de las pruebas: `docs/prereg_nfl_20261129.md` (escritas antes de ver resu
 
 Los modelos de tenis y fútbol no se re-ajustaron: la prueba hecha en esos deportes es la de precio, no una de modelo.
 
+## Motor de probabilidades nuevo (segunda ronda, mismo día)
+**`nfl_fair.py`** (moneyline, cualquier spread o total, puntos por equipo). Parte de la línea del mercado y aprende los números clave. Entrenado 2006-2020, probado 2021-2026 (1,592 juegos).
+
+| Contra | Mejora probada | Igual |
+|---|---|---|
+| Método anterior de la hoja NFL | margen exacto, total exacto (empates con la línea) | spreads alternos, totales alternos, puntos por equipo, moneyline |
+| Simulador (388 juegos 2024-25) | ganador (0.643 → 0.575), spreads alternos (0.260 → 0.238), totales (0.252 → 0.237), puntos por equipo (0.226 → 0.211) | |
+
+Corrección: la hoja NFL **ya usaba** multiplicadores en 3, 6, 7, 10 y 14; la comparación "14.9% real vs 5.3%" era contra una curva simple que esa hoja no usa.
+La mejora grande es frente al simulador, no frente a la hoja.
+
+**`nfl_props_fair.py`** (cualquier línea de un prop a partir de la línea principal). Forma aprendida con 2015-2025; examen: 3,442 líneas reales de 2026.
+Calibrado en líneas alternas (dice 23% → pasa 20%; 62% → 63%; 91% → 93%). Mejor que una curva simple en yardas de pase, carrera y recepción; **peor en completions**.
+El método anterior (`prop_price`) decía 70% de confianza y acertaba 55% (calculado sin defensa rival ni bajas). En la línea principal el motor nuevo dice ~50%: no tiene lado.
+Las líneas alternas se calificaron contra el resultado real, no contra precios alternos ofrecidos: no prueba ganancia.
+
 ## Cómo se comportan las líneas NFL
 - Cierre más preciso que apertura (error 9.64 vs 9.81). 25% de las líneas no se mueve; 38% se mueve 1.5+.
 - Tomar en la apertura el lado hacia donde luego se mueve habría ganado 60% (movimientos de 1.5+): es un techo, exige adivinar el movimiento.
@@ -35,14 +51,18 @@ Corregido hoy:
 5. Forward test caído tras reiniciar; 2 tests viejos de tenis; rutas del servidor usadas por las páginas sin commitear.
 
 Sigue mal o sin resolver:
-1. El simulador NFL no le gana al mercado. Úsalo para forma y correlaciones, con el centro en la línea.
+1. El simulador NFL es claramente peor que `nfl_fair.py` en probabilidades. Úsalo solo para guion y correlaciones (SGP).
 2. `data/wf_2026_live.jsonl` mezcla dos convenciones de signo del spread (`grade_live_preds.py` no usa ese campo).
-3. `prop_snapshots.py` no guarda precios en NFL y solo captura si la Mac está despierta cerca del kickoff (hay semanas con huecos).
-4. El prompt de Prophet y otras rutas con IA siguen eligiendo picks sin modelo validado; el `win_prob` de la IA se guarda para calificarla.
+3. ESPN no publica precios de props NFL. Corregido en parte: ahora se guardan precios de Linemate (pocas líneas, muchas casas) y se captura cualquier juego sin foto en 12 h. Si la Mac está apagada, no hay captura.
+4. Las rutas con IA siguen **eligiendo** picks sin modelo validado. Corregido en parte: ya no muestran números inventados y llevan aviso visible.
 5. `devigged_prob` en Prophet usa un margen fijo de 4.5% para cualquier mercado.
 6. La señal de tiempo se probó contra aperturas de ESPN cuya hora exacta se desconoce; usada días después vale menos.
-7. 24 errores de TypeScript antiguos en `server.ts` (no entra en el chequeo por defecto).
-8. Ramas viejas sin unir (`recuperar-apuesta`, `antigravity`, `ucl-nba-data-layer`), no revisadas a fondo.
+7. Corregido: `server.ts` compila sin errores y entra en `npm run typecheck`.
+8. Ramas viejas sin unir. Revisadas por inventario y notas, sin ejecutar su código:
+   - `recuperar-apuesta` y `antigravity` (68 archivos de código fuera de `main`): sims de uso y props, `nfl-lesiones-modelo`. Sus propias notas dicen que ni ratings, ni lesiones ni props le ganan al cierre.
+   - `ucl-nba-data-layer`, `determined-wright`, `data/*` (21-46 archivos): trabajo de sesiones en la nube (librería TS de apuestas, NBA/UCL).
+   - `quant-stacked-ensemble`, `feat/nfl-box-calibration`, `feat/tennis-market-anchor`: experimentos de pocos archivos.
+   Decisión: no unir en bloque (divergen desde mayo); portar una pieza solo si se prueba contra el motor actual.
 9. El repositorio de GitHub es público e incluye tickets personales.
 
 ## Datos para reproducir

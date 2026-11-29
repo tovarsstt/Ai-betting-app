@@ -16,5 +16,6 @@ Clonados superficialmente en una carpeta aislada y **solo leídos**: no se insta
 ## Cambio aplicado
 `scripts/math_engine.py` escuchaba en toda la red sin llave y su `/evolve` cambia el cálculo. Ahora solo en 127.0.0.1 (el servidor ya lo llamaba así).
 
-## Pendiente del usuario
-`APP_TOKEN` no está en `.env`: la API de la app (puerto 3001) queda abierta a quien esté en tu Wi-Fi y puede gastar cuota y escribir en el ledger. Poner `APP_TOKEN=<clave larga>` en `.env` y visitar `/unlock?token=...` una vez por dispositivo.
+## Acceso desde el Wi-Fi (corregido)
+Sin `APP_TOKEN` la API (3001) y la app (5173) solo responden en esta Mac, y otra página web no puede llamar a la API.
+Para usarla en el teléfono: poner `APP_TOKEN=<clave larga elegida por ti>` en `.env`, reiniciar, y visitar `/unlock?token=...` una vez en cada dispositivo.
