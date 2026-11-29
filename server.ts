@@ -299,6 +299,286 @@ async function fetchHistoricalContext(sport: string, matchup: string): Promise<s
   ].join('\n');
 }
 
+// ── ESPN Club Soccer League Resolution ────────────────────────────────────────
+// A club team doesn't map to one fixed ESPN route the way NBA/NFL do — it could
+// be in any of five domestic leagues or a UEFA competition. Search standings
+// across the known set and cache per route (3h — standings move slowly).
+const SOCCER_LEAGUE_ROUTES = [
+  'fifa.world', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1',
+  'uefa.champions', 'uefa.europa',
+];
+
+interface ESPNStandingRow {
+  team: string; teamId: string; record: string; home: string; away: string;
+  pointsFor: string; pointsAgainst: string; streak: string; rank?: string;
+}
+
+function stripDiacritics(s: string): string {
+  return s.normalize('NFKD').replace(/[̀-ͯ]/g, '');
+}
+
+function nameMatches(displayName: string, query: string): boolean {
+  const d = stripDiacritics(displayName.toLowerCase());
+  const q = stripDiacritics(query.toLowerCase().trim());
+  if (!q) return false;
+  if (d === q || d.includes(q) || q.includes(d)) return true;
+  // Word-level fallback: EVERY significant word of the shorter name must
+  // appear in the longer one — a single shared word ("Madrid", "United",
+  // "City") must never be enough on its own, or a search for "Atletico
+  // Madrid" wins on "Real Madrid" (found 2026-09-09 on a live UCL matchup —
+  // the accent-stripping above also fixes "Atlético" vs "Atletico" so this
+  // fallback is rarely even reached for that case).
+  const dWords = d.split(/\s+/).filter(w => w.length > 3);
+  const qWords = q.split(/\s+/).filter(w => w.length > 3);
+  if (!dWords.length || !qWords.length) return false;
+  const [shorter, longerStr] = qWords.length <= dWords.length ? [qWords, d] : [dWords, q];
+  return shorter.every(w => longerStr.includes(w));
+}
+
+async function fetchLeagueStandings(route: string): Promise<ESPNStandingRow[]> {
+  const cacheKey = `espn_standings_raw:soccer:${route}`;
+  const cached = getCached(cacheKey);
+  if (cached) return cached as ESPNStandingRow[];
+  try {
+    const yr = new Date().getFullYear();
+    const res = await fetch(
+      `https://site.api.espn.com/apis/v2/sports/soccer/${route}/standings?season=${yr}`,
+      { signal: AbortSignal.timeout(5000) }
+    );
+    if (!res.ok) return [];
+    const data = await res.json() as {
+      children?: Array<{ standings?: { entries?: Array<{
+        team: { id: string; displayName: string };
+        stats: Array<{ name: string; displayValue: string }>;
+      }> } }>;
+    };
+    const rows: ESPNStandingRow[] = [];
+    for (const group of (data.children ?? [])) {
+      for (const entry of (group.standings?.entries ?? [])) {
+        const s = Object.fromEntries(entry.stats.map(x => [x.name, x.displayValue]));
+        rows.push({
+          team: entry.team.displayName, teamId: entry.team.id,
+          record: s.overall ?? '', home: s.home ?? '', away: s.away ?? '',
+          pointsFor: s.pointsFor ?? '', pointsAgainst: s.pointsAgainst ?? '',
+          streak: s.streak ?? '', rank: s.rank,
+        });
+      }
+    }
+    setCache(cacheKey, rows, 3 * 60 * 60 * 1000);
+    return rows;
+  } catch { return []; }
+}
+
+// Find which ESPN soccer league route both teams of a matchup share.
+async function resolveSoccerLeague(team1: string, team2: string): Promise<
+  { route: string; rows: ESPNStandingRow[] } | null
+> {
+  for (const route of SOCCER_LEAGUE_ROUTES) {
+    const rows = await fetchLeagueStandings(route);
+    if (!rows.length) continue;
+    const has1 = rows.some(r => nameMatches(r.team, team1));
+    const has2 = !team2 || rows.some(r => nameMatches(r.team, team2));
+    if (has1 && has2) return { route, rows };
+  }
+  return null;
+}
+
+// ── Structured standings (JSON, for the UI — distinct from the text-block
+// fetchESPNTeamRecord() above, which feeds the AI prompt) ────────────────────
+type StandingsResult =
+  | { status: 'OK'; league?: string; teams: Array<Omit<ESPNStandingRow, 'teamId'>> }
+  | { status: 'NOT_FOUND' | 'UNSUPPORTED' };
+
+async function fetchStandingsFor(sport: string, matchup: string): Promise<StandingsResult> {
+  const teams = matchup.split(/\s+vs\.?\s+/i).map(t => t.trim()).filter(Boolean);
+  const t1 = teams[0] || '';
+  const t2 = teams[1] || '';
+  if (!t1) return { status: 'NOT_FOUND' };
+
+  // UCL is a soccer competition, not a separate sport — route it through the
+  // same club-league resolution (found 2026-09-09: a real UCL matchup came
+  // back UNSUPPORTED because only the literal string "SOCCER" was handled).
+  const sportU0 = sport.toUpperCase();
+  if (sportU0 === 'SOCCER' || sportU0 === 'UCL') {
+    const found = await resolveSoccerLeague(t1, t2);
+    if (!found) return { status: 'NOT_FOUND' };
+    const wanted = t2 ? [t1, t2] : [t1];
+    const teamsOut = wanted
+      .map(name => found.rows.find(r => nameMatches(r.team, name)))
+      .filter((r): r is ESPNStandingRow => !!r)
+      .map(({ teamId: _teamId, ...rest }) => rest);
+    if (!teamsOut.length) return { status: 'NOT_FOUND' };
+    return { status: 'OK', league: found.route, teams: teamsOut };
+  }
+
+  const slug = ESPN_SPORT_SLUG[sport.toUpperCase()];
+  if (!slug) return { status: 'UNSUPPORTED' };
+  const allTeams = await getESPNTeams(sport.toUpperCase());
+  const id1 = matchTeamId(t1, allTeams);
+  const id2 = t2 ? matchTeamId(t2, allTeams) : null;
+  if (!id1 && !id2) return { status: 'NOT_FOUND' };
+
+  const yr = new Date().getFullYear();
+  const cacheKey = `espn_standings_raw:${sport}:${yr}`;
+  let rows = getCached(cacheKey) as ESPNStandingRow[] | null;
+  if (!rows) {
+    try {
+      const res = await fetch(
+        `https://site.api.espn.com/apis/v2/sports/${slug.sport}/${slug.league}/standings?season=${yr}`,
+        { signal: AbortSignal.timeout(5000) }
+      );
+      if (!res.ok) return { status: 'NOT_FOUND' };
+      const data = await res.json() as {
+        children?: Array<{ standings?: { entries?: Array<{
+          team: { id: string; displayName: string };
+          stats: Array<{ name: string; displayValue: string }>;
+        }> } }>;
+      };
+      rows = [];
+      for (const group of (data.children ?? [])) {
+        for (const entry of (group.standings?.entries ?? [])) {
+          const s = Object.fromEntries(entry.stats.map(x => [x.name, x.displayValue]));
+          rows.push({
+            team: entry.team.displayName, teamId: entry.team.id,
+            record: s.wins && s.losses ? `${s.wins}-${s.losses}` : (s.overall ?? ''),
+            home: s.Home ?? s.home ?? '', away: s.Road ?? s.away ?? '',
+            pointsFor: s.pointsFor ?? '', pointsAgainst: s.pointsAgainst ?? '',
+            streak: s.streak ?? '',
+          });
+        }
+      }
+      setCache(cacheKey, rows, 3 * 60 * 60 * 1000);
+    } catch { return { status: 'NOT_FOUND' }; }
+  }
+  const teamsOut = [id1, id2]
+    .filter((id): id is string => !!id)
+    .map(id => rows!.find(r => r.teamId === id))
+    .filter((r): r is ESPNStandingRow => !!r)
+    .map(({ teamId: _teamId, ...rest }) => rest);
+  if (!teamsOut.length) return { status: 'NOT_FOUND' };
+  return { status: 'OK', teams: teamsOut };
+}
+
+// ── ESPN Starting Lineups (free) ──────────────────────────────────────────────
+// Pre-game rosters/formations are published by ESPN roughly 45-60 min before
+// kickoff (soccer) or on team announcement (other sports) — unavailable ahead
+// of that is real information, not a bug, so NOT_RELEASED is a distinct status.
+interface LineupPlayer { name: string; position?: string; jersey?: string }
+interface LineupSide { team: string; formation?: string; starters: LineupPlayer[] }
+type LineupsResult =
+  | { status: 'OK'; kickoff: string; home: LineupSide; away: LineupSide }
+  | { status: 'NOT_RELEASED'; kickoff: string }
+  | { status: 'NOT_FOUND' | 'UNSUPPORTED' };
+
+async function findESPNEvent(
+  routes: string[], sportPath: string, team1: string, team2: string,
+): Promise<{ route: string; eventId: string; date: string } | null> {
+  for (const route of routes) {
+    for (let dayOffset = 0; dayOffset <= 4; dayOffset++) {
+      const d = new Date();
+      d.setDate(d.getDate() + dayOffset);
+      const ymd = d.toISOString().slice(0, 10).replace(/-/g, '');
+      const cacheKey = `espn_sb_events:${sportPath}/${route}:${ymd}`;
+      let events = getCached(cacheKey) as Array<
+        { id: string; date: string; home: string; away: string }
+      > | null;
+      if (!events) {
+        try {
+          const res = await fetch(
+            `https://site.api.espn.com/apis/site/v2/sports/${sportPath}/${route}/scoreboard?dates=${ymd}`,
+            { signal: AbortSignal.timeout(5000) }
+          );
+          const data = res.ok ? await res.json() as {
+            events?: Array<{ id: string; date: string;
+              competitions: Array<{ competitors: Array<{ homeAway: string; team: { displayName: string } }> }>;
+            }>
+          } : {};
+          events = (data.events ?? []).map(e => {
+            const comps = e.competitions[0]?.competitors ?? [];
+            const home = comps.find(c => c.homeAway === 'home')?.team.displayName ?? '';
+            const away = comps.find(c => c.homeAway === 'away')?.team.displayName ?? '';
+            return { id: e.id, date: e.date, home, away };
+          });
+        } catch { events = []; }
+        setCache(cacheKey, events, 10 * 60 * 1000);
+      }
+      const hit = events.find(e =>
+        (nameMatches(e.home, team1) && (!team2 || nameMatches(e.away, team2))) ||
+        (nameMatches(e.away, team1) && (!team2 || nameMatches(e.home, team2)))
+      );
+      if (hit) return { route, eventId: hit.id, date: hit.date };
+    }
+  }
+  return null;
+}
+
+async function fetchStartingLineups(sport: string, matchup: string): Promise<LineupsResult> {
+  const teams = matchup.split(/\s+vs\.?\s+/i).map(t => t.trim()).filter(Boolean);
+  const t1 = teams[0] || '';
+  const t2 = teams[1] || '';
+  if (!t1 || !t2) return { status: 'NOT_FOUND' };
+
+  const sportU = sport.toUpperCase();
+  let sportPath: string;
+  let routes: string[];
+  if (sportU === 'SOCCER' || sportU === 'UCL') {
+    sportPath = 'soccer';
+    routes = SOCCER_LEAGUE_ROUTES;
+  } else {
+    const slug = ESPN_SPORT_SLUG[sportU];
+    if (!slug) return { status: 'UNSUPPORTED' };
+    sportPath = slug.sport;
+    routes = [slug.league];
+  }
+
+  const found = await findESPNEvent(routes, sportPath, t1, t2);
+  if (!found) return { status: 'NOT_FOUND' };
+
+  const cacheKey = `espn_lineups:${found.route}:${found.eventId}`;
+  const cached = getCached(cacheKey);
+  if (cached) return cached as LineupsResult;
+
+  try {
+    const res = await fetch(
+      `https://site.api.espn.com/apis/site/v2/sports/${sportPath}/${found.route}/summary?event=${found.eventId}`,
+      { signal: AbortSignal.timeout(6000) }
+    );
+    if (!res.ok) return { status: 'NOT_FOUND' };
+    const data = await res.json() as {
+      rosters?: Array<{
+        homeAway: string; formation?: string;
+        team: { displayName: string };
+        roster?: Array<{
+          starter?: boolean; jersey?: string;
+          position?: { abbreviation?: string };
+          athlete: { displayName: string };
+        }>;
+      }>;
+    };
+    const rosters = data.rosters ?? [];
+    const buildSide = (homeAway: 'home' | 'away'): LineupSide | null => {
+      const side = rosters.find(r => r.homeAway === homeAway);
+      if (!side) return null;
+      const starters = (side.roster ?? [])
+        .filter(p => p.starter)
+        .map(p => ({ name: p.athlete?.displayName ?? '?', position: p.position?.abbreviation, jersey: p.jersey }));
+      return { team: side.team.displayName, formation: side.formation, starters };
+    };
+    const home = buildSide('home');
+    const away = buildSide('away');
+
+    let result: LineupsResult;
+    if (home && away && (home.starters.length || away.starters.length)) {
+      result = { status: 'OK', kickoff: found.date, home, away };
+      setCache(cacheKey, result, 15 * 60 * 1000);
+    } else {
+      result = { status: 'NOT_RELEASED', kickoff: found.date };
+      setCache(cacheKey, result, 5 * 60 * 1000);
+    }
+    return result;
+  } catch { return { status: 'NOT_FOUND' }; }
+}
+
 // ── Live Odds API ─────────────────────────────────────────────────────────────
 const ODDS_API_KEY = process.env.ODDS_API_KEY || "";
 const ODDS_API_BASE = "https://api.the-odds-api.com/v4";
@@ -1486,6 +1766,37 @@ async function fetchChampionshipPrior(sport: string): Promise<string> {
 }
 
 async function fetchSoccerContext(matchup: string): Promise<string> {
+  // Club competitions (UCL, the big-5 leagues) got World Cup framing shoved
+  // into their prompt unconditionally — fixtures, group standings, the
+  // "rotation risk / MUST WIN / CAN DRAW" stakes guide, none of which applies
+  // outside an actual World Cup match. Found 2026-09-09: a real UCL analysis
+  // hallucinated "[WC 2026 GROUP STANDINGS] player fatigue" reasoning for
+  // Liverpool vs Atletico Madrid because this function always injected WC
+  // content. Resolve the matchup to a real club league first; only fall
+  // through to the WC-only block below when that fails (i.e. it's likely
+  // actually a national-team match).
+  if (matchup) {
+    const teams = matchup.split(/\s+vs\.?\s+/i).map(t => t.trim()).filter(Boolean);
+    if (teams.length === 2) {
+      const found = await resolveSoccerLeague(teams[0], teams[1]);
+      if (found && found.route !== 'fifa.world') {
+        const rows = teams
+          .map(name => found.rows.find(r => nameMatches(r.team, name)))
+          .filter((r): r is ESPNStandingRow => !!r);
+        const lines = rows.map(r =>
+          `${r.team}${r.rank ? ` (#${r.rank})` : ''}: record ${r.record || '?'}` +
+          `${r.pointsFor ? `, GF ${r.pointsFor}` : ''}${r.pointsAgainst ? `, GA ${r.pointsAgainst}` : ''}`
+        );
+        return [
+          `⚽ CLUB SOCCER (${found.route}) — real ESPN standings, cite as [ESPN STANDINGS]`,
+          ...(lines.length ? lines : ['(standings not yet posted for one or both teams this early in the competition)']),
+          '⚠️ xG/PPDA/SPI data NOT available from this feed. Do NOT invent these numbers. ' +
+          'Use implied probability math from the LIVE ODDS block instead.',
+        ].join('\n');
+      }
+    }
+  }
+
   // Run both WC data calls in parallel (championship prior arrives via fetchLiveOdds)
   const [fixtures, standings] = await Promise.all([
     fetchWorldCupFixtures(),
@@ -2336,7 +2647,16 @@ app.post('/api/analyze-unified', async (req: express.Request, res: express.Respo
     if (!matchup) return res.status(400).json({ error: "MATCHUP_REQUIRED" });
 
     const today = todayStr();
-    const league = (sport || 'NBA').toUpperCase();
+    // UCL is a soccer competition, not a separate sport — every downstream
+    // check in this handler tests the literal string 'SOCCER' (context fetch,
+    // injuries, the Harvard-vs-market-board split, the soccer playbook, the
+    // market-board gate...). Left as 'UCL' none of them fire, so the pipeline
+    // silently skips the whole quant/ratings/Poisson engine and hands the LLM
+    // nothing but raw odds — which is exactly why a real UCL matchup came
+    // back "PASS — NO VALUE / [MARKET-ONLY READ]" on 2026-09-09. One
+    // normalization here fixes every downstream gate at once.
+    const leagueRaw = (sport || 'NBA').toUpperCase();
+    const league = leagueRaw === 'UCL' ? 'SOCCER' : leagueRaw;
     const swarmHeuristics = getBettingHeuristics(league);
 
     const getMatchupCtx = () => {
@@ -2406,6 +2726,12 @@ app.post('/api/analyze-unified', async (req: express.Request, res: express.Respo
     // Hoisted so the UI payload can carry the CITED stats as data — the
     // narrative repeating them is not the same as the page showing them.
     let marketContext: MarketContext | null = null;
+    // Hoisted so the UI can show the MODEL's own win/cover probability as its
+    // own real, math-computed number (never the LLM's restatement of it in
+    // prose) — the LockMeter badge intentionally only shows market-implied
+    // prob, which left the model's number only visible buried in a paragraph
+    // and read as if it contradicted the market number. Found 2026-09-09.
+    let modelWinProb: { home_team: string; away_team: string; home_prob: number; away_prob: number } | null = null;
     try {
       // SOCCER is owned by the market board (/predict-soccer) — the XGBoost margin
       // model runs on club-based ratings that are unreliable for WC national teams
@@ -2456,6 +2782,10 @@ app.post('/api/analyze-unified', async (req: express.Request, res: express.Respo
             const winA = ((t.away_cover_prob ?? 1 - t.home_cover_prob) * 100).toFixed(1);
             const mktH = t.home_true_prob != null ? (t.home_true_prob * 100).toFixed(1) : '?';
             const edgeH = t.home_true_prob != null ? (t.home_cover_prob - t.home_true_prob) * 100 : null;
+            modelWinProb = {
+              home_team: oddsGame.home, away_team: oddsGame.away,
+              home_prob: Number(winH), away_prob: Number(winA),
+            };
             const p = t.profile ?? {};
             const dim = (label: string, v?: number) =>
               v == null ? '' : ` ${label} ${v > 0 ? '+' : ''}${v}`;
@@ -2545,6 +2875,11 @@ app.post('/api/analyze-unified', async (req: express.Request, res: express.Respo
             // MAE → σ_model ≈ 1.25·MAE (normal); combine with game variance
             const sigmaTotal = Math.sqrt(sigma ** 2 + (1.25 * q.model_mae) ** 2);
             const coverProb = normalCDF(q.model_edge / sigmaTotal);
+            modelWinProb = {
+              home_team: oddsGame.home, away_team: oddsGame.away,
+              home_prob: Math.round(coverProb * 1000) / 10,
+              away_prob: Math.round((1 - coverProb) * 1000) / 10,
+            };
             quantCtx =
               `━━ QUANT MODEL (XGBoost margin predictor — trained on ${q.trained_on} games, MAE ${q.model_mae} pts, ratings frozen at last training):\n` +
               `Predicted margin: ${oddsGame.home} by ${q.predicted_margin} | Market spread: ${oddsGame.spread}\n` +
@@ -2885,6 +3220,21 @@ Output ONLY this raw JSON (no markdown):
     const impliedPct = (oddsNum: number): number | null =>
       isNaN(oddsNum) || oddsNum === 0 ? null : Math.round(impliedProb(oddsNum) * 1000) / 10;
 
+    // The model's OWN win/cover probability (real, math-computed — see
+    // modelWinProb above), matched to whichever side a pick actually names.
+    // Distinct from implied_prob (the market's number) — LockMeter shows the
+    // market number by design, so this rides alongside it as its own field
+    // rather than the model's number only being visible buried in prose.
+    const resolveModelProb = (pickText: string): number | undefined => {
+      if (!modelWinProb || !pickText) return undefined;
+      const t = pickText.toLowerCase();
+      const homeHit = modelWinProb.home_team.toLowerCase().split(/\s+/).some(w => w.length > 3 && t.includes(w));
+      const awayHit = modelWinProb.away_team.toLowerCase().split(/\s+/).some(w => w.length > 3 && t.includes(w));
+      if (homeHit && !awayHit) return modelWinProb.home_prob;
+      if (awayHit && !homeHit) return modelWinProb.away_prob;
+      return undefined; // ambiguous or no team named — don't guess
+    };
+
     const computePickMath = (agent: Record<string, unknown>) => {
       const oddsStr = String(agent.primary_odds ?? '');
       const oddsNum = parseInt(oddsStr.replace(/[^-\d]/g, ''), 10);
@@ -2892,6 +3242,7 @@ Output ONLY this raw JSON (no markdown):
         ...agent,
         bet_structure: getBetStructure(oddsNum),
         implied_prob: impliedPct(oddsNum),   // break-even probability — math only
+        model_prob: resolveModelProb(String(agent.primary_single ?? '')),
       };
     };
 
@@ -2906,6 +3257,7 @@ Output ONLY this raw JSON (no markdown):
       ...exec,
       bet_structure: getBetStructure(topOddsNum),
       implied_prob: topImp ?? undefined,
+      model_prob: resolveModelProb(String(exec.primary_single ?? '')),
       poisson: soccerPoisson ?? undefined,
       market_context: marketContext ?? undefined,
       simulated_ladder: simLadder ?? undefined,
@@ -3875,6 +4227,73 @@ interface LineGap {
   commence_time: string;
 }
 
+// ── NFL drive-by-drive simulator (python engine_router /engine/nfl-sim; reads NO betting lines) ──
+app.post('/api/nfl-sim', async (req: express.Request, res: express.Response) => {
+  if (rateLimit(req, 10, 60_000)) return res.status(429).json({ error: "RATE_LIMIT" });
+  try {
+    const { home, away, qb_home, qb_away, n, neutral } = req.body ?? {};
+    if (typeof home !== 'string' || typeof away !== 'string' || !home || !away) {
+      return res.status(400).json({ error: 'INVALID_REQUEST', message: 'home and away team names are required' });
+    }
+    const r = await fetch('http://127.0.0.1:8001/engine/nfl-sim', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ home, away, qb_home, qb_away, n, neutral }),
+      signal: AbortSignal.timeout(90_000),
+    });
+    if (!r.ok) return res.status(502).json({ error: 'NFL_SIM_UPSTREAM_ERROR', status: r.status });
+    res.json(await r.json());
+  } catch (e: unknown) {
+    res.status(502).json({ error: 'NFL_SIM_UNAVAILABLE', message: e instanceof Error ? e.message : String(e) });
+  }
+});
+
+app.get('/api/nfl-sim/slate', async (req: express.Request, res: express.Response) => {
+  if (rateLimit(req, 5, 60_000)) return res.status(429).json({ error: "RATE_LIMIT" });
+  try {
+    const npg = Number(req.query.n_per_game);
+    const qs = Number.isFinite(npg) && npg > 0 ? `?n_per_game=${Math.floor(npg)}` : '';
+    const r = await fetch(`http://127.0.0.1:8001/engine/nfl-sim/slate${qs}`, { signal: AbortSignal.timeout(90_000) });
+    if (!r.ok) return res.status(502).json({ error: 'NFL_SIM_UPSTREAM_ERROR', status: r.status });
+    res.json(await r.json());
+  } catch (e: unknown) {
+    res.status(502).json({ error: 'NFL_SIM_UNAVAILABLE', message: e instanceof Error ? e.message : String(e) });
+  }
+});
+
+// ── regression / ticket engines (python engine_router): passthrough whitelist, no logic here ──
+const ENGINE_PASSTHROUGH = new Set(['line-model', 'tennis-line', 'prop-line', 'portfolio', 'nfl-ticket', 'analyze-ticket-text', 'tennis-board', 'panel-verdict', 'live-ticket', 'live-sgp', 'stake-board-ev', 'stake-props-ev']);
+app.post('/api/engine/:name', async (req: express.Request, res: express.Response) => {
+  if (rateLimit(req, 60, 60_000)) return res.status(429).json({ error: "RATE_LIMIT" });
+  const name = String(req.params.name);
+  if (!ENGINE_PASSTHROUGH.has(name)) return res.status(404).json({ error: 'UNKNOWN_ENGINE_ENDPOINT' });
+  try {
+    const r = await fetch(`http://127.0.0.1:8001/engine/${name}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(req.body ?? {}), signal: AbortSignal.timeout(180_000),
+    });
+    if (!r.ok) return res.status(502).json({ error: 'ENGINE_UPSTREAM_ERROR', status: r.status });
+    res.json(await r.json());
+  } catch (e: unknown) {
+    res.status(502).json({ error: 'ENGINE_UNAVAILABLE', message: e instanceof Error ? e.message : String(e) });
+  }
+});
+
+const ENGINE_GET = new Set(['nfl-board', 'cfb-board', 'nfl-games', 'nfl-props-board', 'soccer-matches', 'soccer-profile', 'tennis-profile']);
+app.get('/api/engine/:name', async (req: express.Request, res: express.Response) => {
+  if (rateLimit(req, 40, 60_000)) return res.status(429).json({ error: "RATE_LIMIT" });
+  const name = String(req.params.name);
+  if (!ENGINE_GET.has(name)) return res.status(404).json({ error: 'UNKNOWN_ENGINE_ENDPOINT' });
+  try {
+    const qs = req.originalUrl.includes('?') ? '?' + req.originalUrl.split('?')[1] : '';
+    const r = await fetch(`http://127.0.0.1:8001/engine/${name}${qs}`, { signal: AbortSignal.timeout(240_000) });
+    if (!r.ok) return res.status(502).json({ error: 'ENGINE_UPSTREAM_ERROR', status: r.status });
+    res.json(await r.json());
+  } catch (e: unknown) {
+    res.status(502).json({ error: 'ENGINE_UNAVAILABLE', message: e instanceof Error ? e.message : String(e) });
+  }
+});
+
 app.get('/api/line-gaps', async (req: express.Request, res: express.Response) => {
   if (rateLimit(req, 10, 60_000)) return res.status(429).json({ error: "RATE_LIMIT" });
 
@@ -4687,6 +5106,22 @@ app.get('/api/cfb-board', async (req: express.Request, res: express.Response) =>
 
 // LEDGER REPORT — CLV grading + model calibration over the booked picks. Reads
 // data/pick_ledger.json only; no Odds API call, safe in dev/test.
+// STAKE HISTORY BY WEEKDAY — the user's own settled Stake bets (data/stake_history/bets.csv, refreshed by crawling
+// stake.com/es/my-bets/sports/settled in Chrome + scripts/stake_history.py parse). ?day=Thu adds a permutation test and the
+// mix decomposition for that day ("why do we lose on Thursdays").
+const STAKE_HISTORY = path.resolve(process.cwd(), 'scripts/stake_history.py');
+app.get('/api/stake-history/weekday', async (req: express.Request, res: express.Response) => {
+  if (rateLimit(req, 20, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
+  const day = String(req.query.day ?? 'Thu').slice(0, 3);
+  if (!['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].includes(day)) return res.status(400).json({ error: 'BAD_DAY' });
+  try {
+    const data = await spawnPythonJson(STAKE_HISTORY, ['weekday', '--day', day, '--json'], null, 60_000);
+    res.json({ success: true, data });
+  } catch (e: unknown) {
+    res.status(500).json({ error: 'HISTORY_FAILED', message: e instanceof Error ? e.message : String(e) });
+  }
+});
+
 app.get('/api/ledger/report', async (req: express.Request, res: express.Response) => {
   if (rateLimit(req, 30, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
   try {
@@ -4702,7 +5137,7 @@ app.get('/api/ledger/report', async (req: express.Request, res: express.Response
 // render all markets. No external API: pure model math off the supplied 1X2.
 app.post('/api/full-board', async (req: express.Request, res: express.Response) => {
   if (rateLimit(req, 20, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
-  const { home_team, away_team, home_odds, draw_odds, away_odds } = req.body ?? {};
+  const { home_team, away_team, home_odds, draw_odds, away_odds, over_odds, under_odds, ou_line } = req.body ?? {};
   if (home_odds == null || draw_odds == null || away_odds == null) {
     return res.status(400).json({ error: 'NEED_1X2_DECIMAL_ODDS' });
   }
@@ -4717,8 +5152,8 @@ app.post('/api/full-board', async (req: express.Request, res: express.Response) 
     const r = await fetch('http://127.0.0.1:8001/full-board', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ home_team, away_team, home_odds, draw_odds, away_odds }),
-      signal: AbortSignal.timeout(4000),
+      body: JSON.stringify({ home_team, away_team, home_odds, draw_odds, away_odds, over_odds, under_odds, ou_line }),
+      signal: AbortSignal.timeout(8000),
     });
     if (!r.ok) return res.status(502).json({ error: 'EDGE_API_ERROR', status: r.status });
     res.json({ success: true, data: await r.json() });
@@ -4788,6 +5223,101 @@ app.post('/api/player-prop', async (req: express.Request, res: express.Response)
   }
 });
 
+// Off/def ratings per team — proxies the fitted quant model (Advanced Tools: Opponent Defensive Rank)
+app.get('/api/team-ratings', async (req: express.Request, res: express.Response) => {
+  if (rateLimit(req, 30, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
+  // UCL is a soccer competition, not a separate sport in the ratings table.
+  const sportRaw = String(req.query.sport ?? '').toLowerCase();
+  const sport = sportRaw === 'ucl' ? 'soccer' : sportRaw;
+  if (!sport) return res.status(400).json({ error: 'NEED_SPORT' });
+  try {
+    // team_off_def.get_table() rebuilds synchronously from ESPN once its 24h
+    // cache goes stale (a WC scoreboard day-by-day crawl) — that cold path
+    // measured 40s+ against a 10s timeout here 2026-09-09 and 503'd a real
+    // request. Once rebuilt it's back to instant, so a longer ceiling only
+    // ever bites on that rare once-per-24h case.
+    const r = await fetch(`http://127.0.0.1:8001/team-ratings/${encodeURIComponent(sport)}`, {
+      signal: AbortSignal.timeout(60_000),
+    });
+    if (!r.ok) return res.status(502).json({ error: 'EDGE_API_ERROR', status: r.status });
+    res.json(await r.json());
+  } catch (e: unknown) {
+    res.status(503).json({ error: 'EDGE_API_UNAVAILABLE', message: e instanceof Error ? e.message : String(e) });
+  }
+});
+
+// Flashscore live scoreboard (unofficial feed, read-only display — see
+// scripts/flashscore.py docstring). Never used for pricing.
+app.get('/api/flashscore/scoreboard', async (req: express.Request, res: express.Response) => {
+  if (rateLimit(req, 30, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
+  const sport = String(req.query.sport ?? '').toLowerCase();
+  if (!sport) return res.status(400).json({ error: 'NEED_SPORT' });
+  try {
+    const r = await fetch(`http://127.0.0.1:8001/flashscore/scoreboard/${encodeURIComponent(sport)}`, {
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!r.ok) return res.status(502).json({ error: 'EDGE_API_ERROR', status: r.status });
+    res.json(await r.json());
+  } catch (e: unknown) {
+    res.status(503).json({ error: 'EDGE_API_UNAVAILABLE', message: e instanceof Error ? e.message : String(e) });
+  }
+});
+
+app.get('/api/flashscore/match', async (req: express.Request, res: express.Response) => {
+  if (rateLimit(req, 30, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
+  const sport = String(req.query.sport ?? '');
+  const home = String(req.query.home ?? '');
+  const away = String(req.query.away ?? '');
+  if (!sport || !home || !away) return res.status(400).json({ error: 'NEED_SPORT_HOME_AWAY' });
+  try {
+    const qs = new URLSearchParams({ sport, home, away });
+    const r = await fetch(`http://127.0.0.1:8001/flashscore/match?${qs}`, { signal: AbortSignal.timeout(10_000) });
+    if (!r.ok) return res.status(502).json({ error: 'EDGE_API_ERROR', status: r.status });
+    res.json(await r.json());
+  } catch (e: unknown) {
+    res.status(503).json({ error: 'EDGE_API_UNAVAILABLE', message: e instanceof Error ? e.message : String(e) });
+  }
+});
+
+// Club soccer attack/defense (fitted per-league Poisson) — proxies the quant model
+app.get('/api/club-ratings', async (req: express.Request, res: express.Response) => {
+  if (rateLimit(req, 30, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
+  try {
+    const r = await fetch('http://127.0.0.1:8001/club-ratings', { signal: AbortSignal.timeout(10_000) });
+    if (!r.ok) return res.status(502).json({ error: 'EDGE_API_ERROR', status: r.status });
+    res.json(await r.json());
+  } catch (e: unknown) {
+    res.status(503).json({ error: 'EDGE_API_UNAVAILABLE', message: e instanceof Error ? e.message : String(e) });
+  }
+});
+
+// Real ESPN standings for both teams in a matchup (Advanced Tools: Standings)
+app.get('/api/standings', async (req: express.Request, res: express.Response) => {
+  if (rateLimit(req, 30, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
+  const sport = String(req.query.sport ?? '');
+  const matchup = String(req.query.matchup ?? '');
+  if (!sport || !matchup) return res.status(400).json({ error: 'NEED_SPORT_MATCHUP' });
+  try {
+    res.json(await fetchStandingsFor(sport, matchup));
+  } catch (e: unknown) {
+    res.status(500).json({ error: 'STANDINGS_FAILED', message: e instanceof Error ? e.message : String(e) });
+  }
+});
+
+// Real ESPN starting lineups (Advanced Tools: Starting Lineups) — NOT_RELEASED
+// ahead of ~45-60min pre-kickoff is real signal, not a failure.
+app.get('/api/starting-lineups', async (req: express.Request, res: express.Response) => {
+  if (rateLimit(req, 30, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
+  const sport = String(req.query.sport ?? '');
+  const matchup = String(req.query.matchup ?? '');
+  if (!sport || !matchup) return res.status(400).json({ error: 'NEED_SPORT_MATCHUP' });
+  try {
+    res.json(await fetchStartingLineups(sport, matchup));
+  } catch (e: unknown) {
+    res.status(500).json({ error: 'LINEUPS_FAILED', message: e instanceof Error ? e.message : String(e) });
+  }
+});
+
 // ── Tennis rankings auto-refresh — ATP/WTA ranks move weekly (publish every Monday).
 // Pulls the OFFICIAL ATP+WTA ranks via ESPN (free, 0 Odds-API quota) into
 // all_ratings.json and stamps data/ratings_meta.json so stale ranks can be flagged.
@@ -4802,6 +5332,8 @@ const TENNIS_SERVE_FETCH = path.resolve(process.cwd(), 'scripts/fetch_tennis_ser
 // back-filled — it only exists if we capture it as it goes past. Without it
 // the model that prices every tennis moneyline cannot be honestly measured.
 const TENNIS_RANK_HISTORY = path.resolve(process.cwd(), 'scripts/fetch_tennis_rank_history.py');
+// Calibrated win-probability model (v4): downloads the current season's results and refits Elo/surface Elo/form/h2h + the walk-forward report.
+const TENNIS_V4_REFRESH = path.resolve(process.cwd(), 'scripts/tennis_model.py');
 
 // Shared bridge (src/utils/pythonBridge.ts): never rejects, never crashes the process on EPIPE/ENOENT.
 const runPyFetch = runPythonText;
@@ -4844,6 +5376,7 @@ async function refreshTennisRanks(): Promise<{ ok: boolean; out: string; state: 
   const serve = await runPyFetch(TENNIS_SERVE_FETCH, 180_000);
   // Archive this week's ranking BEFORE it ages out of ESPN's window.
   const hist = await runPyFetch(TENNIS_RANK_HISTORY, 600_000);
+  const v4 = await runPyFetch(TENNIS_V4_REFRESH, 600_000, ['refresh']);
   const state = readTennisRankState();
   const bothTours = state.atp > 0 && state.wta > 0;
   return {
@@ -4976,22 +5509,3 @@ if (process.env.DISABLE_FEED_HEALTH !== 'true') {
 app.listen(port, '0.0.0.0', () => {
   console.info(`CTE LOCKS Engine live → http://localhost:${port}`);
 });
-// Calibrated win-probability model (v4): downloads the current season's results and refits Elo/surface Elo/form/h2h + the walk-forward report.
-const TENNIS_V4_REFRESH = path.resolve(process.cwd(), 'scripts/tennis_model.py');
-  const v4 = await runPyFetch(TENNIS_V4_REFRESH, 600_000, ['refresh']);
-// STAKE HISTORY BY WEEKDAY — the user's own settled Stake bets (data/stake_history/bets.csv, refreshed by crawling
-// stake.com/es/my-bets/sports/settled in Chrome + scripts/stake_history.py parse). ?day=Thu adds a permutation test and the
-// mix decomposition for that day ("why do we lose on Thursdays").
-const STAKE_HISTORY = path.resolve(process.cwd(), 'scripts/stake_history.py');
-app.get('/api/stake-history/weekday', async (req: express.Request, res: express.Response) => {
-  if (rateLimit(req, 20, 60_000)) return res.status(429).json({ error: 'RATE_LIMIT' });
-  const day = String(req.query.day ?? 'Thu').slice(0, 3);
-  if (!['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].includes(day)) return res.status(400).json({ error: 'BAD_DAY' });
-  try {
-    const data = await spawnPythonJson(STAKE_HISTORY, ['weekday', '--day', day, '--json'], null, 60_000);
-    res.json({ success: true, data });
-  } catch (e: unknown) {
-    res.status(500).json({ error: 'HISTORY_FAILED', message: e instanceof Error ? e.message : String(e) });
-  }
-});
-

@@ -1,15 +1,22 @@
-# SOCCER / WORLD CUP 2026 — NICHE HEURISTICS v3.0
-# ⚽ WORLD CUP 2026 PRIMARY — June 11 → July 19, 2026
+# SOCCER — NICHE HEURISTICS v3.1
+
+World Cup 2026 ran June 11 → July 19, 2026 and is OVER — club season + UEFA
+Champions/Europa League are the live competitions now, and stay so until the
+next major international tournament. Everything below tagged **[WC ONLY]**
+applies exclusively to an actual World Cup/international fixture — never to a
+club or UCL/UEL match. Untagged sections (draw insurance, market priority,
+chaos detector, live/in-play discipline, club-league ratings coverage) are
+general and apply to any soccer match, club or international.
 
 ---
 
-## FORMAT
+## FORMAT **[WC ONLY]**
 - 48 teams. 16 groups of 3 (top 2 advance + 8 best 3rd-place = 32 in knockouts).
 - CRITICAL: Only 3 group games per team. Every match matters. No "rest" games.
 
 ---
 
-## STAGE-SPECIFIC EDGES
+## STAGE-SPECIFIC EDGES **[WC ONLY]** — knockout-round general rules live under MARKET PRIORITY below
 
 ### GROUP STAGE
 - First group game: Teams conservative. Under 2.5 hits ~62% in WC match-day 1.
@@ -28,7 +35,7 @@
 
 ---
 
-## VENUE INTELLIGENCE (auto-injected by server — always available)
+## VENUE INTELLIGENCE **[WC ONLY]** (auto-injected by server only when the matchup string names a WC host city — inert for club matches)
 - **Denver/KC ALTITUDE**: Lean Over pre-game, visiting team fatigue in 60+ min.
 - **Dallas/Houston/Miami HEAT**: Lean Under 2.5, ET more likely (tired defenders).
 - **Atlanta DOME**: Full Over lean, no weather, highest-scoring WC venue.
@@ -104,19 +111,21 @@ draw, then pick the market that both survives the draw AND clears the value gate
   `python3 scripts/fetch_international_results.py && python3 scripts/fit_soccer_ratings.py`
   then restart edge_api.py. Never fit on stale-cached data silently — rerun
   fetch first.
-- **Club-league coverage (2026-07-01):** the international fit above is
-  national teams only — most soccer betting outside a World Cup window is
+- **Club-league coverage (updated 2026-09-09):** the international fit above
+  is national teams only — most soccer betting outside a World Cup window is
   CLUB fixtures. `fit_club_ratings.py` runs the same Poisson-regression +
   Keener-eigenvector fitters on real results from the big-5 domestic leagues
   (Premier League, La Liga, Serie A, Bundesliga, Ligue 1 — source:
-  football-data.co.uk, same publisher as the tennis surface/form data), fit
-  PER LEAGUE (attack/defense scales aren't comparable across leagues that
-  never play each other). When no odds are given and both teams resolve to
-  the SAME league, `lambda_source` reads
-  `"data_fit_poisson_regression_club(<League Name>)"`. Champions/Europa
-  League and leagues outside the big-5 are NOT covered — no odds + a team
-  from an uncovered league/competition still returns `NO_DATA` honestly,
-  never a fabricated number. Refresh: `python3 scripts/fetch_club_results.py
+  football-data.co.uk, same publisher as the tennis surface/form data) **plus
+  the Champions League and Europa League** (source: ESPN, both fit
+  per-competition — 36 teams / ~190 matches each as of 2026-09-09), fit PER
+  LEAGUE (attack/defense scales aren't comparable across leagues that never
+  play each other). When no odds are given and both teams resolve to the SAME
+  league, `lambda_source` reads
+  `"data_fit_poisson_regression_club(<League Name>)"`. Leagues outside these
+  seven are NOT covered — no odds + a team from an uncovered league/competition
+  still returns `NO_DATA` honestly, never a fabricated number. Refresh:
+  `python3 scripts/fetch_club_results.py && python3 scripts/fetch_club_results_espn.py
   && python3 scripts/fit_club_ratings.py`.
 
 ## MARKET PRIORITY (sharpest → softest)
@@ -144,20 +153,20 @@ draw, then pick the market that both survives the draw AND clears the value gate
 - Corners Over: High-crossing teams vs low blocks. Dominant home-region team.
 
 **Cards / Anytime Scorer**
-- Cards: WC elevated card rate (~35-40% "player to be carded" hit rate).
-- VAR conservative in WC (clear & obvious standard). Fewer soft penalties. Don't over-fade cards.
-- Stoppage time: FIFA mandate 6-10 min now. Late goal spike real. Factor into live Over at 85'.
+- Cards **[WC ONLY]**: WC elevated card rate (~35-40% "player to be carded" hit rate) — domestic/UCL rates run lower, check actual referee history instead.
+- VAR conservative in WC (clear & obvious standard) **[WC ONLY]** — domestic VAR standards vary by league.
+- Stoppage time **[WC ONLY]**: FIFA mandated 6-10 min at the WC. Club/UCL added time is shorter and referee-dependent — use what's actually shown, don't assume the WC mandate.
 
 ---
 
-## REFEREE INTELLIGENCE
+## REFEREE INTELLIGENCE **[WC ONLY]**
 - Referee nationality: Same-confederation ref → subtle favoritism in 50/50 calls.
 - Card-heavy WC refs (avg 5+ yellows/game): lean Over on cards.
 - Aggressive MF vs skill winger = yellow card play. Most reliable WC prop.
 
 ---
 
-## SQUAD DEPTH / FATIGUE
+## SQUAD DEPTH / FATIGUE **[WC ONLY]** (jet lag / expanded-roster specifics — club fatigue is just games-in-N-days, no tournament format effects)
 - 4th game in 20 days = fatigue. Fade team totals.
 - European teams: 6hr jet lag, first game slow start.
 - Rosters 26 players (expanded). Rotation possible in group game 3 for qualified teams.
@@ -174,7 +183,7 @@ draw, then pick the market that both survives the draw AND clears the value gate
 ---
 
 ## CHAOS DETECTOR + DRAW SCORE (deterministic — chaos_engine.py)
-Runs on every WC match with a favourite. The DRAW SCORE (0-1) is built only from
+Runs on every match with a favourite (club or international). The DRAW SCORE (0-1) is built only from
 real data, renormalized over whatever is present (never invented):
 - **Parity** — small gap in the devigged 1X2 + title-strength prior.
 - **Low-scoring** — both teams low GF/game (goals scarce → draw/under).
@@ -222,4 +231,4 @@ bet a live number off the kickoff read.
   Patience through chaos IS the edge.
 
 ---
-*Soccer v3.1 — Caveman Locks. World Cup 2026.*
+*Soccer v3.1 — Caveman Locks. Club season + UEFA cups live.*

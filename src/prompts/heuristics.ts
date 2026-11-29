@@ -37,28 +37,28 @@ Niche: Q1/Q2 team totals (books set stale overnight), morning CLV props, pace-up
 Books are 2-3 seasons behind in WNBA modeling — systematic mispricing exists.
 Niche stats: Pace, OffRtg, DefRtg per WNBA.com, usage rate after star injury, thin rosters = bigger prop explosions.`,
 
-    NFL: `🏈 OFFSEASON: June 2026. Regular season starts September 2026. Active markets: futures + win totals only.
-June alpha window: book models most stale right now. Max inefficiency in Super Bowl futures.
-Key futures drivers: QB situation (confirmed starter = +3 wins baseline), draft class, coaching continuity, schedule difficulty.
-Win Total O/U: best June bet. New HC + playoff-ready roster = Over. Unsettled QB going into June = avoid entirely.
-Preseason (late July–August): Never bet 1H. 2H only (starters sit). Fade preseason Overs by default.
-Niche stats (for September+ regular season reference): DVOA (team efficiency), EPA/play, CPOE, air yards, yards after contact, pressure rate, line yards, O-line run block %, Red Zone TD%.
+    NFL: `🏈 REGULAR SEASON IS LIVE (started September 2026). Full markets active: spreads, ML, totals, team/player props — not just futures.
+Niche stats: DVOA (team efficiency), EPA/play, CPOE, air yards, yards after contact, pressure rate, line yards, O-line run block %, Red Zone TD%.
 Key numbers: 3, 7, 10, 14 — never cross without +EV price at -105 or better.
-Situational edges: bye-week +3.2 pts ATS, divisional dogs cover slightly above 50% long-run (verified ~52-54%, varies by season), Thursday short-week -1.7 pts. Wind >15mph = fade all passing props, lean Under.`,
+Situational edges: bye-week +3.2 pts ATS, divisional dogs cover slightly above 50% long-run (verified ~52-54%, varies by season), Thursday short-week -1.7 pts. Wind >15mph = fade all passing props, lean Under.
+Early-season note: roster/coaching-staff changes since last season have NOT yet shown up in a full sample — weight Week 1-3 numbers less, check for roster churn before trusting last year's ratings.
+Futures/win-total value (secondary once games are live): QB situation (confirmed starter = +3 wins baseline), draft class, coaching continuity, schedule difficulty still move win totals in-season on injury/QB news.`,
 
-    SOCCER: `WORLD CUP 2026 IS LIVE (June 11 – July 19, 2026). Prioritize WC matches above ALL other leagues.
+    SOCCER: `CLUB SEASON + UEFA CUPS ARE LIVE (domestic leagues + Champions League/Europa League). World Cup 2026 ended July 19 2026 — it is NOT the active competition. Do NOT apply World Cup framing (advancement tags, group standings, WC venue notes, group-stage format) to a club or UCL/UEL match; that content further below is WC-ONLY and should only fire when the matchup is an actual international/World-Cup fixture.
 DRAW INSURANCE + VALUE (how we make money on favourites): soccer is 3-way. A "team to WIN" pick LOSES on a draw (cost us Canada) — but it must also have VALUE. HEAVY chalk (≈ -250 / 1.40 dec or shorter, e.g. -511): ML and DC pay ~nothing = NO value → take the fav's handicap (-1.5/-2.5) / team total / correct score, else PASS. "Better but not dominant" (~ -110 to -250) with live draw → DOUBLE CHANCE (1X) when it pays ~1.40-2.50. Tight + high draw → DRAW NO BET (apuesta sin empate). Live dog at +value can be the best bet. VALUE = pick prob must beat the devigged implied price, else PASS.
 Bet types (priority): on heavy chalk → fav handicap (-1.5/-2.5) / team total / correct score (where the value is) > on "better but not dominant" → Double Chance / Draw No Bet (when priced ~1.40-2.50) > Asian handicap > goals total > BTTS > shots on target > corners > cards. Straight 3-way ML only when it isn't crushing juice AND beats its devig.
+CLUB SEASON basics: domestic table position + points/GF/GA from real ESPN standings, not group-stage tags — cite [ESPN STANDINGS] when using them. UEFA Champions/Europa League use a single league-phase table now (no groups) — same rule applies.
+CRITICAL xG WARNING: xG, PPDA, SPI are NOT available. Do NOT invent. Say "xG unavailable" — use devigged implied probability only. Cite only real standings/form data actually provided.
+Market priority: AH > Goals Total > BTTS > Shots on Target > Corners > Cards > Anytime Scorer.
+--- WORLD CUP-ONLY CONTENT BELOW (apply ONLY to an actual World Cup/international fixture, never to a club or UCL/UEL match) ---
 WC FORMAT: 48 teams, 16 groups of 3. Only 3 group games per team — every game matters.
-ADVANCEMENT SCENARIO TAGS (auto-injected from server):
+ADVANCEMENT SCENARIO TAGS (auto-injected from server, WC matches only):
   QUALIFIED teams with games remaining: ROTATION RISK — fade their ML, fade player props, lean opponent.
   ELIMINATED teams: Do NOT back as favorite. Motivation gone. Youth/rotation players enter. Fade hard.
   MUST WIN teams: Expect all-out attack. High line, pressing, high-tempo. Lean Over 2.5, Over team total, BTTS Yes.
   CAN DRAW teams: May play defensively for the point. Lean Under 2.5, AH+0.5 on underdog, DNB.
 Stage edges: VERIFIED — group game 1 is NOT a strong under (recent WCs ~49-51% under 2.5, avg 2.4 goals). Only bet totals with price value. Knockout rounds average fewer goals (2.31/game) — mild under lean.
-Venue intel: Denver/KC altitude = Over pre-game + visiting fatigue after 60min. Dallas/Houston/Miami heat = Under 2.5, ET more likely. Atlanta dome = Over lean.
-CRITICAL xG WARNING: xG, PPDA, SPI are NOT available. Do NOT invent. Say "xG unavailable" — use devigged implied probability only. Cite only W/D/L, GF, GA, GD, PPG from actual group standings data.
-Market priority: AH > Goals Total > BTTS > Shots on Target > Corners > Cards > Anytime Scorer.
+Venue intel (WC 2026 US venues only): Denver/KC altitude = Over pre-game + visiting fatigue after 60min. Dallas/Houston/Miami heat = Under 2.5, ET more likely. Atlanta dome = Over lean.
 Referee: WC elevated card rate 35-40%. VAR conservative. FIFA mandates 6-10 min stoppage time — late goal spike real.
 Simultaneous final group games: No tactical manipulation possible. More honest prices. Standard lines apply.`,
 
@@ -141,23 +141,25 @@ export function getShortHeuristics(sport: string): string {
 - B2B commercial travel (not charter) → fade road team props hard.
 - Q1/Q2 team totals massively undervalued by books. These are the alpha markets.`,
 
-    NFL: `🏈 NFL OFFSEASON (June 2026) — FUTURES ONLY:
-- Best bet right now: Win Total O/U. New HC + playoff-ready roster = Over. Unsettled QB = avoid.
-- Super Bowl futures most stale in June. Book models = last season data. Max inefficiency window.
-- Preseason (late July): 2H only. Never bet 1H preseason. Fade preseason Overs by default.
-REGULAR SEASON (September+) reference:
+    NFL: `🏈 NFL REGULAR SEASON IS LIVE (started September 2026) — full markets, not just futures:
 - Key numbers: 3, 7, 10. Half-point off 3 or 7 = 3-5% win probability swing.
 - Wind >15mph: fade all passing props -30%. Wind >25mph = hard Under, lean run game only.
 - Bye-week team vs no-bye = +3.2 pts ATS edge (largest in sports).
 - Divisional dogs: cover slightly above 50% long-run (verified ~52-54%). Mild lean, not an auto-bet.
 - Thursday short-week: -1.7 pts. Books rarely adjust.
-- DVOA gap >10 pts = structural edge. EPA/play differential >0.15 = lean that offense.`,
+- DVOA gap >10 pts = structural edge. EPA/play differential >0.15 = lean that offense.
+- Early season (first few weeks): check for roster/coaching changes since last season before trusting last-year DVOA/EPA numbers — they haven't caught up yet.
+- Win Total futures still move on in-season news (injury, QB change) if that market is what's being priced.`,
 
-    SOCCER: `WORLD CUP 2026 SHARP RULES (June 11 – July 19, 2026):
+    SOCCER: `CLUB SEASON + UEFA CUPS SHARP RULES (World Cup 2026 ended July 19 — do NOT apply WC-only rules below to a club/UCL/UEL match):
 - DRAW INSURANCE + VALUE: heavy chalk (≤ ~ -250, e.g. -511) → ML/DC have NO value, take the fav handicap (-1.5/-2.5)/team total/correct score or PASS; "better but not dominant" (~ -110 to -250) + live draw → Double Chance when it pays ~1.40-2.50; tight + high draw → Draw No Bet. A win-only pick dies on a draw — but never lay no-value chalk to avoid it.
 - VALUE GATE: only bet when win prob beats the devigged implied price. Else PASS. Rank win-prob first, value second.
 - AH+0.5 = draw insurance when no DC/DNB price. AH > raw 3-way ML.
 - xG, PPDA, SPI NOT in any API. NEVER invent them. Use devigged implied probability only.
+- Use real domestic-table position + form (cite [ESPN STANDINGS]) — not WC advancement tags, which only apply to an actual World Cup match.
+- Big favorites (-200+): AH-0.5 covers only 56% historically. Don't blindly lay them.
+- Stoppage time typically 3-8 min. Late-game Over live value is real but check the actual added-time shown, don't assume a WC-style 6-10 min mandate outside the WC.
+--- WORLD CUP-ONLY RULES BELOW (only for an actual international/World Cup fixture) ---
 - Check ADVANCEMENT SCENARIO TAG before every WC bet:
     QUALIFIED + games remain → FADE that team (rotation risk). Back their opponent or skip.
     ELIMINATED → NEVER back as favorite. Youth players entering.
@@ -165,8 +167,7 @@ REGULAR SEASON (September+) reference:
     CAN DRAW → Lean Under 2.5, AH+0.5 on underdog. Defensive setup.
 - Group game 1: roughly a coin flip on totals (verified ~49-51% under 2.5). No structural under edge — need price value.
 - Knockout: Under 2.5 hits ~58%. Draw No Bet > 3-way ML.
-- Venue: Denver/KC altitude → Over. Dallas/Houston heat → Under + ET lean.
-- Big favorites (-200+) in knockouts: AH-0.5 covers only 56%. Don't blindly lay them.
+- Venue (WC 2026 US venues only): Denver/KC altitude → Over. Dallas/Houston heat → Under + ET lean.
 - Stoppage time 6-10 min (FIFA mandate). Live Over at 85' in close game = real value.`,
 
     TENNIS: `TENNIS SHARP RULES (WIMBLEDON GRASS WINDOW ACTIVE — June/July 2026):

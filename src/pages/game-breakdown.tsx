@@ -8,6 +8,7 @@ import {
   GitMerge, Star, RefreshCw, Trophy,
   ShieldAlert, Activity, BarChart3, Binary,
   AlertTriangle, TrendingUp, DollarSign, Radar,
+  ChevronDown, Users, ListOrdered,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -30,7 +31,8 @@ interface SwarmAgent {
   primary_single?: string;
   primary_odds?: string;
   bet_structure?: string;       // math-computed
-  implied_prob?: number;        // math-computed
+  implied_prob?: number;        // math-computed — the MARKET's devigged prob
+  model_prob?: number;          // math-computed — the fitted MODEL's own win/cover prob (distinct from implied_prob; never AI-restated)
   sgp_blueprint?: SGPLeg[];
   omni_report?: string;
   // legacy fields (may still arrive from cache) — display-only, not used for math
@@ -149,7 +151,8 @@ interface AnalyzeResult {
   primary_single?: string;
   primary_odds?: string;
   bet_structure?: string;       // math-computed
-  implied_prob?: number;        // math-computed
+  implied_prob?: number;        // math-computed — the MARKET's devigged prob
+  model_prob?: number;          // math-computed — the fitted MODEL's own win/cover prob
   sgp_blueprint?: SGPLeg[];
   omni_report?: string;
   swarm_report?: {
@@ -252,11 +255,16 @@ function BetStructureBadge({ structure }: { structure?: string | null }) {
 
 /* ─── Lock Meter — driven by math-computed impliedProb only ─── */
 function LockMeter({
-  impliedProb, edgePct,
+  impliedProb, edgePct, modelProb,
 }: {
   impliedProb?: number | null;
   edgePct?: number | null;
-  // winProb intentionally removed — AI must not supply this
+  // modelProb is the fitted model's OWN win/cover prob — math-computed
+  // server-side (XGBoost margin / tennis logistic), never AI-restated text.
+  // Kept as a SEPARATE field from impliedProb (which still drives the tier/
+  // bar below) so the two numbers can't be read as complementary sides of
+  // the same bet — they're two different sources estimating the same side.
+  modelProb?: number | null;
 }) {
   if (impliedProb == null) return null;
   // Use market implied prob as the meter source of truth
@@ -312,6 +320,24 @@ function LockMeter({
           )}
         </div>
       </div>
+
+      {/* Model's own probability — separate source, not the market's number */}
+      {modelProb != null && (
+        <div className="flex items-center justify-between pt-0.5">
+          <div className="flex items-center gap-2">
+            <span
+              className="text-sm font-black tabular-nums"
+              style={{ color: modelProb > pct ? "#22c55e" : modelProb < pct ? "#f87171" : undefined }}
+            >
+              {Math.round(modelProb)}%
+            </span>
+            <span className="text-[11px] font-mono text-muted-foreground uppercase">model prob</span>
+          </div>
+          <span className="text-[11px] font-mono text-muted-foreground/60 italic">
+            fitted model's own estimate, not the market's
+          </span>
+        </div>
+      )}
     </div>
   );
 }
@@ -1099,7 +1125,7 @@ function AgentCard({ title, icon: Icon, agent, color }: {
           )}
         </div>
         {agent.implied_prob != null && (
-          <div className="mt-3"><LockMeter impliedProb={agent.implied_prob} /></div>
+          <div className="mt-3"><LockMeter impliedProb={agent.implied_prob} modelProb={agent.model_prob} /></div>
         )}
       </CardHeader>
       <CardContent className="pt-4 space-y-3">
@@ -1125,6 +1151,305 @@ function AgentCard({ title, icon: Icon, agent, color }: {
           </div>
         )}
       </CardContent>
+    </Card>
+  );
+}
+
+/* ─── Advanced Tools: Standings / Opponent Defensive Rank / Starting Lineups / Props ─── */
+interface TeamRatingRow {
+  display: string; games: number; scored_pg: number; allowed_pg: number;
+  off_rating: number; def_rating: number;
+}
+interface TeamRatingsResp { status: string; teams?: Record<string, TeamRatingRow> }
+
+// Club soccer — Poisson attack/defense (fit per league). Different scale/sign
+// than TeamRatingRow: higher defense here = stronger D (see /club-ratings docstring).
+interface ClubRatingRow {
+  display: string; league: string; attack: number; defense: number;
+  eigen_rating?: number; n_matches?: number; aliases?: string[];
+}
+interface ClubRatingsResp { status: string; teams?: Record<string, ClubRatingRow> }
+
+interface StandingsTeam {
+  team: string; record: string; home: string; away: string;
+  pointsFor: string; pointsAgainst: string; streak: string; rank?: string;
+}
+interface StandingsResp { status: string; league?: string; teams?: StandingsTeam[] }
+
+interface LineupPlayer { name: string; position?: string; jersey?: string }
+interface LineupSide { team: string; formation?: string; starters: LineupPlayer[] }
+interface LineupsResp { status: string; kickoff?: string; home?: LineupSide; away?: LineupSide }
+
+interface PlayerPropSide { prob?: number; fair_odds?: number | null }
+interface PlayerPropResp {
+  data?: {
+    status?: string; player?: string; stat?: string; line?: number;
+    p_over?: number; p_under?: number; weighted_avg?: number; model_mean?: number;
+    games_used?: number; over?: PlayerPropSide; under?: PlayerPropSide; note?: string;
+  };
+  error?: string;
+}
+
+function findTeamRating(teams: Record<string, TeamRatingRow> | undefined, name: string): TeamRatingRow | null {
+  if (!teams || !name) return null;
+  const key = name.toLowerCase().trim();
+  const hit = Object.entries(teams).find(([k, v]) =>
+    k === key || v.display?.toLowerCase() === key || k.includes(key) || key.includes(k)
+  );
+  return hit ? hit[1] : null;
+}
+
+function findClubRating(teams: Record<string, ClubRatingRow> | undefined, name: string): ClubRatingRow | null {
+  if (!teams || !name) return null;
+  const key = name.toLowerCase().trim();
+  const hit = Object.values(teams).find((v) => {
+    const d = v.display.toLowerCase();
+    if (d === key || d.includes(key) || key.includes(d)) return true;
+    // The fit stores football-data.co.uk's abbreviated name (e.g. "Ath
+    // Madrid") — aliases carries the human-friendly phrases ("atletico
+    // madrid") the same table pricing already uses, so a search for
+    // "Atletico Madrid" still resolves instead of silently coming up empty.
+    return (v.aliases ?? []).some((a) => a === key || a.includes(key) || key.includes(a));
+  });
+  return hit ?? null;
+}
+
+function AdvancedToolsCard({ sport, matchup }: { sport: string; matchup: string }) {
+  const [open, setOpen] = useState(false);
+  const [propPlayer, setPropPlayer] = useState("");
+  const [propStat, setPropStat] = useState("");
+  const [propLine, setPropLine] = useState("");
+
+  const teams = matchup.split(/\s+vs\.?\s+/i).map((t) => t.trim()).filter(Boolean);
+  const [teamA, teamB] = [teams[0] || "", teams[1] || ""];
+
+  const { data: standings, isFetching: standingsLoading } = useQuery({
+    queryKey: ["standings", sport, matchup],
+    queryFn: async () => {
+      const r = await fetch(`/api/standings?sport=${encodeURIComponent(sport)}&matchup=${encodeURIComponent(matchup)}`);
+      return r.json() as Promise<StandingsResp>;
+    },
+    enabled: open && !!matchup,
+  });
+
+  const { data: ratings, isFetching: ratingsLoading } = useQuery({
+    queryKey: ["team-ratings", sport],
+    queryFn: async () => {
+      const r = await fetch(`/api/team-ratings?sport=${encodeURIComponent(sport)}`);
+      return r.json() as Promise<TeamRatingsResp>;
+    },
+    enabled: open,
+  });
+
+  const { data: clubRatings, isFetching: clubRatingsLoading } = useQuery({
+    queryKey: ["club-ratings", sport],
+    queryFn: async () => {
+      const r = await fetch(`/api/club-ratings`);
+      return r.json() as Promise<ClubRatingsResp>;
+    },
+    enabled: open && (sport === "SOCCER" || sport === "UCL"),
+  });
+
+  const { data: lineups, isFetching: lineupsLoading } = useQuery({
+    queryKey: ["starting-lineups", sport, matchup],
+    queryFn: async () => {
+      const r = await fetch(`/api/starting-lineups?sport=${encodeURIComponent(sport)}&matchup=${encodeURIComponent(matchup)}`);
+      return r.json() as Promise<LineupsResp>;
+    },
+    enabled: open && teams.length === 2,
+  });
+
+  const { mutate: lookupProp, data: propData, isPending: propPending, error: propError } = useMutation({
+    mutationFn: async () => {
+      const r = await fetch("/api/player-prop", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sport, player: propPlayer, stat: propStat, line: Number(propLine) }),
+      });
+      const json = (await r.json()) as PlayerPropResp;
+      if (!r.ok) throw new Error(json.error || "Prop lookup failed");
+      return json;
+    },
+  });
+
+  const ratingA = findTeamRating(ratings?.teams, teamA);
+  const ratingB = findTeamRating(ratings?.teams, teamB);
+  const clubA = ratingA ? null : findClubRating(clubRatings?.teams, teamA);
+  const clubB = ratingB ? null : findClubRating(clubRatings?.teams, teamB);
+  const prop = propData?.data;
+
+  return (
+    <Card className="glass-card overflow-hidden">
+      <button
+        onClick={() => setOpen((o) => !o)}
+        className="w-full flex items-center justify-between px-6 py-4 hover:bg-white/[0.02] transition-colors"
+      >
+        <span className="text-xs font-black uppercase tracking-[0.3em] text-muted-foreground flex items-center gap-2">
+          <ListOrdered className="w-4 h-4 text-primary" /> Advanced Tools
+        </span>
+        <ChevronDown className={cn("w-4 h-4 text-muted-foreground transition-transform", open && "rotate-180")} />
+      </button>
+
+      {open && (
+        <CardContent className="pt-0 pb-6 space-y-6 border-t border-white/5">
+          {/* Standings */}
+          <div className="pt-5 space-y-2">
+            <div className="text-[11px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-1.5">
+              <Trophy className="w-3 h-3 text-primary" /> Standings
+              {standingsLoading && <RefreshCw className="w-3 h-3 animate-spin" />}
+            </div>
+            {standings?.status === "OK" && standings.teams?.length ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {standings.teams.map((t) => (
+                  <div key={t.team} className="p-3 rounded-lg bg-white/[0.03] border border-white/5">
+                    <div className="text-sm font-bold">{t.team}{t.rank ? ` (#${t.rank})` : ""}</div>
+                    <div className="text-[11px] text-muted-foreground font-mono mt-0.5">
+                      {t.record && `Record ${t.record}`}
+                      {t.pointsFor && ` · GF ${t.pointsFor}`}
+                      {t.pointsAgainst && ` · GA ${t.pointsAgainst}`}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-[11px] text-muted-foreground italic">
+                {standingsLoading ? "loading real ESPN standings..." : "no standings match for this matchup"}
+              </p>
+            )}
+          </div>
+
+          {/* Opponent Defensive Rank */}
+          <div className="space-y-2">
+            <div className="text-[11px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-1.5">
+              <ShieldAlert className="w-3 h-3 text-primary" /> Opponent Defensive Rank
+              {(ratingsLoading || clubRatingsLoading) && <RefreshCw className="w-3 h-3 animate-spin" />}
+            </div>
+            {ratingA || ratingB || clubA || clubB ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {[[teamA, ratingA, clubA], [teamB, ratingB, clubB]].map(([name, r, c], i) => {
+                  const row = r as TeamRatingRow | null;
+                  const club = c as ClubRatingRow | null;
+                  const label = name as string;
+                  if (row) {
+                    return (
+                      <div key={i} className="p-3 rounded-lg bg-white/[0.03] border border-white/5">
+                        <div className="text-sm font-bold">{row.display}</div>
+                        <div className="text-[11px] text-muted-foreground font-mono mt-0.5">
+                          OFF {row.off_rating.toFixed(2)} · DEF {row.def_rating.toFixed(2)} (lower = stronger D) ·
+                          {" "}allowed {row.allowed_pg.toFixed(2)}/gm ({row.games}g)
+                        </div>
+                      </div>
+                    );
+                  }
+                  if (club) {
+                    return (
+                      <div key={i} className="p-3 rounded-lg bg-white/[0.03] border border-white/5">
+                        <div className="text-sm font-bold">{club.display} <span className="text-muted-foreground font-normal">· {club.league}</span></div>
+                        <div className="text-[11px] text-muted-foreground font-mono mt-0.5">
+                          ATK {club.attack.toFixed(2)} · DEF {club.defense.toFixed(2)} (higher = stronger D) ·
+                          {" "}{club.n_matches}g fit
+                        </div>
+                      </div>
+                    );
+                  }
+                  return label ? (
+                    <div key={i} className="p-3 rounded-lg bg-white/[0.03] border border-white/5">
+                      <div className="text-sm font-bold text-muted-foreground">{label}</div>
+                      <div className="text-[11px] text-muted-foreground/60 italic mt-0.5">no fitted rating for this team</div>
+                    </div>
+                  ) : null;
+                })}
+              </div>
+            ) : (
+              <p className="text-[11px] text-muted-foreground italic">
+                {ratingsLoading || clubRatingsLoading ? "loading fitted off/def ratings..." : "no ratings available for this sport/matchup"}
+              </p>
+            )}
+          </div>
+
+          {/* Starting Lineups */}
+          <div className="space-y-2">
+            <div className="text-[11px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-1.5">
+              <Users className="w-3 h-3 text-primary" /> Starting Lineups
+              {lineupsLoading && <RefreshCw className="w-3 h-3 animate-spin" />}
+            </div>
+            {lineups?.status === "OK" && lineups.home && lineups.away ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {[lineups.home, lineups.away].map((side) => (
+                  <div key={side.team} className="p-3 rounded-lg bg-white/[0.03] border border-white/5">
+                    <div className="text-sm font-bold flex items-center justify-between">
+                      {side.team}
+                      {side.formation && <span className="text-[11px] font-mono text-primary">{side.formation}</span>}
+                    </div>
+                    <div className="text-[11px] text-muted-foreground mt-1 leading-relaxed">
+                      {side.starters.map((p) => p.name).join(", ")}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-[11px] text-muted-foreground italic">
+                {lineupsLoading
+                  ? "checking ESPN for confirmed lineups..."
+                  : lineups?.status === "NOT_RELEASED"
+                  ? `not released yet — ESPN posts lineups ~45-60min before kickoff${lineups.kickoff ? ` (${new Date(lineups.kickoff).toLocaleString()})` : ""}`
+                  : "no lineup feed found for this matchup"}
+              </p>
+            )}
+          </div>
+
+          {/* Props */}
+          <div className="space-y-2">
+            <div className="text-[11px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-1.5">
+              <DollarSign className="w-3 h-3 text-primary" /> Props
+            </div>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <Input
+                placeholder="Player name"
+                value={propPlayer}
+                onChange={(e) => setPropPlayer(e.target.value)}
+                className="h-9 bg-white/5 border-white/10 text-xs"
+              />
+              <Input
+                placeholder="Stat (e.g. points)"
+                value={propStat}
+                onChange={(e) => setPropStat(e.target.value)}
+                className="h-9 bg-white/5 border-white/10 text-xs sm:w-40"
+              />
+              <Input
+                placeholder="Line"
+                value={propLine}
+                onChange={(e) => setPropLine(e.target.value)}
+                className="h-9 bg-white/5 border-white/10 text-xs sm:w-24"
+              />
+              <Button
+                onClick={() => lookupProp()}
+                disabled={propPending || !propPlayer || !propStat || !propLine}
+                className="h-9 px-4 text-[11px] font-black tracking-widest shrink-0"
+              >
+                {propPending ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : "PRICE IT"}
+              </Button>
+            </div>
+            {propError && <p className="text-[11px] text-red-400">{(propError as Error).message}</p>}
+            {prop && (
+              <div className="p-3 rounded-lg bg-white/[0.03] border border-white/5 text-xs space-y-1">
+                <div className="font-bold">{prop.player} — {prop.stat} {prop.line}</div>
+                {prop.status === "OK" || prop.status === "SMALL_SAMPLE" ? (
+                  <div className="font-mono text-muted-foreground">
+                    Over {((prop.p_over ?? 0) * 100).toFixed(1)}%
+                    {prop.over?.fair_odds != null && ` (fair ${prop.over.fair_odds})`}
+                    {" · "}Under {((prop.p_under ?? 0) * 100).toFixed(1)}%
+                    {prop.under?.fair_odds != null && ` (fair ${prop.under.fair_odds})`}
+                    {" · "}avg {prop.weighted_avg} over {prop.games_used}g
+                  </div>
+                ) : (
+                  <div className="text-muted-foreground italic">{prop.note || "no data — not estimating"}</div>
+                )}
+              </div>
+            )}
+          </div>
+        </CardContent>
+      )}
     </Card>
   );
 }
@@ -1410,7 +1735,7 @@ export default function GameBreakdown() {
                   </div>
                 )}
                 {swarmData.implied_prob != null && (
-                  <LockMeter impliedProb={swarmData.implied_prob} />
+                  <LockMeter impliedProb={swarmData.implied_prob} modelProb={swarmData.model_prob} />
                 )}
                 {swarmData.omni_report && (
                   <p className="text-sm text-muted-foreground leading-relaxed font-medium italic border-l-2 border-primary/30 pl-4">
@@ -1433,6 +1758,9 @@ export default function GameBreakdown() {
                 )}
               </CardContent>
             </Card>
+
+            {/* Advanced Tools — Standings, Opponent Def Rank, Starting Lineups, Props */}
+            <AdvancedToolsCard sport={sport} matchup={matchup} />
 
             {/* Poisson distribution — real model output (soccer) */}
             {swarmData.simulated_ladder && (

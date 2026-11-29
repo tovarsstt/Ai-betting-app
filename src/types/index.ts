@@ -28,6 +28,7 @@ export interface SwarmAgentData {
   // REMOVED: value_gap (AI-invented EV), confidence_score (AI self-score)
   // Math-computed replacements injected server-side:
   implied_prob?: number;          // devigged market prob from primary_odds
+  model_prob?: number;            // the fitted model's OWN win/cover prob for this pick's side — math-computed (XGBoost margin / tennis logistic), never AI-restated
 }
 
 // Structured Poisson/Dixon-Coles board for the chart (soccer only) — the same

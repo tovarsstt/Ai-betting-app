@@ -1,18 +1,19 @@
-# NFL — NICHE HEURISTICS v3.0
-# 🏈 OFFSEASON: June 2026. Regular season starts September 2026. Futures + preseason only.
+# NFL — NICHE HEURISTICS v3.1
+# 🏈 REGULAR SEASON IS LIVE — started September 2026. Full markets: spreads, ML, totals, player props.
 
 ---
 
-## CURRENT CONTEXT (June 2026)
-- **Regular season**: Does NOT start until ~September 5, 2026.
-- **Active markets**: Super Bowl futures, division winner futures, win total O/U.
-- **Preseason**: Late July → August. Different ATS rules apply (see below).
-- **June alpha window**: Book models are most stale right now. Futures have max inefficiency.
-- Key futures drivers: QB situation, draft class quality, coaching continuity, schedule strength.
-- Win Total O/U: Best June bet. New HC + playoff-ready roster = Over.
-- Avoid teams with unsettled QB going into June. That gap is the book's edge, not yours.
+## CURRENT CONTEXT
+- **Regular season**: live since ~September 5, 2026. Everything below (ATS trends, key numbers,
+  referee/weather/travel edges, situational edges, player props, SGP rules) is general
+  regular-season content — use it directly, no offseason caveat needed.
+- **Early-season note**: roster moves, coaching changes, and draft-class rookies from the
+  offseason haven't shown up in a full-season sample yet — weight Week 1-3 numbers less than
+  mid-season data, and check for roster churn before trusting a team's prior-year DVOA/EPA.
+- **Futures** (Super Bowl, division winner, win totals) are still live markets and still move on
+  in-season news (injury, QB change) — bet them off current information, not the June priors below.
 
-## PRESEASON RULES (late July – August)
+## PRESEASON RULES (reference only — preseason is over; regular-season games use the sections below)
 - Never bet 1H of preseason. Starters play 1-2 series or sit entirely.
 - 2H only: 3rd-string players = live action. Lines are stale.
 - Preseason records are noise. Fade the Over by default on preseason totals.
@@ -94,4 +95,4 @@
 - **1H SGP**: 1H spread + 1H total is the sharpest market in NFL. Smaller sample = less garbage time noise.
 
 ---
-*NFL v3.0 — Caveman Locks. Offseason: futures + preseason context.*
+*NFL v3.1 — Caveman Locks. Regular season live.*
