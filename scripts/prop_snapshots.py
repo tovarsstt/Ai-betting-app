@@ -11,6 +11,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(Path(__file__).parent))
+import linemate as lmt  # noqa: E402
 OUT = ROOT / "data" / "prop_lines.jsonl"
 NAMES = ROOT / "data" / "athlete_names.json"
 TYPE_COL = {"Total Passing Yards": "passing_yards", "Total Rushing Yards": "rushing_yards", "Total Receiving Yards": "receiving_yards", "Total Receptions": "receptions",
@@ -124,9 +126,69 @@ def snapshot_other(league: str, days: int = 2, within_hours: float | None = None
     return n
 
 
+STALE_HOURS = 12      # --near also takes any upcoming game not photographed in this long, so a sleeping Mac cannot lose a whole slate
+PRICES = ROOT / "data" / "prop_prices_linemate.jsonl"
+
+
+def last_seen(path: Path) -> dict:
+    """event id -> newest snapshot time already on disk."""
+    out: dict = {}
+    if not path.exists():
+        return out
+    with path.open() as fh:
+        for line in fh:
+            try:
+                r = json.loads(line)
+                t = dt.datetime.fromisoformat(r["ts"])
+            except (ValueError, KeyError):
+                continue
+            if r.get("event") and (r["event"] not in out or t > out[r["event"]]):
+                out[r["event"]] = t
+    return out
+
+
+def wanted(event: str, kickoff: dt.datetime, now: dt.datetime, within_hours: float | None, seen: dict) -> bool:
+    hours = (kickoff - now).total_seconds() / 3600
+    if hours <= 0:
+        return False
+    if within_hours is None or hours <= within_hours:
+        return True
+    return event not in seen or (now - seen[event]).total_seconds() / 3600 >= STALE_HOURS
+
+
+def price_rows(trends: list, ts: str) -> list[dict]:
+    """ESPN gives NFL prop lines without prices; Linemate's featured markets carry both sides for many books. One row per book, same line only."""
+    rows = []
+    for t in trends:
+        player = (t.get("player") or {}).get("fullName")
+        market = t.get("market") or {}
+        if not player:
+            continue
+        for book, sides in (market.get("books") or {}).items():
+            over, under = (sides or {}).get("over"), (sides or {}).get("under")
+            if not (lmt.same_line(over, t.get("line")) and lmt.same_line(under, t.get("line"))):
+                continue
+            o, u = lmt._prices(over)["decimal"], lmt._prices(under)["decimal"]
+            if o and u:
+                rows.append({"ts": ts, "game": t.get("gameId"), "kickoff": t.get("timestamp"), "player": player, "market": market.get("name"),
+                             "line": t.get("line"), "book": book, "over": o, "under": u})
+    return rows
+
+
+def snapshot_prices() -> int:
+    try:
+        rows = price_rows(lmt.trends_raw("nfl"), dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
+    except lmt.LinemateError:
+        return 0
+    with PRICES.open("a") as f:
+        f.writelines(json.dumps(r) + "\n" for r in rows)
+    return len(rows)
+
+
 def snapshot(days: int = 3, within_hours: float | None = None) -> int:
     now = dt.datetime.now(dt.timezone.utc); n = 0
     names = _names()
+    seen = last_seen(OUT) if within_hours is not None else {}
     for off in range(days):
         day = (dt.date.today() + dt.timedelta(days=off)).strftime("%Y%m%d")
         j = _get(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?limit=300&dates={day}")
@@ -135,7 +197,7 @@ def snapshot(days: int = 3, within_hours: float | None = None) -> int:
                 continue
             c = e["competitions"][0]
             ko = dt.datetime.fromisoformat(e["date"].replace("Z", "+00:00"))
-            if within_hours is not None and not (0 < (ko - now).total_seconds() / 3600 <= within_hours):
+            if not wanted(e["id"], ko, now, within_hours, seen):
                 continue
             h = next(x for x in c["competitors"] if x["homeAway"] == "home")["team"]["abbreviation"]; a = next(x for x in c["competitors"] if x["homeAway"] == "away")["team"]["abbreviation"]
             props = dk_props(e["id"]); names = _names()
@@ -151,7 +213,8 @@ def snapshot(days: int = 3, within_hours: float | None = None) -> int:
 if __name__ == "__main__":
     near = "--near" in sys.argv
     wh = 4.0 if near else None
-    print("nfl", snapshot(within_hours=wh), "lineas de props guardadas", "(cerca del kickoff)" if near else "")
+    print("nfl", snapshot(within_hours=wh), "lineas de props guardadas", "(cerca del kickoff o sin foto reciente)" if near else "")
+    print("nfl precios (linemate)", snapshot_prices())
     for lg in ("nba", "mlb", "nhl", "cfb"):
         try:
             print(lg, snapshot_other(lg, within_hours=wh))
