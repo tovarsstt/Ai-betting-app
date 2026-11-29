@@ -55,3 +55,22 @@ Pasa: mismo signo en semanas pares e impares y p<0.01. No hay precios guardados:
 - Precio blando: criterio principal (Bet365, t=2%) NO pasa (fútbol -1.5%, tenis +3.8% con IC que incluye 0). Mejor precio del mercado en tenis t=2%: +5.4% IC95 [+2.8,+7.9].
   Sin filtro, una casa tipo Bet365 pierde -6.8% (fútbol) y -7.3% (tenis).
 - Props: ninguna pasa p<0.01. Over total 48.1% (p=0.023); acarreos Over 42.3% (p=0.012) → vigilar hacia adelante, apuesta 0.
+
+## Quinta familia: motor de probabilidades con números clave (escrito ANTES de ajustarlo)
+Modelo: P(margen=k) ∝ normal(k; mu, sigma(total)) × peso(|k|); mu se resuelve para que la probabilidad de cubrir la línea sea la del mercado sin margen. Igual para el total.
+Entrenamiento 2006-2020. **Prueba 2021-2026** (se mira una vez). Rival principal: normal discretizada con sigma ajustada en entrenamiento. Rival secundario: el simulador
+(388 juegos walk-forward 2024-25).
+Medidas (menor es mejor): log-loss del margen exacto, Brier de líneas alternas (±0.5 a ±6 desde la línea, sin empates), log-loss del ganador, lo mismo para total y
+totales por equipo. Pasa si la mejora media en 2021-2026 tiene intervalo 95% (bootstrap pareado por juego) que no incluye 0.
+
+### Resultado de la quinta familia (prueba 2021-2026, 1,592 juegos)
+Contra curva normal: margen exacto, spreads alternos y total exacto MEJORAN; lo demás igual.
+Contra el método actual de la app: margen exacto, total exacto y totales por equipo MEJORAN; spreads alternos, totales alternos y moneyline IGUAL.
+Contra el simulador (388 juegos 2024-25): ganador, spreads alternos, totales alternos y totales por equipo MEJORAN.
+
+## Sexta familia: player props (escrito ANTES de calificar)
+Modelo: la línea del mercado es la mediana; la FORMA (ceros, colas) se aprende de 2015-2025 con una "línea sustituta" (mediana de los últimos 8 juegos del jugador).
+Yardas: razón real/sustituta de jugadores con línea parecida, reescalada para que P(Over línea)=50%. Conteos: binomial negativa con la dispersión histórica.
+**Nada se ajusta con 2026.** Prueba: líneas reales 2026 guardadas (semanas 5-11), Brier en la línea y en líneas alternas (yardas ×0.5/0.75/1.25/1.5; conteos ±1/±2).
+Rivales: (a) curva simple (normal en yardas, Poisson en conteos) centrada en la línea, (b) el método de props que la app usa hoy (`line_model_service.prop_price`) donde exista.
+Pasa si la mejora media tiene intervalo 95% (bootstrap por juego) sin incluir 0.
