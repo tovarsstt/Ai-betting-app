@@ -21,7 +21,7 @@ generados que git ignora y se perdieron con la laptop.
 - `data/nfl_player_logs.parquet` → `test_props_board_key_players_selection`. Se regenera con `scripts/build_nfl_player_logs.py`.
 - `data/nfl_drive_sim_params.pkl` → las otras 6 (`test_sim_*`, `test_sgp_*`, `test_live_sgp_*`, `test_overtime_*`, `test_slate_box_*`). Se regenera con `python3 scripts/nfl_drive_sim.py build`, que necesita el pbp de nflverse ya bajado (hasta 40 min).
 
-La causa está confirmada en los tracebacks (`FileNotFoundError` en ambos archivos), pero **no se verificó** que la suite quede en verde al regenerarlos: no se reconstruyeron. Si después de regenerarlos siguen fallando, ahí sí hay un problema real.
+**Verificado:** al regenerar ambos archivos (pbp de nflverse 2015-2026, `nfl_drive_sim.py build` y `build_nfl_player_logs.py`), `test_line_model.py` y `test_nfl_gameday_live.py` pasan completos (63 pruebas). Los dos archivos siguen sin versionarse (`.gitignore`), así que hay que regenerarlos en cada máquina nueva.
 
 ## 2. Llaves que hay que regenerar (nunca se guardan en git)
 Crear `.env` desde `.env.example`. Las llaves de la laptop robada se consideran expuestas: **no reutilizarlas**, regenerarlas.
