@@ -1,0 +1,24 @@
+# Python deps for scripts/ (engine, sims, tests). Versions are the ones the full test
+# suite was run against on Python 3.13. Install: pip install -r requirements.txt
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+statsmodels==0.15.0
+xgboost==3.4.1
+numba==0.68.1
+pyarrow==26.0.1
+requests==2.34.2
+pydantic==2.13.5
+openpyxl==3.1.5
+fastapi==0.165.2
+uvicorn==0.54.0
+httpx==0.29.0
+pytest==9.1.1
+
+# Optional, imported lazily by single scripts (install only if you run that script):
+#   nflreadpy            scripts/build_nfl_player_logs.py
+#   sportsdataverse      scripts/fetch_cfb_ratings.py, fetch_nfl_score_events.py, fetch_nfl_style.py, fetch_wnba_boxscores.py
+#   nba_api              scripts/math_engine.py
+#   polars               scripts/devig_lab.py
+#   scrapling            scripts/inactives_feed.py
