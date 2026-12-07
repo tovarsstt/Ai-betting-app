@@ -1,0 +1,71 @@
+name: clv-log-leg
+
+# Log a leg you just bet on Stake, from the GitHub app on your phone (Actions -> clv-log-leg -> Run workflow).
+# It is stored in branch `clv-data`; clv-snapshots compares it with the last line before kickoff (CLV).
+# REFUSES to run in a public repository: your bets must never be published.
+
+on:
+  workflow_dispatch:
+    inputs:
+      leg:
+        description: 'Pierna, equipo y handicap. Ej: DEN -2.5'
+        required: true
+      game:
+        description: 'Juego VISITANTE @ LOCAL (siglas ESPN). Ej: PHI @ DEN'
+        required: true
+      odds:
+        description: 'Cuota decimal que tomaste en Stake. Ej: 1.43'
+        required: true
+      p_fair:
+        description: 'Probabilidad justa 0-1 (opcional). Ej: 0.55'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clv-data
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refuse unless the repository is private
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" != "true" ]; then
+            echo "::error::Este repositorio es PUBLICO: no se guardan apuestas. Hazlo privado primero (Settings > General > Danger Zone)."
+            exit 1
+          fi
+
+      - name: Make sure the data branch exists
+        run: bash .github/scripts/ensure_clv_data_branch.sh
+
+      - uses: actions/checkout@v4
+        with:
+          ref: clv-data
+          path: data-branch
+
+      - name: Validate and append the leg
+        env:
+          SPORT: nfl
+          LEG: ${{ inputs.leg }}
+          GAME: ${{ inputs.game }}
+          ODDS: ${{ inputs.odds }}
+          P_FAIR: ${{ inputs.p_fair }}
+        run: python3 scripts/clv_log_leg.py --file data-branch/stake_price_log.jsonl
+
+      - name: Save to clv-data
+        run: |
+          cd data-branch
+          git config user.name "clv-bot"
+          git config user.email "clv-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "clv: leg logged"
+          git push origin HEAD:clv-data
