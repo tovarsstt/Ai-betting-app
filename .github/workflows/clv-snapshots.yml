@@ -1,0 +1,83 @@
+name: clv-snapshots
+
+# Hourly photo of every ESPN line (NFL, CFB, NBA, WNBA, MLB, NHL, soccer) -> branch `clv-data`.
+# Free: no API key, no Odds API quota (CLAUDE.md). Then re-computes the CLV report for the legs logged with `clv-log-leg`.
+# Scheduled workflows only run from the DEFAULT branch, so this starts hourly once it is merged into main.
+
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clv-data
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Make sure the data branch exists
+        run: bash .github/scripts/ensure_clv_data_branch.sh
+
+      - uses: actions/checkout@v4
+        with:
+          ref: clv-data
+          path: data-branch
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the only two dependencies the scripts need
+        run: pip install numpy pandas
+
+      - name: Restore previous data
+        run: |
+          mkdir -p data
+          cp data-branch/*.jsonl data/ 2>/dev/null || true
+
+      - name: Rotate the snapshot file when it passes 20 MB
+        run: |
+          f=data/line_snapshots.jsonl
+          if [ -f "$f" ] && [ "$(stat -c%s "$f")" -gt 20000000 ]; then
+            mkdir -p data-branch/archive
+            gzip -c "$f" > "data-branch/archive/line_snapshots-$(date -u +%Y%m%d%H).jsonl.gz"
+            : > "$f"
+          fi
+
+      - name: Snapshot every line (ESPN, free)
+        run: |
+          out="$(python3 scripts/line_snapshots.py)"
+          echo "$out"
+          n="$(echo "$out" | tail -n 1 | awk '{print $1}')"
+          if [ "${n:-0}" -le 0 ]; then
+            echo "::error::0 lines saved: ESPN returned nothing"
+            exit 1
+          fi
+
+      - name: CLV report (only when legs were logged and a pre-kickoff snapshot exists)
+        run: |
+          if python3 scripts/clv_report.py > /tmp/clv_report.txt 2>&1; then
+            cp /tmp/clv_report.txt data-branch/clv_report.txt
+            cp data/clv_report.csv data-branch/clv_report.csv
+          else
+            echo "no report yet:"; tail -n 2 /tmp/clv_report.txt
+          fi
+
+      - name: Save to clv-data
+        run: |
+          cp data/line_snapshots.jsonl data-branch/
+          cd data-branch
+          git config user.name "clv-bot"
+          git config user.email "clv-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "clv: snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin HEAD:clv-data

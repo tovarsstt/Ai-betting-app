@@ -10,6 +10,7 @@ server.log
 bridge.log
 math.log
 *.txt
+!requirements.txt
 
 # Build & Dependencies
 node_modules
