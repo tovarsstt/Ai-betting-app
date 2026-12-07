@@ -53,7 +53,10 @@ Regla del proyecto (CLAUDE.md): nunca llamar Odds API ni BallDontLie en pruebas 
 ## 4. Tareas programadas que murieron con la Mac
 `refresh_all.py` corría con **launchd** en la laptop (cada 6 h). También los jobs de fotos de líneas y props y
 `ENABLE_CLV_CAPTURE`. Sin ellos no hay refresco automático ni captura de precios de cierre. Hay que reprogramarlos en la
-máquina nueva (launchd/cron) o moverlos a un servicio en la nube. Esta guía no lo hace por sí sola.
+máquina nueva (launchd/cron) o moverlos a un servicio en la nube.
+
+**Ya movido a la nube:** las fotos de líneas y el reporte de CLV corren en GitHub Actions (ver `docs/CLV_NUBE.md`).
+Siguen sin reprogramar: `refresh_all.py` (datos nflverse), `prop_snapshots.py` y el job de Linemate.
 
 ## 5. Regla para que esto no vuelva a pasar
 - Todo cambio de código se commitea y se pushea el mismo día. El último push antes de perder la laptop fue el 29 nov; lo hecho entre el 29 nov y el 7 dic sin commitear se perdió.
