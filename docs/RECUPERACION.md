@@ -15,6 +15,14 @@ npm run typecheck
 `requirements.txt` no existía antes: las dependencias de Python vivían solo en la laptop. Las versiones fijadas son las
 con las que se corrió la suite completa.
 
+### Estado de las pruebas en una máquina limpia (2026-12-07)
+`python3 -m pytest -q`: **1184 pasan, 49 omitidas, 7 fallan** (4 min). Las 7 no son bugs de código: dependen de dos archivos
+generados que git ignora y se perdieron con la laptop.
+- `data/nfl_player_logs.parquet` → `test_props_board_key_players_selection`. Se regenera con `scripts/build_nfl_player_logs.py`.
+- `data/nfl_drive_sim_params.pkl` → las otras 6 (`test_sim_*`, `test_sgp_*`, `test_live_sgp_*`, `test_overtime_*`, `test_slate_box_*`). Se regenera con `python3 scripts/nfl_drive_sim.py build`, que necesita el pbp de nflverse ya bajado (hasta 40 min).
+
+La causa está confirmada en los tracebacks (`FileNotFoundError` en ambos archivos), pero **no se verificó** que la suite quede en verde al regenerarlos: no se reconstruyeron. Si después de regenerarlos siguen fallando, ahí sí hay un problema real.
+
 ## 2. Llaves que hay que regenerar (nunca se guardan en git)
 Crear `.env` desde `.env.example`. Las llaves de la laptop robada se consideran expuestas: **no reutilizarlas**, regenerarlas.
 
