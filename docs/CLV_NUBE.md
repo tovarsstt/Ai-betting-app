@@ -9,7 +9,7 @@ Reemplaza al LaunchAgent de la Mac. Corre en GitHub Actions, **cuesta $0** y no 
 | `clv-log-leg` | a mano, desde el teléfono | Registra una pierna que apostaste. **Se niega a correr si el repo es público.** |
 
 Todo se guarda en la rama **`clv-data`** (no en `main`):
-`line_snapshots.jsonl`, `stake_price_log.jsonl` (tus piernas), `clv_report.txt` y `clv_report.csv`. Cada corrida sube ~14 KB; al pasar 20 MB el archivo se comprime en `archive/`.
+`line_snapshots.jsonl`, `prop_lines*.jsonl` y `prop_prices_linemate.jsonl` (lineas de props de DraftKings via ESPN y precios de Linemate, que junta el `prop_snapshots.py --near` ya existente; las compara `props_vs_lines_report.py`), `stake_price_log.jsonl` (tus piernas), `clv_report.txt` y `clv_report.csv`. Cada corrida sube ~14 KB; al pasar 20 MB el archivo se comprime en `archive/`.
 
 ## Cómo usarlo
 1. **Una sola vez:** el repo debe ser privado (Settings → General → Danger Zone → Change visibility) y este cambio debe estar en `main`, porque GitHub solo ejecuta los workflows programados desde la rama por defecto.

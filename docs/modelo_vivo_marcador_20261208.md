@@ -32,3 +32,14 @@ Efecto en esta apuesta:
 - El multiplicador de equipo se aplica igual a QB y receptores; el reparto de yardas entre receptores no se midio.
 - Sigue siendo un modelo de volumen; el mercado ya incluye el marcador y no lo bate.
 - Sin ESPN en este entorno: el estado en vivo se pasa a mano (marcador, reloj, yardas).
+
+## Segunda medicion: receptores y corredores individuales (mismo dia)
+Mismo metodo (promedio de temporada del jugador / 2, margen al medio tiempo; ajuste 2015-22, holdout 2023-26):
+- **Receptores** (13,944 receptor-partidos, holdout 4,226): el multiplicador de equipo sirve (MAE 18.5 -> 18.0) y un ajuste propio sirve un poco mas (17.7; sesgo -0.87 -> +0.21): `0.935 - 0.0153*margen`. Se aplica con `pass_script_mult(..., kind="rec")`.
+- **Corredores** (8,183, holdout 2,741): el ajuste de equipo NO transfiere. Con +14 o mas predice 30.3 yardas contra 24.1 reales; el error no mejora (16.6 -> 16.7). **No se aplica**: un RB individual comparte acarreos con relevos y no sube con la ventaja.
+
+## Resultado real del partido (ESPN, final SEA 36 - DAL 10)
+Darnold 137 pases (esperado 237; linea 244.5), Smith-Njigba 32 (linea 114.5), Charbonnet 111 por tierra (63.5, cumplida), Lamb 99 (81.5, cumplida), SEA -5.5 cumplida. Fallaron las dos piernas de pases.
+
+## Datos para medir ventaja (limite 1)
+ESPN core API expone las lineas de props de DraftKings (apertura y actual, sin cuotas): 735 props en este partido. El modulo ya existente `scripts/prop_snapshots.py --near` las guarda (y precios de dos lados de Linemate); ahora corre cada hora en el job de la nube (`clv-snapshots.yml`). `props_vs_lines_report.py` compara la ultima linea antes del kickoff contra el resultado.

@@ -41,7 +41,7 @@ jobs:
       - name: Restore previous data
         run: |
           mkdir -p data
-          cp data-branch/*.jsonl data/ 2>/dev/null || true
+          cp data-branch/*.jsonl data-branch/athlete_names.json data/ 2>/dev/null || true
 
       - name: Rotate the snapshot file when it passes 20 MB
         run: |
@@ -62,6 +62,10 @@ jobs:
             exit 1
           fi
 
+      - name: Snapshot player-prop lines (DraftKings via ESPN + Linemate prices; near kickoff or when a game has no photo in 12 h)
+        continue-on-error: true
+        run: python3 scripts/prop_snapshots.py --near
+
       - name: CLV report (only when legs were logged and a pre-kickoff snapshot exists)
         run: |
           if python3 scripts/clv_report.py > /tmp/clv_report.txt 2>&1; then
@@ -74,6 +78,7 @@ jobs:
       - name: Save to clv-data
         run: |
           cp data/line_snapshots.jsonl data-branch/
+          cp data/prop_lines*.jsonl data/prop_prices_linemate.jsonl data/athlete_names.json data-branch/ 2>/dev/null || true
           cd data-branch
           git config user.name "clv-bot"
           git config user.email "clv-bot@users.noreply.github.com"
