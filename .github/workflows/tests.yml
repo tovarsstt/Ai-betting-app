@@ -24,4 +24,8 @@ jobs:
           python-version: '3.13'
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Restore the two artifacts git ignores under data/ (see ci-fixtures/README.md)
+        run: |
+          mkdir -p data
+          cp ci-fixtures/nfl_drive_sim_params.pkl ci-fixtures/nfl_player_logs.parquet data/
       - run: python -m pytest -q -p no:cacheprovider
