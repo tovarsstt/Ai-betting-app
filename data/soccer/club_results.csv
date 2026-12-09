@@ -4524,6 +4524,53 @@ date,home_team,away_team,home_score,away_score,neutral,league
 2026-11-08,Le Mans,Monaco,1,1,FALSE,Ligue 1
 2026-11-08,Lens,Marseille,1,2,FALSE,Ligue 1
 2026-11-08,FC Koln,Leverkusen,1,2,FALSE,Bundesliga
+2026-11-20,Ath Bilbao,Espanol,0,1,FALSE,La Liga
+2026-11-20,Bayern Munich,FC Koln,1,1,FALSE,Bundesliga
+2026-11-20,Troyes,Le Havre,3,1,FALSE,Ligue 1
+2026-11-21,Man City,Fulham,1,1,FALSE,Premier League
+2026-11-21,Bournemouth,Nott'm Forest,2,0,FALSE,Premier League
+2026-11-21,Aston Villa,Sunderland,0,0,FALSE,Premier League
+2026-11-21,Chelsea,Leeds,1,4,FALSE,Premier League
+2026-11-21,Coventry,Crystal Palace,3,2,FALSE,Premier League
+2026-11-21,Tottenham,Ipswich,2,0,FALSE,Premier League
+2026-11-21,Newcastle,Arsenal,2,2,FALSE,Premier League
+2026-11-21,Vallecano,Valencia,0,1,FALSE,La Liga
+2026-11-21,Sevilla,Betis,1,1,FALSE,La Liga
+2026-11-21,Real Madrid,Celta,2,1,FALSE,La Liga
+2026-11-21,Como,Cagliari,2,0,FALSE,Serie A
+2026-11-21,Lazio,Lecce,3,0,FALSE,Serie A
+2026-11-21,Parma,Roma,1,5,FALSE,Serie A
+2026-11-21,Napoli,Torino,1,0,FALSE,Serie A
+2026-11-21,Union Berlin,RB Leipzig,1,5,FALSE,Bundesliga
+2026-11-21,Leverkusen,Paderborn,4,0,FALSE,Bundesliga
+2026-11-21,M'gladbach,Dortmund,0,1,FALSE,Bundesliga
+2026-11-21,Ein Frankfurt,Hoffenheim,1,0,FALSE,Bundesliga
+2026-11-21,Elversberg,Freiburg,0,1,FALSE,Bundesliga
+2026-11-21,Schalke 04,Stuttgart,0,0,FALSE,Bundesliga
+2026-11-21,Nice,Paris SG,2,3,FALSE,Ligue 1
+2026-11-21,Monaco,Auxerre,1,1,FALSE,Ligue 1
+2026-11-21,Lens,Toulouse,1,1,FALSE,Ligue 1
+2026-11-21,Lille,Lyon,0,1,FALSE,Ligue 1
+2026-11-21,Strasbourg,Brest,0,1,FALSE,Ligue 1
+2026-11-22,Hull,Brighton,2,0,FALSE,Premier League
+2026-11-22,Liverpool,Man United,4,0,FALSE,Premier League
+2026-11-22,Barcelona,Villarreal,3,2,FALSE,La Liga
+2026-11-22,Santander,Sociedad,3,2,FALSE,La Liga
+2026-11-22,Osasuna,Malaga,1,0,FALSE,La Liga
+2026-11-22,Getafe,Ath Madrid,0,3,FALSE,La Liga
+2026-11-22,Juventus,Venezia,4,0,FALSE,Serie A
+2026-11-22,Bologna,Udinese,1,1,FALSE,Serie A
+2026-11-22,Sassuolo,Genoa,0,2,FALSE,Serie A
+2026-11-22,Milan,Frosinone,5,1,FALSE,Serie A
+2026-11-22,Atalanta,Inter,4,4,FALSE,Serie A
+2026-11-22,Augsburg,Mainz,3,1,FALSE,Bundesliga
+2026-11-22,Werder Bremen,Hamburg,4,0,FALSE,Bundesliga
+2026-11-22,Paris FC,Angers,4,0,FALSE,Ligue 1
+2026-11-22,Lorient,Rennes,1,1,FALSE,Ligue 1
+2026-11-22,Marseille,Le Mans,2,3,FALSE,Ligue 1
+2026-11-23,Brentford,Everton,4,0,FALSE,Premier League
+2026-11-23,Levante,Elche,1,1,FALSE,La Liga
+2026-11-23,Monza,Fiorentina,3,0,FALSE,Serie A
 2026-11-24,Bodo/Glimt,LASK Linz,1,0,FALSE,Champions League
 2026-11-24,Galatasaray,Aston Villa,1,0,FALSE,Champions League
 2026-11-24,Arsenal,Dortmund,1,1,FALSE,Champions League
@@ -4560,6 +4607,112 @@ date,home_team,away_team,home_score,away_score,neutral,league
 2026-11-26,Sunderland,Jagiellonia Bialystok,1,1,FALSE,Europa League
 2026-11-26,Torreense,Celtic,1,2,FALSE,Europa League
 2026-11-26,Hoffenheim,SK Sturm Graz,3,1,FALSE,Europa League
+2026-11-27,Nott'm Forest,Chelsea,3,2,FALSE,Premier League
+2026-11-27,Levante,Santander,1,3,FALSE,La Liga
+2026-11-27,Venezia,Bologna,0,0,FALSE,Serie A
+2026-11-27,Werder Bremen,M'gladbach,3,3,FALSE,Bundesliga
+2026-11-27,Brest,Paris FC,1,0,FALSE,Ligue 1
+2026-11-28,Leeds,Coventry,3,0,FALSE,Premier League
+2026-11-28,Man United,Brentford,0,4,FALSE,Premier League
+2026-11-28,Ipswich,Aston Villa,2,2,FALSE,Premier League
+2026-11-28,Betis,Vallecano,0,1,FALSE,La Liga
+2026-11-28,Malaga,Ath Bilbao,3,4,FALSE,La Liga
+2026-11-28,Elche,Ath Madrid,2,3,FALSE,La Liga
+2026-11-28,Real Madrid,Alaves,1,2,FALSE,La Liga
+2026-11-28,Frosinone,Parma,3,0,FALSE,Serie A
+2026-11-28,Torino,Lazio,1,2,FALSE,Serie A
+2026-11-28,Inter,Genoa,4,0,FALSE,Serie A
+2026-11-28,FC Koln,Elversberg,5,0,FALSE,Bundesliga
+2026-11-28,Hamburg,Bayern Munich,0,0,FALSE,Bundesliga
+2026-11-28,Mainz,Union Berlin,2,1,FALSE,Bundesliga
+2026-11-28,Paderborn,Schalke 04,8,1,FALSE,Bundesliga
+2026-11-28,Stuttgart,Ein Frankfurt,2,2,FALSE,Bundesliga
+2026-11-28,Angers,Lens,2,5,FALSE,Ligue 1
+2026-11-28,Le Havre,Strasbourg,1,3,FALSE,Ligue 1
+2026-11-28,Le Mans,Lille,2,1,FALSE,Ligue 1
+2026-11-28,Nice,Troyes,4,1,FALSE,Ligue 1
+2026-11-28,Paris SG,Lorient,2,0,FALSE,Ligue 1
+2026-11-29,Everton,Liverpool,1,1,FALSE,Premier League
+2026-11-29,Brighton,Newcastle,0,1,FALSE,Premier League
+2026-11-29,Crystal Palace,Hull,2,3,FALSE,Premier League
+2026-11-29,Fulham,Bournemouth,1,2,FALSE,Premier League
+2026-11-29,Sunderland,Tottenham,0,2,FALSE,Premier League
+2026-11-29,Arsenal,Man City,2,2,FALSE,Premier League
+2026-11-29,Valencia,Osasuna,1,1,FALSE,La Liga
+2026-11-29,Celta,Villarreal,1,2,FALSE,La Liga
+2026-11-29,Sociedad,Sevilla,2,4,FALSE,La Liga
+2026-11-29,Udinese,Fiorentina,1,0,FALSE,Serie A
+2026-11-29,Sassuolo,Napoli,0,0,FALSE,Serie A
+2026-11-29,Roma,Monza,4,0,FALSE,Serie A
+2026-11-29,Como,Juventus,3,0,FALSE,Serie A
+2026-11-29,Freiburg,RB Leipzig,2,2,FALSE,Bundesliga
+2026-11-29,Hoffenheim,Augsburg,0,4,FALSE,Bundesliga
+2026-11-29,Dortmund,Leverkusen,1,2,FALSE,Bundesliga
+2026-11-29,Auxerre,Marseille,0,2,FALSE,Ligue 1
+2026-11-29,Toulouse,Rennes,3,2,FALSE,Ligue 1
+2026-11-29,Lyon,Monaco,1,3,FALSE,Ligue 1
+2026-11-30,Espanol,Getafe,0,0,FALSE,La Liga
+2026-11-30,Lecce,Atalanta,1,2,FALSE,Serie A
+2026-11-30,Cagliari,Milan,0,1,FALSE,Serie A
+2026-12-01,Coventry,Ipswich,2,0,FALSE,Premier League
+2026-12-02,Chelsea,Crystal Palace,2,1,FALSE,Premier League
+2026-12-02,Hull,Nott'm Forest,1,1,FALSE,Premier League
+2026-12-02,Liverpool,Sunderland,2,1,FALSE,Premier League
+2026-12-02,Man City,Leeds,2,0,FALSE,Premier League
+2026-12-02,Bournemouth,Brighton,0,0,FALSE,Premier League
+2026-12-02,Aston Villa,Everton,2,1,FALSE,Premier League
+2026-12-02,Brentford,Arsenal,1,1,FALSE,Premier League
+2026-12-02,Newcastle,Man United,2,1,FALSE,Premier League
+2026-12-02,Sociedad,Real Madrid,0,4,FALSE,La Liga
+2026-12-02,Barcelona,Ath Madrid,2,1,FALSE,La Liga
+2026-12-03,Tottenham,Fulham,1,1,FALSE,Premier League
+2026-12-04,Alaves,Espanol,2,2,FALSE,La Liga
+2026-12-04,Bologna,Roma,1,0,FALSE,Serie A
+2026-12-04,Bayern Munich,Paderborn,1,0,FALSE,Bundesliga
+2026-12-04,Toulouse,Paris SG,0,2,FALSE,Ligue 1
+2026-12-05,Chelsea,Liverpool,3,0,FALSE,Premier League
+2026-12-05,Bournemouth,Hull,0,2,FALSE,Premier League
+2026-12-05,Aston Villa,Crystal Palace,3,3,FALSE,Premier League
+2026-12-05,Leeds,Ipswich,2,1,FALSE,Premier League
+2026-12-05,Man United,Coventry,3,1,FALSE,Premier League
+2026-12-05,Nott'm Forest,Brighton,0,0,FALSE,Premier League
+2026-12-05,Brentford,Man City,1,1,FALSE,Premier League
+2026-12-05,Vallecano,Levante,2,1,FALSE,La Liga
+2026-12-05,Villarreal,Sociedad,3,1,FALSE,La Liga
+2026-12-05,Barcelona,Celta,4,1,FALSE,La Liga
+2026-12-05,Monza,Como,2,0,FALSE,Serie A
+2026-12-05,Frosinone,Inter,4,4,FALSE,Serie A
+2026-12-05,Napoli,Lecce,0,1,FALSE,Serie A
+2026-12-05,Union Berlin,Hamburg,1,2,FALSE,Bundesliga
+2026-12-05,Leverkusen,M'gladbach,3,1,FALSE,Bundesliga
+2026-12-05,Augsburg,FC Koln,2,0,FALSE,Bundesliga
+2026-12-05,RB Leipzig,Mainz,1,3,FALSE,Bundesliga
+2026-12-05,Freiburg,Hoffenheim,1,1,FALSE,Bundesliga
+2026-12-05,Ein Frankfurt,Werder Bremen,2,1,FALSE,Bundesliga
+2026-12-05,Lille,Auxerre,1,1,FALSE,Ligue 1
+2026-12-05,Monaco,Angers,2,1,FALSE,Ligue 1
+2026-12-05,Lens,Le Havre,0,1,FALSE,Ligue 1
+2026-12-05,Paris FC,Le Mans,0,0,FALSE,Ligue 1
+2026-12-05,Strasbourg,Lorient,0,2,FALSE,Ligue 1
+2026-12-06,Everton,Fulham,2,2,FALSE,Premier League
+2026-12-06,Newcastle,Sunderland,0,1,FALSE,Premier League
+2026-12-06,Tottenham,Arsenal,1,1,FALSE,Premier League
+2026-12-06,Osasuna,Elche,2,0,FALSE,La Liga
+2026-12-06,Ath Bilbao,Real Madrid,1,1,FALSE,La Liga
+2026-12-06,Getafe,Valencia,0,3,FALSE,La Liga
+2026-12-06,Ath Madrid,Betis,5,6,FALSE,La Liga
+2026-12-06,Genoa,Torino,2,2,FALSE,Serie A
+2026-12-06,Lazio,Atalanta,2,2,FALSE,Serie A
+2026-12-06,Juventus,Udinese,4,0,FALSE,Serie A
+2026-12-06,Milan,Parma,1,0,FALSE,Serie A
+2026-12-06,Schalke 04,Dortmund,0,1,FALSE,Bundesliga
+2026-12-06,Elversberg,Stuttgart,5,2,FALSE,Bundesliga
+2026-12-06,Troyes,Lyon,1,2,FALSE,Ligue 1
+2026-12-06,Rennes,Brest,4,3,FALSE,Ligue 1
+2026-12-06,Marseille,Nice,1,0,FALSE,Ligue 1
+2026-12-07,Sevilla,Malaga,6,1,FALSE,La Liga
+2026-12-07,Venezia,Sassuolo,2,1,FALSE,Serie A
+2026-12-07,Fiorentina,Cagliari,3,1,FALSE,Serie A
 2026-12-08,Viking FK,Feyenoord Rotterdam,3,2,FALSE,Champions League
 2026-12-08,Villarreal,Sabah FK,4,2,FALSE,Champions League
 2026-12-08,AEK Athens,Galatasaray,3,3,FALSE,Champions League
