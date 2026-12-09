@@ -385,3 +385,42 @@ def _main() -> None:
 
 if __name__ == "__main__":
     _main()
+
+
+def up_bet_probs(
+    lam_home_full: float,
+    lam_away_full: float,
+    by: int = 2,
+    minute: int = 0,
+    score_home: int = 0,
+    score_away: int = 0,
+    n: int = 200_000,
+    seed: int = 0,
+    stoppage_min: int = STOPPAGE_MIN,
+) -> dict[str, float]:
+    """Stake's "1x2 (1UP/2UP)": the bet wins if the side EVER leads by `by` goals (paid early, even if the match is later
+    lost) OR simply wins the match. Vectorised first-passage simulation over the remaining goals (goal-timing aware)."""
+    import numpy as np
+
+    if by < 1:
+        raise ValueError("by must be at least 1")
+    margin0 = score_home - score_away
+    frac_left = goals_frac_left(minute, stoppage_min)
+    if frac_left <= 0.0:
+        return {"home": float(margin0 >= 0 and (margin0 > 0 or by <= 0)), "away": float(margin0 < 0)}
+    rng = np.random.default_rng(seed)
+    k = 9
+    nh = np.minimum(rng.poisson(lam_home_full * frac_left, n), k)
+    na = np.minimum(rng.poisson(lam_away_full * frac_left, n), k)
+    ar = np.arange(k)[None, :]
+    th = np.where(ar < nh[:, None], rng.random((n, k)), np.inf)
+    ta = np.where(ar < na[:, None], rng.random((n, k)), np.inf)
+    t = np.concatenate([th, ta], 1)
+    s = np.concatenate([np.ones((n, k)), -np.ones((n, k))], 1)
+    ix = np.argsort(t, 1)
+    s = np.where(np.isinf(np.take_along_axis(t, ix, 1)), 0, np.take_along_axis(s, ix, 1))
+    path = margin0 + np.cumsum(s, 1)
+    final = margin0 + nh - na
+    home = (path.max(1) >= by) | (final > 0) | (margin0 >= by)
+    away = (path.min(1) <= -by) | (final < 0) | (margin0 <= -by)
+    return {"home": float(home.mean()), "away": float(away.mean())}

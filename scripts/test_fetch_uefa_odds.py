@@ -36,3 +36,12 @@ def test_dates_covers_every_day_between_since_and_until_inclusive():
     from fetch_uefa_odds_lineups import _dates
     assert _dates("2026-12-07", "2026-12-09") == ["2026-12-07", "2026-12-08", "2026-12-09"]
     assert _dates("2026-12-09", "2026-12-09") == ["2026-12-09"]
+
+
+def test_league_sets_cover_uefa_and_big5_with_separate_files():
+    from fetch_uefa_odds_lineups import LEAGUE_SETS
+    assert set(LEAGUE_SETS) == {"uefa", "domestic"}
+    uefa, dom = LEAGUE_SETS["uefa"], LEAGUE_SETS["domestic"]
+    assert set(uefa["slugs"].values()) == {"Champions League", "Europa League"}
+    assert set(dom["slugs"]) == {"eng.1", "esp.1", "ita.1", "ger.1", "fra.1"}
+    assert uefa["odds"] != dom["odds"] and uefa["lineups"] != dom["lineups"]

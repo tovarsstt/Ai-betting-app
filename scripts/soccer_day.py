@@ -69,7 +69,10 @@ def analyze(ev: dict) -> dict:
         return {**out, "error": "cuotas incompletas"}
     s = sum(raw)
     lh, la, _ = TA.lambdas({"home": raw[0] / s, "draw": raw[1] / s, "away": raw[2] / s}, line, po / (po + pu))
-    out.update(lh=lh, la=la, line=line, vig=s - 1, **SL.live_probs(lh, la, 95 if state == "post" else out["minute"], out["sh"], out["sa"]))
+    mn = 95 if state == "post" else out["minute"]
+    up1, up2 = (SL.up_bet_probs(lh, la, by, mn, out["sh"], out["sa"]) for by in (1, 2))
+    out.update(lh=lh, la=la, line=line, vig=s - 1, **SL.live_probs(lh, la, mn, out["sh"], out["sa"]),
+               up1_home=up1["home"], up1_away=up1["away"], up2_home=up2["home"], up2_away=up2["away"])
     return out
 
 
@@ -89,7 +92,9 @@ def _fmt(r: dict) -> str:
     pc, fo = (lambda x: f"{x:.0%}"), (lambda x: f"{1 / x:.2f}" if x > 0.001 else "-")
     return (f"{head}\n   1X2 {pc(r['home'])}/{pc(r['draw'])}/{pc(r['away'])} | 1X {pc(r['home_dc'])} (cuota justa {fo(r['home_dc'])}) X2 {pc(r['away_dc'])} ({fo(r['away_dc'])})"
             f" | +1.5 {pc(r['over_1_5'])} ({fo(r['over_1_5'])}) +2.5 {pc(r['over_2_5'])} ({fo(r['over_2_5'])}) +3.5 {pc(r['over_3_5'])} | BTTS {pc(r['btts'])}"
-            f" | goles esperados {r['lh']:.2f}-{r['la']:.2f} (vig DK {r['vig']:.1%})")
+            f" | goles esperados {r['lh']:.2f}-{r['la']:.2f} (vig DK {r['vig']:.1%})"
+            f"\n   1X2 (1UP) local {pc(r['up1_home'])} ({fo(r['up1_home'])}) visita {pc(r['up1_away'])} ({fo(r['up1_away'])})"
+            f" | 1X2 (2UP) local {pc(r['up2_home'])} ({fo(r['up2_home'])}) visita {pc(r['up2_away'])} ({fo(r['up2_away'])})")
 
 
 if __name__ == "__main__":

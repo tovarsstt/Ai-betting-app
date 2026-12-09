@@ -29,6 +29,11 @@ DATA = Path(__file__).parent.parent / "data" / "soccer"
 ODDS_CSV = DATA / "uefa_odds.csv"
 LINEUPS = DATA / "uefa_lineups.jsonl"
 SLUGS = {"uefa.champions": "Champions League", "uefa.europa": "Europa League"}
+LEAGUE_SETS = {
+    "uefa": {"slugs": SLUGS, "odds": ODDS_CSV, "lineups": LINEUPS},
+    "domestic": {"slugs": {"eng.1": "Premier League", "esp.1": "La Liga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1"},
+                 "odds": DATA / "domestic_odds.csv", "lineups": DATA / "domestic_lineups.jsonl"},
+}
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 FIELDS = ["event_id", "date", "league", "home_team", "away_team", "hg", "ag",
           "ml_home", "ml_draw", "ml_away", "total", "over", "under", "spread"]
@@ -75,43 +80,45 @@ def _dates(since: str, until: str | None = None) -> list[str]:
     return [(d + timedelta(days=i)).isoformat() for i in range((end - d).days + 1)]
 
 
-def _done_ids() -> set[str]:
-    if not ODDS_CSV.exists():
+def _done_ids(odds_csv: Path = ODDS_CSV) -> set[str]:
+    if not odds_csv.exists():
         return set()
-    with ODDS_CSV.open() as f:
+    with odds_csv.open() as f:
         return {r["event_id"] for r in csv.DictReader(f)}
 
 
-def _job(task: tuple[str, str, str]) -> dict | None:
-    slug, day, eid = task
+def _job(task: tuple[str, str, str, str]) -> dict | None:
+    slug, day, eid, league = task
     try:
         p = parse_summary(_get(f"{BASE}/{slug}/summary?event={eid}"))
     except (OSError, ValueError, KeyError):
         return None
-    return {**p, "event_id": eid, "date": day, "league": SLUGS[slug]} if p else None
+    return {**p, "event_id": eid, "date": day, "league": league} if p else None
 
 
-def _events(task: tuple[str, str]) -> list[tuple[str, str, str]]:
-    slug, day = task
+def _events(task: tuple[str, str, str]) -> list[tuple[str, str, str, str]]:
+    slug, day, league = task
     try:
         sb = _get(f"{BASE}/{slug}/scoreboard?dates={day.replace('-', '')}")
     except (OSError, ValueError):
         return []
-    return [(slug, day, e["id"]) for e in sb.get("events", [])
+    return [(slug, day, e["id"], league) for e in sb.get("events", [])
             if (e.get("status") or {}).get("type", {}).get("completed")]
 
 
-def run(since: str) -> dict:
+def run(since: str, which: str = "uefa") -> dict:
     import edge_api as e
     from fetch_club_results_espn import _rating_pool
+    cfg = LEAGUE_SETS[which]
+    odds_csv, lineups, slugs = cfg["odds"], cfg["lineups"], cfg["slugs"]
     pool = _rating_pool()
-    done = _done_ids()
+    done = _done_ids(odds_csv)
     with ThreadPoolExecutor(WORKERS) as ex:
-        tasks = [t for ts in ex.map(_events, [(s, d) for d in _dates(since) for s in SLUGS]) for t in ts
+        tasks = [t for ts in ex.map(_events, [(sl, d, slugs[sl]) for d in _dates(since) for sl in slugs]) for t in ts
                  if t[2] not in done]
         got = [r for r in ex.map(_job, tasks) if r]
-    new_file = not ODDS_CSV.exists()
-    with ODDS_CSV.open("a", newline="") as f, LINEUPS.open("a") as lf:
+    new_file = not odds_csv.exists()
+    with odds_csv.open("a", newline="") as f, lineups.open("a") as lf:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         if new_file:
             w.writeheader()
@@ -128,4 +135,6 @@ def run(since: str) -> dict:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", default="2024-08-01")
-    print(json.dumps(run(ap.parse_args().since)))
+    ap.add_argument("--set", dest="which", choices=sorted(LEAGUE_SETS), default="uefa")
+    a = ap.parse_args()
+    print(json.dumps(run(a.since, a.which)))
