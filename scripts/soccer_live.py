@@ -21,6 +21,18 @@ CLUB_RATINGS = os.path.join(DATA_DIR, "soccer", "club_ratings.json")
 
 REGULATION_MIN = 90
 STOPPAGE_MIN = 5  # FIFA-era average added time, both halves combined effect
+FIRST_HALF_GOAL_SHARE = 0.44  # 4,162 matches with HT score (2024-26, 5 leagues): 44.0% of goals in the 1st half, CI 43.2-44.8%
+
+
+def goals_frac_left(minute: float, stoppage_min: int = STOPPAGE_MIN) -> float:
+    """Share of a match's goals still to come at `minute`. The 2nd half carries 56% of goals, so a uniform
+    clock (minutes left / total) understates what is left before the break and at halftime (e.g. 0.53 vs 0.56)."""
+    total = REGULATION_MIN + stoppage_min
+    h1_len = 45 + round(stoppage_min * 0.4)
+    pos = minute if minute <= 45 else minute + (h1_len - 45)
+    if pos < h1_len:
+        return (h1_len - pos) / h1_len * FIRST_HALF_GOAL_SHARE + (1 - FIRST_HALF_GOAL_SHARE)
+    return max(0.0, (total - pos) / (total - h1_len)) * (1 - FIRST_HALF_GOAL_SHARE)
 MAX_GOALS = 12
 
 
@@ -63,8 +75,7 @@ def live_probs(
     """Full-time market probabilities conditioned on the live state."""
     if minute < 0 or score_home < 0 or score_away < 0:
         raise ValueError("minute and scores must be non-negative")
-    total = REGULATION_MIN + stoppage_min
-    frac_left = max(0.0, (total - minute) / total)
+    frac_left = goals_frac_left(minute, stoppage_min)
     lam_h = lam_home_full * frac_left
     lam_a = lam_away_full * frac_left
 
@@ -186,7 +197,7 @@ def total_pmf(
     stoppage_min: int = STOPPAGE_MIN,
 ) -> tuple[dict[int, float], dict[int, float]]:
     """(total-goals pmf, home-minus-away margin pmf) conditioned on live state."""
-    frac_left = max(0.0, (REGULATION_MIN + stoppage_min - minute) / (REGULATION_MIN + stoppage_min))
+    frac_left = goals_frac_left(minute, stoppage_min)
     pmf_h = _poisson_pmf(lam_home_full * frac_left * tempo_mult, MAX_GOALS)
     pmf_a = _poisson_pmf(lam_away_full * frac_left * tempo_mult, MAX_GOALS)
     totals: dict[int, float] = {}
@@ -222,8 +233,7 @@ def ever_leads_prob(
         raise ValueError("by must be at least 1")
     if score_home - score_away >= by:
         return 1.0
-    total = REGULATION_MIN + stoppage_min
-    frac_left = max(0.0, (total - minute) / total)
+    frac_left = goals_frac_left(minute, stoppage_min)
     if frac_left <= 0.0:
         return 0.0
 

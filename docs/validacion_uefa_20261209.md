@@ -22,3 +22,15 @@ Titulares habituales: corr +0.066, p=0.34. Pista, NO prueba (dos variables proba
 ## Datos
 football-data.co.uk habilitado en el entorno (2026-12-09): club_results 4727, match_stats 4163 (cierre domestico).
 Bug corregido: `save_cache` ya no borra una liga cuando su descarga falla.
+
+## Timing de goles y dependencia entre tiempos (4,162 partidos domesticos con marcador al descanso)
+- 44.0% de los goles caen en el 1T (IC95 43.2-44.8%), 56% en el 2T. `soccer_live.goals_frac_left()` reemplaza el reloj uniforme
+  en `live_probs`, `ever_leads_prob` y el precio con tempo. Efecto: al descanso quedan 0.56 de los goles, no 0.53.
+- El 1T NO predice el 2T: corr de residuos +0.015 (p=0.34); 2T rinde igual con 0, 1, 2 o 3+ goles en el 1T. Sin efecto "partido abierto".
+- Racha goleadora reciente (ult. 5 de ambos) vs exceso de goles sobre el mercado en UEFA: corr +0.029 (p=0.62, n=302).
+
+## Calibracion del cierre 1X2 (4,163 partidos)
+- Bien calibrado en general; sesgo favorito-longshot en tramo A (<2026-03): favoritos >=65% reales 78.3% vs 73.0%.
+- Desvig por potencia (gamma 1.12) mejora A en 0.0013 de log-loss pero EMPEORA el holdout B (-0.0006, IC [-0.0036,+0.0024]). NO implementado.
+- Comprar al MEJOR precio en vez del cierre mejora el ROI ~4 puntos (p. ej. visita -7.5% -> -1.3%): comparar precios pesa mas que el modelo.
+- Longshots (<10% prob de mercado): real 5.5% vs 7.9% -> ROI -33% al cierre. Favoritos 65%+: ROI ~0% al cierre, +3.5% al mejor precio.
