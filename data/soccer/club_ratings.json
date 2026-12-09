@@ -1,173 +1,8 @@
 {
-  "generated_at": "2026-12-09T17:40:51",
+  "generated_at": "2026-12-09T17:57:16",
   "source": "football-data.co.uk",
   "method": "PoissonRidgeMLE(time_decay_halflife=730d) + KeenerEigenvector(power_iteration), fit per-league",
   "leagues": {
-    "La Liga": {
-      "n_matches_poisson": 907,
-      "n_matches_eigen": 907,
-      "n_teams": 26,
-      "mu": 0.1369,
-      "home_advantage": 0.2561,
-      "teams": {
-        "Alaves": {
-          "attack": -0.0749,
-          "defense": 0.0481,
-          "n_matches": 90,
-          "eigen_rating": 0.038465
-        },
-        "Ath Bilbao": {
-          "attack": 0.0305,
-          "defense": 0.18,
-          "n_matches": 90,
-          "eigen_rating": 0.045881
-        },
-        "Ath Madrid": {
-          "attack": 0.3776,
-          "defense": 0.2924,
-          "n_matches": 92,
-          "eigen_rating": 0.056576
-        },
-        "Barcelona": {
-          "attack": 0.8163,
-          "defense": 0.3076,
-          "n_matches": 91,
-          "eigen_rating": 0.066953
-        },
-        "Betis": {
-          "attack": 0.2572,
-          "defense": 0.0751,
-          "n_matches": 91,
-          "eigen_rating": 0.048801
-        },
-        "Celta": {
-          "attack": 0.051,
-          "defense": 0.0918,
-          "n_matches": 91,
-          "eigen_rating": 0.044056
-        },
-        "Elche": {
-          "attack": 0.015,
-          "defense": -0.0595,
-          "n_matches": 53,
-          "eigen_rating": 0.033405
-        },
-        "Espanol": {
-          "attack": -0.1232,
-          "defense": 0.0734,
-          "n_matches": 90,
-          "eigen_rating": 0.037809
-        },
-        "Getafe": {
-          "attack": -0.4718,
-          "defense": 0.247,
-          "n_matches": 91,
-          "eigen_rating": 0.037086
-        },
-        "Girona": {
-          "attack": -0.1344,
-          "defense": -0.0294,
-          "n_matches": 76,
-          "eigen_rating": 0.033326
-        },
-        "La Coruna": {
-          "attack": 0.0033,
-          "defense": 0.0728,
-          "n_matches": 11,
-          "eigen_rating": 0.021796
-        },
-        "Las Palmas": {
-          "attack": -0.1856,
-          "defense": -0.1101,
-          "n_matches": 38,
-          "eigen_rating": 0.027469
-        },
-        "Leganes": {
-          "attack": -0.1842,
-          "defense": -0.0261,
-          "n_matches": 38,
-          "eigen_rating": 0.031473
-        },
-        "Levante": {
-          "attack": 0.0022,
-          "defense": -0.1237,
-          "n_matches": 53,
-          "eigen_rating": 0.034257
-        },
-        "Malaga": {
-          "attack": -0.371,
-          "defense": -0.433,
-          "n_matches": 15,
-          "eigen_rating": 0.018326
-        },
-        "Mallorca": {
-          "attack": -0.1076,
-          "defense": 0.0607,
-          "n_matches": 76,
-          "eigen_rating": 0.036925
-        },
-        "Osasuna": {
-          "attack": -0.0717,
-          "defense": 0.0139,
-          "n_matches": 91,
-          "eigen_rating": 0.039643
-        },
-        "Oviedo": {
-          "attack": -0.5585,
-          "defense": -0.066,
-          "n_matches": 38,
-          "eigen_rating": 0.024397
-        },
-        "Real Madrid": {
-          "attack": 0.5136,
-          "defense": 0.4249,
-          "n_matches": 92,
-          "eigen_rating": 0.06254
-        },
-        "Santander": {
-          "attack": 0.2611,
-          "defense": -0.4859,
-          "n_matches": 14,
-          "eigen_rating": 0.024008
-        },
-        "Sevilla": {
-          "attack": 0.0715,
-          "defense": -0.0613,
-          "n_matches": 91,
-          "eigen_rating": 0.040175
-        },
-        "Sociedad": {
-          "attack": 0.1094,
-          "defense": -0.1151,
-          "n_matches": 92,
-          "eigen_rating": 0.040329
-        },
-        "Valencia": {
-          "attack": -0.0894,
-          "defense": 0.0289,
-          "n_matches": 91,
-          "eigen_rating": 0.041742
-        },
-        "Valladolid": {
-          "attack": -0.5659,
-          "defense": -0.4987,
-          "n_matches": 38,
-          "eigen_rating": 0.018952
-        },
-        "Vallecano": {
-          "attack": -0.1093,
-          "defense": 0.1424,
-          "n_matches": 90,
-          "eigen_rating": 0.040176
-        },
-        "Villarreal": {
-          "attack": 0.372,
-          "defense": 0.1164,
-          "n_matches": 91,
-          "eigen_rating": 0.055435
-        }
-      }
-    },
     "Premier League": {
       "n_matches_poisson": 900,
       "n_matches_eigen": 900,
@@ -327,150 +162,168 @@
         }
       }
     },
-    "Ligue 1": {
-      "n_matches_poisson": 729,
-      "n_matches_eigen": 729,
-      "n_teams": 23,
-      "mu": 0.207,
-      "home_advantage": 0.1962,
+    "La Liga": {
+      "n_matches_poisson": 911,
+      "n_matches_eigen": 911,
+      "n_teams": 26,
+      "mu": 0.1386,
+      "home_advantage": 0.2533,
       "teams": {
-        "Angers": {
-          "attack": -0.3881,
-          "defense": -0.0986,
-          "n_matches": 81,
-          "eigen_rating": 0.031319
+        "Alaves": {
+          "attack": -0.0489,
+          "defense": 0.052,
+          "n_matches": 91,
+          "eigen_rating": 0.039766
         },
-        "Auxerre": {
-          "attack": -0.1132,
-          "defense": -0.0125,
-          "n_matches": 81,
-          "eigen_rating": 0.038956
+        "Ath Bilbao": {
+          "attack": 0.0351,
+          "defense": 0.1853,
+          "n_matches": 90,
+          "eigen_rating": 0.045225
         },
-        "Brest": {
-          "attack": 0.1108,
-          "defense": -0.0516,
-          "n_matches": 81,
-          "eigen_rating": 0.04571
+        "Ath Madrid": {
+          "attack": 0.3801,
+          "defense": 0.2975,
+          "n_matches": 92,
+          "eigen_rating": 0.056135
         },
-        "Le Havre": {
-          "attack": -0.2379,
-          "defense": -0.139,
-          "n_matches": 81,
-          "eigen_rating": 0.032649
+        "Barcelona": {
+          "attack": 0.8337,
+          "defense": 0.3114,
+          "n_matches": 92,
+          "eigen_rating": 0.06804
         },
-        "Le Mans": {
-          "attack": 0.0598,
-          "defense": -0.0388,
-          "n_matches": 13,
-          "eigen_rating": 0.032583
+        "Betis": {
+          "attack": 0.26,
+          "defense": 0.0794,
+          "n_matches": 91,
+          "eigen_rating": 0.048314
         },
-        "Lens": {
-          "attack": 0.2329,
-          "defense": 0.2146,
-          "n_matches": 81,
-          "eigen_rating": 0.057915
+        "Celta": {
+          "attack": 0.0552,
+          "defense": 0.0967,
+          "n_matches": 91,
+          "eigen_rating": 0.043502
         },
-        "Lille": {
-          "attack": 0.0666,
-          "defense": 0.382,
-          "n_matches": 81,
-          "eigen_rating": 0.059731
+        "Elche": {
+          "attack": 0.0171,
+          "defense": -0.0571,
+          "n_matches": 53,
+          "eigen_rating": 0.033171
         },
-        "Lorient": {
-          "attack": -0.0459,
-          "defense": 0.1909,
-          "n_matches": 47,
-          "eigen_rating": 0.042241
+        "Espanol": {
+          "attack": -0.1391,
+          "defense": 0.0902,
+          "n_matches": 91,
+          "eigen_rating": 0.038427
         },
-        "Lyon": {
-          "attack": 0.2171,
-          "defense": 0.2072,
-          "n_matches": 81,
-          "eigen_rating": 0.054692
+        "Getafe": {
+          "attack": -0.4693,
+          "defense": 0.251,
+          "n_matches": 91,
+          "eigen_rating": 0.036855
         },
-        "Marseille": {
-          "attack": 0.4008,
-          "defense": 0.0783,
-          "n_matches": 81,
-          "eigen_rating": 0.058348
+        "Girona": {
+          "attack": -0.1297,
+          "defense": -0.0241,
+          "n_matches": 76,
+          "eigen_rating": 0.03293
         },
-        "Metz": {
-          "attack": -0.2939,
-          "defense": -0.3715,
-          "n_matches": 34,
-          "eigen_rating": 0.025205
+        "La Coruna": {
+          "attack": -0.0529,
+          "defense": -0.0364,
+          "n_matches": 15,
+          "eigen_rating": 0.026461
         },
-        "Monaco": {
-          "attack": 0.2794,
-          "defense": 0.0919,
-          "n_matches": 81,
-          "eigen_rating": 0.056388
+        "Las Palmas": {
+          "attack": -0.1806,
+          "defense": -0.1049,
+          "n_matches": 38,
+          "eigen_rating": 0.027103
         },
-        "Montpellier": {
-          "attack": -0.7047,
-          "defense": -0.4328,
-          "n_matches": 34,
-          "eigen_rating": 0.02288
+        "Leganes": {
+          "attack": -0.1792,
+          "defense": -0.0208,
+          "n_matches": 38,
+          "eigen_rating": 0.031116
         },
-        "Nantes": {
-          "attack": -0.3109,
-          "defense": -0.0019,
-          "n_matches": 68,
-          "eigen_rating": 0.035274
+        "Levante": {
+          "attack": 0.0041,
+          "defense": -0.1214,
+          "n_matches": 53,
+          "eigen_rating": 0.034042
         },
-        "Nice": {
-          "attack": 0.1132,
-          "defense": 0.0121,
-          "n_matches": 81,
-          "eigen_rating": 0.046299
+        "Malaga": {
+          "attack": -0.375,
+          "defense": -0.435,
+          "n_matches": 15,
+          "eigen_rating": 0.018373
         },
-        "Paris FC": {
-          "attack": 0.1017,
-          "defense": 0.1942,
-          "n_matches": 47,
-          "eigen_rating": 0.049145
+        "Mallorca": {
+          "attack": -0.1029,
+          "defense": 0.066,
+          "n_matches": 76,
+          "eigen_rating": 0.03638
         },
-        "Paris SG": {
-          "attack": 0.5622,
-          "defense": 0.4553,
-          "n_matches": 81,
-          "eigen_rating": 0.073035
+        "Osasuna": {
+          "attack": -0.0688,
+          "defense": 0.0173,
+          "n_matches": 91,
+          "eigen_rating": 0.03924
         },
-        "Reims": {
-          "attack": -0.3824,
-          "defense": 0.0766,
-          "n_matches": 34,
-          "eigen_rating": 0.034952
+        "Oviedo": {
+          "attack": -0.554,
+          "defense": -0.0609,
+          "n_matches": 38,
+          "eigen_rating": 0.024056
         },
-        "Rennes": {
-          "attack": 0.3051,
-          "defense": -0.0971,
-          "n_matches": 81,
-          "eigen_rating": 0.048392
+        "Real Madrid": {
+          "attack": 0.518,
+          "defense": 0.4293,
+          "n_matches": 92,
+          "eigen_rating": 0.061718
         },
-        "St Etienne": {
-          "attack": -0.1233,
-          "defense": -0.4313,
-          "n_matches": 34,
-          "eigen_rating": 0.028272
+        "Santander": {
+          "attack": 0.2222,
+          "defense": -0.4877,
+          "n_matches": 15,
+          "eigen_rating": 0.024489
         },
-        "Strasbourg": {
-          "attack": 0.2365,
-          "defense": 0.0006,
-          "n_matches": 81,
-          "eigen_rating": 0.050719
+        "Sevilla": {
+          "attack": 0.0745,
+          "defense": -0.057,
+          "n_matches": 91,
+          "eigen_rating": 0.039987
         },
-        "Toulouse": {
-          "attack": 0.0375,
-          "defense": 0.1148,
-          "n_matches": 81,
-          "eigen_rating": 0.051223
+        "Sociedad": {
+          "attack": 0.1119,
+          "defense": -0.112,
+          "n_matches": 92,
+          "eigen_rating": 0.040092
         },
-        "Troyes": {
-          "attack": -0.2878,
-          "defense": -0.1787,
-          "n_matches": 13,
-          "eigen_rating": 0.024073
+        "Valencia": {
+          "attack": -0.0865,
+          "defense": 0.0328,
+          "n_matches": 91,
+          "eigen_rating": 0.04131
+        },
+        "Valladolid": {
+          "attack": -0.5611,
+          "defense": -0.4932,
+          "n_matches": 38,
+          "eigen_rating": 0.018742
+        },
+        "Vallecano": {
+          "attack": -0.1048,
+          "defense": 0.1471,
+          "n_matches": 90,
+          "eigen_rating": 0.039687
+        },
+        "Villarreal": {
+          "attack": 0.3746,
+          "defense": 0.1204,
+          "n_matches": 91,
+          "eigen_rating": 0.054841
         }
       }
     },
@@ -771,6 +624,153 @@
           "defense": -0.1077,
           "n_matches": 68,
           "eigen_rating": 0.038632
+        }
+      }
+    },
+    "Ligue 1": {
+      "n_matches_poisson": 729,
+      "n_matches_eigen": 729,
+      "n_teams": 23,
+      "mu": 0.207,
+      "home_advantage": 0.1962,
+      "teams": {
+        "Angers": {
+          "attack": -0.3881,
+          "defense": -0.0986,
+          "n_matches": 81,
+          "eigen_rating": 0.031319
+        },
+        "Auxerre": {
+          "attack": -0.1132,
+          "defense": -0.0125,
+          "n_matches": 81,
+          "eigen_rating": 0.038956
+        },
+        "Brest": {
+          "attack": 0.1108,
+          "defense": -0.0516,
+          "n_matches": 81,
+          "eigen_rating": 0.04571
+        },
+        "Le Havre": {
+          "attack": -0.2379,
+          "defense": -0.139,
+          "n_matches": 81,
+          "eigen_rating": 0.032649
+        },
+        "Le Mans": {
+          "attack": 0.0598,
+          "defense": -0.0388,
+          "n_matches": 13,
+          "eigen_rating": 0.032583
+        },
+        "Lens": {
+          "attack": 0.2329,
+          "defense": 0.2146,
+          "n_matches": 81,
+          "eigen_rating": 0.057915
+        },
+        "Lille": {
+          "attack": 0.0666,
+          "defense": 0.382,
+          "n_matches": 81,
+          "eigen_rating": 0.059731
+        },
+        "Lorient": {
+          "attack": -0.0459,
+          "defense": 0.1909,
+          "n_matches": 47,
+          "eigen_rating": 0.042241
+        },
+        "Lyon": {
+          "attack": 0.2171,
+          "defense": 0.2072,
+          "n_matches": 81,
+          "eigen_rating": 0.054692
+        },
+        "Marseille": {
+          "attack": 0.4008,
+          "defense": 0.0783,
+          "n_matches": 81,
+          "eigen_rating": 0.058348
+        },
+        "Metz": {
+          "attack": -0.2939,
+          "defense": -0.3715,
+          "n_matches": 34,
+          "eigen_rating": 0.025205
+        },
+        "Monaco": {
+          "attack": 0.2794,
+          "defense": 0.0919,
+          "n_matches": 81,
+          "eigen_rating": 0.056388
+        },
+        "Montpellier": {
+          "attack": -0.7047,
+          "defense": -0.4328,
+          "n_matches": 34,
+          "eigen_rating": 0.02288
+        },
+        "Nantes": {
+          "attack": -0.3109,
+          "defense": -0.0019,
+          "n_matches": 68,
+          "eigen_rating": 0.035274
+        },
+        "Nice": {
+          "attack": 0.1132,
+          "defense": 0.0121,
+          "n_matches": 81,
+          "eigen_rating": 0.046299
+        },
+        "Paris FC": {
+          "attack": 0.1017,
+          "defense": 0.1942,
+          "n_matches": 47,
+          "eigen_rating": 0.049145
+        },
+        "Paris SG": {
+          "attack": 0.5622,
+          "defense": 0.4553,
+          "n_matches": 81,
+          "eigen_rating": 0.073035
+        },
+        "Reims": {
+          "attack": -0.3824,
+          "defense": 0.0766,
+          "n_matches": 34,
+          "eigen_rating": 0.034952
+        },
+        "Rennes": {
+          "attack": 0.3051,
+          "defense": -0.0971,
+          "n_matches": 81,
+          "eigen_rating": 0.048392
+        },
+        "St Etienne": {
+          "attack": -0.1233,
+          "defense": -0.4313,
+          "n_matches": 34,
+          "eigen_rating": 0.028272
+        },
+        "Strasbourg": {
+          "attack": 0.2365,
+          "defense": 0.0006,
+          "n_matches": 81,
+          "eigen_rating": 0.050719
+        },
+        "Toulouse": {
+          "attack": 0.0375,
+          "defense": 0.1148,
+          "n_matches": 81,
+          "eigen_rating": 0.051223
+        },
+        "Troyes": {
+          "attack": -0.2878,
+          "defense": -0.1787,
+          "n_matches": 13,
+          "eigen_rating": 0.024073
         }
       }
     },
@@ -1501,1097 +1501,1097 @@
       }
     },
     "Europe": {
-      "n_matches_poisson": 4723,
-      "n_matches_eigen": 4723,
+      "n_matches_poisson": 4727,
+      "n_matches_eigen": 4727,
       "n_teams": 181,
-      "mu": 0.2251,
-      "home_advantage": 0.1974,
+      "mu": 0.2253,
+      "home_advantage": 0.197,
       "teams": {
         "AEK Athens": {
-          "attack": 0.0856,
-          "defense": -0.2194,
+          "attack": 0.0858,
+          "defense": -0.2189,
           "n_matches": 6,
-          "eigen_rating": 0.002255
+          "eigen_rating": 0.002251
         },
         "AZ Alkmaar": {
-          "attack": 0.2314,
-          "defense": 0.0277,
+          "attack": 0.2315,
+          "defense": 0.0275,
           "n_matches": 5,
-          "eigen_rating": 0.001926
+          "eigen_rating": 0.001922
         },
         "Ajax Amsterdam": {
-          "attack": -0.1309,
-          "defense": -0.2634,
+          "attack": -0.1304,
+          "defense": -0.2631,
           "n_matches": 8,
-          "eigen_rating": 0.002554
+          "eigen_rating": 0.002552
         },
         "Alaves": {
-          "attack": -0.0974,
-          "defense": 0.0781,
-          "n_matches": 90,
-          "eigen_rating": 0.006453
+          "attack": -0.0756,
+          "defense": 0.0799,
+          "n_matches": 91,
+          "eigen_rating": 0.006755
         },
         "Anderlecht": {
-          "attack": 0.1316,
-          "defense": 0.2303,
+          "attack": 0.1314,
+          "defense": 0.2301,
           "n_matches": 5,
-          "eigen_rating": 0.001923
+          "eigen_rating": 0.001919
         },
         "Angers": {
-          "attack": -0.3986,
-          "defense": -0.1286,
+          "attack": -0.3983,
+          "defense": -0.1283,
           "n_matches": 81,
-          "eigen_rating": 0.003882
+          "eigen_rating": 0.003867
         },
         "Ararat-Armenia": {
           "attack": -0.3147,
-          "defense": -0.567,
+          "defense": -0.5669,
           "n_matches": 5,
-          "eigen_rating": 0.001479
+          "eigen_rating": 0.001477
         },
         "Arsenal": {
-          "attack": 0.416,
-          "defense": 0.7747,
+          "attack": 0.4163,
+          "defense": 0.7749,
           "n_matches": 110,
-          "eigen_rating": 0.017497
+          "eigen_rating": 0.017423
         },
         "Aston Villa": {
-          "attack": 0.3071,
-          "defense": 0.27,
+          "attack": 0.3073,
+          "defense": 0.2705,
           "n_matches": 111,
-          "eigen_rating": 0.01242
+          "eigen_rating": 0.012362
         },
         "Atalanta": {
-          "attack": 0.2075,
-          "defense": 0.1426,
+          "attack": 0.2077,
+          "defense": 0.1429,
           "n_matches": 102,
-          "eigen_rating": 0.010034
+          "eigen_rating": 0.009987
         },
         "Ath Bilbao": {
-          "attack": -0.0028,
-          "defense": 0.1893,
+          "attack": -0.0012,
+          "defense": 0.1911,
           "n_matches": 98,
-          "eigen_rating": 0.009397
+          "eigen_rating": 0.009449
         },
         "Ath Madrid": {
-          "attack": 0.3542,
-          "defense": 0.306,
+          "attack": 0.3545,
+          "defense": 0.3079,
           "n_matches": 113,
-          "eigen_rating": 0.012826
+          "eigen_rating": 0.012924
         },
         "Augsburg": {
-          "attack": 0.0253,
-          "defense": -0.0436,
+          "attack": 0.0256,
+          "defense": -0.0433,
           "n_matches": 80,
-          "eigen_rating": 0.005213
+          "eigen_rating": 0.005192
         },
         "Auxerre": {
-          "attack": -0.1565,
-          "defense": -0.0486,
+          "attack": -0.1562,
+          "defense": -0.0482,
           "n_matches": 81,
-          "eigen_rating": 0.004571
+          "eigen_rating": 0.004552
         },
         "Barcelona": {
-          "attack": 0.7747,
-          "defense": 0.2881,
-          "n_matches": 109,
-          "eigen_rating": 0.014478
+          "attack": 0.7861,
+          "defense": 0.2896,
+          "n_matches": 110,
+          "eigen_rating": 0.014829
         },
         "Bayern Munich": {
-          "attack": 0.7962,
-          "defense": 0.3073,
+          "attack": 0.7965,
+          "defense": 0.3075,
           "n_matches": 100,
-          "eigen_rating": 0.013247
+          "eigen_rating": 0.013203
         },
         "Benfica": {
-          "attack": 0.1791,
-          "defense": 0.1251,
+          "attack": 0.179,
+          "defense": 0.1254,
           "n_matches": 15,
-          "eigen_rating": 0.004037
+          "eigen_rating": 0.004026
         },
         "Besiktas": {
           "attack": 0.3444,
-          "defense": -0.1266,
+          "defense": -0.1263,
           "n_matches": 5,
-          "eigen_rating": 0.002534
+          "eigen_rating": 0.002526
         },
         "Betis": {
-          "attack": 0.2194,
-          "defense": 0.1262,
+          "attack": 0.2197,
+          "defense": 0.1273,
           "n_matches": 108,
-          "eigen_rating": 0.010353
+          "eigen_rating": 0.01043
         },
         "Bochum": {
-          "attack": -0.2874,
-          "defense": -0.1645,
+          "attack": -0.2868,
+          "defense": -0.1643,
           "n_matches": 34,
-          "eigen_rating": 0.003812
+          "eigen_rating": 0.003798
         },
         "Bodo/Glimt": {
-          "attack": 0.2313,
-          "defense": 0.0506,
+          "attack": 0.2317,
+          "defense": 0.0508,
           "n_matches": 17,
-          "eigen_rating": 0.005622
+          "eigen_rating": 0.005606
         },
         "Bologna": {
-          "attack": 0.0456,
-          "defense": 0.132,
+          "attack": 0.0458,
+          "defense": 0.1323,
           "n_matches": 104,
-          "eigen_rating": 0.007628
+          "eigen_rating": 0.007595
         },
         "Bournemouth": {
-          "attack": 0.2853,
-          "defense": 0.2793,
+          "attack": 0.2856,
+          "defense": 0.2795,
           "n_matches": 95,
-          "eigen_rating": 0.010464
+          "eigen_rating": 0.010421
         },
         "Braga": {
-          "attack": 0.1617,
-          "defense": 0.2256,
+          "attack": 0.1621,
+          "defense": 0.226,
           "n_matches": 14,
-          "eigen_rating": 0.003677
+          "eigen_rating": 0.00367
         },
         "Brentford": {
-          "attack": 0.3401,
-          "defense": 0.2489,
+          "attack": 0.3403,
+          "defense": 0.2491,
           "n_matches": 90,
-          "eigen_rating": 0.008521
+          "eigen_rating": 0.008479
         },
         "Brest": {
-          "attack": 0.05,
-          "defense": -0.079,
+          "attack": 0.0503,
+          "defense": -0.0787,
           "n_matches": 81,
-          "eigen_rating": 0.005153
+          "eigen_rating": 0.00513
         },
         "Brighton": {
-          "attack": 0.3109,
-          "defense": 0.3231,
+          "attack": 0.3111,
+          "defense": 0.3233,
           "n_matches": 90,
-          "eigen_rating": 0.009682
+          "eigen_rating": 0.009634
         },
         "Burnley": {
-          "attack": -0.0877,
-          "defense": -0.1146,
+          "attack": -0.0875,
+          "defense": -0.1144,
           "n_matches": 38,
-          "eigen_rating": 0.004925
+          "eigen_rating": 0.004903
         },
         "Cagliari": {
-          "attack": -0.2382,
-          "defense": -0.0015,
+          "attack": -0.238,
+          "defense": -0.0013,
           "n_matches": 90,
-          "eigen_rating": 0.005013
+          "eigen_rating": 0.004989
         },
         "Celta": {
-          "attack": 0.0195,
-          "defense": 0.1087,
+          "attack": 0.0209,
+          "defense": 0.1103,
           "n_matches": 110,
-          "eigen_rating": 0.009876
+          "eigen_rating": 0.00993
         },
         "Celtic": {
-          "attack": 0.0996,
-          "defense": -0.2656,
+          "attack": 0.1,
+          "defense": -0.2651,
           "n_matches": 15,
-          "eigen_rating": 0.00293
+          "eigen_rating": 0.002923
         },
         "Chelsea": {
-          "attack": 0.3524,
-          "defense": 0.1784,
+          "attack": 0.3527,
+          "defense": 0.1788,
           "n_matches": 100,
-          "eigen_rating": 0.011174
+          "eigen_rating": 0.011142
         },
         "Club Brugge": {
-          "attack": 0.4232,
-          "defense": -0.1016,
+          "attack": 0.4231,
+          "defense": -0.1007,
           "n_matches": 16,
-          "eigen_rating": 0.005391
+          "eigen_rating": 0.005384
         },
         "Como": {
-          "attack": 0.2512,
-          "defense": 0.3219,
+          "attack": 0.2514,
+          "defense": 0.3221,
           "n_matches": 95,
-          "eigen_rating": 0.008757
+          "eigen_rating": 0.008712
         },
         "Coventry": {
-          "attack": 0.0276,
-          "defense": -0.1165,
+          "attack": 0.0278,
+          "defense": -0.1161,
           "n_matches": 14,
-          "eigen_rating": 0.004639
+          "eigen_rating": 0.004619
         },
         "Cremonese": {
-          "attack": -0.3564,
-          "defense": -0.0681,
+          "attack": -0.3559,
+          "defense": -0.0679,
           "n_matches": 38,
-          "eigen_rating": 0.004468
+          "eigen_rating": 0.004448
         },
         "Crystal Palace": {
-          "attack": 0.0851,
-          "defense": 0.065,
+          "attack": 0.0854,
+          "defense": 0.0652,
           "n_matches": 95,
-          "eigen_rating": 0.008065
+          "eigen_rating": 0.008031
         },
         "Dinamo Zagreb": {
-          "attack": -0.0177,
-          "defense": -0.2015,
+          "attack": -0.0175,
+          "defense": -0.2011,
           "n_matches": 15,
-          "eigen_rating": 0.002958
+          "eigen_rating": 0.002952
         },
         "Dortmund": {
-          "attack": 0.3256,
-          "defense": 0.2599,
+          "attack": 0.326,
+          "defense": 0.2602,
           "n_matches": 95,
-          "eigen_rating": 0.010388
+          "eigen_rating": 0.010359
         },
         "Ein Frankfurt": {
-          "attack": 0.2221,
-          "defense": -0.1133,
+          "attack": 0.2225,
+          "defense": -0.1127,
           "n_matches": 88,
-          "eigen_rating": 0.006926
+          "eigen_rating": 0.006906
         },
         "Elche": {
-          "attack": -0.0179,
+          "attack": -0.018,
           "defense": -0.0244,
           "n_matches": 53,
-          "eigen_rating": 0.005685
+          "eigen_rating": 0.005754
         },
         "Elversberg": {
           "attack": 0.2492,
-          "defense": -0.2303,
+          "defense": -0.2298,
           "n_matches": 12,
-          "eigen_rating": 0.003798
+          "eigen_rating": 0.003784
         },
         "Empoli": {
-          "attack": -0.2986,
-          "defense": -0.1005,
+          "attack": -0.2981,
+          "defense": -0.1003,
           "n_matches": 38,
-          "eigen_rating": 0.004518
+          "eigen_rating": 0.004497
         },
         "Espanol": {
-          "attack": -0.1418,
-          "defense": 0.1017,
-          "n_matches": 90,
-          "eigen_rating": 0.006353
+          "attack": -0.1583,
+          "defense": 0.1154,
+          "n_matches": 91,
+          "eigen_rating": 0.006561
         },
         "Everton": {
-          "attack": 0.0143,
-          "defense": 0.2816,
+          "attack": 0.0146,
+          "defense": 0.2818,
           "n_matches": 90,
-          "eigen_rating": 0.0076
+          "eigen_rating": 0.007562
         },
         "F.C. K\u00f8benhavn": {
-          "attack": 0.0652,
-          "defense": -0.2323,
+          "attack": 0.0655,
+          "defense": -0.2303,
           "n_matches": 8,
-          "eigen_rating": 0.003135
+          "eigen_rating": 0.003136
         },
         "FC Basel": {
-          "attack": -0.0964,
-          "defense": -0.0488,
+          "attack": -0.0963,
+          "defense": -0.0486,
+          "n_matches": 8,
+          "eigen_rating": 0.002568
+        },
+        "FC Koln": {
+          "attack": -0.006,
+          "defense": -0.0665,
+          "n_matches": 46,
+          "eigen_rating": 0.004535
+        },
+        "FC Midtjylland": {
+          "attack": 0.2467,
+          "defense": 0.1819,
+          "n_matches": 10,
+          "eigen_rating": 0.002779
+        },
+        "FC Porto": {
+          "attack": 0.0959,
+          "defense": 0.2576,
+          "n_matches": 17,
+          "eigen_rating": 0.004075
+        },
+        "FC Utrecht": {
+          "attack": -0.2912,
+          "defense": -0.144,
+          "n_matches": 8,
+          "eigen_rating": 0.00224
+        },
+        "FCSB": {
+          "attack": -0.1299,
+          "defense": -0.291,
+          "n_matches": 8,
+          "eigen_rating": 0.002058
+        },
+        "FK Qarabag": {
+          "attack": 0.1217,
+          "defense": -0.4467,
+          "n_matches": 10,
+          "eigen_rating": 0.002935
+        },
+        "Fenerbahce": {
+          "attack": 0.0202,
+          "defense": -0.0002,
+          "n_matches": 15,
+          "eigen_rating": 0.00398
+        },
+        "Ferencvaros": {
+          "attack": 0.1249,
+          "defense": 0.1565,
+          "n_matches": 17,
+          "eigen_rating": 0.003112
+        },
+        "Feyenoord Rotterdam": {
+          "attack": -0.0483,
+          "defense": -0.1629,
+          "n_matches": 14,
+          "eigen_rating": 0.00298
+        },
+        "Fiorentina": {
+          "attack": 0.0079,
+          "defense": 0.0015,
+          "n_matches": 90,
+          "eigen_rating": 0.006092
+        },
+        "Freiburg": {
+          "attack": 0.117,
+          "defense": 0.0943,
+          "n_matches": 95,
+          "eigen_rating": 0.007737
+        },
+        "Frosinone": {
+          "attack": 0.4692,
+          "defense": -0.17,
+          "n_matches": 14,
+          "eigen_rating": 0.004845
+        },
+        "Fulham": {
+          "attack": 0.0752,
+          "defense": 0.2242,
+          "n_matches": 90,
+          "eigen_rating": 0.008064
+        },
+        "Galatasaray": {
+          "attack": 0.2623,
+          "defense": 0.0359,
+          "n_matches": 18,
+          "eigen_rating": 0.005374
+        },
+        "Genoa": {
+          "attack": -0.1974,
+          "defense": 0.0395,
+          "n_matches": 90,
+          "eigen_rating": 0.00552
+        },
+        "Getafe": {
+          "attack": -0.4459,
+          "defense": 0.2601,
+          "n_matches": 91,
+          "eigen_rating": 0.006296
+        },
+        "Girona": {
+          "attack": -0.1476,
+          "defense": 0.0094,
+          "n_matches": 76,
+          "eigen_rating": 0.00574
+        },
+        "Go Ahead Eagles": {
+          "attack": -0.2728,
+          "defense": -0.0929,
           "n_matches": 8,
           "eigen_rating": 0.002576
         },
-        "FC Koln": {
-          "attack": -0.0063,
-          "defense": -0.0668,
-          "n_matches": 46,
-          "eigen_rating": 0.004553
-        },
-        "FC Midtjylland": {
-          "attack": 0.2466,
-          "defense": 0.1817,
-          "n_matches": 10,
-          "eigen_rating": 0.002787
-        },
-        "FC Porto": {
-          "attack": 0.0956,
-          "defense": 0.2574,
-          "n_matches": 17,
-          "eigen_rating": 0.004087
-        },
-        "FC Utrecht": {
-          "attack": -0.2917,
-          "defense": -0.1442,
-          "n_matches": 8,
-          "eigen_rating": 0.002244
-        },
-        "FCSB": {
-          "attack": -0.1302,
-          "defense": -0.2913,
-          "n_matches": 8,
-          "eigen_rating": 0.002063
-        },
-        "FK Qarabag": {
-          "attack": 0.1212,
-          "defense": -0.4475,
-          "n_matches": 10,
-          "eigen_rating": 0.002942
-        },
-        "Fenerbahce": {
-          "attack": 0.0199,
-          "defense": -0.0005,
-          "n_matches": 15,
-          "eigen_rating": 0.003995
-        },
-        "Ferencvaros": {
-          "attack": 0.1246,
-          "defense": 0.1564,
-          "n_matches": 17,
-          "eigen_rating": 0.003122
-        },
-        "Feyenoord Rotterdam": {
-          "attack": -0.0487,
-          "defense": -0.1646,
-          "n_matches": 14,
-          "eigen_rating": 0.002985
-        },
-        "Fiorentina": {
-          "attack": 0.0077,
-          "defense": 0.0013,
-          "n_matches": 90,
-          "eigen_rating": 0.006122
-        },
-        "Freiburg": {
-          "attack": 0.1166,
-          "defense": 0.094,
-          "n_matches": 95,
-          "eigen_rating": 0.007765
-        },
-        "Frosinone": {
-          "attack": 0.4695,
-          "defense": -0.1704,
-          "n_matches": 14,
-          "eigen_rating": 0.004868
-        },
-        "Fulham": {
-          "attack": 0.0749,
-          "defense": 0.224,
-          "n_matches": 90,
-          "eigen_rating": 0.008105
-        },
-        "Galatasaray": {
-          "attack": 0.2622,
-          "defense": 0.0349,
-          "n_matches": 18,
-          "eigen_rating": 0.005386
-        },
-        "Genoa": {
-          "attack": -0.1976,
-          "defense": 0.0393,
-          "n_matches": 90,
-          "eigen_rating": 0.005546
-        },
-        "Getafe": {
-          "attack": -0.4462,
-          "defense": 0.259,
-          "n_matches": 91,
-          "eigen_rating": 0.006217
-        },
-        "Girona": {
-          "attack": -0.1493,
-          "defense": 0.0073,
-          "n_matches": 76,
-          "eigen_rating": 0.005687
-        },
-        "Go Ahead Eagles": {
-          "attack": -0.2732,
-          "defense": -0.0931,
-          "n_matches": 8,
-          "eigen_rating": 0.002584
-        },
         "Hamburg": {
-          "attack": -0.1744,
-          "defense": -0.0545,
+          "attack": -0.174,
+          "defense": -0.0542,
           "n_matches": 46,
-          "eigen_rating": 0.003977
+          "eigen_rating": 0.003963
         },
         "Hapoel Be'er": {
-          "attack": -0.4222,
-          "defense": -0.1203,
+          "attack": -0.4219,
+          "defense": -0.1204,
           "n_matches": 5,
-          "eigen_rating": 0.001588
+          "eigen_rating": 0.001586
         },
         "Heidenheim": {
-          "attack": -0.1622,
-          "defense": -0.21,
+          "attack": -0.1618,
+          "defense": -0.2096,
           "n_matches": 68,
-          "eigen_rating": 0.003816
+          "eigen_rating": 0.003802
         },
         "Hoffenheim": {
-          "attack": 0.1449,
-          "defense": -0.1091,
+          "attack": 0.1452,
+          "defense": -0.1088,
           "n_matches": 85,
-          "eigen_rating": 0.006231
+          "eigen_rating": 0.006205
         },
         "Holstein Kiel": {
-          "attack": 0.0234,
-          "defense": -0.3355,
+          "attack": 0.0237,
+          "defense": -0.3352,
           "n_matches": 34,
-          "eigen_rating": 0.003655
+          "eigen_rating": 0.003642
         },
         "Hull": {
-          "attack": 0.1264,
-          "defense": 0.3827,
+          "attack": 0.1266,
+          "defense": 0.3828,
           "n_matches": 14,
-          "eigen_rating": 0.006126
+          "eigen_rating": 0.006097
         },
         "Inter": {
-          "attack": 0.526,
-          "defense": 0.2581,
+          "attack": 0.5262,
+          "defense": 0.2584,
           "n_matches": 105,
-          "eigen_rating": 0.011644
+          "eigen_rating": 0.011593
         },
         "Ipswich": {
-          "attack": -0.0483,
-          "defense": -0.1954,
+          "attack": -0.0482,
+          "defense": -0.1952,
           "n_matches": 52,
-          "eigen_rating": 0.005714
+          "eigen_rating": 0.005688
         },
         "Jagiellonia Bialystok": {
-          "attack": -0.1476,
-          "defense": -0.1412,
+          "attack": -0.1473,
+          "defense": -0.1413,
           "n_matches": 5,
-          "eigen_rating": 0.001787
+          "eigen_rating": 0.001784
         },
         "Juventus": {
-          "attack": 0.2406,
-          "defense": 0.3061,
+          "attack": 0.2407,
+          "defense": 0.3064,
           "n_matches": 105,
-          "eigen_rating": 0.011079
+          "eigen_rating": 0.011035
         },
         "Kairat Almaty": {
-          "attack": -0.1278,
-          "defense": -0.277,
+          "attack": -0.1271,
+          "defense": -0.2765,
           "n_matches": 8,
-          "eigen_rating": 0.00246
+          "eigen_rating": 0.002454
         },
         "LASK Linz": {
-          "attack": 0.1965,
-          "defense": -0.0978,
+          "attack": 0.1966,
+          "defense": -0.0975,
           "n_matches": 5,
-          "eigen_rating": 0.002094
+          "eigen_rating": 0.002089
         },
         "La Coruna": {
-          "attack": -0.0099,
-          "defense": 0.0761,
-          "n_matches": 11,
-          "eigen_rating": 0.004071
+          "attack": -0.0564,
+          "defense": -0.0083,
+          "n_matches": 15,
+          "eigen_rating": 0.004779
         },
         "Las Palmas": {
-          "attack": -0.1674,
-          "defense": -0.0598,
+          "attack": -0.1656,
+          "defense": -0.058,
           "n_matches": 38,
-          "eigen_rating": 0.004952
+          "eigen_rating": 0.004989
         },
         "Lazio": {
-          "attack": 0.1205,
-          "defense": 0.2002,
+          "attack": 0.1207,
+          "defense": 0.2004,
           "n_matches": 90,
-          "eigen_rating": 0.006824
+          "eigen_rating": 0.00679
         },
         "Le Havre": {
-          "attack": -0.2683,
-          "defense": -0.163,
+          "attack": -0.268,
+          "defense": -0.1627,
           "n_matches": 81,
-          "eigen_rating": 0.003996
+          "eigen_rating": 0.00398
         },
         "Le Mans": {
-          "attack": -0.0057,
-          "defense": -0.0591,
+          "attack": -0.0054,
+          "defense": -0.0589,
           "n_matches": 13,
-          "eigen_rating": 0.004108
+          "eigen_rating": 0.004092
         },
         "Lecce": {
-          "attack": -0.4401,
-          "defense": -0.0506,
+          "attack": -0.4399,
+          "defense": -0.0504,
           "n_matches": 90,
-          "eigen_rating": 0.004632
+          "eigen_rating": 0.004611
         },
         "Lech Poznan": {
-          "attack": -0.1553,
-          "defense": -0.3639,
+          "attack": -0.1549,
+          "defense": -0.3637,
           "n_matches": 5,
-          "eigen_rating": 0.00191
+          "eigen_rating": 0.001906
         },
         "Leeds": {
-          "attack": 0.1253,
-          "defense": 0.2853,
+          "attack": 0.1255,
+          "defense": 0.2854,
           "n_matches": 52,
-          "eigen_rating": 0.007939
+          "eigen_rating": 0.007901
         },
         "Leganes": {
-          "attack": -0.1661,
-          "defense": 0.0104,
+          "attack": -0.1642,
+          "defense": 0.0121,
           "n_matches": 38,
-          "eigen_rating": 0.00553
+          "eigen_rating": 0.005581
         },
         "Leicester": {
-          "attack": -0.2406,
-          "defense": -0.176,
+          "attack": -0.2401,
+          "defense": -0.1759,
           "n_matches": 38,
-          "eigen_rating": 0.004893
+          "eigen_rating": 0.004871
         },
         "Lens": {
-          "attack": 0.1493,
-          "defense": 0.0374,
+          "attack": 0.1496,
+          "defense": 0.0377,
           "n_matches": 86,
-          "eigen_rating": 0.006622
+          "eigen_rating": 0.006593
         },
         "Levante": {
-          "attack": -0.0246,
+          "attack": -0.0249,
           "defense": -0.0838,
           "n_matches": 53,
-          "eigen_rating": 0.005838
+          "eigen_rating": 0.005911
         },
         "Leverkusen": {
-          "attack": 0.3495,
-          "defense": 0.1787,
+          "attack": 0.3498,
+          "defense": 0.179,
           "n_matches": 97,
-          "eigen_rating": 0.009695
+          "eigen_rating": 0.009661
         },
         "Levski Sofia": {
-          "attack": -0.2507,
-          "defense": 0.2859,
+          "attack": -0.2506,
+          "defense": 0.2854,
           "n_matches": 5,
-          "eigen_rating": 0.00184
+          "eigen_rating": 0.001836
         },
         "Lille": {
-          "attack": 0.0019,
-          "defense": 0.2726,
+          "attack": 0.0022,
+          "defense": 0.2729,
           "n_matches": 98,
-          "eigen_rating": 0.009285
+          "eigen_rating": 0.009246
         },
         "Lillestrom": {
-          "attack": -0.4571,
-          "defense": -0.1989,
+          "attack": -0.4567,
+          "defense": -0.1988,
           "n_matches": 5,
-          "eigen_rating": 0.001801
+          "eigen_rating": 0.001798
         },
         "Liverpool": {
-          "attack": 0.4795,
-          "defense": 0.2966,
+          "attack": 0.4798,
+          "defense": 0.2968,
           "n_matches": 107,
-          "eigen_rating": 0.013911
+          "eigen_rating": 0.01386
         },
         "Lorient": {
-          "attack": -0.0928,
-          "defense": 0.1391,
+          "attack": -0.0925,
+          "defense": 0.1393,
           "n_matches": 47,
-          "eigen_rating": 0.004892
+          "eigen_rating": 0.004872
         },
         "Ludogorets Razgrad": {
-          "attack": 0.0,
-          "defense": -0.1537,
+          "attack": 0.0004,
+          "defense": -0.1533,
           "n_matches": 10,
-          "eigen_rating": 0.002591
+          "eigen_rating": 0.002589
         },
         "Lyon": {
-          "attack": 0.1389,
-          "defense": 0.1775,
+          "attack": 0.1391,
+          "defense": 0.1778,
           "n_matches": 96,
-          "eigen_rating": 0.008005
+          "eigen_rating": 0.007976
         },
         "M'gladbach": {
-          "attack": -0.0066,
-          "defense": -0.1218,
+          "attack": -0.0063,
+          "defense": -0.1215,
           "n_matches": 80,
-          "eigen_rating": 0.004306
+          "eigen_rating": 0.00429
         },
         "Maccabi Tel-Aviv": {
-          "attack": -0.5048,
-          "defense": -0.3657,
+          "attack": -0.5041,
+          "defense": -0.3656,
           "n_matches": 8,
-          "eigen_rating": 0.002039
+          "eigen_rating": 0.002034
         },
         "Mainz": {
-          "attack": 0.088,
-          "defense": 0.0192,
+          "attack": 0.0883,
+          "defense": 0.0195,
           "n_matches": 80,
-          "eigen_rating": 0.005474
+          "eigen_rating": 0.005452
         },
         "Malaga": {
-          "attack": -0.274,
-          "defense": -0.3401,
+          "attack": -0.2775,
+          "defense": -0.3428,
           "n_matches": 15,
-          "eigen_rating": 0.003697
+          "eigen_rating": 0.003749
         },
         "Mallorca": {
-          "attack": -0.1252,
-          "defense": 0.0895,
+          "attack": -0.1234,
+          "defense": 0.0915,
           "n_matches": 76,
-          "eigen_rating": 0.006139
+          "eigen_rating": 0.006187
         },
         "Malm\u00f6 FF": {
-          "attack": -0.3672,
+          "attack": -0.3669,
           "defense": -0.1799,
           "n_matches": 8,
-          "eigen_rating": 0.001851
+          "eigen_rating": 0.001847
         },
         "Man City": {
-          "attack": 0.5005,
-          "defense": 0.3812,
+          "attack": 0.5008,
+          "defense": 0.3817,
           "n_matches": 106,
-          "eigen_rating": 0.014076
+          "eigen_rating": 0.014022
         },
         "Man United": {
-          "attack": 0.2566,
-          "defense": 0.0934,
+          "attack": 0.257,
+          "defense": 0.0937,
           "n_matches": 96,
-          "eigen_rating": 0.009336
+          "eigen_rating": 0.009291
         },
         "Marseille": {
-          "attack": 0.267,
-          "defense": 0.0604,
+          "attack": 0.2672,
+          "defense": 0.0607,
           "n_matches": 94,
-          "eigen_rating": 0.008489
+          "eigen_rating": 0.008454
         },
         "Metz": {
-          "attack": -0.2873,
-          "defense": -0.3708,
+          "attack": -0.2869,
+          "defense": -0.3705,
           "n_matches": 34,
-          "eigen_rating": 0.003381
+          "eigen_rating": 0.003369
         },
         "Milan": {
-          "attack": 0.195,
-          "defense": 0.2389,
+          "attack": 0.1952,
+          "defense": 0.2391,
           "n_matches": 95,
-          "eigen_rating": 0.00789
+          "eigen_rating": 0.00785
         },
         "Monaco": {
-          "attack": 0.1951,
-          "defense": 0.0554,
+          "attack": 0.1954,
+          "defense": 0.0557,
           "n_matches": 91,
-          "eigen_rating": 0.008149
+          "eigen_rating": 0.008114
         },
         "Montpellier": {
-          "attack": -0.5224,
-          "defense": -0.4054,
+          "attack": -0.5221,
+          "defense": -0.4051,
           "n_matches": 34,
-          "eigen_rating": 0.003195
+          "eigen_rating": 0.003183
         },
         "Monza": {
-          "attack": -0.1537,
-          "defense": -0.2795,
+          "attack": -0.1535,
+          "defense": -0.2793,
           "n_matches": 52,
-          "eigen_rating": 0.004265
+          "eigen_rating": 0.004246
         },
         "NEC Nijmegen": {
           "attack": 0.2701,
-          "defense": -0.1849,
+          "defense": -0.1846,
           "n_matches": 5,
-          "eigen_rating": 0.002073
+          "eigen_rating": 0.002068
         },
         "NK Celje": {
-          "attack": -0.1605,
-          "defense": -0.1144,
+          "attack": -0.1602,
+          "defense": -0.1142,
           "n_matches": 5,
-          "eigen_rating": 0.00181
+          "eigen_rating": 0.001806
         },
         "Nantes": {
-          "attack": -0.3221,
-          "defense": -0.034,
+          "attack": -0.3218,
+          "defense": -0.0337,
           "n_matches": 68,
-          "eigen_rating": 0.004258
+          "eigen_rating": 0.00424
         },
         "Napoli": {
-          "attack": 0.1105,
-          "defense": 0.2826,
+          "attack": 0.1108,
+          "defense": 0.2828,
           "n_matches": 104,
-          "eigen_rating": 0.009953
+          "eigen_rating": 0.009906
         },
         "Newcastle": {
-          "attack": 0.3092,
-          "defense": 0.2016,
+          "attack": 0.3095,
+          "defense": 0.2024,
           "n_matches": 102,
-          "eigen_rating": 0.011023
+          "eigen_rating": 0.01098
         },
         "Nice": {
-          "attack": 0.0267,
-          "defense": -0.0391,
+          "attack": 0.027,
+          "defense": -0.0387,
           "n_matches": 89,
-          "eigen_rating": 0.006142
+          "eigen_rating": 0.006117
         },
         "Nott'm Forest": {
-          "attack": 0.1173,
-          "defense": 0.2968,
+          "attack": 0.1176,
+          "defense": 0.2971,
           "n_matches": 106,
-          "eigen_rating": 0.009631
+          "eigen_rating": 0.009588
         },
         "OFI Crete": {
-          "attack": -0.0764,
+          "attack": -0.0763,
           "defense": 0.0322,
           "n_matches": 5,
-          "eigen_rating": 0.002047
+          "eigen_rating": 0.002042
         },
         "Olympiacos": {
-          "attack": -0.1474,
-          "defense": 0.1884,
+          "attack": -0.1472,
+          "defense": 0.1896,
           "n_matches": 15,
-          "eigen_rating": 0.003831
+          "eigen_rating": 0.003824
         },
         "Omonia Nicosia": {
-          "attack": 0.0347,
-          "defense": -0.2049,
+          "attack": 0.0349,
+          "defense": -0.2047,
           "n_matches": 5,
-          "eigen_rating": 0.002195
+          "eigen_rating": 0.002194
         },
         "Osasuna": {
-          "attack": -0.0903,
-          "defense": 0.0467,
+          "attack": -0.0898,
+          "defense": 0.0475,
           "n_matches": 91,
-          "eigen_rating": 0.006582
+          "eigen_rating": 0.006651
         },
         "Oviedo": {
-          "attack": -0.4608,
-          "defense": -0.0304,
+          "attack": -0.459,
+          "defense": -0.0285,
           "n_matches": 38,
-          "eigen_rating": 0.004509
+          "eigen_rating": 0.00454
         },
         "PAOK": {
-          "attack": 0.1705,
-          "defense": -0.1414,
+          "attack": 0.171,
+          "defense": -0.1409,
           "n_matches": 10,
-          "eigen_rating": 0.003012
+          "eigen_rating": 0.00301
         },
         "PSV Eindhoven": {
-          "attack": 0.1646,
-          "defense": -0.0058,
+          "attack": 0.1652,
+          "defense": -0.0053,
           "n_matches": 13,
-          "eigen_rating": 0.004471
+          "eigen_rating": 0.004458
         },
         "Paderborn": {
-          "attack": -0.0012,
-          "defense": 0.1265,
+          "attack": -0.0009,
+          "defense": 0.1266,
           "n_matches": 12,
-          "eigen_rating": 0.003361
+          "eigen_rating": 0.003349
         },
         "Pafos": {
-          "attack": -0.1223,
-          "defense": 0.1407,
+          "attack": -0.1218,
+          "defense": 0.1409,
           "n_matches": 8,
-          "eigen_rating": 0.003096
+          "eigen_rating": 0.003093
         },
         "Panathinaikos": {
-          "attack": -0.0328,
-          "defense": 0.022,
+          "attack": -0.0325,
+          "defense": 0.0222,
           "n_matches": 12,
-          "eigen_rating": 0.002529
+          "eigen_rating": 0.002523
         },
         "Paris FC": {
-          "attack": 0.0394,
-          "defense": 0.1356,
+          "attack": 0.0397,
+          "defense": 0.1359,
           "n_matches": 47,
-          "eigen_rating": 0.005626
+          "eigen_rating": 0.005602
         },
         "Paris SG": {
-          "attack": 0.6033,
-          "defense": 0.3912,
+          "attack": 0.6034,
+          "defense": 0.3919,
           "n_matches": 104,
-          "eigen_rating": 0.015544
+          "eigen_rating": 0.015499
         },
         "Parma": {
-          "attack": -0.3639,
-          "defense": 0.0051,
+          "attack": -0.3637,
+          "defense": 0.0053,
           "n_matches": 90,
-          "eigen_rating": 0.00493
+          "eigen_rating": 0.004907
         },
         "Pisa": {
-          "attack": -0.4908,
-          "defense": -0.2656,
+          "attack": -0.4902,
+          "defense": -0.2653,
           "n_matches": 38,
-          "eigen_rating": 0.003602
+          "eigen_rating": 0.003586
         },
         "RB Leipzig": {
-          "attack": 0.3271,
-          "defense": 0.0509,
+          "attack": 0.3275,
+          "defense": 0.0512,
           "n_matches": 86,
-          "eigen_rating": 0.007599
+          "eigen_rating": 0.007567
         },
         "RB Salzburg": {
           "attack": -0.1043,
-          "defense": -0.1532,
+          "defense": -0.153,
           "n_matches": 13,
-          "eigen_rating": 0.002684
+          "eigen_rating": 0.002676
         },
         "Racing Genk": {
-          "attack": 0.088,
-          "defense": 0.0183,
+          "attack": 0.0882,
+          "defense": 0.0186,
           "n_matches": 12,
-          "eigen_rating": 0.002666
+          "eigen_rating": 0.002662
         },
         "Rangers": {
-          "attack": -0.2893,
-          "defense": -0.1194,
+          "attack": -0.289,
+          "defense": -0.1192,
           "n_matches": 8,
-          "eigen_rating": 0.001991
+          "eigen_rating": 0.001987
         },
         "Real Madrid": {
-          "attack": 0.5395,
-          "defense": 0.3769,
+          "attack": 0.5408,
+          "defense": 0.3781,
           "n_matches": 111,
-          "eigen_rating": 0.014603
+          "eigen_rating": 0.014671
         },
         "Red Star Belgrade": {
-          "attack": -0.2699,
+          "attack": -0.2694,
           "defense": 0.2684,
           "n_matches": 10,
-          "eigen_rating": 0.002545
+          "eigen_rating": 0.002541
         },
         "Reims": {
-          "attack": -0.3228,
-          "defense": 0.0363,
+          "attack": -0.3223,
+          "defense": 0.0364,
           "n_matches": 34,
-          "eigen_rating": 0.004366
+          "eigen_rating": 0.004348
         },
         "Rennes": {
-          "attack": 0.2036,
-          "defense": -0.1013,
+          "attack": 0.2039,
+          "defense": -0.101,
           "n_matches": 86,
-          "eigen_rating": 0.006088
+          "eigen_rating": 0.006061
         },
         "Roma": {
-          "attack": 0.3099,
-          "defense": 0.3644,
+          "attack": 0.3101,
+          "defense": 0.3646,
           "n_matches": 106,
-          "eigen_rating": 0.010228
+          "eigen_rating": 0.01018
         },
         "SK Brann": {
-          "attack": -0.2273,
-          "defense": 0.0226,
+          "attack": -0.227,
+          "defense": 0.0228,
           "n_matches": 10,
-          "eigen_rating": 0.002138
+          "eigen_rating": 0.002133
         },
         "SK Sturm Graz": {
           "attack": -0.3974,
-          "defense": -0.0532,
+          "defense": -0.053,
           "n_matches": 13,
-          "eigen_rating": 0.00297
+          "eigen_rating": 0.00296
         },
         "Sabah FK": {
-          "attack": -0.0573,
-          "defense": -0.317,
+          "attack": -0.0568,
+          "defense": -0.3146,
           "n_matches": 6,
-          "eigen_rating": 0.002233
+          "eigen_rating": 0.002234
         },
         "Santander": {
-          "attack": 0.179,
-          "defense": -0.3709,
-          "n_matches": 14,
-          "eigen_rating": 0.004325
+          "attack": 0.1503,
+          "defense": -0.3768,
+          "n_matches": 15,
+          "eigen_rating": 0.004461
         },
         "Sassuolo": {
-          "attack": -0.0572,
-          "defense": -0.13,
+          "attack": -0.0571,
+          "defense": -0.1298,
           "n_matches": 52,
-          "eigen_rating": 0.005044
+          "eigen_rating": 0.00502
         },
         "Schalke 04": {
-          "attack": -0.5485,
-          "defense": -0.0041,
+          "attack": -0.5484,
+          "defense": -0.0038,
           "n_matches": 12,
-          "eigen_rating": 0.00324
+          "eigen_rating": 0.003229
         },
         "Sevilla": {
-          "attack": 0.0386,
-          "defense": -0.0198,
+          "attack": 0.0392,
+          "defense": -0.0185,
           "n_matches": 91,
-          "eigen_rating": 0.00665
+          "eigen_rating": 0.006743
         },
         "Shakhtar Donetsk": {
-          "attack": -0.2276,
-          "defense": 0.2666,
+          "attack": -0.2271,
+          "defense": 0.2664,
           "n_matches": 5,
-          "eigen_rating": 0.001946
+          "eigen_rating": 0.001942
         },
         "Slavia Prague": {
-          "attack": -0.0042,
-          "defense": -0.1469,
+          "attack": -0.0037,
+          "defense": -0.1456,
           "n_matches": 14,
-          "eigen_rating": 0.004028
+          "eigen_rating": 0.004025
         },
         "Slovan Bratislava": {
-          "attack": -0.4489,
-          "defense": -0.4766,
+          "attack": -0.4483,
+          "defense": -0.4763,
           "n_matches": 5,
-          "eigen_rating": 0.001744
+          "eigen_rating": 0.001741
         },
         "Sociedad": {
-          "attack": 0.1031,
-          "defense": -0.0575,
+          "attack": 0.1034,
+          "defense": -0.0569,
           "n_matches": 97,
-          "eigen_rating": 0.007468
+          "eigen_rating": 0.007553
         },
         "Southampton": {
-          "attack": -0.379,
-          "defense": -0.2426,
+          "attack": -0.3788,
+          "defense": -0.2423,
           "n_matches": 38,
-          "eigen_rating": 0.004301
+          "eigen_rating": 0.004283
         },
         "Sparta Prague": {
-          "attack": 0.0155,
-          "defense": -0.2646,
+          "attack": 0.0157,
+          "defense": -0.2645,
           "n_matches": 5,
-          "eigen_rating": 0.00174
+          "eigen_rating": 0.001736
         },
         "Sporting CP": {
-          "attack": 0.3046,
-          "defense": 0.3474,
+          "attack": 0.3047,
+          "defense": 0.3476,
           "n_matches": 18,
-          "eigen_rating": 0.006202
+          "eigen_rating": 0.006181
         },
         "St Etienne": {
-          "attack": -0.14,
-          "defense": -0.3979,
+          "attack": -0.1396,
+          "defense": -0.3977,
           "n_matches": 34,
-          "eigen_rating": 0.003677
+          "eigen_rating": 0.003663
         },
         "St Pauli": {
-          "attack": -0.4576,
-          "defense": 0.0503,
+          "attack": -0.4573,
+          "defense": 0.0506,
           "n_matches": 68,
-          "eigen_rating": 0.003913
+          "eigen_rating": 0.003899
         },
         "Strasbourg": {
-          "attack": 0.1678,
-          "defense": -0.0308,
+          "attack": 0.168,
+          "defense": -0.0305,
           "n_matches": 81,
-          "eigen_rating": 0.005703
+          "eigen_rating": 0.005678
         },
         "Stuttgart": {
-          "attack": 0.2527,
-          "defense": 0.0493,
+          "attack": 0.2531,
+          "defense": 0.0496,
           "n_matches": 97,
-          "eigen_rating": 0.008391
+          "eigen_rating": 0.008365
         },
         "Sunderland": {
-          "attack": -0.1668,
-          "defense": 0.2528,
+          "attack": -0.1665,
+          "defense": 0.253,
           "n_matches": 57,
-          "eigen_rating": 0.007014
+          "eigen_rating": 0.006981
         },
         "Torino": {
-          "attack": -0.1215,
-          "defense": -0.0522,
+          "attack": -0.1213,
+          "defense": -0.052,
           "n_matches": 90,
-          "eigen_rating": 0.005269
+          "eigen_rating": 0.005244
         },
         "Torreense": {
-          "attack": -0.0348,
-          "defense": -0.3654,
+          "attack": -0.0345,
+          "defense": -0.3652,
           "n_matches": 5,
-          "eigen_rating": 0.001738
+          "eigen_rating": 0.001734
         },
         "Tottenham": {
-          "attack": 0.1973,
-          "defense": 0.1477,
+          "attack": 0.1976,
+          "defense": 0.1479,
           "n_matches": 100,
-          "eigen_rating": 0.010529
+          "eigen_rating": 0.010489
         },
         "Toulouse": {
-          "attack": -0.0178,
-          "defense": 0.0738,
+          "attack": -0.0175,
+          "defense": 0.0741,
           "n_matches": 81,
-          "eigen_rating": 0.005551
+          "eigen_rating": 0.005526
         },
         "Troyes": {
-          "attack": -0.2406,
-          "defense": -0.1692,
+          "attack": -0.2403,
+          "defense": -0.1687,
           "n_matches": 13,
-          "eigen_rating": 0.003265
+          "eigen_rating": 0.003253
         },
         "Udinese": {
-          "attack": -0.1444,
-          "defense": -0.072,
+          "attack": -0.1442,
+          "defense": -0.0718,
           "n_matches": 90,
-          "eigen_rating": 0.005124
+          "eigen_rating": 0.0051
         },
         "Union Berlin": {
-          "attack": -0.2098,
-          "defense": -0.1049,
+          "attack": -0.2094,
+          "defense": -0.1046,
           "n_matches": 80,
-          "eigen_rating": 0.004344
+          "eigen_rating": 0.004328
         },
         "Union St.-Gilloise": {
-          "attack": 0.1451,
-          "defense": 0.0824,
+          "attack": 0.1454,
+          "defense": 0.0827,
           "n_matches": 13,
-          "eigen_rating": 0.0042
+          "eigen_rating": 0.004195
         },
         "Valencia": {
-          "attack": -0.1119,
-          "defense": 0.0614,
+          "attack": -0.1114,
+          "defense": 0.0625,
           "n_matches": 91,
-          "eigen_rating": 0.00672
+          "eigen_rating": 0.006794
         },
         "Valladolid": {
-          "attack": -0.4274,
-          "defense": -0.4097,
+          "attack": -0.4257,
+          "defense": -0.4076,
           "n_matches": 38,
-          "eigen_rating": 0.003714
+          "eigen_rating": 0.003743
         },
         "Vallecano": {
-          "attack": -0.1259,
-          "defense": 0.165,
+          "attack": -0.1243,
+          "defense": 0.1666,
           "n_matches": 90,
-          "eigen_rating": 0.006734
+          "eigen_rating": 0.006796
         },
         "Venezia": {
-          "attack": -0.4024,
-          "defense": -0.0857,
+          "attack": -0.4021,
+          "defense": -0.0855,
           "n_matches": 52,
-          "eigen_rating": 0.004315
+          "eigen_rating": 0.004295
         },
         "Verona": {
-          "attack": -0.477,
-          "defense": -0.137,
+          "attack": -0.4768,
+          "defense": -0.1367,
           "n_matches": 76,
-          "eigen_rating": 0.004051
+          "eigen_rating": 0.004033
         },
         "Viking FK": {
-          "attack": 0.2539,
-          "defense": -0.1413,
+          "attack": 0.2547,
+          "defense": -0.1411,
           "n_matches": 6,
-          "eigen_rating": 0.002501
+          "eigen_rating": 0.002495
         },
         "Viktoria Plzen": {
-          "attack": -0.0447,
-          "defense": 0.2696,
+          "attack": -0.0443,
+          "defense": 0.27,
           "n_matches": 15,
-          "eigen_rating": 0.003185
+          "eigen_rating": 0.003175
         },
         "Villarreal": {
-          "attack": 0.2982,
-          "defense": 0.0453,
+          "attack": 0.2984,
+          "defense": 0.0463,
           "n_matches": 105,
-          "eigen_rating": 0.011023
+          "eigen_rating": 0.011109
         },
         "Werder Bremen": {
-          "attack": 0.0301,
-          "defense": -0.0668,
+          "attack": 0.0304,
+          "defense": -0.0665,
           "n_matches": 80,
-          "eigen_rating": 0.004731
+          "eigen_rating": 0.004713
         },
         "West Ham": {
-          "attack": 0.0531,
-          "defense": 0.0324,
+          "attack": 0.0533,
+          "defense": 0.0327,
           "n_matches": 76,
-          "eigen_rating": 0.006835
+          "eigen_rating": 0.006802
         },
         "Wolfsburg": {
-          "attack": 0.0216,
-          "defense": -0.1356,
+          "attack": 0.0219,
+          "defense": -0.1352,
           "n_matches": 68,
-          "eigen_rating": 0.004404
+          "eigen_rating": 0.004387
         },
         "Wolves": {
-          "attack": -0.1134,
-          "defense": -0.0285,
+          "attack": -0.1131,
+          "defense": -0.0282,
           "n_matches": 76,
-          "eigen_rating": 0.005689
+          "eigen_rating": 0.005662
         },
         "Young Boys": {
-          "attack": -0.0523,
-          "defense": -0.16,
+          "attack": -0.0521,
+          "defense": -0.1598,
           "n_matches": 8,
-          "eigen_rating": 0.002682
+          "eigen_rating": 0.002674
         }
       }
     }
