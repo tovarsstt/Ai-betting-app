@@ -34,3 +34,8 @@ Bug corregido: `save_cache` ya no borra una liga cuando su descarga falla.
 - Desvig por potencia (gamma 1.12) mejora A en 0.0013 de log-loss pero EMPEORA el holdout B (-0.0006, IC [-0.0036,+0.0024]). NO implementado.
 - Comprar al MEJOR precio en vez del cierre mejora el ROI ~4 puntos (p. ej. visita -7.5% -> -1.3%): comparar precios pesa mas que el modelo.
 - Longshots (<10% prob de mercado): real 5.5% vs 7.9% -> ROI -33% al cierre. Favoritos 65%+: ROI ~0% al cierre, +3.5% al mejor precio.
+
+## Herramienta del dia
+`python3 scripts/soccer_day.py uefa.champions YYYYMMDD`: 1X2, doble oportunidad, +1.5/+2.5/+3.5, BTTS y cuota justa por partido, con estado en vivo.
+Base = mercado DK sin margen; en vivo usa el CIERRE prepartido (el `current` de ESPN es la linea en juego). Alineaciones: ESPN las publica ~1h antes.
+Workflow `clv-snapshots` recolecta cuotas+XI de partidos UEFA terminados cada hora en `clv-data/soccer/` (activo cuando el PR se fusione a main).
