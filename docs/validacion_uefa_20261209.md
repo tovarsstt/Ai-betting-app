@@ -39,3 +39,11 @@ Bug corregido: `save_cache` ya no borra una liga cuando su descarga falla.
 `python3 scripts/soccer_day.py uefa.champions YYYYMMDD`: 1X2, doble oportunidad, +1.5/+2.5/+3.5, BTTS y cuota justa por partido, con estado en vivo.
 Base = mercado DK sin margen; en vivo usa el CIERRE prepartido (el `current` de ESPN es la linea en juego). Alineaciones: ESPN las publica ~1h antes.
 Workflow `clv-snapshots` recolecta cuotas+XI de partidos UEFA terminados cada hora en `clv-data/soccer/` (activo cuando el PR se fusione a main).
+
+## Alineaciones: la pista de UEFA era ruido (2,166 partidos con XI + cuota DK)
+Con ligas grandes (`domestic_odds.csv`, `domestic_lineups.jsonl`, 1,771 partidos con cuota de 4,159 vistos en ESPN) + UEFA, n=1,850:
+- Continuidad del XI (local - visita) vs (resultado - mercado): corr +0.005, p=0.85; tramo A +0.015, tramo B -0.005.
+- Titulares habituales (>=60% de los ultimos 6): corr -0.007, p=0.75; A +0.013, B -0.023.
+La correlacion +0.110 (p=0.053) de n=313 en UEFA no se sostuvo. Rotacion/continuidad NO aporta sobre el cierre; no entra al modelo.
+Limite: no mide la CALIDAD de cada jugador (ausencia de una estrella), solo continuidad; eso requeriria valor por jugador.
+CI: `.github/workflows/tests.yml` verificado en venv limpio con requirements.txt (1295 pruebas).
