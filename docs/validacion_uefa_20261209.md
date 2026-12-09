@@ -47,3 +47,30 @@ Con ligas grandes (`domestic_odds.csv`, `domestic_lineups.jsonl`, 1,771 partidos
 La correlacion +0.110 (p=0.053) de n=313 en UEFA no se sostuvo. Rotacion/continuidad NO aporta sobre el cierre; no entra al modelo.
 Limite: no mide la CALIDAD de cada jugador (ausencia de una estrella), solo continuidad; eso requeriria valor por jugador.
 CI: `.github/workflows/tests.yml` verificado en venv limpio con requirements.txt (1295 pruebas).
+
+## Márgenes de gol y empates (2026-12-09, noche)
+
+Pregunta: ¿el modelo anclado al mercado acierta cuántos partidos se deciden por 1 gol, por 2+ y cuántos empatan?
+Datos: 2,166 partidos con cuotas reales de cierre (1X2 + total) y marcador final (big-5 + UEFA, ESPN/DraftKings).
+
+Hallazgos (modelo anterior, Poisson independiente + Dixon-Coles):
+- Partidos decididos por exactamente 1 gol: **35.5% simulado vs 38.7% real** (~3 sigma). Victorias por 2+: sobreestimadas
+  ~1.5 puntos, con el mismo signo en las dos mitades del tiempo.
+- Empates: la matriz anclada (24 vs 24.0% real) estaba bien, pero la simulación en vivo (`live_probs`, Poisson
+  independiente sin Dixon-Coles) fijaba el empate **1.9 puntos por debajo del mercado** al inicio del partido.
+
+Corrección:
+- `ANCHORED_MARGIN_W = (1, 1.047, 0.859, 0.859)`: peso relativo del margen final 0/1/2/3+, ajustado por máxima
+  verosimilitud con 2 parámetros. Los lambdas se vuelven a resolver bajo esos pesos, así que 1X2 y O/U siguen igualando al
+  mercado.
+- `live_probs`/`up_bet_probs` aceptan `margin_w`; `live_probs` acepta `rho` (correlación Dixon-Coles sobre los goles
+  restantes). Al inicio del partido reproduce la matriz anclada.
+
+Validación honesta:
+- Ajuste en una mitad (por fecha) y prueba en la otra, en ambas direcciones: log-verosimilitud del marcador exacto
+  +0.0026 por partido (IC95% -0.0006 a +0.0061; P(>0)=93%). Pequeña y **no significativa por sí sola**; lo que sí es claro es
+  el sesgo de calibración (márgenes de 1 gol y victorias de 2+), consistente en ambas mitades.
+- Brecha de empate de la ruta en vivo vs mercado: -1.93 pts -> -0.17 pts. Log-loss 1X2 en 722 partidos: 0.9714 -> 0.9696.
+- NO validado: el efecto dentro del partido (sin datos de minuto a minuto); ahí se aplica el mismo reponderado de margen
+  final como aproximación. `up_bet_probs` usa los pesos de margen pero no Dixon-Coles.
+- Esto no crea ventaja sobre el mercado: solo hace que los precios justos de hándicap, 2UP y empate sean más fieles.

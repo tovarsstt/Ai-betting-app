@@ -1695,7 +1695,7 @@ def predict_soccer(req: SoccerMarketReq):
         la = max(0.3, a_r.get("attack", 1.4) * h_r.get("defense", 1.2))
 
     rho_used = sm.ANCHORED_RHO if (calibrated and req.rho == sm.DEFAULT_RHO) else req.rho       # lambdas del mercado -> rho medido (-0.06), no el generico (-0.13)
-    matrix = sm.score_matrix(lh, la, rho=rho_used)
+    matrix = sm.score_matrix(lh, la, rho=rho_used, margin_w=(sm.ANCHORED_MARGIN_W if calibrated and req.rho == sm.DEFAULT_RHO else None))
     book = sm.derive_markets(matrix)
     market_odds = sm.MarketOdds(
         home=req.home_odds, draw=req.draw_odds, away=req.away_odds,
@@ -2224,7 +2224,7 @@ def full_board(req: FullBoardReq):
         lh, la, _total_src = _sat.lambdas(dv, float(req.ou_line), _po)
     else:
         lh, la, _total_src = _sat.lambdas(dv)             # goal total anchored (1X2-only fit put Over 2.5 ~7 pts low)
-    mat = sm.score_matrix(lh, la, rho=(sm.ANCHORED_RHO if req.rho == sm.DEFAULT_RHO else req.rho))      # lambdas del mercado -> rho medido
+    mat = sm.score_matrix(lh, la, rho=(sm.ANCHORED_RHO if req.rho == sm.DEFAULT_RHO else req.rho), margin_w=sm.ANCHORED_MARGIN_W)      # lambdas del mercado -> rho medido
     N, M = len(mat), len(mat[0])
     b = sm.derive_markets(mat)
     P = lambda c: round(sum(mat[h][a] for h in range(N) for a in range(M) if c(h, a)), 4)

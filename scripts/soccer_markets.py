@@ -30,6 +30,12 @@ import poisson_model as pm
 
 MAX_GOALS = 10
 DEFAULT_RHO = -0.13  # Dixon-Coles low-score correction (typical fitted value) - ratings-based lambdas
+# Final-margin weights relative to a draw (margin 0, 1, 2, 3+) for market-anchored matrices. Independent Poisson gives too
+# many 2+ goal wins and too few 1-goal results: on 2,166 matches with real odds 1-goal games were 38.7% real vs 35.5%
+# modelled, and "win by 2+" was overstated ~1.5 pts in BOTH time halves. Two-parameter ML fit; cross-fitted out-of-sample
+# scoreline log-lik +0.0026/match (95% CI -0.0006..+0.0061, P>0 = 93%) - small and not significant alone, but the bias is
+# consistent. Fitted with the anchor (lambdas are re-solved under these weights so 1X2 and O/U still match the market).
+ANCHORED_MARGIN_W = (1.0, 1.047, 0.859, 0.859)
 ANCHORED_RHO = -0.06  # lambdas anclados al mercado (1X2 + O/U 2.5 de cierre de Pinnacle): MLE sobre 6,000 partidos 2019+; con -0.13 el 0-0 salia 8.6% vs 7.2% real (2026-10-11)
 
 # Shared primitives — the generic Poisson engine lives in poisson_model.py so
@@ -102,11 +108,21 @@ def solve_lambdas_from_1x2(
     return best[1], best[2], best[0] ** 0.5
 
 
+def apply_margin_weights(matrix: list[list[float]], margin_w: tuple[float, ...]) -> list[list[float]]:
+    """Reweight cells by final |margin| class (0, 1, 2, 3+) and renormalize."""
+    out = [[p * margin_w[min(abs(i - j), len(margin_w) - 1)] for j, p in enumerate(row)] for i, row in enumerate(matrix)]
+    total = sum(sum(row) for row in out)
+    return [[p / total for p in row] for row in out] if total > 0 else matrix
+
+
 def score_matrix(
-    lh: float, la: float, max_goals: int = MAX_GOALS, rho: float = DEFAULT_RHO
+    lh: float, la: float, max_goals: int = MAX_GOALS, rho: float = DEFAULT_RHO,
+    margin_w: tuple[float, ...] | None = None,
 ) -> list[list[float]]:
-    """P(home=i, away=j) for i,j in [0, max_goals], renormalized to sum to 1."""
-    return pm.score_matrix(lh, la, max_count=max_goals, rho=rho)
+    """P(home=i, away=j) for i,j in [0, max_goals], renormalized to sum to 1.
+    margin_w (optional): relative weight of final margins 0 / 1 / 2 / 3+ (see ANCHORED_MARGIN_W)."""
+    mat = pm.score_matrix(lh, la, max_count=max_goals, rho=rho)
+    return apply_margin_weights(mat, margin_w) if margin_w is not None else mat
 
 
 # ── Market probabilities (all derived from the matrix) ────────────────────────

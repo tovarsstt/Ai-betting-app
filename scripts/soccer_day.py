@@ -19,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import nfl_sim_service as ns
 import soccer_live as SL
+import soccer_markets as SM
 import soccer_total_anchor as TA
 
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
@@ -70,8 +71,8 @@ def analyze(ev: dict) -> dict:
     s = sum(raw)
     lh, la, _ = TA.lambdas({"home": raw[0] / s, "draw": raw[1] / s, "away": raw[2] / s}, line, po / (po + pu))
     mn = 95 if state == "post" else out["minute"]
-    up1, up2 = (SL.up_bet_probs(lh, la, by, mn, out["sh"], out["sa"]) for by in (1, 2))
-    out.update(lh=lh, la=la, line=line, vig=s - 1, **SL.live_probs(lh, la, mn, out["sh"], out["sa"]),
+    up1, up2 = (SL.up_bet_probs(lh, la, by, mn, out["sh"], out["sa"], margin_w=SM.ANCHORED_MARGIN_W) for by in (1, 2))
+    out.update(lh=lh, la=la, line=line, vig=s - 1, **SL.live_probs(lh, la, mn, out["sh"], out["sa"], margin_w=SM.ANCHORED_MARGIN_W, rho=SM.ANCHORED_RHO),
                up1_home=up1["home"], up1_away=up1["away"], up2_home=up2["home"], up2_away=up2["away"])
     return out
 

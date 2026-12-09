@@ -16,6 +16,8 @@ import json
 import math
 import os
 
+import poisson_model as pm
+
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 CLUB_RATINGS = os.path.join(DATA_DIR, "soccer", "club_ratings.json")
 
@@ -71,8 +73,14 @@ def live_probs(
     score_home: int,
     score_away: int,
     stoppage_min: int = STOPPAGE_MIN,
+    margin_w: tuple[float, ...] | None = None,
+    rho: float = 0.0,
 ) -> dict[str, float]:
-    """Full-time market probabilities conditioned on the live state."""
+    """Full-time market probabilities conditioned on the live state.
+    rho (optional, soccer_markets.ANCHORED_RHO): Dixon-Coles low-score correlation on the REMAINING goals. At kickoff it
+    reproduces the market-anchored matrix exactly; independent Poisson alone priced draws ~1.9 pts below the market.
+    margin_w (optional, soccer_markets.ANCHORED_MARGIN_W): relative weight of final margins 0/1/2/3+ - fixes the
+    independent-Poisson excess of 2+ goal wins (validated pre-match; applied in-play as the same final-margin reweighting)."""
     if minute < 0 or score_home < 0 or score_away < 0:
         raise ValueError("minute and scores must be non-negative")
     frac_left = goals_frac_left(minute, stoppage_min)
@@ -89,8 +97,8 @@ def live_probs(
     p_btts = 0.0
     for i, ph in enumerate(pmf_h):
         for j, pa in enumerate(pmf_a):
-            p = ph * pa
             gh, ga = score_home + i, score_away + j
+            p = ph * pa * pm.dixon_coles_tau(i, j, lam_h, lam_a, rho) * (margin_w[min(abs(gh - ga), len(margin_w) - 1)] if margin_w else 1.0)
             if gh > ga:
                 p_home += p
                 if gh - ga >= 2:
@@ -397,6 +405,7 @@ def up_bet_probs(
     n: int = 200_000,
     seed: int = 0,
     stoppage_min: int = STOPPAGE_MIN,
+    margin_w: tuple[float, ...] | None = None,
 ) -> dict[str, float]:
     """Stake's "1x2 (1UP/2UP)": the bet wins if the side EVER leads by `by` goals (paid early, even if the match is later
     lost) OR simply wins the match. Vectorised first-passage simulation over the remaining goals (goal-timing aware)."""
@@ -423,4 +432,7 @@ def up_bet_probs(
     final = margin0 + nh - na
     home = (path.max(1) >= by) | (final > 0) | (margin0 >= by)
     away = (path.min(1) <= -by) | (final < 0) | (margin0 <= -by)
+    if margin_w:  # importance-weight each simulated match by its final-margin class
+        w = np.asarray(margin_w, dtype=float)[np.minimum(np.abs(final), len(margin_w) - 1)]
+        return {"home": float((w * home).sum() / w.sum()), "away": float((w * away).sum() / w.sum())}
     return {"home": float(home.mean()), "away": float(away.mean())}
