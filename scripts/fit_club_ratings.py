@@ -34,6 +34,11 @@ from fetch_club_results import CACHE, LEAGUES, load_cached
 
 OUT = Path(__file__).parent.parent / "data" / "soccer" / "club_ratings.json"
 
+# Cross-league "Europe" pool: teams have ~5-20 UEFA games, so the default ridge (0.03) lets 5 shutout losses
+# produce absurd ratings (Slovan: 3% to win). Walk-forward on 567 UEFA games (tune <2026-07, holdout after):
+# holdout log-loss 1.118 @0.03 -> 0.966 @3 (fixed 44/26/30 baseline: 1.049). Domestic fits: ridge barely matters.
+EUROPE_RIDGE_ALPHA = 3.0
+
 
 def _by_league(rows: list[dict]) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = defaultdict(list)
@@ -60,7 +65,8 @@ def build(as_of: date | None = None) -> dict:
 
     leagues = {}
     for league, league_rows in grouped.items():
-        poisson = pr.fit(league_rows, as_of=as_of)
+        poisson = pr.fit(league_rows, as_of=as_of,
+                         ridge_alpha=EUROPE_RIDGE_ALPHA if league == "Europe" else pr.RIDGE_ALPHA)
         eigen = er.fit(league_rows, as_of=as_of)
 
         teams = {}
