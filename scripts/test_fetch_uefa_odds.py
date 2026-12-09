@@ -30,3 +30,9 @@ def test_returns_none_without_full_moneyline():
 
 def test_returns_none_without_odds_block():
     assert parse_summary({**SUMMARY, "odds": []}) is None
+
+
+def test_dates_covers_every_day_between_since_and_until_inclusive():
+    from fetch_uefa_odds_lineups import _dates
+    assert _dates("2026-12-07", "2026-12-09") == ["2026-12-07", "2026-12-08", "2026-12-09"]
+    assert _dates("2026-12-09", "2026-12-09") == ["2026-12-09"]

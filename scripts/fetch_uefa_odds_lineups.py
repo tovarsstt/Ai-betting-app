@@ -20,7 +20,7 @@ import json
 import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -28,7 +28,6 @@ sys.path.insert(0, str(Path(__file__).parent))
 DATA = Path(__file__).parent.parent / "data" / "soccer"
 ODDS_CSV = DATA / "uefa_odds.csv"
 LINEUPS = DATA / "uefa_lineups.jsonl"
-RESULTS = DATA / "club_results.csv"
 SLUGS = {"uefa.champions": "Champions League", "uefa.europa": "Europa League"}
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 FIELDS = ["event_id", "date", "league", "home_team", "away_team", "hg", "ag",
@@ -70,10 +69,10 @@ def parse_summary(s: dict) -> dict | None:
     }
 
 
-def _uefa_dates(since: str) -> list[str]:
-    with RESULTS.open() as f:
-        return sorted({r["date"] for r in csv.DictReader(f)
-                       if r["league"] in SLUGS.values() and r["date"] >= since})
+def _dates(since: str, until: str | None = None) -> list[str]:
+    """Every day from `since` to `until` (default today): scans ESPN scoreboards directly, no dependency on club_results.csv."""
+    d, end = date.fromisoformat(since), date.fromisoformat(until) if until else date.today()
+    return [(d + timedelta(days=i)).isoformat() for i in range((end - d).days + 1)]
 
 
 def _done_ids() -> set[str]:
@@ -108,7 +107,7 @@ def run(since: str) -> dict:
     pool = _rating_pool()
     done = _done_ids()
     with ThreadPoolExecutor(WORKERS) as ex:
-        tasks = [t for ts in ex.map(_events, [(s, d) for d in _uefa_dates(since) for s in SLUGS]) for t in ts
+        tasks = [t for ts in ex.map(_events, [(s, d) for d in _dates(since) for s in SLUGS]) for t in ts
                  if t[2] not in done]
         got = [r for r in ex.map(_job, tasks) if r]
     new_file = not ODDS_CSV.exists()
