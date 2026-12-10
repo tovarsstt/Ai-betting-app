@@ -406,6 +406,8 @@ def up_bet_probs(
     seed: int = 0,
     stoppage_min: int = STOPPAGE_MIN,
     margin_w: tuple[float, ...] | None = None,
+    mult_home: float = 1.0,
+    mult_away: float = 1.0,
 ) -> dict[str, float]:
     """Stake's "1x2 (1UP/2UP)": the bet wins if the side EVER leads by `by` goals (paid early, even if the match is later
     lost) OR simply wins the match. Vectorised first-passage simulation over the remaining goals (goal-timing aware)."""
@@ -419,8 +421,8 @@ def up_bet_probs(
         return {"home": float(margin0 >= 0 and (margin0 > 0 or by <= 0)), "away": float(margin0 < 0)}
     rng = np.random.default_rng(seed)
     k = 9
-    nh = np.minimum(rng.poisson(lam_home_full * frac_left, n), k)
-    na = np.minimum(rng.poisson(lam_away_full * frac_left, n), k)
+    nh = np.minimum(rng.poisson(lam_home_full * frac_left * mult_home, n), k)   # mult_*: red-card rate multipliers
+    na = np.minimum(rng.poisson(lam_away_full * frac_left * mult_away, n), k)
     ar = np.arange(k)[None, :]
     th = np.where(ar < nh[:, None], rng.random((n, k)), np.inf)
     ta = np.where(ar < na[:, None], rng.random((n, k)), np.inf)

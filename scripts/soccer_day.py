@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import nfl_sim_service as ns
 import soccer_live as SL
 import soccer_markets as SM
+import soccer_state_model as SSM
 import soccer_total_anchor as TA
 
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
@@ -47,6 +48,16 @@ def parse_minute(clock) -> int:
     return int(m.group(1)) if m else 0
 
 
+def _reds(details: list, home_id, away_id) -> tuple[int, int]:
+    """Red cards so far (home, away) from the scoreboard's `details` events."""
+    cnt = {home_id: 0, away_id: 0}
+    for d in details or []:
+        t = (d.get("team") or {}).get("id")
+        if d.get("redCard") and t in cnt:
+            cnt[t] += 1
+    return cnt[home_id], cnt[away_id]
+
+
 def _prob(a: float) -> float:
     return 100 / (a + 100) if a > 0 else -a / (-a + 100)
 
@@ -69,10 +80,13 @@ def analyze(ev: dict) -> dict:
     except (KeyError, TypeError, ValueError):
         return {**out, "error": "cuotas incompletas"}
     s = sum(raw)
-    lh, la, _ = TA.lambdas({"home": raw[0] / s, "draw": raw[1] / s, "away": raw[2] / s}, line, po / (po + pu))
+    lh, la = SSM.fit_lambdas(raw[0] / s, raw[2] / s, line, po / (po + pu))
     mn = 95 if state == "post" else out["minute"]
-    up1, up2 = (SL.up_bet_probs(lh, la, by, mn, out["sh"], out["sa"], margin_w=SM.ANCHORED_MARGIN_W) for by in (1, 2))
-    out.update(lh=lh, la=la, line=line, vig=s - 1, **SL.live_probs(lh, la, mn, out["sh"], out["sa"], margin_w=SM.ANCHORED_MARGIN_W, rho=SM.ANCHORED_RHO),
+    rh, ra = _reds(c.get("details"), side["home"]["team"].get("id"), side["away"]["team"].get("id"))
+    red_h = SSM.RED_MULT[0] if rh > ra else SSM.RED_MULT[1] if rh < ra else 1.0      # same red-card rate effect as the state model
+    red_a = SSM.RED_MULT[0] if ra > rh else SSM.RED_MULT[1] if ra < rh else 1.0
+    up1, up2 = (SL.up_bet_probs(lh, la, by, mn, out["sh"], out["sa"], margin_w=SM.ANCHORED_MARGIN_W, mult_home=red_h, mult_away=red_a) for by in (1, 2))
+    out.update(lh=lh, la=la, line=line, vig=s - 1, reds_home=rh, reds_away=ra, **SSM.probs(lh, la, mn, out["sh"], out["sa"], rh, ra),
                up1_home=up1["home"], up1_away=up1["away"], up2_home=up2["home"], up2_away=up2["away"])
     return out
 

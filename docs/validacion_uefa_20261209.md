@@ -74,3 +74,32 @@ Validación honesta:
 - NO validado: el efecto dentro del partido (sin datos de minuto a minuto); ahí se aplica el mismo reponderado de margen
   final como aproximación. `up_bet_probs` usa los pesos de margen pero no Dixon-Coles.
 - Esto no crea ventaja sobre el mercado: solo hace que los precios justos de hándicap, 2UP y empate sean más fieles.
+
+## En vivo: tarjetas rojas y efecto del marcador (2026-12-10)
+
+Datos: minutos de gol y tarjeta roja de los 2,166 partidos (ESPN `keyEvents`, `scripts/fetch_goal_events.py`; 6,367 goles,
+394 rojas en 344 partidos; los goles de cada partido cuadran con el marcador final en el 100% de los casos).
+Método: para cada intervalo del partido, goles esperados = lambda anclada al mercado x fracción del reloj de goles (44%/56%)
+vs goles reales, agrupados por estado.
+
+| Estado | Goles reales / esperados | IC95% |
+|---|---|---|
+| Equipo con **menos** jugadores | **0.56** (rel. a 11v11: **0.58**) | 0.46–0.68 |
+| Equipo con **más** jugadores | **1.63** (rel.: **1.67**) | 1.46–1.79 |
+| Perdiendo por 1 / por 2+ | 1.09 / 1.09 (rel. al empate: 1.13 / 1.13) | 1.03–1.15 / 1.00–1.18 |
+| Ganando por 1 / por 2+ | 0.94 / 0.90 (rel. al empate: 0.98 / 0.93) | 0.89–1.00 / 0.84–0.96 |
+
+El efecto de la roja es estable en las dos mitades del tiempo (0.59/0.56 y 1.65/1.70). El del marcador es menor y ganar por 1
+es ruidoso (0.94 vs 1.01 entre mitades).
+
+Modelo nuevo `scripts/soccer_state_model.py`: cadena de Markov minuto a minuto sobre los goles que faltan, con esos multiplicadores
+(la roja se aplica una vez, según el signo de la diferencia de rojas). `soccer_day.py` lo usa y lee las rojas del `details` del
+marcador de ESPN; los 1UP/2UP usan el multiplicador de roja.
+
+Validación (log-loss 1X2 del resultado final, 542 partidos, modelo anterior vs nuevo con el estado real al minuto):
+- **Todos los partidos: sin diferencia detectable** (min 0: +0.0003; 30: +0.005; 45: +0.004; 60: +0.001; 75: -0.001; todos los IC
+  incluyen cero). Son pocos los partidos con roja en cada corte, así que el promedio no se mueve.
+- **Solo partidos con un equipo con 10** (n = 55 / 89 / 149 / 212 en los minutos 30 / 45 / 60 / 75): log-loss **-0.154 / -0.129 /
+  -0.094 / -0.039** por partido (IC95% excluye 0 en los tres primeros).
+- NO validado: el efecto de ir ganando o perdiendo por separado (no hay mejora detectable en log-loss), ni tarjetas amarillas, ni
+  lesiones. Esto no crea ventaja contra la cuota en vivo (que ya incorpora la roja): mejora la fidelidad del modelo.

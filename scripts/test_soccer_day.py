@@ -39,3 +39,25 @@ def test_analyze_keeps_team_names_and_prices_from_close_when_live():
     assert (r["home_team"], r["away_team"]) == ("Real Betis", "Como")
     assert r["minute"] == 45 and abs(r["lh"] + r["la"] - 3.0) < 0.6     # close total o2.5 -165 -> ~2.8 goals, not the in-play 1.5 line
     assert abs(r["home"] + r["draw"] + r["away"] - 1) < 1e-6
+
+
+def _with_reds(reds_home=0, reds_away=0):
+    ev = _event(clock="30'")
+    comp = ev["competitions"][0]
+    comp["competitors"][0]["team"]["id"], comp["competitors"][1]["team"]["id"] = "1", "2"
+    red = lambda t: {"redCard": True, "team": {"id": t}, "type": {"text": "Red Card"}}
+    comp["details"] = [red("1")] * reds_home + [red("2")] * reds_away + [{"redCard": False, "yellowCard": True, "team": {"id": "1"}}]
+    return ev
+
+
+def test_red_cards_are_read_from_scoreboard_details_per_team():
+    from soccer_day import analyze
+    r = analyze(_with_reds(reds_home=1))
+    assert (r["reds_home"], r["reds_away"]) == (1, 0)
+
+
+def test_a_red_card_moves_the_live_price_and_the_1up_2up_bets():
+    from soccer_day import analyze
+    even, down = analyze(_with_reds()), analyze(_with_reds(reds_home=1))
+    assert down["home"] < even["home"] - 0.05 and down["away"] > even["away"] + 0.05
+    assert down["up2_home"] < even["up2_home"] and down["up2_away"] > even["up2_away"]
