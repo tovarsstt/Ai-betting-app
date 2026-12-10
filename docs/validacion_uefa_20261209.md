@@ -103,3 +103,25 @@ Validación (log-loss 1X2 del resultado final, 542 partidos, modelo anterior vs 
   -0.094 / -0.039** por partido (IC95% excluye 0 en los tres primeros).
 - NO validado: el efecto de ir ganando o perdiendo por separado (no hay mejora detectable en log-loss), ni tarjetas amarillas, ni
   lesiones. Esto no crea ventaja contra la cuota en vivo (que ya incorpora la roja): mejora la fidelidad del modelo.
+
+## NFL en vivo: el modelo analítico era sobreconfiado al final (2026-12-10)
+
+`nfl_live.analytic` usaba margen restante ~ N(f·mu_pre, 13.2·sqrt(f)). Prueba: 536,580 jugadas de temporada regular 2015-2026
+(nflverse pbp), probabilidad de que gane el local desde cada estado (marcador, reloj, spread pregame, posesión, yarda).
+Ajuste en 2015-2022, prueba en **2023-2026 (173,116 jugadas, 3,076 juegos)**. Log-loss (menos es mejor):
+
+| Momento | Modelo anterior | Nuevo (`nfl_wp.py`) | nflfastR (referencia pública) |
+|---|---|---|---|
+| Todas las jugadas | 0.4822 | **0.4553** | 0.4832 |
+| 30 min restantes | 0.4784 | 0.4724 | 0.4996 |
+| 15 min | 0.4083 | 0.3877 | 0.3936 |
+| 10 min | 0.3550 | 0.3288 | 0.3245 |
+| 5 min | 0.3196 | 0.2813 | 0.2781 |
+| 2 min | 0.3244 | 0.2309 | 0.2178 |
+
+Qué estaba mal: la incertidumbre del margen no baja como sqrt(f) sino como f^0.33 (a 2 minutos: sd 4.8 puntos, no 2.4), y la
+ventaja pregame se desvanece más despacio que linealmente (f^0.61). Con 7 puntos arriba y 2 minutos el modelo viejo daba 99.8% de ganar.
+Calibración tardía (≤5 min, 24k jugadas de prueba): predicho 0.396 → real 0.422; 0.778 → 0.765; 0.906 → 0.912; 0.992 → 0.990.
+Se añade el valor de la posesión (hasta ~3 puntos con la bola en la yarda rival) como corrección de la media.
+Límites: no modela tiempos fuera ni prórroga; en los últimos 2 minutos nflfastR (modelo mucho más rico) sigue siendo algo mejor.
+`live_cover` (con la línea en vivo de DraftKings) conserva su dispersión sqrt(f): no hay histórico de líneas en vivo para validarla.
