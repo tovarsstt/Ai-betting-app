@@ -90,3 +90,19 @@ def test_load_cached_round_trips_the_written_rows(tmp_path: Path):
 def test_load_cached_returns_empty_list_when_no_cache_exists(tmp_path: Path):
     missing = tmp_path / "does_not_exist.csv"
     assert load_cached(path=missing) == []
+
+
+def test_save_cache_keeps_old_rows_for_leagues_the_fetch_returned_nothing_for(tmp_path: Path):
+    """A blocked/failed download must not wipe a league's history (2026-12-09: proxy block shrank 4570 rows to 567)."""
+    dest = tmp_path / "cache.csv"
+    old = [{"date": "2026-01-01", "home_team": "A", "away_team": "B", "home_score": "1", "away_score": "0",
+            "neutral": "FALSE", "league": "La Liga"},
+           {"date": "2026-01-02", "home_team": "C", "away_team": "D", "home_score": "2", "away_score": "2",
+            "neutral": "FALSE", "league": "Serie A"}]
+    save_cache(old, path=dest)
+    fresh_serie_a = [{**old[1], "home_score": "3"}]
+    n = save_cache(fresh_serie_a, path=dest)
+    by_league = {r["league"]: r for r in load_cached(dest)}
+    assert n == 2
+    assert by_league["La Liga"]["home_score"] == "1"      # kept: nothing fetched for it
+    assert by_league["Serie A"]["home_score"] == "3"      # replaced by the fresh fetch

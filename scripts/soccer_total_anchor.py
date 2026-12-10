@@ -26,12 +26,13 @@ def estimate_over25(ph: float, pd_: float, pa: float) -> float:
     return min(0.85, max(0.2, p))
 
 
-def fit_anchored(ph: float, pa: float, line: float, po: float, rho: float = sm.ANCHORED_RHO):
+def fit_anchored(ph: float, pa: float, line: float, po: float, rho: float = sm.ANCHORED_RHO,
+                 margin_w: tuple[float, ...] | None = sm.ANCHORED_MARGIN_W):
     """(lh, la) whose Dixon-Coles matrix reproduces home-win, away-win AND P(over line)."""
     from scipy.optimize import least_squares
 
     def f(v):
-        m = sm.score_matrix(v[0], v[1], rho=rho)
+        m = sm.score_matrix(v[0], v[1], rho=rho, margin_w=margin_w)
         N = len(m)
         h = sum(m[i][j] for i in range(N) for j in range(N) if i > j)
         a = sum(m[i][j] for i in range(N) for j in range(N) if i < j)

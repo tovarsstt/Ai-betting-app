@@ -16,11 +16,25 @@ import json
 import math
 import os
 
+import poisson_model as pm
+
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 CLUB_RATINGS = os.path.join(DATA_DIR, "soccer", "club_ratings.json")
 
 REGULATION_MIN = 90
 STOPPAGE_MIN = 5  # FIFA-era average added time, both halves combined effect
+FIRST_HALF_GOAL_SHARE = 0.44  # 4,162 matches with HT score (2024-26, 5 leagues): 44.0% of goals in the 1st half, CI 43.2-44.8%
+
+
+def goals_frac_left(minute: float, stoppage_min: int = STOPPAGE_MIN) -> float:
+    """Share of a match's goals still to come at `minute`. The 2nd half carries 56% of goals, so a uniform
+    clock (minutes left / total) understates what is left before the break and at halftime (e.g. 0.53 vs 0.56)."""
+    total = REGULATION_MIN + stoppage_min
+    h1_len = 45 + round(stoppage_min * 0.4)
+    pos = minute if minute <= 45 else minute + (h1_len - 45)
+    if pos < h1_len:
+        return (h1_len - pos) / h1_len * FIRST_HALF_GOAL_SHARE + (1 - FIRST_HALF_GOAL_SHARE)
+    return max(0.0, (total - pos) / (total - h1_len)) * (1 - FIRST_HALF_GOAL_SHARE)
 MAX_GOALS = 12
 
 
@@ -59,12 +73,17 @@ def live_probs(
     score_home: int,
     score_away: int,
     stoppage_min: int = STOPPAGE_MIN,
+    margin_w: tuple[float, ...] | None = None,
+    rho: float = 0.0,
 ) -> dict[str, float]:
-    """Full-time market probabilities conditioned on the live state."""
+    """Full-time market probabilities conditioned on the live state.
+    rho (optional, soccer_markets.ANCHORED_RHO): Dixon-Coles low-score correlation on the REMAINING goals. At kickoff it
+    reproduces the market-anchored matrix exactly; independent Poisson alone priced draws ~1.9 pts below the market.
+    margin_w (optional, soccer_markets.ANCHORED_MARGIN_W): relative weight of final margins 0/1/2/3+ - fixes the
+    independent-Poisson excess of 2+ goal wins (validated pre-match; applied in-play as the same final-margin reweighting)."""
     if minute < 0 or score_home < 0 or score_away < 0:
         raise ValueError("minute and scores must be non-negative")
-    total = REGULATION_MIN + stoppage_min
-    frac_left = max(0.0, (total - minute) / total)
+    frac_left = goals_frac_left(minute, stoppage_min)
     lam_h = lam_home_full * frac_left
     lam_a = lam_away_full * frac_left
 
@@ -78,8 +97,8 @@ def live_probs(
     p_btts = 0.0
     for i, ph in enumerate(pmf_h):
         for j, pa in enumerate(pmf_a):
-            p = ph * pa
             gh, ga = score_home + i, score_away + j
+            p = ph * pa * pm.dixon_coles_tau(i, j, lam_h, lam_a, rho) * (margin_w[min(abs(gh - ga), len(margin_w) - 1)] if margin_w else 1.0)
             if gh > ga:
                 p_home += p
                 if gh - ga >= 2:
@@ -186,7 +205,7 @@ def total_pmf(
     stoppage_min: int = STOPPAGE_MIN,
 ) -> tuple[dict[int, float], dict[int, float]]:
     """(total-goals pmf, home-minus-away margin pmf) conditioned on live state."""
-    frac_left = max(0.0, (REGULATION_MIN + stoppage_min - minute) / (REGULATION_MIN + stoppage_min))
+    frac_left = goals_frac_left(minute, stoppage_min)
     pmf_h = _poisson_pmf(lam_home_full * frac_left * tempo_mult, MAX_GOALS)
     pmf_a = _poisson_pmf(lam_away_full * frac_left * tempo_mult, MAX_GOALS)
     totals: dict[int, float] = {}
@@ -222,8 +241,7 @@ def ever_leads_prob(
         raise ValueError("by must be at least 1")
     if score_home - score_away >= by:
         return 1.0
-    total = REGULATION_MIN + stoppage_min
-    frac_left = max(0.0, (total - minute) / total)
+    frac_left = goals_frac_left(minute, stoppage_min)
     if frac_left <= 0.0:
         return 0.0
 
@@ -375,3 +393,48 @@ def _main() -> None:
 
 if __name__ == "__main__":
     _main()
+
+
+def up_bet_probs(
+    lam_home_full: float,
+    lam_away_full: float,
+    by: int = 2,
+    minute: int = 0,
+    score_home: int = 0,
+    score_away: int = 0,
+    n: int = 200_000,
+    seed: int = 0,
+    stoppage_min: int = STOPPAGE_MIN,
+    margin_w: tuple[float, ...] | None = None,
+    mult_home: float = 1.0,
+    mult_away: float = 1.0,
+) -> dict[str, float]:
+    """Stake's "1x2 (1UP/2UP)": the bet wins if the side EVER leads by `by` goals (paid early, even if the match is later
+    lost) OR simply wins the match. Vectorised first-passage simulation over the remaining goals (goal-timing aware)."""
+    import numpy as np
+
+    if by < 1:
+        raise ValueError("by must be at least 1")
+    margin0 = score_home - score_away
+    frac_left = goals_frac_left(minute, stoppage_min)
+    if frac_left <= 0.0:
+        return {"home": float(margin0 >= 0 and (margin0 > 0 or by <= 0)), "away": float(margin0 < 0)}
+    rng = np.random.default_rng(seed)
+    k = 9
+    nh = np.minimum(rng.poisson(lam_home_full * frac_left * mult_home, n), k)   # mult_*: red-card rate multipliers
+    na = np.minimum(rng.poisson(lam_away_full * frac_left * mult_away, n), k)
+    ar = np.arange(k)[None, :]
+    th = np.where(ar < nh[:, None], rng.random((n, k)), np.inf)
+    ta = np.where(ar < na[:, None], rng.random((n, k)), np.inf)
+    t = np.concatenate([th, ta], 1)
+    s = np.concatenate([np.ones((n, k)), -np.ones((n, k))], 1)
+    ix = np.argsort(t, 1)
+    s = np.where(np.isinf(np.take_along_axis(t, ix, 1)), 0, np.take_along_axis(s, ix, 1))
+    path = margin0 + np.cumsum(s, 1)
+    final = margin0 + nh - na
+    home = (path.max(1) >= by) | (final > 0) | (margin0 >= by)
+    away = (path.min(1) <= -by) | (final < 0) | (margin0 <= -by)
+    if margin_w:  # importance-weight each simulated match by its final-margin class
+        w = np.asarray(margin_w, dtype=float)[np.minimum(np.abs(final), len(margin_w) - 1)]
+        return {"home": float((w * home).sum() / w.sum()), "away": float((w * away).sum() / w.sum())}
+    return {"home": float(home.mean()), "away": float(away.mean())}

@@ -72,6 +72,10 @@ WNBA_FORM: dict = {}     # form / rest / B2B / H2H — built by fetch_wnba_form.
 WNBA_BOXSCORE_FORM: dict = {}  # shooting/rebounding efficiency — built by fetch_wnba_boxscores.py, DISPLAY ONLY (no backtest yet, see module docstring)
 INTL_SOCCER_RATINGS: dict = {}  # data-fit national-team attack/defense/eigen — fit_soccer_ratings.py
 CLUB_SOCCER_RATINGS: dict = {}  # data-fit big-5-league club attack/defense/eigen — fit_club_ratings.py
+# NBA 14.0: recent-era margin residual vs the DK close is 14.1 (n=1,405); 11.5 was fit on <=2018.
+# NFL 13.5 stays. PROB_SIGMA is the normal sigma for win/cover probabilities; the model gate
+# below keeps comparing the bundle MAE against the old SIGMA scale.
+PROB_SIGMA = {"NBA": 14.0, "NFL": 13.5}
 SIGMA = {"NBA": 11.5, "WNBA": 9.5, "NFL": 13.5, "MLB": 3.0, "TENNIS": 30.0, "SOCCER": 2.0, "Tennis": 30.0, "Soccer": 2.0}
 
 
@@ -1020,7 +1024,8 @@ def predict(req: PredictReq):
     req.away_odds = _as_american(req.away_odds)
     bundle = BUNDLES.get(sport)
     # Use model's own MAE as sigma if available, else fall back to industry-standard
-    sigma = bundle.get("avg_mae", SIGMA.get(sport, 11.5)) if bundle else SIGMA.get(sport, 11.5)
+    sigma_gate = bundle.get("avg_mae", SIGMA.get(sport, 11.5)) if bundle else SIGMA.get(sport, 11.5)
+    sigma = PROB_SIGMA.get(sport, sigma_gate)
 
     h_r = get_ratings(sport, req.home_team)
     a_r = get_ratings(sport, req.away_team)
@@ -1272,7 +1277,7 @@ def predict(req: PredictReq):
         # ── Run model only when it adds real signal (MAE < 95% of sigma) ──────
         pred_margin = 0.0
         model_used  = False
-        if _model_is_usable(bundle, sigma) and sport in BUILDERS:
+        if _model_is_usable(bundle, sigma_gate) and sport in BUILDERS:
             try:
                 feats = BUILDERS[sport](h_r, a_r)
                 n     = len(bundle["feature_cols"])
@@ -1529,7 +1534,7 @@ def predict(req: PredictReq):
         "bet_signal": signal, "edge_strength": strength,
         "pick_quality": quality, "quality_note": quality_note,
         "home_ratings": h_r, "away_ratings": a_r,
-        "model_mae": round(bundle["avg_mae"] if (bundle and model_used) else sigma, 2),
+        "model_mae": round(bundle["avg_mae"] if (bundle and model_used) else sigma_gate, 2),
         "trained_on": bundle["trained_on"] if bundle else 0,
         "model_loaded": model_used,
         "profile": _wnba_profile(req.home_team, req.away_team) if sport == "WNBA" else None,
@@ -1695,7 +1700,7 @@ def predict_soccer(req: SoccerMarketReq):
         la = max(0.3, a_r.get("attack", 1.4) * h_r.get("defense", 1.2))
 
     rho_used = sm.ANCHORED_RHO if (calibrated and req.rho == sm.DEFAULT_RHO) else req.rho       # lambdas del mercado -> rho medido (-0.06), no el generico (-0.13)
-    matrix = sm.score_matrix(lh, la, rho=rho_used)
+    matrix = sm.score_matrix(lh, la, rho=rho_used, margin_w=(sm.ANCHORED_MARGIN_W if calibrated and req.rho == sm.DEFAULT_RHO else None))
     book = sm.derive_markets(matrix)
     market_odds = sm.MarketOdds(
         home=req.home_odds, draw=req.draw_odds, away=req.away_odds,
@@ -2224,7 +2229,7 @@ def full_board(req: FullBoardReq):
         lh, la, _total_src = _sat.lambdas(dv, float(req.ou_line), _po)
     else:
         lh, la, _total_src = _sat.lambdas(dv)             # goal total anchored (1X2-only fit put Over 2.5 ~7 pts low)
-    mat = sm.score_matrix(lh, la, rho=(sm.ANCHORED_RHO if req.rho == sm.DEFAULT_RHO else req.rho))      # lambdas del mercado -> rho medido
+    mat = sm.score_matrix(lh, la, rho=(sm.ANCHORED_RHO if req.rho == sm.DEFAULT_RHO else req.rho), margin_w=sm.ANCHORED_MARGIN_W)      # lambdas del mercado -> rho medido
     N, M = len(mat), len(mat[0])
     b = sm.derive_markets(mat)
     P = lambda c: round(sum(mat[h][a] for h in range(N) for a in range(M) if c(h, a)), 4)
