@@ -104,27 +104,42 @@ Validación (log-loss 1X2 del resultado final, 542 partidos, modelo anterior vs 
 - NO validado: el efecto de ir ganando o perdiendo por separado (no hay mejora detectable en log-loss), ni tarjetas amarillas, ni
   lesiones. Esto no crea ventaja contra la cuota en vivo (que ya incorpora la roja): mejora la fidelidad del modelo.
 
-## NFL en vivo: el modelo analítico era sobreconfiado al final (2026-12-10)
+## NFL en vivo: el modelo analítico era sobreconfiado al final (2026-12-10, corregido)
 
 `nfl_live.analytic` usaba margen restante ~ N(f·mu_pre, 13.2·sqrt(f)). Prueba: 536,580 jugadas de temporada regular 2015-2026
-(nflverse pbp), probabilidad de que gane el local desde cada estado (marcador, reloj, spread pregame, posesión, yarda).
-Ajuste en 2015-2022, prueba en **2023-2026 (173,116 jugadas, 3,076 juegos)**. Log-loss (menos es mejor):
+(nflverse pbp, 3,076 juegos), probabilidad de que gane el local desde cada estado (marcador, reloj, spread pregame, posesión, yarda).
+Ajuste en 2015-2022, prueba en **2023-2026: 173,116 jugadas de 1,006 juegos** (la versión anterior de este texto decía 3,076: ese es el total).
 
-| Momento | Modelo anterior | Nuevo (`nfl_wp.py`) | nflfastR (referencia pública) |
+**Dos errores míos corregidos en esta revisión:**
+1. *Fuga de información.* En nflverse `total_home_score/total_away_score` ya incluyen los puntos de la misma jugada; yo usaba ese marcador
+   como "antes de la jugada". Ahora se usa el marcador de la jugada anterior. Los parámetros se refitaron; el cambio es pequeño pero
+   el resultado anterior no era 100% limpio.
+2. *Referencia equivocada.* Comparé contra `home_wp` de nflfastR, que es el modelo SIN spread (correlación 0.06 con el spread al kickoff).
+   La referencia justa es `vegas_home_wp` (con spread). Contra ella NO igualamos al final, como decía antes.
+
+Log-loss en la prueba (menos es mejor), modelo anterior / nuevo (`nfl_wp.py`) / nflfastR con spread:
+
+| Momento | Anterior | Nuevo | nflfastR (con spread) |
 |---|---|---|---|
-| Todas las jugadas | 0.4822 | **0.4553** | 0.4832 |
-| 30 min restantes | 0.4784 | 0.4724 | 0.4996 |
-| 15 min | 0.4083 | 0.3877 | 0.3936 |
-| 10 min | 0.3550 | 0.3288 | 0.3245 |
-| 5 min | 0.3196 | 0.2813 | 0.2781 |
-| 2 min | 0.3244 | 0.2309 | 0.2178 |
+| Todas las jugadas | 0.4891 | **0.4550** | 0.4479 |
+| 30 min restantes | 0.4898 | 0.4768 | 0.4709 |
+| 15 min | 0.4029 | 0.3809 | 0.3732 |
+| 10 min | 0.4122 | 0.3651 | 0.3582 |
+| 5 min | 0.3278 | 0.2740 | 0.2661 |
+| 2 min | 0.3632 | 0.2762 | 0.2499 |
 
-Qué estaba mal: la incertidumbre del margen no baja como sqrt(f) sino como f^0.33 (a 2 minutos: sd 4.8 puntos, no 2.4), y la
-ventaja pregame se desvanece más despacio que linealmente (f^0.61). Con 7 puntos arriba y 2 minutos el modelo viejo daba 99.8% de ganar.
-Calibración tardía (≤5 min, 24k jugadas de prueba): predicho 0.396 → real 0.422; 0.778 → 0.765; 0.906 → 0.912; 0.992 → 0.990.
-Se añade el valor de la posesión (hasta ~3 puntos con la bola en la yarda rival) como corrección de la media.
-Límites: no modela tiempos fuera ni prórroga; en los últimos 2 minutos nflfastR (modelo mucho más rico) sigue siendo algo mejor.
+El modelo nuevo recorta casi toda la brecha pero sigue por detrás de nflfastR, sobre todo en los últimos 2 minutos.
+Qué estaba mal: la incertidumbre del margen no baja como sqrt(f) sino como f^0.32, y la ventaja pregame se desvanece más lento que lineal (f^0.61).
+Con 7 puntos arriba y 2 minutos el modelo viejo daba 99.8% de ganar. Se añade el valor de la posesión (más cerca de la yarda rival = más puntos).
+Se probó añadir timeouts, down, distancia y términos de final de partido con regresión logística y con gradient boosting
+(entrenado 2015-2022): **ninguno mejora el modelo paramétrico en la prueba** (boosting: 0.4621 vs 0.4550; peor por sobreajuste).
+
+Repetición de apuestas con precio sintético (9,054 puntos de reloj de los 1,006 juegos de prueba, cuota = nflfastR con spread con
+4.5% de margen; NO es una casa real, no hay cuotas en vivo históricas): ROI anterior -3.8% (IC -8.3/+0.3) y nuevo -1.6% a -5.8%
+según umbral, **todos los IC incluyen 0 o son negativos**. Sin margen de casa, +0.5% el anterior y -1.5% a +6.5% el nuevo, también
+con IC que incluye 0. Conclusión honesta: el modelo mejora su calibración, pero no demostramos ventaja de apuesta contra un precio fino.
 `live_cover` (con la línea en vivo de DraftKings) conserva su dispersión sqrt(f): no hay histórico de líneas en vivo para validarla.
+Límites: no modela tiempos fuera ni prórroga.
 
 ## NBA en vivo y sigma de margen (2026-12-10)
 
