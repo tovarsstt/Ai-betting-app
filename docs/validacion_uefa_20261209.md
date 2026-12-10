@@ -125,3 +125,22 @@ Calibración tardía (≤5 min, 24k jugadas de prueba): predicho 0.396 → real 
 Se añade el valor de la posesión (hasta ~3 puntos con la bola en la yarda rival) como corrección de la media.
 Límites: no modela tiempos fuera ni prórroga; en los últimos 2 minutos nflfastR (modelo mucho más rico) sigue siendo algo mejor.
 `live_cover` (con la línea en vivo de DraftKings) conserva su dispersión sqrt(f): no hay histórico de líneas en vivo para validarla.
+
+## NBA en vivo y sigma de margen (2026-12-10)
+
+Datos: `scripts/fetch_nba_live_history.py` baja de ESPN (summary) 1,405 juegos terminados (nov 2025 a 9 dic 2026) con cierre de
+DraftKings (spread local, total, ML) y la línea de tiempo del marcador. ESPN solo expone `pickcenter` desde nov 2025.
+
+- **Ganar / cubrir en vivo (`nba_wp.py`)**: ajuste con los juegos antes de 2026-27, prueba en **2026-27 (342 juegos)**.
+  Log-loss de ganar: **0.368 → 0.338** (la probabilidad propia de ESPN: 0.343). Bootstrap pareado: mejora 0.030, IC95% [0.012, 0.052].
+- **Totales (over/under) en vivo**: la versión previa daba ~43% de over *antes* del partido (bug: el término de ritmo no se apagaba
+  a f=1). Nueva forma suave (sd = 22.05·f^0.274, término de ritmo recortado a 30% de los puntos restantes): over pregame = 50.0%.
+  Log-loss prueba vs ley sqrt(f): min 10 0.6444 vs 0.6448; 20: 0.5894 vs 0.5875 (ligeramente peor); 30: 0.4911 vs 0.4890 (igual);
+  36: 0.4264 vs 0.4289; 40: 0.3820 vs 0.3953; 44: 0.3310 vs 0.3533; 46: 0.3041 vs 0.3704; 47: 0.2711 vs 0.3287.
+  La mejora es tardía; en el primer tiempo no hay diferencia real.
+- **Sigma del margen**: el residual del margen contra el cierre es **14.1** (n = 1,405), no 11.5–11.77 (ajustado con temporadas ≤2018).
+  `edge_api.predict` usaba además el MAE del modelo como sigma (10.9, demasiado angosto). Ahora `PROB_SIGMA` (NBA 14.0, NFL 13.5)
+  se usa solo para probabilidades; el filtro de uso del modelo no cambia. Efecto: spreads y moneylines se acercan más a 50%
+  (menos sobreconfianza), no crea ventaja.
+- `nba_day.py`: lista el día de la NBA con probabilidad de ganar (ML sin vig), cubrir y over, en vivo si ya empezó.
+- Límites: solo ~1 temporada de líneas; sin lesiones ni descansos; no vencemos al cierre, solo evitamos sobreconfianza.
