@@ -15,6 +15,9 @@ npm run typecheck
 `requirements.txt` no existía antes: las dependencias de Python vivían solo en la laptop. Las versiones fijadas son las
 con las que se corrió la suite completa.
 
+**Atajo (2026-12-12):** `python3 scripts/bootstrap_local.py run --tests` hace todo lo de abajo en un paso (dependencias, caché nflverse,
+`nfl_drive_sim_params.pkl`, `nfl_player_logs.parquet`, historial NBA y goles). Especificaciones y límites de la máquina: `docs/MAQUINA.md`.
+
 ### Estado de las pruebas en una máquina limpia (2026-12-07)
 `python3 -m pytest -q`: **1184 pasan, 49 omitidas, 7 fallan** (4 min). Las 7 no son bugs de código: dependen de dos archivos
 generados que git ignora y se perdieron con la laptop.
