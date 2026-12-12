@@ -159,3 +159,29 @@ DraftKings (spread local, total, ML) y la línea de tiempo del marcador. ESPN so
   (menos sobreconfianza), no crea ventaja.
 - `nba_day.py`: lista el día de la NBA con probabilidad de ganar (ML sin vig), cubrir y over, en vivo si ya empezó.
 - Límites: solo ~1 temporada de líneas; sin lesiones ni descansos; no vencemos al cierre, solo evitamos sobreconfianza.
+
+## Modelo de ratings con tiros a puerta (2026-12-12)
+
+Pregunta: ¿se puede mejorar la simulación propia (la que no usa la cuota) hasta acercarla al mercado?
+Datos: football-data.co.uk, 5 ligas grandes, temporadas 2017-18 a 2026-27 (16,768 partidos con goles, tiros y cuota de cierre de
+Pinnacle, o bet365 si no hay). Prueba **walk-forward mensual**: cada mes se reajusta con partidos anteriores a ese mes y se predice ese
+mes. **9,565 partidos de prueba (2021-08 a 2026-12).** Log-loss 1X2, menos es mejor.
+
+| | Log-loss | Distancia al mercado |
+|---|---|---|
+| Mercado (cierre, sin margen) | 0.9680 | - |
+| Modelo anterior (goles, memoria 730 días) | 0.9905 | +0.0224 |
+| **Modelo nuevo (goles + tiros a puerta, memoria 270 días, estiramiento 1.2)** | **0.9852** | **+0.0172** |
+| Frecuencia fija 44/26/30 | 1.0727 | |
+
+- Mejora vs el anterior: **-0.0053** (bootstrap pareado IC95% [-0.0075, -0.0030]); -0.0054 en 2021-24 y -0.0051 en 2024-26.
+- Lo que NO funcionó: memoria corta + ridge + estiramiento solo con goles (+0.0019, IC [-0.0008, +0.0046]); encoger los extremos (k<1)
+  empeora; mezclar con el mercado nunca mejora (w=0 es el mejor: 0.9688 con w=0.1, 0.9745 con w=0.5).
+- Sin estiramiento el modelo subestimaba a los favoritos fuertes (quintil superior: predicho 66%, real 72%); los tiros comprimen
+  los ratings y el factor 1.2 lo corrige.
+- El modelo sigue por detrás del mercado en todos los tramos de favorito (p. ej. favorito 70%+: 0.660 vs 0.639). Cerramos ~24% de la
+  brecha, no la brecha. **No es una mejor cuota que el cierre**: es una segunda opinión independiente más fiable.
+
+Implementación: `scripts/xg_ratings.py` (genera `data/soccer/club_ratings_xg.json` desde `match_stats.csv`); `edge_api._club_lambdas` aplica
+el estiramiento por liga y `_load_club_ratings` reemplaza las 5 ligas domésticas (la Europe/UEFA sigue con el ajuste de goles).
+Efecto en el multi de 7 del 12-dic (mi sim, sin cuota): P(7/7) 4.73% -> 4.22%, EV -13.8% -> -23.0% (el mercado daba 3.26% y -40.6%).

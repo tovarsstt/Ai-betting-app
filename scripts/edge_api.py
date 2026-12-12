@@ -20,6 +20,7 @@ import uvicorn
 import failure_modes as fmod
 import narrative as nv
 import soccer_markets as sm
+import xg_ratings
 import poisson_model as pm
 import poisson_regression as psreg
 import ufc_markets as um
@@ -243,6 +244,18 @@ def resolve_club(name: str, teams: dict):
     return subset[0] if len(subset) == 1 else None
 
 
+def _load_club_ratings(base: Path) -> dict:
+    """club_ratings.json, with the big-5 leagues replaced by the shot-aware fit (club_ratings_xg.json) when it exists.
+    The Champions/Europa/Europe pools stay on the goals-only fit (the xg file only covers domestic leagues)."""
+    out: dict = {}
+    p, px = base / "soccer" / "club_ratings.json", base / "soccer" / "club_ratings_xg.json"
+    if p.exists():
+        out = json.loads(p.read_text())
+    if px.exists():
+        out["leagues"] = {**out.get("leagues", {}), **json.loads(px.read_text()).get("leagues", {})}
+    return out
+
+
 def _club_lambdas(home: str, away: str, neutral: bool):
     """
     (lambda_home, lambda_away) from the Poisson-regression CLUB-league fit
@@ -260,8 +273,12 @@ def _club_lambdas(home: str, away: str, neutral: bool):
             continue
         mu = data.get("mu", 0.0)
         home_adv = 0.0 if neutral else data.get("home_advantage", 0.0)
-        lh = float(np.exp(mu + home_adv + h["attack"] - a["defense"]))
-        la = float(np.exp(mu + a["attack"] - h["defense"]))
+        log_lh = mu + home_adv + h["attack"] - a["defense"]
+        log_la = mu + a["attack"] - h["defense"]
+        if data.get("stretch"):        # shot-aware fit (xg_ratings.py): ratings are compressed, stretch around the league centre
+            lh, la = xg_ratings.stretch_lambdas(mu, home_adv, log_lh, log_la, float(data["stretch"]))
+        else:
+            lh, la = float(np.exp(log_lh)), float(np.exp(log_la))
         return (max(0.15, lh), max(0.15, la)), league
     return None, None
 
@@ -295,9 +312,7 @@ def load_all():
     if (BASE / "soccer" / "international_ratings.json").exists():
         with open(BASE / "soccer" / "international_ratings.json") as f:
             INTL_SOCCER_RATINGS.update(json.load(f))
-    if (BASE / "soccer" / "club_ratings.json").exists():
-        with open(BASE / "soccer" / "club_ratings.json") as f:
-            CLUB_SOCCER_RATINGS.update(json.load(f))
+    CLUB_SOCCER_RATINGS.update(_load_club_ratings(BASE))
     if (BASE / "tennis_form.json").exists():
         with open(BASE / "tennis_form.json") as f:
             TENNIS_FORM.update(json.load(f))
