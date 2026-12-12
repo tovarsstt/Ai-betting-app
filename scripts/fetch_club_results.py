@@ -100,7 +100,10 @@ UEFA_LEAGUES = ("Champions League", "Europa League")
 def save_cache(rows: list[dict], path: Path = CACHE) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
     # football-data only covers the domestic leagues: keep the UEFA rows that fetch_club_results_espn.py wrote, otherwise a refresh silently deletes the cross-league anchor
-    kept = [r for r in load_cached(path) if r.get("league") in UEFA_LEAGUES]
+    existing = load_cached(path)
+    fetched = {r.get("league") for r in rows}
+    # keep UEFA rows, plus any league this fetch returned nothing for (a blocked download must not wipe its history)
+    kept = [r for r in existing if r.get("league") in UEFA_LEAGUES or r.get("league") not in fetched]
     rows = [r for r in rows if r.get("league") not in UEFA_LEAGUES] + kept
     fieldnames = ["date", "home_team", "away_team", "home_score", "away_score", "neutral", "league"]
     with path.open("w", newline="") as f:

@@ -63,12 +63,14 @@ def parse_sgp(text: str) -> dict | None:
     return {"declared_legs": int(mdecl.group(1)) if mdecl else None, "teams": teams, "legs": legs, "odds": odds, "stake": stake, "payout": pay, "cashout": cash, "estado": est}
 
 
-def pass_script_mult(lead: float, f_rem: float) -> float:
+def pass_script_mult(lead: float, f_rem: float, kind: str = "pass") -> float:
     """Multiplicador de yardas por pase restantes segun el marcador (lead = ventaja del equipo del jugador). Medido en nflverse 2015-2026 (4,638 partidos de equipo; ajuste 2015-22, validado 2023-26: MAE 42.2 -> 38.9):
     pases 2da mitad / esperado = 0.99 - 0.0164*ventaja_al_medio_tiempo (arriba por 14+ => 0.70x; abajo por 14+ => 1.19x). La ventaja se normaliza al medio tiempo con lead*sqrt(0.5/f_rem): misma ventaja pesa menos con mas tiempo.
+    kind='rec' (yardas de un receptor, 13,944 receptor-partidos; holdout MAE 18.0 -> 17.7): 0.935 - 0.0153*ventaja. Acarreos de un RB NO se ajustan: con ventaja grande el multiplicador de equipo sobreestima (30.3 vs 24.1 reales) y el error no mejora (16.6 -> 16.7).
     Solo pases/recepciones: el equivalente de acarreos no mejoro el error fuera de muestra (26.0 -> 26.2) y no se aplica."""
     z = float(lead) * (0.5 / max(float(f_rem), 0.02)) ** 0.5
-    return float(min(1.5, max(0.5, 0.99 - 0.0164 * max(-24.0, min(24.0, z)))))
+    a, b = (0.935, 0.0153) if kind == "rec" else (0.99, 0.0164)
+    return float(min(1.5, max(0.5, a - b * max(-24.0, min(24.0, z)))))
 
 
 def _norm(s): return re.sub(r"[^a-z]", "", str(s).lower().replace(" jr.", "").replace(" sr.", "").replace(" iii", "").replace(" ii", ""))
@@ -226,7 +228,7 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None) -> dict:
                 m_pass = 1.0
                 sc = (live.get("start") or {}).get("score")
                 if sc and stat_name in ("passing_yards", "receiving_yards"):      # ritmo por marcador: el que va ganando pasa menos (ver pass_script_mult)
-                    m_pass = pass_script_mult((sc[0] - sc[1]) if pl["team"] == home else (sc[1] - sc[0]), f0)
+                    m_pass = pass_script_mult((sc[0] - sc[1]) if pl["team"] == home else (sc[1] - sc[0]), f0, "rec" if stat_name == "receiving_yards" else "pass")
                 rem = np.maximum(f * mu * m_pass + np.sqrt(f) * (x - mu), 0.0)
                 if "yards" in stat_name:                      # las yardas netas pueden BAJAR (carreras con perdida, sacks): ~2% de que lo que falta sea negativo (1 a 6 yardas)
                     neg = rng_l.random(len(x)) < 0.02

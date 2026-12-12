@@ -2,7 +2,7 @@
 """
 nfl_live.py — NFL EN VIVO: estado real de cada juego (ESPN: marcador, periodo, reloj) -> el simulador drive por drive CONTINUA desde ese marcador y reloj.
 Entrega por juego: P(gana), margen y total final esperados, P(cubrir) de cada linea; y para tu ticket la probabilidad conjunta y el EV del cash-out si lo hay.
-Cruce independiente: aproximacion analitica con la linea de mercado de pregame (margen restante ~ N(f*mu_pre, 13.2*sqrt(f))). Sin linea de mercado EN VIVO: el simulador vivo no esta validado
+Cruce independiente: aproximacion analitica con la linea de mercado de pregame (margen final ~ N(marcador + k*f^c*mu_pre + posesion, 14.6*f^0.33), ver nfl_wp.py). Sin linea de mercado EN VIVO: el simulador vivo no esta validado
 contra precios en vivo (el pregame tampoco le gana al cierre), asi que tomalo como referencia de probabilidad, no como senal.
 """
 from __future__ import annotations
@@ -15,6 +15,7 @@ from math import erf, sqrt
 sys.path.insert(0, str(Path(__file__).parent))
 import nfl_sim_service as ns
 import nfl_ticket as nt
+import nfl_wp
 
 
 def _yards_to_goal(poss_text: str | None, off_abbr: str | None) -> float | None:
@@ -88,12 +89,10 @@ def _sim(args):
 def Phi(x): return 0.5 * (1 + erf(x / sqrt(2)))
 
 
-def analytic(cur_margin: float, f: float, mu_pre: float, handicap: float) -> float:
-    """P(margen final del equipo + handicap > 0): restante ~ N(f*mu_pre, 13.2*sqrt(f)); f = fraccion de juego que falta; mu_pre = margen esperado pregame del equipo."""
-    if f <= 0:
-        return float(cur_margin + handicap > 0)
-    sd = 13.2 * sqrt(f)
-    return 1 - Phi((-(cur_margin + handicap) - f * mu_pre) / sd)
+def analytic(cur_margin: float, f: float, mu_pre: float, handicap: float, poss: int = 0, yardline_100: float | None = None) -> float:
+    """P(margen final del equipo + handicap > 0); f = fraccion de juego que falta; mu_pre = margen esperado pregame del equipo.
+    Modelo ajustado con 2015-22 y probado en 2023-26 (nfl_wp.py): incertidumbre ~ f^0.33, no sqrt(f), y valor de la posesion. poss: +1 el equipo tiene la bola, -1 el rival."""
+    return nfl_wp.cover_prob(cur_margin, f * 3600.0, mu_pre, handicap, poss, yardline_100)
 
 
 def pregame_spread(h: str, a: str, lines: dict) -> float | None:
@@ -219,7 +218,8 @@ def run(legs: list[dict], n: int = 5000) -> dict:
             p = float(np.mean(mt + hc > 0) + 0.5 * np.mean(mt + hc == 0))
             cm = (s["score"][0] - s["score"][1]) * (1 if side_home else -1)
             sp = pregame_spread(h, a, lines); mu_pre = (-sp if sp is not None else 0.0) * (1 if side_home else -1)
-            pa = analytic(cm, s["gsec"] / 3600, mu_pre, hc)
+            _ps = 0 if s.get("poss") is None else (1 if (s["poss"] == 0) == side_home else -1)      # +1 = el equipo del leg tiene la bola
+            pa = analytic(cm, s["gsec"] / 3600, mu_pre, hc, _ps, s.get("yl"))
             ev_ = (lines.get((h, a)) or {}).get("event_id")
             lm = adjust_stale_line(ev_, s["score"], live_market(ev_))
             if lm:

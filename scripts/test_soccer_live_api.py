@@ -33,7 +33,7 @@ def test_soccer_live_prices_lines_in_both_scenarios():
         assert "ev_cold" in row and "ev_tempo" in row
     # over 4.25 must NOT look playable cold: exact-4 mass half-loses
     over_425 = body["lines"][0]
-    assert over_425["ev_cold"] < -0.15
+    assert over_425["ev_cold"] < -0.10  # was -0.15 under uniform goal timing; 56% of goals are 2nd-half so more remain
     assert "Rule 30" in body["market_anchor_note"]
 
 

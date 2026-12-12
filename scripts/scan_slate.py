@@ -77,7 +77,7 @@ def scan_game(game: dict) -> dict:
     lh, la, _src = sat.lambdas(dv, *(anchor or (None, None)))
     if anchor is not None and _src != "market_total":
         anchor = None
-    mat = sm.score_matrix(lh, la, rho=sm.ANCHORED_RHO)      # lambdas del mercado -> rho medido
+    mat = sm.score_matrix(lh, la, rho=sm.ANCHORED_RHO, margin_w=sm.ANCHORED_MARGIN_W)      # lambdas del mercado -> rho medido
     N, M = len(mat), len(mat[0])
     tot = collections.defaultdict(float)
     for h in range(N):

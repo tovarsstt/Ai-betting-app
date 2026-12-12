@@ -1,0 +1,396 @@
+event_id,date,league,home_team,away_team,hg,ag,ml_home,ml_draw,ml_away,total,over,under,spread
+757799,2025-09-24,Europa League,Red Star Belgrade,Celtic,1,1,120.0,250.0,210.0,2.5,-165.0,125.0,-0.5
+757828,2025-10-02,Europa League,FC Porto,Red Star Belgrade,2,1,-160.0,310.0,400.0,2.5,-140.0,110.0,-0.5
+757690,2025-10-21,Champions League,Barcelona,Olympiacos,6,1,-330.0,500.0,650.0,3.5,100.0,-130.0,-1.5
+757835,2025-10-23,Europa League,Braga,Red Star Belgrade,2,0,105.0,270.0,230.0,2.5,-165.0,125.0,-0.5
+757713,2025-11-04,Champions League,Olympiacos,PSV Eindhoven,1,1,155.0,260.0,150.0,3.5,120.0,-160.0,0.5
+757856,2025-11-06,Europa League,Red Star Belgrade,Lille,1,0,170.0,250.0,150.0,2.5,-160.0,120.0,0.5
+757737,2025-11-26,Champions League,Olympiacos,Real Madrid,3,4,340.0,340.0,-160.0,3.5,110.0,-140.0,0.5
+757881,2025-11-27,Europa League,Red Star Belgrade,FCSB,1,0,-280.0,425.0,600.0,3.5,115.0,-150.0,-1.5
+757743,2025-12-09,Champions League,Kairat Almaty,Olympiacos,0,1,600.0,380.0,-235.0,2.5,-150.0,120.0,1.5
+757744,2025-12-09,Champions League,Bayern Munich,Sporting CP,3,1,-450.0,600.0,1000.0,3.5,-110.0,-115.0,
+757751,2025-12-09,Champions League,Monaco,Galatasaray,1,0,-110.0,295.0,260.0,3.5,105.0,-135.0,
+757747,2025-12-09,Champions League,Atalanta,Chelsea,2,1,240.0,250.0,115.0,2.5,-120.0,-105.0,
+757746,2025-12-09,Champions League,Barcelona,Ein Frankfurt,2,1,-650.0,800.0,1400.0,4.5,100.0,-125.0,
+757745,2025-12-09,Champions League,Inter,Liverpool,0,1,105.0,270.0,250.0,2.5,-145.0,115.0,
+757750,2025-12-09,Champions League,PSV Eindhoven,Ath Madrid,2,3,195.0,275.0,125.0,3.5,125.0,-160.0,
+757749,2025-12-09,Champions League,Tottenham,Slavia Prague,3,0,-225.0,380.0,600.0,2.5,-135.0,105.0,
+757748,2025-12-09,Champions League,Union St.-Gilloise,Marseille,2,3,195.0,245.0,135.0,2.5,-125.0,100.0,
+757752,2025-12-10,Champions League,FK Qarabag,Ajax Amsterdam,2,4,115.0,270.0,220.0,2.5,-160.0,125.0,
+757753,2025-12-10,Champions League,Villarreal,F.C. København,2,3,-250.0,425.0,600.0,3.5,105.0,-130.0,
+757759,2025-12-10,Champions League,Ath Bilbao,Paris SG,0,0,340.0,285.0,-130.0,2.5,-150.0,120.0,
+757758,2025-12-10,Champions League,Leverkusen,Newcastle,2,2,230.0,265.0,110.0,3.5,135.0,-175.0,
+757754,2025-12-10,Champions League,Benfica,Napoli,2,0,180.0,210.0,175.0,2.5,135.0,-170.0,
+757755,2025-12-10,Champions League,Dortmund,Bodo/Glimt,2,2,-265.0,450.0,600.0,3.5,100.0,-130.0,
+757757,2025-12-10,Champions League,Club Brugge,Arsenal,0,3,600.0,400.0,-240.0,2.5,-180.0,140.0,
+757756,2025-12-10,Champions League,Juventus,Pafos,2,0,-550.0,650.0,1400.0,3.5,100.0,-125.0,
+757760,2025-12-10,Champions League,Real Madrid,Man City,1,2,230.0,290.0,100.0,3.5,105.0,-135.0,
+757891,2025-12-11,Europa League,Dinamo Zagreb,Betis,1,3,285.0,265.0,-105.0,2.5,-115.0,-110.0,0.5
+757895,2025-12-11,Europa League,FC Midtjylland,Racing Genk,1,0,-140.0,320.0,340.0,3.5,140.0,-175.0,-0.5
+757888,2025-12-11,Europa League,FC Utrecht,Nott'm Forest,1,2,340.0,265.0,-120.0,2.5,-115.0,-115.0,0.5
+757893,2025-12-11,Europa League,Ferencvaros,Rangers,2,1,-145.0,310.0,360.0,2.5,-145.0,115.0,-0.5
+757894,2025-12-11,Europa League,Ludogorets Razgrad,PAOK,3,3,285.0,235.0,105.0,2.5,100.0,-125.0,0.5
+757892,2025-12-11,Europa League,Nice,Braga,0,1,215.0,250.0,125.0,2.5,-130.0,105.0,0.5
+757889,2025-12-11,Europa League,SK Sturm Graz,Red Star Belgrade,0,1,230.0,275.0,110.0,2.5,-170.0,135.0,0.5
+757890,2025-12-11,Europa League,Stuttgart,Maccabi Tel-Aviv,4,1,-600.0,800.0,1200.0,3.5,-140.0,110.0,-2.5
+757887,2025-12-11,Europa League,Young Boys,Lille,1,0,425.0,320.0,-165.0,2.5,-140.0,110.0,0.5
+757901,2025-12-11,Europa League,Celta,Bologna,1,2,125.0,255.0,210.0,2.5,-135.0,105.0,-0.5
+757902,2025-12-11,Europa League,Celtic,Roma,0,3,200.0,230.0,135.0,2.5,-110.0,-115.0,0.5
+757904,2025-12-11,Europa League,FC Basel,Aston Villa,1,2,350.0,300.0,-135.0,2.5,-165.0,130.0,0.5
+757903,2025-12-11,Europa League,FC Porto,Malmö FF,2,1,-600.0,650.0,1700.0,2.5,-175.0,135.0,-1.5
+757899,2025-12-11,Europa League,FCSB,Feyenoord Rotterdam,4,3,360.0,300.0,-140.0,2.5,-140.0,110.0,0.5
+757898,2025-12-11,Europa League,Lyon,Go Ahead Eagles,2,1,-475.0,600.0,1200.0,3.5,125.0,-160.0,-1.5
+757897,2025-12-11,Europa League,Panathinaikos,Viktoria Plzen,0,0,125.0,230.0,235.0,2.5,100.0,-130.0,-0.5
+757896,2025-12-11,Europa League,Freiburg,RB Salzburg,1,0,-235.0,390.0,600.0,3.5,135.0,-175.0,-1.5
+757900,2025-12-11,Europa League,SK Brann,Fenerbahce,0,4,250.0,240.0,115.0,2.5,-115.0,-110.0,0.5
+757761,2026-01-20,Champions League,Kairat Almaty,Club Brugge,1,4,550.0,380.0,-225.0,2.5,-170.0,135.0,1.5
+757762,2026-01-20,Champions League,Bodo/Glimt,Man City,3,1,550.0,450.0,-250.0,3.5,-130.0,100.0,1.5
+757767,2026-01-20,Champions League,F.C. København,Napoli,1,1,300.0,235.0,100.0,2.5,110.0,-140.0,0.5
+757763,2026-01-20,Champions League,Inter,Arsenal,1,3,175.0,225.0,165.0,2.5,105.0,-135.0,0.5
+757765,2026-01-20,Champions League,Olympiacos,Leverkusen,2,0,125.0,250.0,215.0,2.5,-120.0,-105.0,-0.5
+757764,2026-01-20,Champions League,Real Madrid,Monaco,6,1,-330.0,500.0,750.0,3.5,-135.0,105.0,-1.5
+757768,2026-01-20,Champions League,Sporting CP,Paris SG,2,1,340.0,320.0,-145.0,3.5,115.0,-145.0,0.5
+757769,2026-01-20,Champions League,Tottenham,Dortmund,2,0,170.0,240.0,155.0,2.5,-135.0,105.0,0.5
+757766,2026-01-20,Champions League,Villarreal,Ajax Amsterdam,1,2,-285.0,450.0,650.0,3.5,-130.0,105.0,-1.5
+757770,2026-01-21,Champions League,FK Qarabag,Ein Frankfurt,3,2,245.0,270.0,105.0,3.5,120.0,-150.0,0.5
+757771,2026-01-21,Champions League,Galatasaray,Ath Madrid,1,1,225.0,270.0,115.0,2.5,-160.0,125.0,0.5
+757772,2026-01-21,Champions League,Atalanta,Ath Bilbao,2,3,-150.0,270.0,450.0,2.5,105.0,-135.0,-0.5
+757774,2026-01-21,Champions League,Bayern Munich,Union St.-Gilloise,2,0,-900.0,950.0,1700.0,3.5,-145.0,115.0,-2.5
+757773,2026-01-21,Champions League,Chelsea,Pafos,1,0,-900.0,1000.0,1700.0,3.5,-165.0,130.0,-2.5
+757775,2026-01-21,Champions League,Juventus,Benfica,2,0,-155.0,290.0,450.0,2.5,-115.0,-110.0,-0.5
+757776,2026-01-21,Champions League,Marseille,Liverpool,0,3,285.0,290.0,-115.0,3.5,130.0,-160.0,0.5
+757777,2026-01-21,Champions League,Newcastle,PSV Eindhoven,3,0,-320.0,500.0,700.0,3.5,-130.0,100.0,-1.5
+757778,2026-01-21,Champions League,Slavia Prague,Barcelona,2,4,700.0,475.0,-295.0,3.5,-125.0,100.0,1.5
+757913,2026-01-22,Europa League,Bologna,Celtic,2,2,-145.0,290.0,390.0,2.5,-130.0,100.0,-0.5
+757908,2026-01-22,Europa League,Fenerbahce,Aston Villa,0,1,135.0,270.0,180.0,2.5,-145.0,115.0,-0.5
+757911,2026-01-22,Europa League,Feyenoord Rotterdam,SK Sturm Graz,3,0,-310.0,500.0,700.0,3.5,-130.0,100.0,-1.5
+757907,2026-01-22,Europa League,Malmö FF,Red Star Belgrade,0,1,400.0,310.0,-150.0,2.5,-145.0,115.0,0.5
+757905,2026-01-22,Europa League,PAOK,Betis,2,0,115.0,235.0,260.0,2.5,105.0,-130.0,-0.5
+757912,2026-01-22,Europa League,Freiburg,Maccabi Tel-Aviv,1,0,-390.0,500.0,1000.0,2.5,-170.0,135.0,-1.5
+757910,2026-01-22,Europa League,SK Brann,FC Midtjylland,3,3,270.0,260.0,100.0,2.5,-120.0,-105.0,0.5
+757909,2026-01-22,Europa League,Viktoria Plzen,FC Porto,1,1,425.0,295.0,-150.0,2.5,-110.0,-120.0,0.5
+757906,2026-01-22,Europa League,Young Boys,Lyon,0,1,350.0,280.0,-135.0,2.5,-110.0,-115.0,0.5
+757920,2026-01-22,Europa League,Roma,Stuttgart,2,0,125.0,250.0,210.0,2.5,-115.0,-110.0,-0.5
+757921,2026-01-22,Europa League,Braga,Nott'm Forest,1,0,195.0,215.0,155.0,2.5,130.0,-165.0,0.5
+757914,2026-01-22,Europa League,Celta,Lille,2,1,130.0,225.0,225.0,2.5,105.0,-135.0,-0.5
+757915,2026-01-22,Europa League,Dinamo Zagreb,FCSB,4,1,-135.0,285.0,380.0,2.5,-110.0,-115.0,-0.5
+757917,2026-01-22,Europa League,Ferencvaros,Panathinaikos,1,1,145.0,225.0,200.0,2.5,120.0,-155.0,-0.5
+757922,2026-01-22,Europa League,Nice,Go Ahead Eagles,3,1,105.0,280.0,230.0,2.5,-160.0,125.0,-0.5
+757919,2026-01-22,Europa League,Rangers,Ludogorets Razgrad,1,0,-115.0,285.0,295.0,2.5,-135.0,105.0,-0.5
+757918,2026-01-22,Europa League,RB Salzburg,FC Basel,3,1,125.0,280.0,195.0,3.5,130.0,-170.0,-0.5
+757916,2026-01-22,Europa League,FC Utrecht,Racing Genk,0,2,240.0,250.0,115.0,2.5,-125.0,100.0,0.5
+757779,2026-01-28,Champions League,Ajax Amsterdam,Olympiacos,1,2,215.0,265.0,120.0,2.5,-145.0,115.0,0.5
+757780,2026-01-28,Champions League,Arsenal,Kairat Almaty,3,2,-3000.0,1700.0,4000.0,4.5,115.0,-150.0,-3.5
+757791,2026-01-28,Champions League,Monaco,Juventus,0,0,285.0,240.0,100.0,2.5,-135.0,105.0,0.5
+757781,2026-01-28,Champions League,Ath Bilbao,Sporting CP,2,3,190.0,235.0,150.0,2.5,-115.0,-115.0,0.5
+757782,2026-01-28,Champions League,Ath Madrid,Bodo/Glimt,1,2,-350.0,550.0,750.0,3.5,-165.0,130.0,-1.5
+757783,2026-01-28,Champions League,Barcelona,F.C. København,4,1,-900.0,1000.0,1700.0,4.5,-110.0,-115.0,-2.5
+757784,2026-01-28,Champions League,Leverkusen,Villarreal,3,0,-145.0,300.0,380.0,2.5,-160.0,125.0,-0.5
+757785,2026-01-28,Champions League,Benfica,Real Madrid,4,2,330.0,320.0,-135.0,3.5,120.0,-150.0,0.5
+757786,2026-01-28,Champions League,Dortmund,Inter,0,2,190.0,250.0,140.0,2.5,-145.0,115.0,0.5
+757787,2026-01-28,Champions League,Club Brugge,Marseille,3,0,175.0,260.0,145.0,3.5,130.0,-165.0,0.5
+757788,2026-01-28,Champions League,Ein Frankfurt,Tottenham,0,2,400.0,310.0,-155.0,2.5,-160.0,125.0,0.5
+757789,2026-01-28,Champions League,Liverpool,FK Qarabag,6,0,-1100.0,1100.0,2000.0,4.5,-105.0,-120.0,-2.5
+757790,2026-01-28,Champions League,Man City,Galatasaray,2,0,-475.0,650.0,950.0,4.5,130.0,-165.0,-2.5
+757792,2026-01-28,Champions League,Napoli,Chelsea,2,3,245.0,255.0,110.0,2.5,-120.0,-105.0,0.5
+757794,2026-01-28,Champions League,Pafos,Slavia Prague,4,1,210.0,230.0,135.0,2.5,-120.0,-105.0,0.5
+757795,2026-01-28,Champions League,Paris SG,Newcastle,1,1,-180.0,380.0,400.0,3.5,-105.0,-120.0,-1.5
+757793,2026-01-28,Champions League,PSV Eindhoven,Bayern Munich,1,2,380.0,360.0,-160.0,3.5,-115.0,-110.0,0.5
+757796,2026-01-28,Champions League,Union St.-Gilloise,Atalanta,1,0,205.0,245.0,135.0,2.5,-145.0,115.0,0.5
+757939,2026-01-29,Europa League,Aston Villa,RB Salzburg,3,2,-350.0,500.0,850.0,3.5,100.0,-125.0,-1.5
+757937,2026-01-29,Europa League,Celtic,FC Utrecht,4,2,-230.0,380.0,600.0,2.5,-150.0,120.0,-1.5
+757935,2026-01-29,Europa League,FC Basel,Viktoria Plzen,0,1,100.0,285.0,240.0,2.5,-180.0,140.0,-0.5
+757940,2026-01-29,Europa League,FC Midtjylland,Dinamo Zagreb,2,0,-110.0,265.0,300.0,2.5,-135.0,105.0,-0.5
+757934,2026-01-29,Europa League,FC Porto,Rangers,3,1,-425.0,550.0,1000.0,3.5,125.0,-160.0,-1.5
+757933,2026-01-29,Europa League,FCSB,Fenerbahce,1,1,475.0,340.0,-185.0,2.5,-155.0,120.0,1.5
+757931,2026-01-29,Europa League,Go Ahead Eagles,Braga,0,0,390.0,320.0,-155.0,2.5,-145.0,115.0,0.5
+757923,2026-01-29,Europa League,Lille,Freiburg,1,0,-105.0,245.0,290.0,2.5,-105.0,-120.0,-0.5
+757924,2026-01-29,Europa League,Ludogorets Razgrad,Nice,1,0,-140.0,310.0,350.0,2.5,-155.0,125.0,-0.5
+757925,2026-01-29,Europa League,Lyon,PAOK,4,2,155.0,245.0,175.0,2.5,-110.0,-115.0,-0.5
+757926,2026-01-29,Europa League,Maccabi Tel-Aviv,Bologna,0,3,800.0,450.0,-310.0,2.5,-170.0,135.0,1.5
+757930,2026-01-29,Europa League,Nott'm Forest,Ferencvaros,4,0,-175.0,300.0,500.0,2.5,-105.0,-120.0,-0.5
+757929,2026-01-29,Europa League,Panathinaikos,Roma,1,1,425.0,230.0,-125.0,1.5,-195.0,155.0,0.5
+757932,2026-01-29,Europa League,Racing Genk,Malmö FF,2,1,-330.0,500.0,800.0,3.5,105.0,-135.0,-1.5
+757928,2026-01-29,Europa League,Betis,Feyenoord Rotterdam,2,1,-195.0,390.0,450.0,3.5,-115.0,-110.0,-1.5
+757936,2026-01-29,Europa League,Red Star Belgrade,Celta,1,1,130.0,270.0,190.0,2.5,-155.0,120.0,-0.5
+757927,2026-01-29,Europa League,SK Sturm Graz,SK Brann,1,0,180.0,230.0,160.0,2.5,100.0,-130.0,0.5
+757938,2026-01-29,Europa League,Stuttgart,Young Boys,3,2,-450.0,650.0,1000.0,3.5,-145.0,115.0,-2.5
+401858759,2026-02-17,Champions League,Galatasaray,Juventus,5,2,215.0,250.0,125.0,2.5,-120.0,-105.0,0.5
+401858758,2026-02-17,Champions League,Monaco,Paris SG,2,3,550.0,400.0,-235.0,3.5,110.0,-140.0,1.5
+401858735,2026-02-17,Champions League,Benfica,Real Madrid,0,1,205.0,270.0,120.0,2.5,-155.0,120.0,0.5
+401858761,2026-02-17,Champions League,Dortmund,Atalanta,2,0,105.0,255.0,260.0,2.5,-110.0,-115.0,-0.5
+401858736,2026-02-18,Champions League,FK Qarabag,Newcastle,1,6,700.0,450.0,-295.0,3.5,115.0,-145.0,1.5
+401858734,2026-02-18,Champions League,Bodo/Glimt,Inter,3,1,330.0,300.0,-130.0,3.5,135.0,-170.0,0.5
+401858760,2026-02-18,Champions League,Club Brugge,Ath Madrid,3,3,275.0,270.0,-105.0,2.5,-145.0,115.0,0.5
+401858737,2026-02-18,Champions League,Olympiacos,Leverkusen,0,2,140.0,235.0,200.0,2.5,-110.0,-120.0,-0.5
+401858777,2026-02-19,Europa League,Dinamo Zagreb,Racing Genk,1,3,-105.0,250.0,300.0,2.5,-110.0,-115.0,-0.5
+401858776,2026-02-19,Europa League,Fenerbahce,Nott'm Forest,0,3,180.0,215.0,170.0,2.5,110.0,-140.0,0.5
+401858773,2026-02-19,Europa League,PAOK,Celta,1,2,185.0,210.0,170.0,2.5,140.0,-180.0,0.5
+401858770,2026-02-19,Europa League,SK Brann,Bologna,0,1,320.0,255.0,-110.0,2.5,-110.0,-115.0,0.5
+401858771,2026-02-19,Europa League,Celtic,Stuttgart,1,4,280.0,285.0,-110.0,3.5,135.0,-175.0,0.5
+401858775,2026-02-19,Europa League,Lille,Red Star Belgrade,0,1,-195.0,340.0,500.0,2.5,-155.0,120.0,-1.5
+401858774,2026-02-19,Europa League,Ludogorets Razgrad,Ferencvaros,2,1,180.0,225.0,165.0,2.5,-105.0,-120.0,0.5
+401858772,2026-02-19,Europa League,Panathinaikos,Viktoria Plzen,2,2,110.0,220.0,275.0,2.5,125.0,-155.0,-0.5
+401858768,2026-02-24,Champions League,Ath Madrid,Club Brugge,4,1,-255.0,425.0,650.0,3.5,120.0,-155.0,-1.5
+401858767,2026-02-24,Champions League,Leverkusen,Olympiacos,0,0,-135.0,300.0,350.0,2.5,-140.0,110.0,-0.5
+401858766,2026-02-24,Champions League,Inter,Bodo/Glimt,1,2,-425.0,600.0,950.0,3.5,-150.0,115.0,-2.5
+401858764,2026-02-24,Champions League,Newcastle,FK Qarabag,3,2,-700.0,800.0,1600.0,3.5,-125.0,-105.0,-2.5
+401858762,2026-02-25,Champions League,Atalanta,Dortmund,4,1,120.0,275.0,205.0,2.5,-150.0,115.0,-0.5
+401858765,2026-02-25,Champions League,Juventus,Galatasaray,3,2,-210.0,400.0,475.0,3.5,105.0,-135.0,-1.5
+401858763,2026-02-25,Champions League,Paris SG,Monaco,2,2,-370.0,550.0,850.0,3.5,-120.0,-105.0,-1.5
+401858769,2026-02-25,Champions League,Real Madrid,Benfica,2,1,-125.0,295.0,330.0,2.5,-140.0,110.0,-0.5
+401858782,2026-02-26,Europa League,Ferencvaros,Ludogorets Razgrad,2,0,-190.0,320.0,550.0,2.5,-115.0,-110.0,-1.5
+401858783,2026-02-26,Europa League,Red Star Belgrade,Lille,0,2,200.0,245.0,135.0,2.5,-120.0,-105.0,0.5
+401858779,2026-02-26,Europa League,Stuttgart,Celtic,0,1,-300.0,500.0,700.0,3.5,-115.0,-110.0,-1.5
+401858785,2026-02-26,Europa League,Viktoria Plzen,Panathinaikos,1,1,115.0,230.0,260.0,2.5,120.0,-155.0,-0.5
+401858778,2026-02-26,Europa League,Bologna,SK Brann,1,0,-175.0,330.0,450.0,2.5,-135.0,105.0,-0.5
+401858784,2026-02-26,Europa League,Celta,PAOK,1,0,-160.0,295.0,450.0,2.5,110.0,-135.0,-0.5
+401858780,2026-02-26,Europa League,Nott'm Forest,Fenerbahce,1,2,-185.0,350.0,475.0,2.5,-155.0,120.0,-1.5
+401858781,2026-02-26,Europa League,Racing Genk,Dinamo Zagreb,3,3,160.0,235.0,170.0,2.5,-105.0,-120.0,-0.5
+401862667,2026-03-10,Champions League,Galatasaray,Liverpool,1,0,350.0,320.0,-140.0,2.5,-175.0,140.0,0.5
+401862641,2026-03-10,Champions League,Atalanta,Bayern Munich,1,6,360.0,330.0,-150.0,3.5,110.0,-135.0,0.5
+401862579,2026-03-10,Champions League,Ath Madrid,Tottenham,5,2,-145.0,290.0,400.0,2.5,-120.0,-110.0,-0.5
+401862577,2026-03-10,Champions League,Newcastle,Barcelona,1,1,165.0,290.0,145.0,3.5,100.0,-125.0,0.5
+401862578,2026-03-11,Champions League,Leverkusen,Arsenal,1,1,500.0,340.0,-195.0,2.5,-140.0,110.0,1.5
+401862583,2026-03-11,Champions League,Bodo/Glimt,Sporting CP,3,0,130.0,270.0,190.0,2.5,-175.0,135.0,-0.5
+401862646,2026-03-11,Champions League,Paris SG,Chelsea,5,2,-105.0,280.0,275.0,3.5,135.0,-170.0,-0.5
+401862645,2026-03-11,Champions League,Real Madrid,Man City,3,0,260.0,265.0,100.0,2.5,-150.0,120.0,0.5
+401862871,2026-03-12,Europa League,Bologna,Roma,1,1,210.0,200.0,155.0,2.5,140.0,-175.0,0.5
+401862754,2026-03-12,Europa League,Lille,Aston Villa,0,1,230.0,230.0,125.0,2.5,120.0,-150.0,0.5
+401862753,2026-03-12,Europa League,Panathinaikos,Betis,1,0,225.0,225.0,130.0,2.5,110.0,-140.0,0.5
+401862752,2026-03-12,Europa League,Stuttgart,FC Porto,1,2,-115.0,255.0,340.0,2.5,100.0,-125.0,-0.5
+401862872,2026-03-12,Europa League,Celta,Lyon,1,1,-115.0,250.0,340.0,2.5,100.0,-130.0,-0.5
+401862755,2026-03-12,Europa League,Ferencvaros,Braga,2,0,225.0,220.0,135.0,2.5,115.0,-145.0,0.5
+401862770,2026-03-12,Europa League,Nott'm Forest,FC Midtjylland,0,1,-185.0,330.0,500.0,2.5,-140.0,110.0,-1.5
+401862769,2026-03-12,Europa League,Racing Genk,Freiburg,1,0,200.0,220.0,150.0,2.5,105.0,-135.0,0.5
+401862584,2026-03-17,Champions League,Sporting CP,Bodo/Glimt,5,0,-210.0,450.0,425.0,3.5,-110.0,-115.0,-1.5
+401862581,2026-03-17,Champions League,Arsenal,Leverkusen,2,0,-330.0,450.0,900.0,2.5,-150.0,120.0,-1.5
+401862648,2026-03-17,Champions League,Chelsea,Paris SG,0,3,125.0,310.0,175.0,3.5,110.0,-140.0,-0.5
+401862647,2026-03-17,Champions League,Man City,Real Madrid,1,2,-235.0,475.0,475.0,3.5,110.0,-140.0,-1.5
+401862582,2026-03-18,Champions League,Barcelona,Newcastle,7,2,-165.0,350.0,390.0,3.5,105.0,-135.0,-0.5
+401862642,2026-03-18,Champions League,Bayern Munich,Atalanta,4,1,-260.0,450.0,600.0,3.5,-120.0,-105.0,-1.5
+401862668,2026-03-18,Champions League,Liverpool,Galatasaray,4,0,-380.0,550.0,850.0,3.5,-125.0,100.0,-1.5
+401862580,2026-03-18,Champions League,Tottenham,Ath Madrid,3,2,140.0,270.0,180.0,2.5,-145.0,115.0,-0.5
+401862758,2026-03-18,Europa League,Braga,Ferencvaros,4,0,-220.0,370.0,550.0,2.5,-145.0,115.0,-1.5
+401862875,2026-03-19,Europa League,FC Midtjylland,Nott'm Forest,1,2,185.0,235.0,150.0,2.5,-105.0,-125.0,0.5
+401862876,2026-03-19,Europa League,Lyon,Celta,0,2,125.0,225.0,245.0,2.5,110.0,-135.0,-0.5
+401862873,2026-03-19,Europa League,Freiburg,Racing Genk,5,1,-180.0,330.0,500.0,2.5,-135.0,105.0,-0.5
+401862874,2026-03-19,Europa League,Roma,Bologna,3,4,-140.0,265.0,425.0,2.5,110.0,-135.0,-0.5
+401862759,2026-03-19,Europa League,Aston Villa,Lille,2,0,-140.0,285.0,390.0,2.5,100.0,-125.0,-0.5
+401862756,2026-03-19,Europa League,FC Porto,Stuttgart,2,0,155.0,250.0,175.0,2.5,-125.0,100.0,-0.5
+401862757,2026-03-19,Europa League,Betis,Panathinaikos,4,0,-240.0,380.0,650.0,2.5,-150.0,120.0,-1.5
+401862886,2026-04-07,Champions League,Real Madrid,Bayern Munich,1,2,175.0,300.0,130.0,3.5,-120.0,-105.0,0.5
+401862888,2026-04-07,Champions League,Sporting CP,Arsenal,0,1,330.0,265.0,-120.0,2.5,-105.0,-125.0,0.5
+401862887,2026-04-08,Champions League,Barcelona,Ath Madrid,0,2,-195.0,400.0,425.0,3.5,-110.0,-115.0,-1.5
+401862885,2026-04-08,Champions League,Paris SG,Liverpool,2,0,-130.0,320.0,300.0,2.5,-175.0,140.0,-0.5
+401862899,2026-04-08,Europa League,Braga,Betis,1,1,145.0,215.0,215.0,2.5,135.0,-170.0,-0.5
+401862902,2026-04-09,Europa League,Bologna,Aston Villa,1,3,300.0,235.0,100.0,2.5,115.0,-145.0,0.5
+401862901,2026-04-09,Europa League,FC Porto,Nott'm Forest,1,1,100.0,225.0,320.0,2.5,135.0,-170.0,-0.5
+401862900,2026-04-09,Europa League,Freiburg,Celta,3,0,120.0,220.0,260.0,2.5,125.0,-155.0,-0.5
+401862892,2026-04-14,Champions League,Ath Madrid,Barcelona,1,2,275.0,340.0,-125.0,3.5,-110.0,-115.0,0.5
+401862889,2026-04-14,Champions League,Liverpool,Paris SG,0,2,145.0,310.0,150.0,3.5,105.0,-130.0,-0.5
+401862890,2026-04-15,Champions League,Arsenal,Sporting CP,0,0,-180.0,320.0,500.0,2.5,-110.0,-120.0,-0.5
+401862891,2026-04-15,Champions League,Bayern Munich,Real Madrid,4,3,-180.0,475.0,340.0,4.5,115.0,-145.0,-1.5
+401862904,2026-04-16,Europa League,Celta,Freiburg,1,3,-125.0,290.0,330.0,2.5,-130.0,105.0,-0.5
+401862906,2026-04-16,Europa League,Aston Villa,Bologna,4,0,-190.0,330.0,500.0,2.5,-145.0,115.0,-1.5
+401862905,2026-04-16,Europa League,Nott'm Forest,FC Porto,1,0,135.0,215.0,230.0,2.5,135.0,-170.0,-0.5
+401862903,2026-04-16,Europa League,Betis,Braga,2,4,-125.0,260.0,360.0,2.5,100.0,-130.0,-0.5
+401862893,2026-04-28,Champions League,Paris SG,Bayern Munich,5,4,140.0,295.0,165.0,3.5,-110.0,-120.0,-0.5
+401862894,2026-04-29,Champions League,Ath Madrid,Arsenal,1,1,215.0,235.0,130.0,2.5,115.0,-150.0,0.5
+401862907,2026-04-30,Europa League,Braga,Freiburg,2,1,150.0,205.0,215.0,2.5,145.0,-185.0,-0.5
+401862908,2026-04-30,Europa League,Nott'm Forest,Aston Villa,1,0,195.0,225.0,150.0,2.5,110.0,-140.0,0.5
+401862896,2026-05-05,Champions League,Arsenal,Ath Madrid,1,0,-165.0,320.0,425.0,2.5,-105.0,-120.0,-0.5
+401862895,2026-05-06,Champions League,Bayern Munich,Paris SG,1,1,-165.0,425.0,320.0,4.5,130.0,-165.0,-0.5
+401862910,2026-05-07,Europa League,Aston Villa,Nott'm Forest,4,0,-130.0,275.0,360.0,2.5,-110.0,-115.0,-0.5
+401862909,2026-05-07,Europa League,Freiburg,Braga,3,1,-140.0,265.0,425.0,2.5,125.0,-155.0,-0.5
+401862911,2026-05-20,Europa League,Freiburg,Aston Villa,0,3,500.0,300.0,-170.0,2.5,-110.0,-115.0,0.5
+401862897,2026-05-30,Champions League,Paris SG,Arsenal,1,1,145.0,230.0,195.0,2.5,115.0,-145.0,-0.5
+401915452,2026-09-08,Champions League,AEK Athens,LASK Linz,1,0,-135.0,300.0,340.0,3.5,130.0,-165.0,-0.5
+401915426,2026-09-08,Champions League,Club Brugge,Aston Villa,2,3,150.0,255.0,175.0,2.5,-155.0,125.0,-0.5
+401915449,2026-09-08,Champions League,Dortmund,Villarreal,3,2,-130.0,300.0,320.0,3.5,125.0,-155.0,-0.5
+401915425,2026-09-08,Champions League,FC Porto,Man City,0,2,400.0,310.0,-150.0,2.5,-150.0,120.0,0.5
+401915450,2026-09-08,Champions League,Lille,Betis,2,3,115.0,250.0,235.0,2.5,-135.0,110.0,-0.5
+401915451,2026-09-08,Champions League,Real Madrid,Inter,2,1,-165.0,340.0,400.0,3.5,105.0,-130.0,-0.5
+401915424,2026-09-09,Champions League,Barcelona,Feyenoord Rotterdam,5,1,-1400.0,1200.0,2500.0,4.5,-120.0,-105.0,-3.5
+401915448,2026-09-09,Champions League,Stuttgart,Viking FK,3,1,-475.0,650.0,1100.0,3.5,-165.0,130.0,-2.5
+401915446,2026-09-09,Champions League,Liverpool,Ath Madrid,2,1,-130.0,290.0,350.0,2.5,-170.0,135.0,-0.5
+401915423,2026-09-09,Champions League,Napoli,Arsenal,0,1,425.0,285.0,-150.0,2.5,100.0,-120.0,0.5
+401915445,2026-09-09,Champions League,Paris SG,Slovan Bratislava,6,1,-3000.0,1800.0,3500.0,4.5,-120.0,-105.0,-3.5
+401915447,2026-09-09,Champions League,Sporting CP,Galatasaray,3,1,-165.0,330.0,400.0,3.5,115.0,-145.0,-0.5
+401915444,2026-09-10,Champions League,Fenerbahce,Roma,1,1,300.0,275.0,-115.0,2.5,-175.0,140.0,0.5
+401915422,2026-09-10,Champions League,PSV Eindhoven,Shakhtar Donetsk,1,1,-205.0,370.0,500.0,3.5,105.0,-135.0,-1.5
+401915443,2026-09-10,Champions League,Bayern Munich,Bodo/Glimt,5,0,-1400.0,1300.0,2500.0,5.5,120.0,-150.0,-3.5
+401915441,2026-09-10,Champions League,Como,RB Leipzig,4,1,-150.0,320.0,370.0,3.5,110.0,-135.0,-0.5
+401915442,2026-09-10,Champions League,Man United,Sabah FK,4,0,-1400.0,1200.0,2800.0,4.5,-105.0,-120.0,-3.5
+401915440,2026-09-10,Champions League,Slavia Prague,Lens,2,3,180.0,250.0,145.0,3.5,140.0,-170.0,0.5
+401915594,2026-09-16,Europa League,Ararat-Armenia,Sparta Prague,1,4,360.0,300.0,-135.0,2.5,-160.0,130.0,0.5
+401915611,2026-09-16,Europa League,Omonia Nicosia,Celta,1,0,350.0,235.0,-110.0,2.5,120.0,-150.0,0.5
+401915586,2026-09-16,Europa League,Milan,Benfica,0,2,120.0,255.0,225.0,2.5,-145.0,115.0,-0.5
+401915590,2026-09-16,Europa League,Anderlecht,Lyon,1,2,190.0,255.0,135.0,2.5,-135.0,110.0,0.5
+401915587,2026-09-16,Europa League,Leverkusen,NK Celje,2,0,-1800.0,1400.0,3000.0,4.5,100.0,-125.0,-3.5
+401915589,2026-09-16,Europa League,Hapoel Be'er,Dinamo Zagreb,0,0,320.0,275.0,-120.0,2.5,-130.0,105.0,0.5
+401915588,2026-09-16,Europa League,Olympiacos,Jagiellonia Bialystok,2,1,-310.0,425.0,850.0,2.5,-150.0,120.0,-1.5
+401915593,2026-09-16,Europa League,SK Sturm Graz,Rennes,0,0,350.0,310.0,-140.0,3.5,135.0,-165.0,0.5
+401915592,2026-09-16,Europa League,Sunderland,AZ Alkmaar,1,0,-205.0,330.0,550.0,2.5,-120.0,-105.0,-1.5
+401915584,2026-09-17,Europa League,Levski Sofia,RB Salzburg,0,1,235.0,265.0,110.0,2.5,-155.0,125.0,0.5
+401915585,2026-09-17,Europa League,OFI Crete,Hoffenheim,2,0,800.0,500.0,-340.0,3.5,-115.0,-110.0,1.5
+401915591,2026-09-17,Europa League,Besiktas,Marseille,4,1,-145.0,320.0,350.0,3.5,130.0,-160.0,-0.5
+401915581,2026-09-17,Europa League,Celtic,Ferencvaros,1,3,-145.0,300.0,390.0,2.5,-155.0,125.0,-0.5
+401915569,2026-09-17,Europa League,Crystal Palace,Lech Poznan,4,0,-230.0,400.0,550.0,3.5,110.0,-140.0,-1.5
+401915582,2026-09-17,Europa League,Juventus,NEC Nijmegen,5,0,-475.0,600.0,1100.0,3.5,-110.0,-115.0,-1.5
+401915570,2026-09-17,Europa League,Lillestrom,Torreense,1,2,-130.0,285.0,350.0,2.5,-130.0,105.0,-0.5
+401915583,2026-09-17,Europa League,Sociedad,Bournemouth,1,2,245.0,265.0,105.0,2.5,-155.0,125.0,0.5
+401915580,2026-09-17,Europa League,Viktoria Plzen,Union St.-Gilloise,0,3,160.0,265.0,155.0,2.5,-170.0,140.0,0.5
+401915418,2026-10-13,Champions League,Lens,Sporting CP,0,2,150.0,255.0,175.0,2.5,-160.0,130.0,-0.5
+401915436,2026-10-13,Champions League,Sabah FK,Slavia Prague,2,0,330.0,275.0,-120.0,2.5,-140.0,110.0,0.5
+401915417,2026-10-13,Champions League,Arsenal,Lille,3,0,-475.0,550.0,1300.0,3.5,140.0,-175.0,-1.5
+401915412,2026-10-13,Champions League,Ath Madrid,Man United,2,0,-125.0,285.0,330.0,2.5,-150.0,120.0,-0.5
+401915435,2026-10-13,Champions League,Galatasaray,Barcelona,1,4,700.0,500.0,-320.0,4.5,120.0,-150.0,1.5
+401915413,2026-10-13,Champions League,Inter,Club Brugge,3,4,-425.0,600.0,1000.0,3.5,-160.0,130.0,-2.5
+401915434,2026-10-13,Champions League,RB Leipzig,PSV Eindhoven,1,0,-175.0,400.0,380.0,3.5,-165.0,130.0,-1.5
+401915411,2026-10-13,Champions League,Viking FK,Bayern Munich,3,3,1200.0,850.0,-650.0,4.5,-105.0,-120.0,2.5
+401915410,2026-10-13,Champions League,Villarreal,Napoli,3,1,120.0,245.0,230.0,2.5,-125.0,100.0,-0.5
+401915416,2026-10-14,Champions League,Feyenoord Rotterdam,Como,3,2,200.0,260.0,125.0,2.5,-165.0,135.0,0.5
+401915415,2026-10-14,Champions League,LASK Linz,Liverpool,3,6,550.0,370.0,-215.0,2.5,-175.0,140.0,1.5
+401915414,2026-10-14,Champions League,Roma,Real Madrid,3,4,260.0,295.0,-105.0,3.5,110.0,-140.0,0.5
+401915409,2026-10-14,Champions League,Aston Villa,Fenerbahce,6,0,-160.0,320.0,425.0,3.5,140.0,-170.0,-0.5
+401915393,2026-10-14,Champions League,Bodo/Glimt,Dortmund,1,0,160.0,280.0,150.0,3.5,100.0,-120.0,0.5
+401915407,2026-10-14,Champions League,Man City,Paris SG,2,4,-110.0,320.0,245.0,3.5,100.0,-125.0,-0.5
+401915408,2026-10-14,Champions League,Betis,FC Porto,3,2,115.0,260.0,225.0,2.5,-145.0,120.0,-0.5
+401915406,2026-10-14,Champions League,Shakhtar Donetsk,AEK Athens,3,1,180.0,215.0,165.0,2.5,110.0,-135.0,0.5
+401915405,2026-10-14,Champions League,Slovan Bratislava,Stuttgart,0,3,550.0,475.0,-255.0,3.5,-125.0,100.0,1.5
+401915573,2026-10-15,Europa League,AZ Alkmaar,Hapoel Be'er,2,1,-205.0,380.0,500.0,3.5,125.0,-155.0,-1.5
+401915576,2026-10-15,Europa League,Lech Poznan,Leverkusen,0,4,550.0,400.0,-230.0,3.5,100.0,-125.0,1.5
+401915566,2026-10-15,Europa League,Lyon,Crystal Palace,3,2,160.0,260.0,160.0,2.5,-160.0,130.0,0.5
+401915577,2026-10-15,Europa League,NK Celje,Omonia Nicosia,0,3,215.0,250.0,125.0,2.5,-125.0,100.0,0.5
+401915568,2026-10-15,Europa League,RB Salzburg,Milan,0,4,295.0,265.0,-105.0,2.5,-135.0,110.0,0.5
+401915567,2026-10-15,Europa League,Sparta Prague,Lillestrom,1,1,-215.0,400.0,500.0,3.5,100.0,-125.0,-1.5
+401915575,2026-10-15,Europa League,Torreense,Sunderland,1,2,1000.0,475.0,-350.0,2.5,-135.0,110.0,1.5
+401915574,2026-10-15,Europa League,Union St.-Gilloise,Sociedad,1,1,160.0,260.0,160.0,2.5,-150.0,120.0,-0.5
+401915571,2026-10-15,Europa League,Bournemouth,SK Sturm Graz,3,0,-600.0,700.0,1400.0,3.5,-110.0,-115.0,-2.5
+401915562,2026-10-15,Europa League,Benfica,Celtic,4,1,-525.0,700.0,1100.0,3.5,-145.0,120.0,-2.5
+401915560,2026-10-15,Europa League,Celta,Juventus,1,2,250.0,220.0,125.0,2.5,130.0,-160.0,0.5
+401915549,2026-10-15,Europa League,Dinamo Zagreb,Anderlecht,1,0,-120.0,285.0,320.0,2.5,-150.0,120.0,-0.5
+401915564,2026-10-15,Europa League,Ferencvaros,Viktoria Plzen,2,1,-120.0,295.0,300.0,2.5,-160.0,130.0,-0.5
+401915561,2026-10-15,Europa League,Jagiellonia Bialystok,Ararat-Armenia,3,1,-225.0,390.0,550.0,2.5,-175.0,140.0,-1.5
+401915550,2026-10-15,Europa League,Marseille,Olympiacos,0,1,190.0,240.0,145.0,2.5,-110.0,-115.0,0.5
+401915565,2026-10-15,Europa League,NEC Nijmegen,Levski Sofia,1,1,-130.0,270.0,370.0,2.5,-105.0,-115.0,-0.5
+401915572,2026-10-15,Europa League,Rennes,OFI Crete,2,1,-575.0,700.0,1300.0,3.5,-120.0,-105.0,-2.5
+401915563,2026-10-15,Europa League,Hoffenheim,Besiktas,2,3,-115.0,300.0,280.0,3.5,120.0,-150.0,-0.5
+401915403,2026-10-20,Champions League,Fenerbahce,Slavia Prague,2,2,-240.0,425.0,600.0,3.5,100.0,-125.0,-1.5
+401915404,2026-10-20,Champions League,Sabah FK,Dortmund,1,2,850.0,500.0,-350.0,3.5,105.0,-130.0,1.5
+401915402,2026-10-20,Champions League,Roma,Slovan Bratislava,4,0,-900.0,850.0,2200.0,3.5,-150.0,120.0,-2.5
+401915398,2026-10-20,Champions League,FC Porto,PSV Eindhoven,0,1,-205.0,370.0,500.0,2.5,-175.0,140.0,-1.5
+401915397,2026-10-20,Champions League,Liverpool,Villarreal,4,3,-185.0,350.0,475.0,3.5,135.0,-170.0,-1.5
+401915401,2026-10-20,Champions League,Man City,AEK Athens,5,1,-650.0,800.0,1400.0,3.5,-145.0,115.0,-2.5
+401915400,2026-10-20,Champions League,Napoli,Bodo/Glimt,4,3,-150.0,310.0,380.0,3.5,110.0,-140.0,-0.5
+401915399,2026-10-20,Champions League,Paris SG,Barcelona,4,2,135.0,340.0,155.0,4.5,115.0,-145.0,0.5
+401915392,2026-10-20,Champions League,Stuttgart,Ath Madrid,1,1,220.0,285.0,110.0,3.5,115.0,-140.0,0.5
+401915395,2026-10-21,Champions League,Como,Man United,4,1,140.0,275.0,175.0,3.5,140.0,-175.0,-0.5
+401915396,2026-10-21,Champions League,Lille,Galatasaray,2,4,155.0,250.0,170.0,2.5,-150.0,125.0,-0.5
+401915394,2026-10-21,Champions League,Aston Villa,Viking FK,3,1,-475.0,650.0,1000.0,3.5,-160.0,130.0,-2.5
+401915312,2026-10-21,Champions League,Bayern Munich,Arsenal,2,2,135.0,270.0,185.0,2.5,-160.0,130.0,-0.5
+401915388,2026-10-21,Champions League,Club Brugge,Lens,3,0,-145.0,330.0,340.0,3.5,-105.0,-120.0,-0.5
+401915390,2026-10-21,Champions League,Inter,Shakhtar Donetsk,1,0,-370.0,550.0,850.0,3.5,-115.0,-105.0,-1.5
+401915389,2026-10-21,Champions League,Betis,Feyenoord Rotterdam,1,0,-130.0,320.0,310.0,3.5,-105.0,-120.0,-0.5
+401915313,2026-10-21,Champions League,Real Madrid,RB Leipzig,4,1,-450.0,650.0,950.0,4.5,100.0,-125.0,-2.5
+401915391,2026-10-21,Champions League,Sporting CP,LASK Linz,2,3,-275.0,475.0,650.0,3.5,-130.0,105.0,-1.5
+401915548,2026-10-22,Europa League,Ararat-Armenia,AZ Alkmaar,0,4,700.0,390.0,-250.0,2.5,-155.0,125.0,1.5
+401915556,2026-10-22,Europa League,Dinamo Zagreb,NEC Nijmegen,2,4,-180.0,350.0,450.0,2.5,-170.0,140.0,-1.5
+401915558,2026-10-22,Europa League,Ferencvaros,Torreense,4,1,-240.0,380.0,650.0,2.5,-155.0,125.0,-1.5
+401915547,2026-10-22,Europa League,Juventus,Rennes,2,2,-210.0,360.0,550.0,2.5,-160.0,130.0,-1.5
+401915546,2026-10-22,Europa League,Lech Poznan,Sunderland,1,1,310.0,285.0,-120.0,2.5,-150.0,120.0,0.5
+401915559,2026-10-22,Europa League,OFI Crete,Leverkusen,0,2,1200.0,650.0,-500.0,3.5,-110.0,-115.0,2.5
+401915557,2026-10-22,Europa League,SK Sturm Graz,Marseille,1,0,200.0,265.0,130.0,3.5,135.0,-170.0,0.5
+401915545,2026-10-22,Europa League,Union St.-Gilloise,Hapoel Be'er,4,0,-225.0,380.0,550.0,3.5,130.0,-165.0,-1.5
+401915552,2026-10-22,Europa League,Bournemouth,Milan,3,0,-120.0,290.0,310.0,2.5,-140.0,115.0,-0.5
+401915553,2026-10-22,Europa League,Besiktas,Crystal Palace,2,2,190.0,280.0,125.0,3.5,135.0,-165.0,0.5
+401915555,2026-10-22,Europa League,Celtic,Celta,1,2,155.0,260.0,165.0,2.5,-160.0,130.0,-0.5
+401915542,2026-10-22,Europa League,Jagiellonia Bialystok,Anderlecht,0,3,215.0,255.0,120.0,2.5,-120.0,-105.0,0.5
+401915540,2026-10-22,Europa League,Lillestrom,Sociedad,0,6,650.0,450.0,-275.0,3.5,100.0,-125.0,1.5
+401915541,2026-10-22,Europa League,NK Celje,RB Salzburg,2,2,360.0,330.0,-150.0,3.5,135.0,-165.0,0.5
+401915554,2026-10-22,Europa League,Olympiacos,Sparta Prague,1,0,-215.0,350.0,600.0,2.5,-135.0,105.0,-1.5
+401915544,2026-10-22,Europa League,Omonia Nicosia,Benfica,1,4,750.0,475.0,-300.0,3.5,110.0,-135.0,1.5
+401915543,2026-10-22,Europa League,Hoffenheim,Lyon,3,0,-140.0,330.0,320.0,3.5,105.0,-130.0,-0.5
+401915539,2026-10-22,Europa League,Viktoria Plzen,Levski Sofia,1,2,-130.0,280.0,370.0,2.5,-115.0,-110.0,-0.5
+401915311,2026-11-03,Champions League,Galatasaray,Stuttgart,2,0,100.0,330.0,220.0,3.5,-145.0,120.0,-0.5
+401915310,2026-11-03,Champions League,Shakhtar Donetsk,Sporting CP,0,1,235.0,250.0,115.0,2.5,-115.0,-105.0,0.5
+401915386,2026-11-03,Champions League,Ath Madrid,Bayern Munich,0,2,225.0,280.0,110.0,3.5,120.0,-150.0,0.5
+401915387,2026-11-03,Champions League,Barcelona,Aston Villa,3,0,-340.0,550.0,700.0,4.5,105.0,-130.0,-1.5
+401915384,2026-11-03,Champions League,Bodo/Glimt,Lille,0,0,-175.0,360.0,400.0,3.5,105.0,-130.0,-0.5
+401915307,2026-11-03,Champions League,Feyenoord Rotterdam,Inter,0,3,320.0,320.0,-135.0,3.5,-115.0,-110.0,0.5
+401915385,2026-11-03,Champions League,LASK Linz,Slovan Bratislava,4,0,-300.0,475.0,700.0,3.5,-110.0,-110.0,-1.5
+401915308,2026-11-03,Champions League,Man United,Roma,3,2,110.0,320.0,205.0,3.5,115.0,-145.0,-0.5
+401915309,2026-11-03,Champions League,Villarreal,Paris SG,0,6,320.0,320.0,-135.0,3.5,105.0,-130.0,0.5
+401915383,2026-11-04,Champions League,AEK Athens,Real Madrid,2,3,1200.0,700.0,-550.0,3.5,-125.0,100.0,2.5
+401915382,2026-11-04,Champions League,Fenerbahce,Liverpool,3,2,450.0,360.0,-185.0,3.5,110.0,-140.0,1.5
+401915304,2026-11-04,Champions League,Dortmund,Betis,2,1,-195.0,360.0,500.0,3.5,135.0,-165.0,-1.5
+401915301,2026-11-04,Champions League,FC Porto,Napoli,4,1,105.0,250.0,275.0,2.5,-130.0,105.0,-0.5
+401915305,2026-11-04,Champions League,Lens,Como,1,9,295.0,295.0,-120.0,3.5,135.0,-165.0,0.5
+401915303,2026-11-04,Champions League,PSV Eindhoven,Club Brugge,1,2,-115.0,340.0,250.0,3.5,-130.0,105.0,-0.5
+401915306,2026-11-04,Champions League,RB Leipzig,Man City,2,3,400.0,370.0,-175.0,3.5,-145.0,115.0,1.5
+401915381,2026-11-04,Champions League,Slavia Prague,Arsenal,1,2,1300.0,475.0,-400.0,2.5,-130.0,105.0,1.5
+401915302,2026-11-04,Champions League,Viking FK,Sabah FK,4,1,-180.0,370.0,425.0,3.5,-120.0,100.0,-1.5
+401915551,2026-11-04,Europa League,Rennes,Olympiacos,0,0,110.0,270.0,235.0,2.5,-140.0,110.0,-0.5
+401915534,2026-11-05,Europa League,Milan,Ferencvaros,0,2,-250.0,425.0,600.0,3.5,130.0,-160.0,-1.5
+401915538,2026-11-05,Europa League,Anderlecht,RB Salzburg,2,0,-115.0,310.0,275.0,3.5,110.0,-140.0,-0.5
+401915526,2026-11-05,Europa League,Crystal Palace,Hoffenheim,1,1,-115.0,295.0,285.0,3.5,125.0,-155.0,-0.5
+401915536,2026-11-05,Europa League,Levski Sofia,Jagiellonia Bialystok,1,0,-105.0,235.0,320.0,2.5,125.0,-155.0,-0.5
+401915527,2026-11-05,Europa League,Lillestrom,Viktoria Plzen,0,1,230.0,285.0,105.0,3.5,140.0,-175.0,0.5
+401915535,2026-11-05,Europa League,NEC Nijmegen,Omonia Nicosia,3,1,-155.0,330.0,390.0,2.5,-175.0,140.0,-0.5
+401915537,2026-11-05,Europa League,Sociedad,Lyon,1,1,-140.0,320.0,350.0,3.5,125.0,-155.0,-0.5
+401915528,2026-11-05,Europa League,Sparta Prague,Bournemouth,1,3,400.0,320.0,-160.0,2.5,-170.0,135.0,0.5
+401915529,2026-11-05,Europa League,AZ Alkmaar,Juventus,1,2,240.0,260.0,110.0,2.5,-125.0,100.0,0.5
+401915533,2026-11-05,Europa League,Leverkusen,Marseille,0,1,-245.0,450.0,550.0,3.5,-115.0,-110.0,-1.5
+401915525,2026-11-05,Europa League,Benfica,Lech Poznan,3,1,-450.0,650.0,1000.0,3.5,-155.0,125.0,-2.5
+401915531,2026-11-05,Europa League,Celta,Union St.-Gilloise,1,2,130.0,240.0,210.0,2.5,100.0,-125.0,-0.5
+401915522,2026-11-05,Europa League,Celtic,Besiktas,3,2,185.0,290.0,130.0,3.5,105.0,-130.0,0.5
+401915532,2026-11-05,Europa League,Hapoel Be'er,OFI Crete,0,2,115.0,260.0,235.0,2.5,-125.0,100.0,-0.5
+401915524,2026-11-05,Europa League,SK Sturm Graz,NK Celje,2,3,-185.0,350.0,475.0,2.5,-170.0,135.0,-1.5
+401915523,2026-11-05,Europa League,Sunderland,Dinamo Zagreb,0,2,-190.0,350.0,475.0,2.5,-145.0,120.0,-1.5
+401915530,2026-11-05,Europa League,Torreense,Ararat-Armenia,3,2,-140.0,280.0,400.0,2.5,-110.0,-110.0,-0.5
+401915380,2026-11-24,Champions League,Bodo/Glimt,LASK Linz,1,0,-290.0,500.0,650.0,3.5,-160.0,130.0,-1.5
+401915300,2026-11-24,Champions League,Galatasaray,Aston Villa,1,0,240.0,295.0,100.0,3.5,125.0,-155.0,0.5
+401915295,2026-11-24,Champions League,Arsenal,Dortmund,1,1,-215.0,360.0,600.0,2.5,-150.0,120.0,-1.5
+401915296,2026-11-24,Champions League,Como,AEK Athens,1,0,-380.0,550.0,900.0,3.5,-105.0,-115.0,-1.5
+401915294,2026-11-24,Champions League,Feyenoord Rotterdam,FC Porto,0,1,275.0,280.0,-105.0,2.5,-155.0,125.0,0.5
+401915379,2026-11-24,Champions League,Man City,Napoli,2,2,-390.0,550.0,950.0,3.5,-130.0,105.0,-1.5
+401915299,2026-11-24,Champions League,RB Leipzig,Lens,3,1,-260.0,450.0,600.0,3.5,-140.0,110.0,-1.5
+401915298,2026-11-24,Champions League,Real Madrid,PSV Eindhoven,5,1,-750.0,900.0,1500.0,4.5,-120.0,-105.0,-2.5
+401915297,2026-11-24,Champions League,Slovan Bratislava,Betis,0,2,650.0,425.0,-260.0,3.5,-110.0,-115.0,1.5
+401915378,2026-11-25,Champions League,Sabah FK,Barcelona,1,4,2800.0,1300.0,-1600.0,4.5,-125.0,100.0,3.5
+401915293,2026-11-25,Champions League,Slavia Prague,Villarreal,0,1,175.0,255.0,150.0,2.5,-170.0,135.0,0.5
+401915291,2026-11-25,Champions League,Ath Madrid,Viking FK,2,0,-900.0,900.0,2000.0,3.5,-160.0,125.0,-2.5
+401915292,2026-11-25,Champions League,Club Brugge,Liverpool,0,3,310.0,340.0,-135.0,3.5,-135.0,105.0,0.5
+401915376,2026-11-25,Champions League,Inter,Stuttgart,2,0,-250.0,450.0,550.0,3.5,-125.0,100.0,-1.5
+401915377,2026-11-25,Champions League,Lille,Bayern Munich,2,1,425.0,300.0,-155.0,2.5,-135.0,105.0,0.5
+401915374,2026-11-25,Champions League,Paris SG,Roma,2,2,-205.0,380.0,500.0,3.5,105.0,-130.0,-1.5
+401915375,2026-11-25,Champions League,Shakhtar Donetsk,Fenerbahce,0,1,170.0,245.0,160.0,2.5,-120.0,100.0,0.5
+401915373,2026-11-25,Champions League,Sporting CP,Man United,2,2,175.0,270.0,145.0,3.5,125.0,-155.0,0.5
+401915506,2026-11-26,Europa League,Besiktas,Hapoel Be'er,2,1,-250.0,425.0,600.0,3.5,110.0,-135.0,-1.5
+401915519,2026-11-26,Europa League,Celta,Bournemouth,1,2,285.0,255.0,100.0,2.5,100.0,-125.0,0.5
+401915517,2026-11-26,Europa League,Dinamo Zagreb,Leverkusen,0,2,400.0,340.0,-160.0,3.5,125.0,-155.0,0.5
+401915507,2026-11-26,Europa League,Marseille,Levski Sofia,1,0,-255.0,400.0,700.0,2.5,-130.0,105.0,-1.5
+401915521,2026-11-26,Europa League,Olympiacos,Milan,2,4,185.0,230.0,155.0,2.5,115.0,-145.0,0.5
+401915520,2026-11-26,Europa League,RB Salzburg,Ararat-Armenia,2,0,-550.0,700.0,1200.0,3.5,-140.0,110.0,-2.5
+401915508,2026-11-26,Europa League,Union St.-Gilloise,Lech Poznan,2,2,-295.0,450.0,750.0,3.5,130.0,-165.0,-1.5
+401915518,2026-11-26,Europa League,Viktoria Plzen,Benfica,4,0,450.0,350.0,-180.0,2.5,-170.0,135.0,0.5
+401915504,2026-11-26,Europa League,Crystal Palace,Sociedad,2,1,-110.0,295.0,275.0,3.5,130.0,-160.0,-0.5
+401915516,2026-11-26,Europa League,Ferencvaros,NK Celje,0,0,-255.0,425.0,600.0,3.5,120.0,-150.0,-1.5
+401915502,2026-11-26,Europa League,Juventus,Omonia Nicosia,4,1,-500.0,600.0,1300.0,3.5,140.0,-175.0,-1.5
+401915501,2026-11-26,Europa League,Lyon,Lillestrom,0,0,-425.0,550.0,1000.0,3.5,125.0,-155.0,-1.5
+401915505,2026-11-26,Europa League,NEC Nijmegen,Rennes,3,1,190.0,295.0,120.0,3.5,115.0,-140.0,0.5
+401915503,2026-11-26,Europa League,OFI Crete,Anderlecht,1,3,380.0,285.0,-135.0,2.5,-130.0,105.0,0.5
+401915514,2026-11-26,Europa League,Sparta Prague,AZ Alkmaar,2,4,165.0,250.0,160.0,2.5,-140.0,115.0,0.5
+401915513,2026-11-26,Europa League,Sunderland,Jagiellonia Bialystok,1,1,-370.0,475.0,1000.0,2.5,-150.0,120.0,-1.5
+401915512,2026-11-26,Europa League,Torreense,Celtic,1,2,330.0,320.0,-135.0,3.5,125.0,-155.0,0.5
+401915515,2026-11-26,Europa League,Hoffenheim,SK Sturm Graz,3,1,-350.0,500.0,850.0,3.5,-125.0,100.0,-1.5
+401915290,2026-12-08,Champions League,Viking FK,Feyenoord Rotterdam,3,2,120.0,285.0,200.0,3.5,100.0,-125.0,-0.5
+401915372,2026-12-08,Champions League,Villarreal,Sabah FK,4,2,-475.0,650.0,1000.0,4.5,130.0,-165.0,-2.5
+401915289,2026-12-08,Champions League,AEK Athens,Galatasaray,3,3,155.0,245.0,175.0,2.5,-150.0,120.0,-0.5
+401915288,2026-12-08,Champions League,Roma,Sporting CP,0,0,-230.0,400.0,550.0,3.5,100.0,-125.0,-1.5
+401915286,2026-12-08,Champions League,Aston Villa,Paris SG,1,1,265.0,280.0,-105.0,3.5,105.0,-130.0,0.5
+401915285,2026-12-08,Champions League,Barcelona,Man City,2,1,110.0,300.0,210.0,3.5,-130.0,105.0,-0.5
+401915284,2026-12-08,Champions League,Bayern Munich,Slavia Prague,3,5,-700.0,800.0,1500.0,4.5,125.0,-155.0,-2.5
+401915371,2026-12-08,Champions League,Man United,RB Leipzig,1,1,105.0,310.0,220.0,3.5,-115.0,-105.0,-0.5
+401915287,2026-12-08,Champions League,Napoli,Club Brugge,2,1,-140.0,340.0,330.0,3.5,-120.0,100.0,-0.5
