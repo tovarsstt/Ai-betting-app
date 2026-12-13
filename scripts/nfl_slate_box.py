@@ -149,6 +149,8 @@ def run_game(g, n, outdir, pool, inactives=None):
             wx = nw.game_shift(g["id"])
             X = nw.tilt_total(X, wx["shift"])
             print(f"  weather layer {away}@{home}: {wx}", flush=True)
+            if not wx.get("indoor") and wx.get("wind_mph") is None:
+                print(f"  !! SIN CLIMA {away}@{home}: sin pronostico de viento, ajuste de total = 0 (open-meteo no responde?)", flush=True)
     except Exception as e:
         print("  weather layer skipped:", repr(e)[:90], flush=True)
     elo = None

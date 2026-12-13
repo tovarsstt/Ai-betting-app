@@ -8,9 +8,10 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import nfl_sim_service as ns
+from nfl_slate_props import latest_slate_dir
 
-W_SIM = 0.3        # walk-forward 2026 (106 games): logloss sim .674, market .662, 50/50 .660, best 30/70 in logit space .659
-DEF_DIR = "/private/tmp/claude-501/-Users-josetovar-Documents-APP-AI-BETS/d2188ef8-37ad-4cf1-b93d-e4a6e86121e4/scratchpad/slate"
+W_SIM = 0.0        # 401 walk-forward games 2024-26: logloss market .580, sim .642, 85/15 .585, 70/30 .591 -> any sim weight loses to the close (was 0.3 from a 106-game sample)
+DEF_DIR = None     # None -> newest data/sim_runs/*/slate_summary.json (the old default was a deleted Mac scratchpad path)
 
 
 def dk_lines(event_id: str) -> dict:
@@ -72,7 +73,7 @@ if __name__ == "__main__":
     ap.add_argument("--game", default="")
     ap.add_argument("--players", action="store_true")
     a = ap.parse_args()
-    sd = Path(a.dir)
+    sd = Path(a.dir or latest_slate_dir())
     summary = {f"{r['away']}@{r['home']}": r for r in json.loads((sd / "slate_summary.json").read_text())}
     allp = pickle.load(open(sd / "slate_props.pkl", "rb"))
     fx = lambda t: ns._ABBR_ALIASES.get(t, t)

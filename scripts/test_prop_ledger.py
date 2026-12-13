@@ -1,0 +1,48 @@
+"""prop_ledger: snapshot + grading on a synthetic play-by-play (no network, no real files)."""
+import sys
+from pathlib import Path
+import numpy as np, pandas as pd
+
+sys.path.insert(0, str(Path(__file__).parent))
+import prop_ledger as pl
+
+COLS = ["game_date", "posteam", "two_point_attempt", "complete_pass", "pass_touchdown", "rush_touchdown", "rush_attempt", "sack", "yards_gained", "passer_player_name", "receiver_player_name", "rusher_player_name"]
+
+
+def _pbp(rows):
+    d = pd.DataFrame(rows, columns=COLS)
+    return d
+
+
+def test_actuals_counts_yards_and_tds_and_ignores_two_point_and_sacks():
+    d = _pbp([
+        ("2026-12-13", "DET", 0, 1, 1, 0, 0, 0, 30, "J.Goff", "A.St. Brown", None),
+        ("2026-12-13", "DET", 0, 0, 0, 0, 1, 0, 12, None, None, "J.Gibbs"),
+        ("2026-12-13", "DET", 0, 0, 0, 1, 1, 0, 3, None, None, "J.Gibbs"),
+        ("2026-12-13", "DET", 0, 0, 0, 0, 0, 1, -7, "J.Goff", None, None),            # sack: no yards for anyone
+        ("2026-12-13", "DET", 1, 1, 0, 0, 0, 0, 2, "J.Goff", "A.St. Brown", None),    # two-point try
+        ("2026-12-06", "DET", 0, 1, 0, 0, 0, 0, 99, "J.Goff", "A.St. Brown", None),   # other date
+    ])
+    a = pl.actuals(d, "2026-12-13")
+    assert a[("DET", "J.Goff")]["passY"] == 30
+    assert a[("DET", "A.St. Brown")] == {"passY": 0.0, "rushY": 0.0, "recY": 30.0, "td": 1.0}
+    assert a[("DET", "J.Gibbs")]["rushY"] == 15 and a[("DET", "J.Gibbs")]["td"] == 1
+
+
+def test_grade_selects_by_sim_mean_not_by_outcome_and_reports_ratio_and_brier():
+    led = {"fecha": "2026-12-13", "games": {"TEN@DET": {
+        "DET|J.Goff passY": [300.0, 200.0, 300.0, 400.0], "DET|A.St. Brown recY": [80.0, 30.0, 70.0, 140.0],
+        "DET|S.Backup recY": [5.0, 0.0, 3.0, 12.0],                      # sim volume too low: must not enter the verdict
+        "DET|J.Gibbs ATD": 0.5, "DET|A.St. Brown ATD": 0.25}}}
+    act = {("DET", "J.Goff"): {"passY": 250.0, "td": 0.0}, ("DET", "A.St. Brown"): {"recY": 100.0, "td": 1.0}, ("DET", "J.Gibbs"): {"rushY": 50.0, "td": 1.0}}
+    r = pl.grade(led, act)["stats"]
+    assert r["passY"]["n"] == 1 and r["passY"]["ratio"] == 1.2 and r["passY"]["cobertura_p10_p90"] == 1.0
+    assert r["recY"]["n"] == 1 and r["recY"]["real_media"] == 100.0
+    assert r["ATD"]["n"] == 2 and abs(r["ATD"]["brier"] - ((0.5 - 1) ** 2 + (0.25 - 1) ** 2) / 2) < 1e-3   # report is rounded to 4 decimals
+
+
+def test_snapshot_skips_others_and_keeps_atd_probability():
+    allp = {"TEN@DET": {"P": {"DET|J.Goff passY": np.array([200.0, 300.0, 400.0]), "DET|Others  recY": np.array([1.0, 2.0, 3.0]),
+                              "DET|J.Gibbs ATD": np.array([1.0, 0.0, 0.0, 1.0]), "M": np.array([1.0])}}}
+    s = pl.snapshot(allp)["TEN@DET"]
+    assert s["DET|J.Goff passY"][0] == 300.0 and s["DET|J.Gibbs ATD"] == 0.5 and not any("Others" in k or k == "M" for k in s)

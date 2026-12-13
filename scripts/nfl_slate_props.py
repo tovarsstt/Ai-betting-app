@@ -216,8 +216,10 @@ def _build_team_raw(rng, X, side, team, d, injuries, calib, qb_name, offense=Non
         P[f"{n} car"] = cc[:, i]; P[f"{n} rushY"] = cy[:, i]; P[f"{n} rushTD"] = rtdv[:, i]
     for n in set(rnames) | set(cnames):
         P[f"{n} ATD"] = ((P.get(f"{n} rushTD", 0) + P.get(f"{n} recTD", 0)) >= 1).astype(float)
+    modeled = {sig(n) for n in set(rnames) | set(cnames)}
     return P, {"pyds_f": round(fy, 3), "ryds_f": round(fr, 3), "rush_f": round(fc, 3), "games": g, "out": [k for k, v in play_p.items() if v == 0.0],
-               "questionable": [k for k, v in play_p.items() if 0 < v < 1]}
+               "questionable": [k for k, v in play_p.items() if 0 < v < 1],
+               "unmodeled_q": [k for k, v in play_p.items() if 0 < v < 1 and (offense is None or k in offense) and k not in modeled]}   # Questionable offensive players with no prop column (too little volume in the pbp window): say so instead of omitting silently
 
 
 def ladder(x):
@@ -248,4 +250,7 @@ if __name__ == "__main__":
         P["M"] = X[:, 0] - X[:, 1]; P["T"] = X[:, 0] + X[:, 1]; P["H"] = X[:, 0]; P["A"] = X[:, 1]
         allp[f"{r['away']}@{r['home']}"] = {"P": P, "meta": {r["home"]: mh, r["away"]: ma}}
         print(f"{r['away']}@{r['home']} ok", mh["out"], ma["out"], flush=True)
+        for tm, m in ((r["home"], mh), (r["away"], ma)):
+            if m["unmodeled_q"]:
+                print(f"  !! {tm}: Questionable SIN props (sin volumen en la ventana pbp): {m['unmodeled_q']}", flush=True)
     pickle.dump(allp, open(sd / "slate_props.pkl", "wb"))
