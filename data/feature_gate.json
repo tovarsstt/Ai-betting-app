@@ -1,0 +1,514 @@
+[
+ {
+  "grupos": [
+   "EPA"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 158.89,
+  "mse_con_capa": 158.73,
+  "delta_mse": -0.16,
+  "IC90": [
+   -1.84,
+   1.44
+  ],
+  "acierto_signo": 0.504,
+  "alpha": 10000.0
+ },
+ {
+  "grupos": [
+   "EPA"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 146.04,
+  "mse_con_capa": 147.06,
+  "delta_mse": 1.02,
+  "IC90": [
+   -0.82,
+   2.86
+  ],
+  "acierto_signo": 0.479,
+  "alpha": 1000.0
+ },
+ {
+  "grupos": [
+   "ESTILO"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 158.89,
+  "mse_con_capa": 158.93,
+  "delta_mse": 0.04,
+  "IC90": [
+   -1.65,
+   1.65
+  ],
+  "acierto_signo": 0.504,
+  "alpha": 10000.0
+ },
+ {
+  "grupos": [
+   "ESTILO"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 146.04,
+  "mse_con_capa": 146.12,
+  "delta_mse": 0.08,
+  "IC90": [
+   -1.02,
+   1.16
+  ],
+  "acierto_signo": 0.476,
+  "alpha": 10000.0
+ },
+ {
+  "grupos": [
+   "FTN"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 158.89,
+  "mse_con_capa": 158.62,
+  "delta_mse": -0.27,
+  "IC90": [
+   -2.02,
+   1.39
+  ],
+  "acierto_signo": 0.507,
+  "alpha": 5623.4
+ },
+ {
+  "grupos": [
+   "FTN"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 146.04,
+  "mse_con_capa": 146.79,
+  "delta_mse": 0.75,
+  "IC90": [
+   -0.65,
+   2.1
+  ],
+  "acierto_signo": 0.468,
+  "alpha": 1778.3
+ },
+ {
+  "grupos": [
+   "COACH"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 158.89,
+  "mse_con_capa": 158.85,
+  "delta_mse": -0.04,
+  "IC90": [
+   -1.69,
+   1.53
+  ],
+  "acierto_signo": 0.504,
+  "alpha": 10000.0
+ },
+ {
+  "grupos": [
+   "COACH"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 146.04,
+  "mse_con_capa": 146.29,
+  "delta_mse": 0.25,
+  "IC90": [
+   -0.82,
+   1.3
+  ],
+  "acierto_signo": 0.476,
+  "alpha": 10000.0
+ },
+ {
+  "grupos": [
+   "CONTRATO"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 158.89,
+  "mse_con_capa": 158.92,
+  "delta_mse": 0.03,
+  "IC90": [
+   -1.62,
+   1.59
+  ],
+  "acierto_signo": 0.504,
+  "alpha": 10000.0
+ },
+ {
+  "grupos": [
+   "CONTRATO"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 146.04,
+  "mse_con_capa": 146.26,
+  "delta_mse": 0.22,
+  "IC90": [
+   -0.86,
+   1.28
+  ],
+  "acierto_signo": 0.476,
+  "alpha": 10000.0
+ },
+ {
+  "grupos": [
+   "DESCANSO"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 158.89,
+  "mse_con_capa": 158.84,
+  "delta_mse": -0.05,
+  "IC90": [
+   -1.71,
+   1.53
+  ],
+  "acierto_signo": 0.504,
+  "alpha": 10000.0
+ },
+ {
+  "grupos": [
+   "DESCANSO"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 146.04,
+  "mse_con_capa": 146.27,
+  "delta_mse": 0.23,
+  "IC90": [
+   -0.84,
+   1.28
+  ],
+  "acierto_signo": 0.476,
+  "alpha": 10000.0
+ },
+ {
+  "grupos": [
+   "EPA",
+   "ESTILO",
+   "FTN",
+   "COACH",
+   "CONTRATO",
+   "DESCANSO"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 158.89,
+  "mse_con_capa": 158.79,
+  "delta_mse": -0.1,
+  "IC90": [
+   -1.83,
+   1.49
+  ],
+  "acierto_signo": 0.504,
+  "alpha": 10000.0
+ },
+ {
+  "grupos": [
+   "EPA",
+   "ESTILO",
+   "FTN",
+   "COACH",
+   "CONTRATO",
+   "DESCANSO"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 146.04,
+  "mse_con_capa": 146.16,
+  "delta_mse": 0.11,
+  "IC90": [
+   -1.43,
+   1.59
+  ],
+  "acierto_signo": 0.476,
+  "alpha": 3162.3
+ },
+ {
+  "grupos": [
+   "EPA"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 157.54,
+  "mse_con_capa": 157.43,
+  "delta_mse": -0.11,
+  "IC90": [
+   -0.97,
+   0.71
+  ],
+  "acierto_signo": 0.544,
+  "alpha": 1778.3
+ },
+ {
+  "grupos": [
+   "EPA"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 175.55,
+  "mse_con_capa": 174.83,
+  "delta_mse": -0.72,
+  "IC90": [
+   -1.79,
+   0.39
+  ],
+  "acierto_signo": 0.524,
+  "alpha": 10000.0
+ },
+ {
+  "grupos": [
+   "ESTILO"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 157.54,
+  "mse_con_capa": 157.09,
+  "delta_mse": -0.45,
+  "IC90": [
+   -0.87,
+   -0.03
+  ],
+  "acierto_signo": 0.533,
+  "alpha": 10000.0
+ },
+ {
+  "grupos": [
+   "ESTILO"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 175.55,
+  "mse_con_capa": 174.81,
+  "delta_mse": -0.74,
+  "IC90": [
+   -2.19,
+   0.69
+  ],
+  "acierto_signo": 0.521,
+  "alpha": 1778.3
+ },
+ {
+  "grupos": [
+   "FTN"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 157.54,
+  "mse_con_capa": 159.75,
+  "delta_mse": 2.21,
+  "IC90": [
+   0.13,
+   4.24
+  ],
+  "acierto_signo": 0.452,
+  "alpha": 562.3
+ },
+ {
+  "grupos": [
+   "FTN"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 175.55,
+  "mse_con_capa": 175.05,
+  "delta_mse": -0.5,
+  "IC90": [
+   -2.19,
+   1.27
+  ],
+  "acierto_signo": 0.524,
+  "alpha": 3162.3
+ },
+ {
+  "grupos": [
+   "DESCANSO"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 157.54,
+  "mse_con_capa": 157.56,
+  "delta_mse": 0.02,
+  "IC90": [
+   -0.44,
+   0.47
+  ],
+  "acierto_signo": 0.474,
+  "alpha": 1778.3
+ },
+ {
+  "grupos": [
+   "DESCANSO"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 175.55,
+  "mse_con_capa": 174.62,
+  "delta_mse": -0.93,
+  "IC90": [
+   -2.08,
+   0.25
+  ],
+  "acierto_signo": 0.524,
+  "alpha": 10000.0
+ },
+ {
+  "grupos": [
+   "EPA",
+   "ESTILO",
+   "FTN",
+   "COACH",
+   "CONTRATO",
+   "DESCANSO"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 157.54,
+  "mse_con_capa": 158.2,
+  "delta_mse": 0.66,
+  "IC90": [
+   -0.72,
+   2.04
+  ],
+  "acierto_signo": 0.489,
+  "alpha": 1778.3
+ },
+ {
+  "grupos": [
+   "EPA",
+   "ESTILO",
+   "FTN",
+   "COACH",
+   "CONTRATO",
+   "DESCANSO"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 175.55,
+  "mse_con_capa": 174.99,
+  "delta_mse": -0.56,
+  "IC90": [
+   -1.92,
+   0.85
+  ],
+  "acierto_signo": 0.524,
+  "alpha": 10000.0
+ }
+]
