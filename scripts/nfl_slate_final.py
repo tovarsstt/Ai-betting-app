@@ -67,7 +67,7 @@ def card(key, r, g, line, stake_odds, w_sim=None):
     w = tilt(M, T, p, t_tgt)
     sc = modal(H, A, w)
     out = {"game": key, "p_home": p, "p_sim": pw_sim, "p_mkt": mkt, "score": (float((w * A).sum()), float((w * H).sum())), "total": float((w * T).sum()),
-           "modal": [(int(a), int(b), float(pp)) for (b, a), pp in sc], "cover": None, "over": None, "ev": None, "props": {}}
+           "modal": [(int(a), int(b), float(pp)) for (b, a), pp in sc], "cover": None, "over": None, "ev": None, "props": {}, "line": line}
     if line.get("spread") is not None:
         out["cover"] = float((w * (M + line["spread"] > 0)).sum())
         if line.get("total") is not None: out["over"] = float((w * (T > line["total"])).sum())

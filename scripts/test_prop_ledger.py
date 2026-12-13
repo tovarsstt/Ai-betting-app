@@ -58,3 +58,16 @@ def test_contract_factor_scales_only_flagged_wr_and_rb_and_is_a_noop_at_one():
     off, hit2 = sp.apply_contract_factor(P, "DET", {"players": players, "factors": {"WR": {"factor": 1.0}, "RB": {"factor": 1.0}}})
     assert off["A.Brown recY"][0] == 100.0 and hit2 == ["A.Brown", "J.Gibbs"]          # flagged and recorded, but untouched
     assert sp.apply_contract_factor(P, "BAL", on)[1] == []                             # other team: nothing
+
+
+def test_grade_games_scores_sim_vs_market_and_counts_non_offensive_tds():
+    import pandas as pd
+    rows = [dict(game_id="g1", game_date="2026-12-13", home_team="DET", away_team="TEN", total_home_score=30, total_away_score=10, posteam="DET", td_team="DET", touchdown=0, **{"pass": 1}, rush=0, epa=0.2, yards_gained=25, interception=0, fumble_lost=0, sack=0),
+            dict(game_id="g1", game_date="2026-12-13", home_team="DET", away_team="TEN", total_home_score=30, total_away_score=10, posteam="TEN", td_team="DET", touchdown=1, **{"pass": 1}, rush=0, epa=-5.0, yards_gained=0, interception=1, fumble_lost=0, sack=0)]
+    led = {"fecha": "2026-12-13", "juegos": {"TEN@DET": {"p_home_sim": 0.9, "p_home_mkt": 0.8, "mean_home_sim": 28.0, "mean_away_sim": 17.0, "total_sim": 45.0, "total_line": 50.0, "spread": -7.0}}}
+    r = pl.grade_games(led, pd.DataFrame(rows))
+    g = r["juegos"][0]
+    assert g["real"] == [10, 30] and g["home_gano"] == 1.0 and g["cubre_home"] == 1.0 and g["over_real"] == 0.0
+    assert g["stats"]["DET"]["tds_no_ofensivos"] == 1 and g["stats"]["TEN"]["perdidas"] == 1
+    assert r["resumen"]["logloss_sim"] < r["resumen"]["logloss_mkt"]
+    assert r["resumen"]["mae_margen_sim"] == 9.0 and r["resumen"]["mae_margen_mkt"] == 13.0
