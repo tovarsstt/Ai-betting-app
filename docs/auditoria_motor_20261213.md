@@ -20,3 +20,9 @@ Revisado como código ajeno: solo cuenta lo que reproduje con datos crudos del r
 ## Mejoras
 Hechas: pesos del sim a 0, ruta de Mac, avisos de clima y de Questionable sin props, dominio de domos, y `scripts/prop_ledger.py` (guarda cada predicción de props antes del juego y la califica contra el pbp real: media simulada vs real, cobertura p10 a p90, Brier de ATD; selecciona por la media simulada para no sesgar).
 Pendiente, necesita datos reales que aún no existen: recalibrar `recY` y `passY` juntos. Midiendo con la media real 2026 y eligiendo por la media simulada: recY sim/real 0.87 (n=50), rushY 0.91 (n=28), passY 1.06 (n=19). Señal en la dirección de 2, pero ruidosa; con el ledger de props se ajusta el k con resultados fuera de muestra en vez de promedios de temporada.
+
+## Actualizacion: limite lineal y contrato (2026-12-13)
+
+- `feature_gate.py` ahora corre dos estimadores sobre los mismos folds walk-forward: Ridge y HistGradientBoosting (profundidad 2, regularizado). El no lineal NO mejora al cierre en ninguna capa (margen y total); en ESTILO 2024 margen empeora +6.0 MSE (IC90 [2.2, 9.9]) y en FTN 2025-26 +3.9 ([1.6, 6.4]). Ninguna capa entra al simulador.
+- `contract_effect.py`: efecto de ultimo anio de contrato por jugador (no el de equipo). WR final -6.5 yds (p<0.001), RB -4.6 (p=0.003), signo contrario a "motivacion". Entre titulares no pasa la puerta de estabilidad por periodos, asi que el factor integrado es 1.0 (`aplica: false`). Los jugadores marcados se guardan en `data/prop_ledger/*.json` (`_contract_final`) para validar fuera de muestra.
+- No hay clausulas de incentivos en datos publicos (OverTheCap solo trae APY, años y garantizados). Formaciones/cobertura (participation) solo hasta 2025.

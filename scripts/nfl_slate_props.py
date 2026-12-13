@@ -169,9 +169,36 @@ def calibrate_props(P: dict) -> dict:
     return out
 
 
+_CONTRACT = None
+
+
+def contract_flags() -> dict:
+    """data/contract_flags.json (scripts/contract_effect.py): WR/RB whose contract ends this season + the factor measured for their position (1.0 unless significant and stable)."""
+    global _CONTRACT
+    if _CONTRACT is None:
+        f = ROOT / "data" / "contract_flags.json"
+        _CONTRACT = json.loads(f.read_text()) if f.exists() else {"factors": {}, "players": []}
+    return _CONTRACT
+
+
+def apply_contract_factor(P: dict, team: str, flags: dict) -> tuple[dict, list]:
+    """scale the yardage of WR (recY) / RB (rushY) in the final year of their contract by the measured factor; returns (new P, names flagged and modeled). No-op while the factor is 1.0."""
+    fl = {(x["team"], x["sig"]): x["pos"] for x in flags.get("players", [])}
+    stat = {"WR": " recY", "RB": " rushY"}
+    out, hit = dict(P), []
+    for k, v in P.items():
+        for pos, suf in stat.items():
+            if k.endswith(suf) and "Others" not in k and fl.get((team, sig(k[:-len(suf)]))) == pos:
+                hit.append(k[:-len(suf)])
+                f = float((flags.get("factors", {}).get(pos) or {}).get("factor", 1.0))
+                if f != 1.0: out[k] = np.asarray(v, float) * f
+    return out, hit
+
+
 def build_team(rng, X, side, team, d, injuries, calib, qb_name, offense=None, posted=False, season_blend=None):
     P, info = _build_team_raw(rng, X, side, team, d, injuries, calib, qb_name, offense, posted, season_blend)
-    return calibrate_props(P), info
+    P, hit = apply_contract_factor(calibrate_props(P), team, contract_flags())
+    return P, {**info, "contract_final": hit}
 
 
 def _build_team_raw(rng, X, side, team, d, injuries, calib, qb_name, offense=None, posted=False, season_blend=None):

@@ -17,7 +17,7 @@
    1.44
   ],
   "acierto_signo": 0.504,
-  "alpha": 10000.0
+  "modelo": "ridge"
  },
  {
   "grupos": [
@@ -38,7 +38,48 @@
    2.86
   ],
   "acierto_signo": 0.479,
-  "alpha": 1000.0
+  "modelo": "ridge"
+ },
+ {
+  "grupos": [
+   "EPA"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 158.89,
+  "mse_con_capa": 158.3,
+  "delta_mse": -0.59,
+  "IC90": [
+   -5.25,
+   4.05
+  ],
+  "acierto_signo": 0.533,
+  "modelo": "hgb"
+ },
+ {
+  "grupos": [
+   "EPA"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 146.04,
+  "mse_con_capa": 147.79,
+  "delta_mse": 1.75,
+  "IC90": [
+   -1.32,
+   4.86
+  ],
+  "acierto_signo": 0.491,
+  "modelo": "hgb"
  },
  {
   "grupos": [
@@ -58,7 +99,7 @@
    1.65
   ],
   "acierto_signo": 0.504,
-  "alpha": 10000.0
+  "modelo": "ridge"
  },
  {
   "grupos": [
@@ -79,7 +120,48 @@
    1.16
   ],
   "acierto_signo": 0.476,
-  "alpha": 10000.0
+  "modelo": "ridge"
+ },
+ {
+  "grupos": [
+   "ESTILO"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 158.89,
+  "mse_con_capa": 164.9,
+  "delta_mse": 6.01,
+  "IC90": [
+   2.2,
+   9.88
+  ],
+  "acierto_signo": 0.452,
+  "modelo": "hgb"
+ },
+ {
+  "grupos": [
+   "ESTILO"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 146.04,
+  "mse_con_capa": 147.01,
+  "delta_mse": 0.97,
+  "IC90": [
+   -1.37,
+   3.34
+  ],
+  "acierto_signo": 0.521,
+  "modelo": "hgb"
  },
  {
   "grupos": [
@@ -99,7 +181,7 @@
    1.39
   ],
   "acierto_signo": 0.507,
-  "alpha": 5623.4
+  "modelo": "ridge"
  },
  {
   "grupos": [
@@ -120,7 +202,48 @@
    2.1
   ],
   "acierto_signo": 0.468,
-  "alpha": 1778.3
+  "modelo": "ridge"
+ },
+ {
+  "grupos": [
+   "FTN"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 158.89,
+  "mse_con_capa": 162.93,
+  "delta_mse": 4.04,
+  "IC90": [
+   -0.46,
+   8.4
+  ],
+  "acierto_signo": 0.463,
+  "modelo": "hgb"
+ },
+ {
+  "grupos": [
+   "FTN"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 146.04,
+  "mse_con_capa": 149.98,
+  "delta_mse": 3.94,
+  "IC90": [
+   1.63,
+   6.38
+  ],
+  "acierto_signo": 0.421,
+  "modelo": "hgb"
  },
  {
   "grupos": [
@@ -140,7 +263,7 @@
    1.53
   ],
   "acierto_signo": 0.504,
-  "alpha": 10000.0
+  "modelo": "ridge"
  },
  {
   "grupos": [
@@ -161,7 +284,48 @@
    1.3
   ],
   "acierto_signo": 0.476,
-  "alpha": 10000.0
+  "modelo": "ridge"
+ },
+ {
+  "grupos": [
+   "COACH"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 158.89,
+  "mse_con_capa": 161.43,
+  "delta_mse": 2.54,
+  "IC90": [
+   -2.26,
+   7.29
+  ],
+  "acierto_signo": 0.485,
+  "modelo": "hgb"
+ },
+ {
+  "grupos": [
+   "COACH"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 146.04,
+  "mse_con_capa": 147.65,
+  "delta_mse": 1.61,
+  "IC90": [
+   -1.16,
+   4.22
+  ],
+  "acierto_signo": 0.485,
+  "modelo": "hgb"
  },
  {
   "grupos": [
@@ -181,7 +345,7 @@
    1.59
   ],
   "acierto_signo": 0.504,
-  "alpha": 10000.0
+  "modelo": "ridge"
  },
  {
   "grupos": [
@@ -202,7 +366,48 @@
    1.28
   ],
   "acierto_signo": 0.476,
-  "alpha": 10000.0
+  "modelo": "ridge"
+ },
+ {
+  "grupos": [
+   "CONTRATO"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 158.89,
+  "mse_con_capa": 160.9,
+  "delta_mse": 2.01,
+  "IC90": [
+   0.11,
+   3.8
+  ],
+  "acierto_signo": 0.445,
+  "modelo": "hgb"
+ },
+ {
+  "grupos": [
+   "CONTRATO"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 146.04,
+  "mse_con_capa": 145.98,
+  "delta_mse": -0.06,
+  "IC90": [
+   -1.37,
+   1.27
+  ],
+  "acierto_signo": 0.476,
+  "modelo": "hgb"
  },
  {
   "grupos": [
@@ -222,7 +427,7 @@
    1.53
   ],
   "acierto_signo": 0.504,
-  "alpha": 10000.0
+  "modelo": "ridge"
  },
  {
   "grupos": [
@@ -243,7 +448,48 @@
    1.28
   ],
   "acierto_signo": 0.476,
-  "alpha": 10000.0
+  "modelo": "ridge"
+ },
+ {
+  "grupos": [
+   "DESCANSO"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 158.89,
+  "mse_con_capa": 159.16,
+  "delta_mse": 0.27,
+  "IC90": [
+   -1.84,
+   2.3
+  ],
+  "acierto_signo": 0.485,
+  "modelo": "hgb"
+ },
+ {
+  "grupos": [
+   "DESCANSO"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 146.04,
+  "mse_con_capa": 146.41,
+  "delta_mse": 0.37,
+  "IC90": [
+   -1.08,
+   1.82
+  ],
+  "acierto_signo": 0.491,
+  "modelo": "hgb"
  },
  {
   "grupos": [
@@ -268,7 +514,7 @@
    1.49
   ],
   "acierto_signo": 0.504,
-  "alpha": 10000.0
+  "modelo": "ridge"
  },
  {
   "grupos": [
@@ -294,7 +540,58 @@
    1.59
   ],
   "acierto_signo": 0.476,
-  "alpha": 3162.3
+  "modelo": "ridge"
+ },
+ {
+  "grupos": [
+   "EPA",
+   "ESTILO",
+   "FTN",
+   "COACH",
+   "CONTRATO",
+   "DESCANSO"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 158.89,
+  "mse_con_capa": 162.0,
+  "delta_mse": 3.11,
+  "IC90": [
+   -0.96,
+   6.98
+  ],
+  "acierto_signo": 0.471,
+  "modelo": "hgb"
+ },
+ {
+  "grupos": [
+   "EPA",
+   "ESTILO",
+   "FTN",
+   "COACH",
+   "CONTRATO",
+   "DESCANSO"
+  ],
+  "objetivo": "err_margin",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 146.04,
+  "mse_con_capa": 147.73,
+  "delta_mse": 1.69,
+  "IC90": [
+   -1.17,
+   4.57
+  ],
+  "acierto_signo": 0.498,
+  "modelo": "hgb"
  },
  {
   "grupos": [
@@ -314,7 +611,7 @@
    0.71
   ],
   "acierto_signo": 0.544,
-  "alpha": 1778.3
+  "modelo": "ridge"
  },
  {
   "grupos": [
@@ -335,7 +632,48 @@
    0.39
   ],
   "acierto_signo": 0.524,
-  "alpha": 10000.0
+  "modelo": "ridge"
+ },
+ {
+  "grupos": [
+   "EPA"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 157.54,
+  "mse_con_capa": 159.12,
+  "delta_mse": 1.58,
+  "IC90": [
+   -1.35,
+   4.5
+  ],
+  "acierto_signo": 0.482,
+  "modelo": "hgb"
+ },
+ {
+  "grupos": [
+   "EPA"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 175.55,
+  "mse_con_capa": 176.6,
+  "delta_mse": 1.05,
+  "IC90": [
+   -1.1,
+   3.35
+  ],
+  "acierto_signo": 0.511,
+  "modelo": "hgb"
  },
  {
   "grupos": [
@@ -355,7 +693,7 @@
    -0.03
   ],
   "acierto_signo": 0.533,
-  "alpha": 10000.0
+  "modelo": "ridge"
  },
  {
   "grupos": [
@@ -376,7 +714,48 @@
    0.69
   ],
   "acierto_signo": 0.521,
-  "alpha": 1778.3
+  "modelo": "ridge"
+ },
+ {
+  "grupos": [
+   "ESTILO"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 157.54,
+  "mse_con_capa": 158.02,
+  "delta_mse": 0.48,
+  "IC90": [
+   -1.84,
+   2.78
+  ],
+  "acierto_signo": 0.485,
+  "modelo": "hgb"
+ },
+ {
+  "grupos": [
+   "ESTILO"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 175.55,
+  "mse_con_capa": 175.61,
+  "delta_mse": 0.06,
+  "IC90": [
+   -2.81,
+   2.97
+  ],
+  "acierto_signo": 0.515,
+  "modelo": "hgb"
  },
  {
   "grupos": [
@@ -396,7 +775,7 @@
    4.24
   ],
   "acierto_signo": 0.452,
-  "alpha": 562.3
+  "modelo": "ridge"
  },
  {
   "grupos": [
@@ -417,7 +796,48 @@
    1.27
   ],
   "acierto_signo": 0.524,
-  "alpha": 3162.3
+  "modelo": "ridge"
+ },
+ {
+  "grupos": [
+   "FTN"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 157.54,
+  "mse_con_capa": 158.84,
+  "delta_mse": 1.3,
+  "IC90": [
+   -2.48,
+   5.18
+  ],
+  "acierto_signo": 0.482,
+  "modelo": "hgb"
+ },
+ {
+  "grupos": [
+   "FTN"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 175.55,
+  "mse_con_capa": 176.65,
+  "delta_mse": 1.1,
+  "IC90": [
+   -1.6,
+   3.89
+  ],
+  "acierto_signo": 0.521,
+  "modelo": "hgb"
  },
  {
   "grupos": [
@@ -437,7 +857,7 @@
    0.47
   ],
   "acierto_signo": 0.474,
-  "alpha": 1778.3
+  "modelo": "ridge"
  },
  {
   "grupos": [
@@ -458,7 +878,48 @@
    0.25
   ],
   "acierto_signo": 0.524,
-  "alpha": 10000.0
+  "modelo": "ridge"
+ },
+ {
+  "grupos": [
+   "DESCANSO"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 157.54,
+  "mse_con_capa": 158.87,
+  "delta_mse": 1.33,
+  "IC90": [
+   -0.09,
+   2.74
+  ],
+  "acierto_signo": 0.474,
+  "modelo": "hgb"
+ },
+ {
+  "grupos": [
+   "DESCANSO"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 175.55,
+  "mse_con_capa": 174.6,
+  "delta_mse": -0.95,
+  "IC90": [
+   -2.1,
+   0.23
+  ],
+  "acierto_signo": 0.524,
+  "modelo": "hgb"
  },
  {
   "grupos": [
@@ -483,7 +944,7 @@
    2.04
   ],
   "acierto_signo": 0.489,
-  "alpha": 1778.3
+  "modelo": "ridge"
  },
  {
   "grupos": [
@@ -509,6 +970,57 @@
    0.85
   ],
   "acierto_signo": 0.524,
-  "alpha": 10000.0
+  "modelo": "ridge"
+ },
+ {
+  "grupos": [
+   "EPA",
+   "ESTILO",
+   "FTN",
+   "COACH",
+   "CONTRATO",
+   "DESCANSO"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2023,
+  "test": [
+   2024
+  ],
+  "n_test": 272,
+  "mse_mercado": 157.54,
+  "mse_con_capa": 157.99,
+  "delta_mse": 0.45,
+  "IC90": [
+   -3.9,
+   4.75
+  ],
+  "acierto_signo": 0.5,
+  "modelo": "hgb"
+ },
+ {
+  "grupos": [
+   "EPA",
+   "ESTILO",
+   "FTN",
+   "COACH",
+   "CONTRATO",
+   "DESCANSO"
+  ],
+  "objetivo": "err_total",
+  "train_hasta": 2024,
+  "test": [
+   2025,
+   2026
+  ],
+  "n_test": 466,
+  "mse_mercado": 175.55,
+  "mse_con_capa": 178.06,
+  "delta_mse": 2.51,
+  "IC90": [
+   -0.78,
+   5.93
+  ],
+  "acierto_signo": 0.524,
+  "modelo": "hgb"
  }
 ]

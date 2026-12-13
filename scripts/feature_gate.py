@@ -120,19 +120,27 @@ def cols_for(D: pd.DataFrame, groups: list[str], target: str) -> list[str]:
     return c
 
 
-def evaluate(D: pd.DataFrame, groups: list[str], target: str, folds=((2023, (2024,)), (2024, (2025, 2026)))) -> list[dict]:
+def _fit(model: str, X: pd.DataFrame, y: pd.Series):
+    """ridge = lineal; hgb = no lineal (arboles poco profundos, muy regularizados: 1281 juegos no dan para mas)."""
+    if model == "hgb":
+        from sklearn.ensemble import HistGradientBoostingRegressor
+        return HistGradientBoostingRegressor(max_depth=2, max_iter=80, learning_rate=0.03, min_samples_leaf=40, l2_regularization=5.0, random_state=7).fit(X, y)
     from sklearn.linear_model import RidgeCV
+    return RidgeCV(alphas=np.logspace(0, 4, 17)).fit(X, y)
+
+
+def evaluate(D: pd.DataFrame, groups: list[str], target: str, folds=((2023, (2024,)), (2024, (2025, 2026))), model: str = "ridge") -> list[dict]:
     cols, out, rng = cols_for(D, groups, target), [], np.random.default_rng(7)
     for last_train, test_years in folds:
         tr, te = D[D.season <= last_train], D[D.season.isin(test_years)]
         mu, sd = tr[cols].mean(), tr[cols].std().replace(0, 1)
-        m = RidgeCV(alphas=np.logspace(0, 4, 17)).fit((tr[cols] - mu) / sd, tr[target] - tr[target].mean())
+        m = _fit(model, (tr[cols] - mu) / sd, tr[target] - tr[target].mean())
         pred = m.predict((te[cols] - mu) / sd) + tr[target].mean()
         e0, e1 = te[target].to_numpy() ** 2, (te[target].to_numpy() - pred) ** 2
         d = e1 - e0; bs = [rng.choice(d, len(d)).mean() for _ in range(3000)]
         hit = float((np.sign(pred) == np.sign(te[target])).mean())
         out.append({"grupos": groups, "objetivo": target, "train_hasta": last_train, "test": list(test_years), "n_test": len(te), "mse_mercado": round(float(e0.mean()), 2), "mse_con_capa": round(float(e1.mean()), 2),
-                    "delta_mse": round(float(d.mean()), 2), "IC90": [round(float(np.percentile(bs, 5)), 2), round(float(np.percentile(bs, 95)), 2)], "acierto_signo": round(hit, 3), "alpha": round(float(m.alpha_), 1)})
+                    "delta_mse": round(float(d.mean()), 2), "IC90": [round(float(np.percentile(bs, 5)), 2), round(float(np.percentile(bs, 95)), 2)], "acierto_signo": round(hit, 3), "modelo": model})
     return out
 
 
@@ -142,6 +150,6 @@ if __name__ == "__main__":
     for tgt in ("err_margin", "err_total"):
         for gr in (["EPA"], ["ESTILO"], ["FTN"], ["COACH"], ["CONTRATO"], ["DESCANSO"], ["EPA", "ESTILO", "FTN", "COACH", "CONTRATO", "DESCANSO"]):
             if not cols_for(D, gr, tgt): continue
-            for r in evaluate(D, gr, tgt):
-                res.append(r); print(f"{tgt:10s} {'+'.join(gr):42s} train<={r['train_hasta']} test {r['test']} n={r['n_test']:3d} MSE mercado {r['mse_mercado']:7.2f} con capa {r['mse_con_capa']:7.2f} delta {r['delta_mse']:+6.2f} IC90 {r['IC90']} signo {r['acierto_signo']}")
+            for r in [x for mdl in ("ridge", "hgb") for x in evaluate(D, gr, tgt, model=mdl)]:
+                res.append(r); print(f"{r['modelo']:5s} {tgt:10s} {'+'.join(gr):42s} train<={r['train_hasta']} test {r['test']} n={r['n_test']:3d} MSE mercado {r['mse_mercado']:7.2f} con capa {r['mse_con_capa']:7.2f} delta {r['delta_mse']:+6.2f} IC90 {r['IC90']} signo {r['acierto_signo']}")
     (ROOT / "data" / "feature_gate.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))

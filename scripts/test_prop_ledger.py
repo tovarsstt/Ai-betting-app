@@ -46,3 +46,15 @@ def test_snapshot_skips_others_and_keeps_atd_probability():
                               "DET|J.Gibbs ATD": np.array([1.0, 0.0, 0.0, 1.0]), "M": np.array([1.0])}}}
     s = pl.snapshot(allp)["TEN@DET"]
     assert s["DET|J.Goff passY"][0] == 300.0 and s["DET|J.Gibbs ATD"] == 0.5 and not any("Others" in k or k == "M" for k in s)
+
+
+def test_contract_factor_scales_only_flagged_wr_and_rb_and_is_a_noop_at_one():
+    import nfl_slate_props as sp
+    P = {"A.Brown recY": np.array([100.0]), "J.Gibbs rushY": np.array([60.0]), "C.Tate recY": np.array([50.0]), "Others  recY": np.array([30.0])}
+    players = [{"team": "DET", "sig": sp.sig("A.Brown"), "pos": "WR"}, {"team": "DET", "sig": sp.sig("J.Gibbs"), "pos": "RB"}]
+    on = {"players": players, "factors": {"WR": {"factor": 0.9}, "RB": {"factor": 0.95}}}
+    out, hit = sp.apply_contract_factor(P, "DET", on)
+    assert out["A.Brown recY"][0] == 90.0 and abs(out["J.Gibbs rushY"][0] - 57.0) < 1e-9 and out["C.Tate recY"][0] == 50.0 and hit == ["A.Brown", "J.Gibbs"]
+    off, hit2 = sp.apply_contract_factor(P, "DET", {"players": players, "factors": {"WR": {"factor": 1.0}, "RB": {"factor": 1.0}}})
+    assert off["A.Brown recY"][0] == 100.0 and hit2 == ["A.Brown", "J.Gibbs"]          # flagged and recorded, but untouched
+    assert sp.apply_contract_factor(P, "BAL", on)[1] == []                             # other team: nothing

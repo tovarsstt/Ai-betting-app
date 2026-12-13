@@ -33,6 +33,7 @@ def snapshot(allp: dict) -> dict:
             elif stat == "ATD":
                 g[k] = round(float(np.asarray(a, float).mean()), 4)
         out[game] = g
+        out[game]["_contract_final"] = sorted({f"{tm}|{n}" for tm, m in v.get("meta", {}).items() for n in m.get("contract_final", [])})   # flagged players: lets grade() test the contract-year effect on real results
     return out
 
 
@@ -59,6 +60,7 @@ def grade(ledger: dict, act: dict) -> dict:
     rows = {s: [] for s in STATS}; atd = []
     for game, g in ledger["games"].items():
         for k, v in g.items():
+            if k.startswith("_"): continue
             team, rest = k.split("|", 1); name, stat = rest.rsplit(" ", 1)
             a = act.get((team, name), {})
             if stat == "ATD":
