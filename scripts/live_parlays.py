@@ -49,7 +49,7 @@ def live_state() -> dict:
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument("tickets"); ap.add_argument("--dir", default=None); ap.add_argument("--n", type=int, default=300_000); ap.add_argument("--m", type=float, default=8.0)
+    ap = argparse.ArgumentParser(); ap.add_argument("tickets"); ap.add_argument("--dir", default=None); ap.add_argument("--n", type=int, default=300_000); ap.add_argument("--m", type=float, default=8.0); ap.add_argument("--score", action="append", default=[], help="corrige el marcador de ESPN (va con retraso): KC@CIN=13-20 (visitante-local)")
     a = ap.parse_args(argv)
     import pickle
     import nfl_sim_service as ns
@@ -57,7 +57,10 @@ def main(argv=None):
     from nfl_slate_report import dk_lines, devig_ml
     from nfl_slate_props import latest_slate_dir, load_pbp
     sd = Path(a.dir or latest_slate_dir()); allp = pickle.load(open(sd / "slate_props.pkl", "rb")); summ = {f"{r['away']}@{r['home']}": r for r in json.loads((sd / "slate_summary.json").read_text())}
-    T = json.loads(Path(a.tickets).read_text())["tickets"]; live = live_state(); rng = np.random.default_rng(11)
+    T = json.loads(Path(a.tickets).read_text())["tickets"]; live = live_state()
+    for o in a.score:
+        g, sc = o.split("="); live[g]["a"], live[g]["h"] = (int(x) for x in sc.split("-"))
+    rng = np.random.default_rng(11)
     logs = pd.read_parquet(HERE.parent / "data" / "nfl_player_logs.parquet"); logs = logs[logs.season == logs.season.max()]
     pbp = load_pbp(None); pbp = pbp[pbp.season == pbp.season.max()] if "season" in pbp else pbp
     import nfl_slate_final as nf
