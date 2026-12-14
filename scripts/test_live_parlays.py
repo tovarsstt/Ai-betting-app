@@ -17,3 +17,11 @@ def test_shrink_factor_is_one_without_history_and_pulls_towards_the_real_average
     assert lp.shrink_factor(100, 50, 8, 8) == 0.75           # mitad y mitad: (100+50)/2 / 100
     assert lp.shrink_factor(100, 50, 8, 1e9) > 0.999          # m enorme = sim cruda
     assert abs(lp.shrink_p(0.3, 5, 10, 10) - 0.4) < 1e-9
+
+
+def test_remaining_count_scales_with_time_left():
+    import numpy as np
+    from live_parlays import remaining_count
+    x = np.full(200_000, 2.0)
+    assert abs(remaining_count(x, 0.5, np.random.default_rng(1)).mean() - 1.0) < 0.02
+    assert remaining_count(x, 0.0, np.random.default_rng(1)).sum() == 0

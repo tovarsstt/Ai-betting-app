@@ -5,6 +5,7 @@
 
 TICKETS.json (privado, fuera del repo): {"tickets": {"A": {"stake": 5, "pay": 56.15, "legs": [LEG, ...]}}}
   LEG = {"t":"yds","g":"IND@PHI","tm":"IND","pl":"Taylor","stat":"rushY","line":70.5,"cur":17}      yardas del jugador (suma lo ya hecho + lo que queda)
+      | {"t":"cnt","g":"BUF@GB","tm":"GB","pl":"Love","stat":"passTD","line":1.5,"cur":1}                 conteo (TD de pase): cur + los que faltan > line
       | {"t":"atd","g":"KC@CIN","tm":"KC","pl":"Kelce"}                                            touchdown en cualquier momento (aun sin anotar)
       | {"t":"ml","g":"DEN@NYJ","side":"away"} | {"t":"spread","g":"ATL@CLE","side":"home","line":-11.5} | {"t":"tt","g":"CHI@MIA","side":"away","line":32.5}
 Estado en vivo (marcador, reloj) viene de ESPN. Lo que queda del juego: x_rem = f*mu + sqrt(f)*(x-mu) (movimiento browniano: la media escala con el tiempo, la desviacion con su raiz), lo que conserva la correlacion guion/jugador.
@@ -22,6 +23,11 @@ def remaining(x: np.ndarray, w: np.ndarray, f: float) -> np.ndarray:
     """lo que queda de una variable acumulada cuando falta la fraccion f del juego (f=1: el juego completo)"""
     mu = float((w * x).sum())
     return f * mu + np.sqrt(f) * (x - mu)
+
+
+def remaining_count(x: np.ndarray, f: float, rng) -> np.ndarray:
+    """TD o conteos que faltan: Poisson con la tasa simulada de cada juego por la fraccion que queda"""
+    return rng.poisson(np.maximum(x, 0.0) * f)
 
 
 def shrink_factor(sim_mean: float, real_mean: float, n: int, m: float) -> float:
@@ -82,6 +88,7 @@ def main(argv=None):
             return mg > (l.get("line", 0) * -1 if l["t"] == "spread" else 0)
         key = next(k for k in P if k.startswith(l["tm"] + "|") and l["pl"].lower() in k.lower() and k.endswith(" " + ("ATD" if l["t"] == "atd" else l["stat"])))
         x = np.asarray(P[key], float); pre = float((w * x).sum())
+        if l["t"] == "cnt": return (l["cur"] + remaining_count(x[ix], f, rng)) > l["line"] if f < 1 else x[ix] > l["line"]
         if l["t"] == "atd":
             nm = key.split("|", 1)[1].rsplit(" ", 1)[0]; d = pbp[(pbp.posteam == l["tm"]) & ((pbp.rusher_player_name == nm) | (pbp.receiver_player_name == nm))]
             n, td = d.game_id.nunique(), d[((d.rush_touchdown == 1) | (d.pass_touchdown == 1))].game_id.nunique()
