@@ -164,9 +164,19 @@ def calibrate_props(P: dict) -> dict:
     for k, v in P.items():
         stat = k.rsplit(" ", 1)[-1]; c = _PROPS_CAL.get(stat)
         if c is None: out[k] = v; continue
-        a = np.asarray(v, float); med = float(np.median(a))
+        a = np.asarray(v, float)
+        if "a" in c: out[k] = _recal_binary(a, c["a"], c["b"]); continue
+        med = float(np.median(a))
         out[k] = np.maximum(c["k"] * (med + c["s"] * (a - med)), 0.0)
     return out
+
+
+def _recal_binary(a: np.ndarray, ca: float, cb: float) -> np.ndarray:
+    """Move the mean of a 0/1 array to sigmoid(ca + cb*logit(mean)) by thinning ones or adding ones, so rows stay binary and joint structure with other legs mostly survives."""
+    p = float(np.clip(a.mean(), 1e-3, 1 - 1e-3)); q = 1.0 / (1.0 + np.exp(-(ca + cb * np.log(p / (1 - p)))))
+    u = np.random.default_rng(0).random(a.shape)
+    if q < p: return np.where(a > 0, (u < q / p).astype(float), 0.0)
+    return np.where(a > 0, 1.0, (u < (q - p) / (1 - p)).astype(float))
 
 
 _CONTRACT = None

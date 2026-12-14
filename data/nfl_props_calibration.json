@@ -28,6 +28,16 @@
     "k": 0.81,
     "s": 1.0
    }
+  },
+  "rec": {
+   "k": 0.911,
+   "s": 1.0,
+   "test": "semanas 3-14 (n=2309 jugador-juego); ajuste hasta sem 9, prueba 10-14: sesgo +0.28 -> +0.02, MAE 1.60 -> 1.54, banda p10-p90 89% -> 84%"
+  },
+  "ATD": {
+   "a": -0.35,
+   "b": 0.616,
+   "test": "semanas 3-14 (n=2826); p' = sigmoid(a + b*logit(p)). Crudo: 3% pegaba 9%, 52% pegaba 39% (sobredispersion, pendiente 0.62). Ajuste hasta sem 9, prueba 10-14: log-loss 0.5063 -> 0.5007, Brier 0.1618 -> 0.1624 (plano)"
   }
  },
  "how": "v' = k * (median + s * (v - median)), floored at 0, applied per player array in nfl_slate_props.build_team; NFL_PROPS_CAL=0 disables"

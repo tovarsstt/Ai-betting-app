@@ -64,3 +64,17 @@ def test_games_loader_is_cached_per_file_state(tmp_path, monkeypatch):
     assert a is b and len(calls) == 1 and int(a.hs.iloc[0]) == 17
     with gzip.open(f, "wt") as fh: fh.write(cols + "g1,2026,REG,1,2026-09-10,AAA,BBB,31,3,Home\n")      # file changed -> reloaded
     assert int(NE._games((2026,)).hs.iloc[0]) == 31 and len(calls) == 2
+
+
+def test_props_calibration_pulls_atd_toward_base_rate_and_keeps_binary():
+    rng = np.random.default_rng(3); n = 20000
+    P = {"A.Low ATD": (rng.random(n) < 0.03).astype(float), "B.High ATD": (rng.random(n) < 0.60).astype(float)}
+    out = sp.calibrate_props(P)
+    assert out["A.Low ATD"].mean() > P["A.Low ATD"].mean() + 0.02            # longshots were under-priced
+    assert out["B.High ATD"].mean() < P["B.High ATD"].mean() - 0.04          # favorites were over-priced
+    assert set(np.unique(out["B.High ATD"])) <= {0.0, 1.0}
+
+
+def test_props_calibration_scales_receptions_down():
+    P = {"X.Rec rec": np.array([2.0, 4.0, 6.0, 8.0])}
+    assert sp.calibrate_props(P)["X.Rec rec"].mean() < 5.0
