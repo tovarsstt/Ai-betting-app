@@ -25,3 +25,9 @@ def test_remaining_count_scales_with_time_left():
     x = np.full(200_000, 2.0)
     assert abs(remaining_count(x, 0.5, np.random.default_rng(1)).mean() - 1.0) < 0.02
     assert remaining_count(x, 0.0, np.random.default_rng(1)).sum() == 0
+
+
+def test_remaining_yards_can_not_go_negative_after_clipping():
+    import numpy as np
+    x = np.array([0.0, 10.0, 200.0]); w = np.full(3, 1 / 3)
+    assert (np.maximum(lp.remaining(x, w, 0.1), 0.0) >= 0).all()

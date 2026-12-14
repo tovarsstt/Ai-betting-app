@@ -97,7 +97,7 @@ def main(argv=None):
         col = {"passY": "passing_yards", "rushY": "rushing_yards", "recY": "receiving_yards"}[l["stat"]]
         r = logs[(logs.team == l["tm"]) & logs.player_display_name.str.contains(l.get("hist", l["pl"]), case=False, regex=False)][col]
         fac = shrink_factor(pre, float(r.mean()) if len(r) else 0.0, len(r), m); l["_info"] = f"{key} media sim {pre:.0f} real {r.mean():.0f} (n={len(r)}) factor {fac:.2f}"
-        y = np.maximum(x * fac, 0.0); y = remaining(y, w, f)[ix] if f < 1 else y[ix]
+        y = np.maximum(x * fac, 0.0); y = np.maximum(remaining(y, w, f), 0.0)[ix] if f < 1 else y[ix]
         return (l["cur"] + y) > l["line"] if f < 1 else y > l["line"]
     out, won = {}, {}
     for name, t in T.items():
