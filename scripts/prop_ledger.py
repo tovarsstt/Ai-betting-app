@@ -3,6 +3,7 @@
 
   python3 scripts/prop_ledger.py save  [--dir SLATE_DIR]            -> data/prop_ledger/YYYYMMDD.json (media, p10, mediana, p90 por jugador y P(ATD))
   python3 scripts/prop_ledger.py grade YYYYMMDD [--pbp FILE.csv.gz] -> compara con el pbp de nflverse (que sale la manana siguiente) y escribe data/prop_ledger/YYYYMMDD_grade.json
+  python3 scripts/prop_ledger.py grade YYYYMMDD --espn                -> igual, pero con los box scores de ESPN (disponibles al terminar el juego; el pbp tarda 1 a 2 dias)
 
 Calificacion sin sesgo de seleccion: los jugadores se eligen por la media SIMULADA (no por lo que hicieron), y se compara media simulada vs real, cobertura p10-p90 y Brier de ATD.
 Nombres: mismas siglas del pbp ('J.Goff'), asi que el cruce no depende de adivinar nombres."""
@@ -103,6 +104,64 @@ def actuals(pbp: pd.DataFrame, date: str) -> dict:
     return res
 
 
+_SUFFIX = (" Jr.", " Sr.", " III", " II", " IV")
+
+
+def resolve_name(full: dict, team: str, lname: str):
+    """nombre del ledger ('J.Burrow', 'Bi.Robinson', 'A.St. Brown') -> stats del box score de ESPN {nombre completo: stats}; None si no aparece (no jugo o sin toques)"""
+    pfx, _, last = lname.partition(".")
+    hits = []
+    for (tm, nm), v in full.items():
+        if tm != team: continue
+        for suf in _SUFFIX: nm = nm.replace(suf, "")
+        p = nm.split(" ", 1)
+        if len(p) == 2 and p[1].strip().lower() == last.strip().lower() and p[0].lower().startswith(pfx.lower()): hits.append(v)
+    return hits[0] if hits else None
+
+
+def actuals_espn(ledger: dict, full: dict) -> dict:
+    """{(team,'J.Goff'): {passY,rushY,recY,td}} para los jugadores del ledger, a partir del box score de ESPN (sin box = 0 yardas y 0 TD, igual que el pbp)"""
+    act = {}
+    for g in ledger["games"].values():
+        for k in g:
+            if k.startswith("_"): continue
+            team, rest = k.split("|", 1); name = rest.rsplit(" ", 1)[0]
+            r = resolve_name(full, team, name)
+            if r is not None: act[(team, name)] = {"passY": r["passY"], "rushY": r["rushY"], "recY": r["recY"], "td": float(r["td"])}
+    return act
+
+
+def espn_box(date: str):
+    """box scores y marcadores de los juegos TERMINADOS de `date` (YYYYMMDD): (full {(team, nombre completo): stats}, scores {AWAY@HOME: (a, h)})"""
+    import nfl_sim_service as ns
+    sb = ns._fetch(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={date}")
+    ab = lambda t: ns._ABBR_ALIASES.get(t, t)
+    full, scores = {}, {}
+    for e in sb["events"]:
+        if e["status"]["type"]["state"] != "post": continue
+        c = {x["homeAway"]: x for x in e["competitions"][0]["competitors"]}
+        scores[f"{ab(c['away']['team']['abbreviation'])}@{ab(c['home']['team']['abbreviation'])}"] = (int(c["away"]["score"]), int(c["home"]["score"]))
+        for t in ns._fetch(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={e['id']}")["boxscore"]["players"]:
+            tm = ab(t["team"]["abbreviation"])
+            for cat in t["statistics"]:
+                if cat["name"] not in ("passing", "rushing", "receiving"): continue
+                for a in cat["athletes"]:
+                    d = dict(zip(cat["labels"], a["stats"])); r = full.setdefault((tm, a["athlete"]["displayName"]), {"passY": 0.0, "rushY": 0.0, "recY": 0.0, "td": 0})
+                    y, td = float(d.get("YDS", 0) or 0), int(d.get("TD", 0) or 0)
+                    if cat["name"] == "passing": r["passY"] += y
+                    else: r["rushY" if cat["name"] == "rushing" else "recY"] += y; r["td"] += td
+    return full, scores
+
+
+def scores_frame(scores: dict) -> pd.DataFrame:
+    """marcadores finales -> el DataFrame minimo que espera grade_games (sin jugadas: las estadisticas por equipo quedan vacias)"""
+    rows = [{"game_id": g, "away_team": g.split("@")[0], "home_team": g.split("@")[1], "total_away_score": a, "total_home_score": h} for g, (a, h) in scores.items()]
+    d = pd.DataFrame(rows, columns=["game_id", "away_team", "home_team", "total_away_score", "total_home_score"])
+    for c in ("posteam", "td_team"): d[c] = None
+    for c in ("pass", "rush", "touchdown", "epa", "yards_gained", "interception", "fumble_lost", "sack"): d[c] = 0.0
+    return d
+
+
 def grade(ledger: dict, act: dict) -> dict:
     rows = {s: [] for s in STATS}; atd = []
     for game, g in ledger["games"].items():
@@ -136,7 +195,7 @@ def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("save"); s.add_argument("--dir", default=None)
-    g = sub.add_parser("grade"); g.add_argument("date"); g.add_argument("--pbp", default=str(PBP))
+    g = sub.add_parser("grade"); g.add_argument("date"); g.add_argument("--pbp", default=str(PBP)); g.add_argument("--espn", action="store_true", help="califica con los box scores de ESPN en vez del pbp")
     a = ap.parse_args(argv)
     if a.cmd == "save":
         sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -151,6 +210,12 @@ def main(argv=None):
     else:
         date = f"{a.date[:4]}-{a.date[4:6]}-{a.date[6:]}"
         led = json.loads((LEDGER / f"{a.date}.json").read_text())
+        if a.espn:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            full, scores = espn_box(a.date)
+            if not scores: raise SystemExit(f"ESPN no tiene juegos terminados del {date}")
+            res = grade(led, actuals_espn(led, full)); res["juegos"] = grade_games(led, scores_frame(scores)); res["fuente"] = "ESPN box score"
+            (LEDGER / f"{a.date}_grade.json").write_text(json.dumps(res, indent=1, ensure_ascii=False)); print(json.dumps(res["stats"], ensure_ascii=False)); print(json.dumps(res["juegos"].get("resumen", {}), ensure_ascii=False)); return
         pbp = pd.read_csv(a.pbp, usecols=["game_date", "posteam", "two_point_attempt", "complete_pass", "pass_touchdown", "rush_touchdown", "rush_attempt", "sack", "yards_gained",
                                           "passer_player_name", "receiver_player_name", "rusher_player_name"], low_memory=False)
         gp = pd.read_csv(a.pbp, usecols=["game_id", "game_date", "home_team", "away_team", "total_home_score", "total_away_score", "posteam", "td_team", "touchdown", "pass", "rush", "epa", "yards_gained", "interception", "fumble_lost", "sack"], low_memory=False)

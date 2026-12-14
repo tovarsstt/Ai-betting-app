@@ -71,3 +71,19 @@ def test_grade_games_scores_sim_vs_market_and_counts_non_offensive_tds():
     assert g["stats"]["DET"]["tds_no_ofensivos"] == 1 and g["stats"]["TEN"]["perdidas"] == 1
     assert r["resumen"]["logloss_sim"] < r["resumen"]["logloss_mkt"]
     assert r["resumen"]["mae_margen_sim"] == 9.0 and r["resumen"]["mae_margen_mkt"] == 13.0
+
+
+def test_espn_grading_matches_names_and_scores():
+    import prop_ledger as pl
+    full = {("DET", "Amon-Ra St. Brown"): {"passY": 0.0, "rushY": 0.0, "recY": 92.0, "td": 1},
+            ("ATL", "Bijan Robinson Jr."): {"passY": 0.0, "rushY": 60.0, "recY": 10.0, "td": 0},
+            ("TEN", "Cam Ward"): {"passY": 240.0, "rushY": 33.0, "recY": 0.0, "td": 0}}
+    led = {"fecha": "2026-12-13", "games": {"TEN@DET": {"DET|A.St. Brown recY": [60, 30, 58, 90], "DET|A.St. Brown ATD": 0.3, "TEN|C.Ward passY": [220, 150, 218, 290], "DET|J.Gibbs rushY": [90, 50, 88, 130]},
+                                            "ATL@CLE": {"ATL|Bi.Robinson rushY": [70, 40, 68, 100]}},
+           "juegos": {"TEN@DET": {"p_home_sim": 0.6, "p_home_mkt": 0.7, "mean_home_sim": 26, "mean_away_sim": 22, "total_sim": 48, "spread": -6.5, "total_line": 47.5}}}
+    act = pl.actuals_espn(led, full)
+    assert act[("DET", "A.St. Brown")]["recY"] == 92.0 and act[("ATL", "Bi.Robinson")]["rushY"] == 60.0
+    assert ("DET", "J.Gibbs") not in act                       # no aparece en el box: cuenta como 0, igual que con el pbp
+    r = pl.grade(led, act); assert r["stats"]["recY"]["n"] == 1 and r["stats"]["ATD"]["tasa_real"] == 1.0
+    g = pl.grade_games(led, pl.scores_frame({"TEN@DET": (24, 31)}))
+    assert g["resumen"]["n"] == 1 and g["juegos"][0]["margen_real"] == 7.0 and g["juegos"][0]["total_real"] == 55.0
