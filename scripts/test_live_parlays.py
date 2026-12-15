@@ -31,3 +31,17 @@ def test_remaining_yards_can_not_go_negative_after_clipping():
     import numpy as np
     x = np.array([0.0, 10.0, 200.0]); w = np.full(3, 1 / 3)
     assert (np.maximum(lp.remaining(x, w, 0.1), 0.0) >= 0).all()
+
+
+def test_lead_factor_trailing_team_passes_more_leading_team_passes_less_and_runs_more():
+    assert lp.lead_factor("passY", 0, 0.5) == 1.0 and lp.lead_factor("rushY", 0, 0.5) == 1.0
+    assert lp.lead_factor("passY", 11, 0.5) < 0.9 < lp.lead_factor("passY", 11, 0.5) + 0.1      # lider 11: -15% pases
+    assert lp.lead_factor("passY", -11, 0.5) > 1.1                                              # perdiendo 11: pasa mas
+    assert lp.lead_factor("rushY", 11, 0.5) > 1.05
+    assert lp.lead_factor("recY", 11, 0.5) == lp.lead_factor("passY", 11, 0.5)                   # el pase del equipo reparte entre sus receptores
+
+
+def test_lead_factor_fades_early_in_the_game_and_is_clipped():
+    assert abs(lp.lead_factor("passY", 10, 1.0) - 1.0) < 1e-9                                    # antes de jugar: sin efecto
+    assert abs(lp.lead_factor("passY", 10, 0.75) - 1.0) > 0 and abs(1 - lp.lead_factor("passY", 10, 0.75)) < abs(1 - lp.lead_factor("passY", 10, 0.5))
+    assert 0.5 <= lp.lead_factor("passY", 99, 0.1) <= 1.5 and 0.5 <= lp.lead_factor("passY", -99, 0.1) <= 1.5
