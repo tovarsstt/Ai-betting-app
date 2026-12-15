@@ -78,3 +78,10 @@ def test_props_calibration_pulls_atd_toward_base_rate_and_keeps_binary():
 def test_props_calibration_scales_receptions_down():
     P = {"X.Rec rec": np.array([2.0, 4.0, 6.0, 8.0])}
     assert sp.calibrate_props(P)["X.Rec rec"].mean() < 5.0
+
+
+def test_atd_recalibration_adds_no_artificial_correlation_between_players():
+    rng = np.random.default_rng(5); n = 200000
+    P = {"A.One ATD": (rng.random(n) < 0.03).astype(float), "B.Two ATD": (rng.random(n) < 0.03).astype(float)}
+    out = sp.calibrate_props(P); a, b = out["A.One ATD"], out["B.Two ATD"]
+    assert abs((a * b).mean() - a.mean() * b.mean()) < 0.003                 # independent inputs stay independent (shared noise made this ~0.04)
