@@ -1,0 +1,11 @@
+{
+  "built": "2026-12-15",
+  "source": "ESPN lineups and results, La Liga + Premier League 2026-27 regular season, 624 team-matches (324 + 300)",
+  "method": "Poisson GLM on goals for: attack effect of own team, defence effect of opponent, home, share of starters outside the team's usual XI (own and opponent). Usual XI = 11 most frequent starters of the team this season.",
+  "rotation_own": {"coef_full_XI_rotated": -0.498, "se": 0.325, "t": -1.5, "goals_for_multiplier": 0.61},
+  "rotation_opponent": {"coef_full_XI_rotated": 0.534, "se": 0.308, "t": 1.7},
+  "range_observed_starters_outside_XI": [0, 8],
+  "mean_starters_outside_XI_league": 2.5,
+  "shrunk_k_used": 0.35,
+  "note": "Not statistically significant on its own and extrapolates to 11 changes (cup rotations); k=0.35 is a shrunk point estimate between a 0.25 prior and the 0.50 fitted value. Apply as lambda_fav *= exp(-k*r), lambda_opp *= exp(+k*r), r = extra rotation share beyond what the market prices."
+}
