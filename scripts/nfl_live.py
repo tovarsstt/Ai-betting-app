@@ -88,11 +88,19 @@ def _sim(args):
 def Phi(x): return 0.5 * (1 + erf(x / sqrt(2)))
 
 
+SD_A, SD_B = 15.1, 175.8        # sd_rem^2 = A + B*f; ajuste con 1021 partidos 2023-26 (2023-24 entrena, 2025-26 prueba): log-loss 0.5093 -> 0.4969. La regla vieja 13.2*sqrt(f) dejaba las colas muy estrechas al final
+
+
+def sd_remaining(f: float) -> float:
+    """desviacion del margen que falta por jugar; f = fraccion de juego restante"""
+    return sqrt(SD_A + SD_B * f)
+
+
 def analytic(cur_margin: float, f: float, mu_pre: float, handicap: float) -> float:
-    """P(margen final del equipo + handicap > 0): restante ~ N(f*mu_pre, 13.2*sqrt(f)); f = fraccion de juego que falta; mu_pre = margen esperado pregame del equipo."""
+    """P(margen final del equipo + handicap > 0): restante ~ N(f*mu_pre, sd_remaining(f)); f = fraccion de juego que falta; mu_pre = margen esperado pregame del equipo."""
     if f <= 0:
         return float(cur_margin + handicap > 0)
-    sd = 13.2 * sqrt(f)
+    sd = sd_remaining(f)
     return 1 - Phi((-(cur_margin + handicap) - f * mu_pre) / sd)
 
 
@@ -175,13 +183,13 @@ def adjust_stale_line(ev: str | None, score: list, lm: dict | None, snap_path=No
     return {**lm, "home_spread": lm["home_spread"] - shift, "p_home_win": None, "ajustada_por_marcador": shift}
 
 
-def live_cover(cm: float, f: float, lm: dict, side_home: bool, hc: float, sd_full: float = 13.2) -> float:
+def live_cover(cm: float, f: float, lm: dict, side_home: bool, hc: float, sd_full: float | None = None) -> float:
     """P(margen final del equipo + handicap > 0) usando el mercado EN VIVO: media del margen final = -spread (del equipo); dispersion implicita del moneyline si es consistente,
-    si no 13.2*sqrt(f). Con el juego terminado (f=0) es exacto."""
+    si no sd_remaining(f) (o sd_full*sqrt(f) si se pasa sd_full). Con el juego terminado (f=0) es exacto."""
     if f <= 0:
         return float(cm + hc > 0)
     mean_h = -lm["home_spread"]                       # margen final esperado del LOCAL
-    sd0 = sd_full * sqrt(f)
+    sd0 = sd_remaining(f) if sd_full is None else sd_full * sqrt(f)
     pw = lm.get("p_home_win")
     sd = sd0
     if pw is not None and abs(mean_h) >= 1 and 0.55 < max(pw, 1 - pw) < 0.97:
