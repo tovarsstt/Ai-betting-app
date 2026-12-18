@@ -5,7 +5,7 @@ Registra cada pick ANTES del partido (jugador, mercado, lado, linea, cuota, P de
 aciertos, ROI plano de 1 unidad y aciertos esperados por el simulador. Las picks que el tipster omite de su story entran con --omitted.
 Las picks cargadas despues del hecho (--retro) se reportan aparte: no cuentan para la decision.
 
-  python3 scripts/tipster_track.py add --player "A. St. Brown" --stat recY --side over --line 80 --odds 1.9 --p-sim 0.44 --date 2026-12-20 [--omitted] [--retro]
+  python3 scripts/tipster_track.py add --player "A. St. Brown" --stat recY --side over --line 80 --odds 1.9 --p-sim 0.44 --date 2026-12-20 [--omitted] [--retro]   (--american -155 en lugar de --odds para cuota americana)
   python3 scripts/tipster_track.py grade ID ACTUAL
   python3 scripts/tipster_track.py autograde YYYYMMDD     (box scores de ESPN de juegos terminados; lo que no resuelve con certeza queda pendiente)
   python3 scripts/tipster_track.py report
@@ -136,7 +136,16 @@ def report(picks: list[dict]) -> str:
     return "\n".join(out)
 
 
+def american_to_decimal(price: float) -> float:
+    """Cuota americana (+380, -155) a decimal. |precio| < 100 no existe en el formato americano."""
+    if abs(price) < 100:
+        raise ValueError(f"cuota americana invalida: {price}")
+    return round(1 + price / 100, 4) if price > 0 else round(1 + 100 / -price, 4)
+
+
 def _add(a: argparse.Namespace) -> None:
+    if a.american is not None:
+        a.odds = american_to_decimal(a.american)
     picks = load(a.file)
     pick = {"id": max((p["id"] for p in picks), default=0) + 1, "tipster": a.tipster, "date": a.date, "game": a.game, "player": a.player,
             "stat": a.stat, "side": a.side, "line": a.line, "odds": a.odds, "p_sim": a.p_sim, "posted": not a.omitted,
@@ -163,7 +172,7 @@ def _autograde(a: argparse.Namespace) -> None:
     print(f"calificadas: {done or 'ninguna'}; siguen pendientes (a mano con grade): {pending or 'ninguna'}")
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--file", type=Path, default=DEFAULT_FILE)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -176,6 +185,7 @@ def main() -> None:
     add.add_argument("--side", choices=["over", "under"], required=True)
     add.add_argument("--line", type=float, required=True)
     add.add_argument("--odds", type=float, default=None, help="cuota decimal")
+    add.add_argument("--american", type=float, default=None, help="cuota americana (+380, -155); se convierte a decimal")
     add.add_argument("--p-sim", dest="p_sim", type=float, default=None)
     add.add_argument("--omitted", action="store_true", help="el tipster NO la publico en su story")
     add.add_argument("--retro", action="store_true", help="cargada despues del partido")
@@ -189,7 +199,7 @@ def main() -> None:
     ag.set_defaults(fn=_autograde)
     r = sub.add_parser("report")
     r.set_defaults(fn=lambda a: print(report(load(a.file))))
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     a.fn(a)
 
 

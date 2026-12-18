@@ -95,3 +95,23 @@ def test_autograde_grades_only_pending_picks_it_can_resolve():
           tt.grade(_pick(id=3, player="A. St. Brown", stat="recY", line=80), 10)]
     out, done = tt.autograde(ps, FULL)
     assert [p["result"] for p in out] == ["win", None, "loss"] and done == [1]
+
+
+def test_american_to_decimal_converts_plus_and_minus_prices():
+    assert tt.american_to_decimal(380) == 4.80
+    assert tt.american_to_decimal(-155) == round(1 + 100 / 155, 4)
+    assert tt.american_to_decimal(-450) == round(1 + 100 / 450, 4)
+    assert tt.american_to_decimal(23750) == 238.5
+
+
+def test_american_to_decimal_rejects_prices_inside_the_dead_zone():
+    import pytest
+    for bad in (0, 50, -50, 99, -99):
+        with pytest.raises(ValueError):
+            tt.american_to_decimal(bad)
+
+
+def test_add_cli_converts_american_odds_to_decimal(tmp_path):
+    f = tmp_path / "p.jsonl"
+    tt.main(["--file", str(f), "add", "--date", "2026-12-17", "--player", "A", "--stat", "recY", "--side", "over", "--line", "40.5", "--american", "-155"])
+    assert tt.load(f)[0]["odds"] == round(1 + 100 / 155, 4)
