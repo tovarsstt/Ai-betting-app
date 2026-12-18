@@ -40,3 +40,16 @@ def test_receiver_td_leg_is_not_confused_with_the_running_back_path():
 def test_longest_reception_is_skipped_with_a_note_in_live_mode():
     out = T.analyze(_slip("Sobre 22.5 Recepción más larga\nQuentin Johnston", "Sobre 0.5 Touchdown en cualquier momento\nGeorge Kittle"), live={"start": None, "f_rem": 0.5})
     assert any("mas larga" in a for a in out["avisos"])
+
+
+def test_rush_plus_receiving_yards_leg_is_modelled_and_sums_both_workloads():
+    comb = T.analyze(_slip("Sobre 79.5 Yardas de carrera y recepción\nChristian McCaffrey"))
+    solo = T.analyze(_slip("Sobre 79.5 Yardas por acarreo\nChristian McCaffrey"))
+    assert comb["status"] == "OK" and not comb["avisos"] and len(comb["piernas"]) == 1
+    assert comb["piernas"][0]["p"] > solo["piernas"][0]["p"] + 0.1
+
+
+def test_live_rush_plus_receiving_leg_starts_from_what_the_player_already_has():
+    live = {"start": None, "f_rem": 0.5, "now": {"Christian McCaffrey": {"rush_rec": 70.0}}}
+    out = T.analyze(_slip("Sobre 79.5 Yardas de carrera y recepción\nChristian McCaffrey"), live=live)
+    assert out["piernas"][0]["p"] > 0.5

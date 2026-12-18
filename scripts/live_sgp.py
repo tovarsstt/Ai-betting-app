@@ -24,6 +24,9 @@ def box_now(event_id: str) -> dict:
                 if cat["name"] == "passing": r["passing_yards"] = num("YDS")
                 elif cat["name"] == "rushing": r["rushing_yards"] = num("YDS"); r["carries"] = num("CAR"); r["tds"] = r.get("tds", 0) + num("TD")
                 elif cat["name"] == "receiving": r["receiving_yards"] = num("YDS"); r["receptions"] = num("REC"); r["tds"] = r.get("tds", 0) + num("TD")
+    for r in now.values():
+        if "rushing_yards" in r or "receiving_yards" in r:
+            r["rush_rec"] = r.get("rushing_yards", 0.0) + r.get("receiving_yards", 0.0)       # mercado carrera + recepcion
     return now
 
 

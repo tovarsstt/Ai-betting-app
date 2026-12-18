@@ -22,7 +22,7 @@ NUM = r"[-+]?\d+(?:[.,]\d+)?"
 PROP = re.compile(rf"^(?P<side>Sobre|Bajo|Más de|Menos de)\s+(?P<line>{NUM})\s+(?P<mk>.+)$", re.I)
 TOTL = re.compile(rf"^(?P<side>Sobre|Bajo|Más de|Menos de)\s+(?P<line>{NUM})\s*$", re.I)
 HC = re.compile(rf"^(?P<team>.+?)\s*\((?P<line>{NUM})\)\s*$")
-STAT_MAP = [("recepción más larga", ("long", "WR", "long")), ("recepcion mas larga", ("long", "WR", "long")), ("longest reception", ("long", "WR", "long")),
+STAT_MAP = [(k, ("rush_rec", "RB", "val")) for k in ("carrera y recepci", "acarreo y recepci", "carrera + recepci", "acarreo + recepci", "rushing + receiving", "rushing and receiving")] + [("recepción más larga", ("long", "WR", "long")), ("recepcion mas larga", ("long", "WR", "long")), ("longest reception", ("long", "WR", "long")),
             ("touchdown en cualquier momento", ("anytime_td", "RB", "td")), ("intentos de acarreo", ("carries", "RB", "car")), ("yardas de recepci", ("receiving_yards", "WR", "val")), ("recepciones", ("receptions", "WR", "rec")), ("yardas por pases", ("passing_yards", "QB", "val")),
             ("yardas por pase", ("passing_yards", "QB", "val")), ("yardas por acarreo", ("rushing_yards", "RB", "val")), ("yardas de carrera", ("rushing_yards", "RB", "val"))]
 
@@ -165,9 +165,12 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None) -> dict:
     def get_player(name, stat):
         key = f"{name}|{stat[0]}"
         if key not in pmap:
-            pl, err = build_player(name, stat[0], stat[1], home, away, logs)
+            pl, err = build_player(name, "rushing_yards" if stat[0] == "rush_rec" else stat[0], stat[1], home, away, logs)
             if err:
                 return None, err
+            if stat[0] == "rush_rec":                                                  # carrera + recepcion: la bitacora suma las dos cargas de trabajo del mismo partido
+                g = logs[logs.player_id == pl["pid"]].sort_values(["season", "week"], ascending=False).head(17)
+                pl["log"] = (g.rushing_yards.fillna(0) + g.receiving_yards.fillna(0)).astype(float).tolist(); pl["n_log"] = len(pl["log"])
             pl["name"] = key; pl["_label"] = name; pl["_k"] = []
             pmap[key] = pl; players.append(pl)
         return pmap[key], None
