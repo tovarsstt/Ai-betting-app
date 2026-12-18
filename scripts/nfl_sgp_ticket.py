@@ -306,7 +306,7 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None) -> dict:
     for k in (2, 3):
         if len(names) >= k:
             L = sorted(((float(np.logical_and.reduce([legs_mask[i] for i in c]).mean()), [names[i] for i in c]) for c in itertools.combinations(range(len(names)), k)), reverse=True)[:3]
-            best[f"mejores_{k}_piernas"] = [{"P": round(p, 4), "cuota_justa": round(1 / p, 2), "piernas": c} for p, c in L]
+            best[f"mejores_{k}_piernas"] = [{"P": round(p, 4), "cuota_justa": round(1 / max(p, 1e-9), 2), "piernas": c} for p, c in L]
     out.update(best)
     if len(names) > 1:
         corr = np.corrcoef(np.array(legs_mask, dtype=float))

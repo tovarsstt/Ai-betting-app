@@ -53,3 +53,9 @@ def test_live_rush_plus_receiving_leg_starts_from_what_the_player_already_has():
     live = {"start": None, "f_rem": 0.5, "now": {"Christian McCaffrey": {"rush_rec": 70.0}}}
     out = T.analyze(_slip("Sobre 79.5 Yardas de carrera y recepción\nChristian McCaffrey"), live=live)
     assert out["piernas"][0]["p"] > 0.5
+
+
+def test_analyze_does_not_crash_when_a_leg_combination_has_zero_probability():
+    live = {"start": None, "f_rem": 0.02, "now": {"Keenan Allen": {"receiving_yards": 0.0}, "George Kittle": {"receiving_yards": 0.0, "tds": 0.0}}}
+    out = T.analyze(_slip("Sobre 150.5 Yardas de recepción\nKeenan Allen", "Sobre 120.5 Yardas de recepción\nGeorge Kittle", "Sobre 0.5 Touchdown en cualquier momento\nGeorge Kittle"), live=live)
+    assert out["status"] == "OK" and out["P_conjunta"] == 0.0
