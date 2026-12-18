@@ -1,0 +1,42 @@
+"""analyze(): TD en cualquier momento de WR/TE y recepcion mas larga en boletos (simulador mockeado, sin red)."""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, str(Path(__file__).parent))
+import nfl_sgp_ticket as T
+import nfl_wrte_props as W
+
+ROOT = Path(__file__).parent.parent
+pytestmark = pytest.mark.skipif(not (W.GAMES_FILE.exists() and (ROOT / "data" / "nfl_player_logs.parquet").exists()), reason="faltan data/*.parquet")
+
+
+@pytest.fixture(autouse=True)
+def fake_sim(monkeypatch):
+    rng = np.random.default_rng(0)
+    M = rng.normal(-6, 13, 30000).round(); Tt = rng.normal(48, 10, 30000).round() // 2 * 2 + (M % 2)
+    monkeypatch.setattr(T.ns, "simulate_matchup", lambda *a, **k: {"status": "OK", "_arrays": (M, Tt), "ot_rate": 0.0})
+
+
+def _slip(*legs):
+    body = "\n".join(legs)
+    return f"Multi apuesta del mismo partido ({len(legs)}\nLos Angeles Chargers - San Francisco 49ers\n{body}\nCuotas 10,00 Apuesta 10.00000000 Pago 0.00000000\n"
+
+
+def test_receiver_anytime_td_and_longest_reception_are_modelled_not_skipped():
+    out = T.analyze(_slip("Sobre 0.5 Touchdown en cualquier momento\nGeorge Kittle", "Sobre 22.5 Recepción más larga\nQuentin Johnston"))
+    assert out["status"] == "OK" and len(out["piernas"]) == 2 and not out["avisos"]
+    labels = " ".join(r["leg"] for r in out["piernas"])
+    assert "anota TD" in labels and "recepcion mas larga >=23" in labels
+
+
+def test_receiver_td_leg_is_not_confused_with_the_running_back_path():
+    out = T.analyze(_slip("Sobre 0.5 Touchdown en cualquier momento\nGeorge Kittle", "Sobre 0.5 Touchdown en cualquier momento\nKaelon Black"))
+    assert out["status"] == "OK" and len(out["piernas"]) == 2
+
+
+def test_longest_reception_is_skipped_with_a_note_in_live_mode():
+    out = T.analyze(_slip("Sobre 22.5 Recepción más larga\nQuentin Johnston", "Sobre 0.5 Touchdown en cualquier momento\nGeorge Kittle"), live={"start": None, "f_rem": 0.5})
+    assert any("mas larga" in a for a in out["avisos"])

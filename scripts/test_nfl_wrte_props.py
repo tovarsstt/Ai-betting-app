@@ -92,3 +92,67 @@ def test_sample_draws_respect_the_probability_and_are_reproducible():
     p = np.full(200000, 0.3)
     a, b = w.draw(p, seed=5), w.draw(p, seed=5)
     assert (a == b).all() and abs(a.mean() - 0.3) < 0.005
+
+
+# ---------- TD de equipo y reparto conjunto (los TD de varios jugadores del mismo equipo no pueden sumar mas que los del equipo) ----------
+def _pbp_team(game="G1", team="SF", pass_td=2, rush_td=1, hs=31, as_=10):
+    rows = []
+    for k in range(pass_td):
+        rows.append(dict(game_id=game, season=2025, week=1, season_type="REG", posteam=team, home_team="SF", away_team="LAC", home_score=hs, away_score=as_,
+                         pass_touchdown=1, rush_touchdown=0, two_point_attempt=0))
+    for k in range(rush_td):
+        rows.append(dict(game_id=game, season=2025, week=1, season_type="REG", posteam=team, home_team="SF", away_team="LAC", home_score=hs, away_score=as_,
+                         pass_touchdown=0, rush_touchdown=1, two_point_attempt=0))
+    rows.append(dict(game_id=game, season=2025, week=1, season_type="REG", posteam=team, home_team="SF", away_team="LAC", home_score=hs, away_score=as_,
+                     pass_touchdown=0, rush_touchdown=0, two_point_attempt=0))
+    return rows
+
+
+def test_build_team_tds_counts_rush_and_pass_touchdowns_with_final_team_points():
+    t = w.build_team_tds(pd.DataFrame(_pbp_team(pass_td=2, rush_td=1) + _pbp_team(team="LAC", pass_td=1, rush_td=0))).set_index("team")
+    assert (t.loc["SF"].n_td, t.loc["SF"].pts) == (3, 31) and (t.loc["LAC"].n_td, t.loc["LAC"].pts) == (1, 10)
+
+
+def _team_games(n=4000, seed=2):
+    rng = np.random.default_rng(seed)
+    n_td = rng.integers(0, 6, n)
+    return pd.DataFrame(dict(pts=np.clip(7 * n_td + 3 * rng.integers(0, 3, n), 0, 60), n_td=n_td))
+
+
+def test_team_td_sampler_draws_from_real_games_with_the_same_points():
+    tg = _team_games()
+    s = w.team_td_sampler(tg)
+    nbar, draws = s(np.full(5000, 21.0), seed=1)
+    assert set(np.unique(draws)) <= set(tg[tg.pts == 21].n_td.unique()) and abs(nbar[0] - tg[tg.pts == 21].n_td.mean()) < 1e-9
+
+
+def test_team_td_sampler_falls_back_to_nearby_points_when_a_score_never_happened():
+    s = w.team_td_sampler(_team_games())
+    nbar, draws = s(np.array([200.0]), seed=1)
+    assert np.isfinite(nbar[0]) and draws[0] >= 0
+
+
+def test_allocate_tds_never_gives_out_more_touchdowns_than_the_team_scored_and_keeps_marginals():
+    rng = np.random.default_rng(3)
+    n = 120000
+    nbar = np.full(n, 3.0); n_td = rng.poisson(3.0, n)
+    p = np.vstack([np.full(n, 0.55), np.full(n, 0.35), np.full(n, 0.20)])
+    got = w.allocate_tds(p, nbar, n_td, seed=4)
+    assert got.shape == (3, n)
+    assert (got.sum(axis=0) <= np.maximum(n_td, 0)).all()
+    assert np.allclose(got.mean(axis=1), p.mean(axis=1), atol=0.012)
+
+
+def test_allocate_tds_makes_teammates_compete_for_the_same_touchdowns():
+    rng = np.random.default_rng(5)
+    n = 100000
+    n_td = np.full(n, 2)                                # con N fijo la competencia por los mismos TD es pura (con N variable, el guion comun suma correlacion positiva)
+    p = np.vstack([np.full(n, 0.5), np.full(n, 0.4)])
+    got = w.allocate_tds(p, np.full(n, 2.0), n_td, seed=6).astype(float)
+    joint = (got[0] * got[1]).mean()
+    assert joint < got[0].mean() * got[1].mean()
+
+
+def test_allocate_tds_with_no_team_touchdowns_gives_nobody_a_touchdown():
+    p = np.full((2, 1000), 0.3)
+    assert not w.allocate_tds(p, np.full(1000, 0.0), np.zeros(1000, int), seed=1).any()

@@ -22,7 +22,8 @@ NUM = r"[-+]?\d+(?:[.,]\d+)?"
 PROP = re.compile(rf"^(?P<side>Sobre|Bajo|Más de|Menos de)\s+(?P<line>{NUM})\s+(?P<mk>.+)$", re.I)
 TOTL = re.compile(rf"^(?P<side>Sobre|Bajo|Más de|Menos de)\s+(?P<line>{NUM})\s*$", re.I)
 HC = re.compile(rf"^(?P<team>.+?)\s*\((?P<line>{NUM})\)\s*$")
-STAT_MAP = [("touchdown en cualquier momento", ("anytime_td", "RB", "td")), ("intentos de acarreo", ("carries", "RB", "car")), ("yardas de recepci", ("receiving_yards", "WR", "val")), ("recepciones", ("receptions", "WR", "rec")), ("yardas por pases", ("passing_yards", "QB", "val")),
+STAT_MAP = [("recepción más larga", ("long", "WR", "long")), ("recepcion mas larga", ("long", "WR", "long")), ("longest reception", ("long", "WR", "long")),
+            ("touchdown en cualquier momento", ("anytime_td", "RB", "td")), ("intentos de acarreo", ("carries", "RB", "car")), ("yardas de recepci", ("receiving_yards", "WR", "val")), ("recepciones", ("receptions", "WR", "rec")), ("yardas por pases", ("passing_yards", "QB", "val")),
             ("yardas por pase", ("passing_yards", "QB", "val")), ("yardas por acarreo", ("rushing_yards", "RB", "val")), ("yardas de carrera", ("rushing_yards", "RB", "val"))]
 
 
@@ -143,7 +144,7 @@ def build_player(name: str, stat_col: str, role_hint: str, home: str, away: str,
     vals = g[stat_col].fillna(0).astype(float).tolist()
     le = float(g.exp_own.dropna().mean()) if g.exp_own.notna().any() else 0.0
     lo = float(g.total_line.dropna().mean()) if g.total_line.notna().any() else 45.0
-    return {"name": name, "team": team, "role": role, "stat": "rec" if stat_col == "receptions" else "car" if stat_col == "carries" else "val", "log": vals, "log_exp": (le, lo), "pos": pos, "n_log": len(vals)}, None
+    return {"name": name, "team": team, "role": role, "stat": "rec" if stat_col == "receptions" else "car" if stat_col == "carries" else "val", "log": vals, "log_exp": (le, lo), "pos": pos, "n_log": len(vals), "pid": pid}, None
 
 
 def analyze(text: str, n_sim: int = 12000, live: dict | None = None) -> dict:
@@ -178,6 +179,27 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None) -> dict:
         stat = next((v for key, v in STAT_MAP if key in mk), None)
         if not stat:
             notes.append(f"'{lg['market']}' ({lg['player']}): mercado no modelado (se excluye de la conjunta)"); lg["_skip"] = True; continue
+        if stat[0] == "long":
+            if live:
+                notes.append(f"'{lg['market']}' ({lg['player']}): recepcion mas larga no se ajusta en vivo (se excluye)"); lg["_skip"] = True; continue
+            yp, err = get_player(lg["player"], ("receiving_yards", "WR", "val"))         # la larga depende de las yardas simuladas del mismo jugador
+            if err:
+                notes.append(err); lg["_skip"] = True; continue
+            L = int(np.floor(lg["line"])) + 1                                           # "Sobre 22.5" = larga >= 23
+            key = f"{lg['player']}|long{L}"
+            if key not in pmap:
+                lp = {"name": key, "_label": lg["player"], "team": yp["team"], "role": yp["role"], "stat": "long", "yds_key": yp["name"], "L": L, "pid": yp.get("pid"), "log": [], "log_exp": (0, 0), "n_log": yp["n_log"], "pos": yp["pos"], "_k": []}
+                pmap[key] = lp; players.append(lp)
+            pmap[key]["_k"].append(k); lg["_key"] = key
+            continue
+        if stat[0] == "anytime_td" and build_player(lg["player"], "receiving_yards", "WR", home, away, logs)[0] is not None:     # WR/TE: TD de recepcion (nfl_wrte_props)
+            yp, err = get_player(lg["player"], ("receiving_yards", "WR", "val"))
+            key = f"{lg['player']}|td"
+            if key not in pmap:
+                td = {"name": key, "_label": lg["player"], "team": yp["team"], "role": yp["role"], "stat": "wrte_td", "yds_key": yp["name"], "log": [], "log_exp": (0, 0), "n_log": yp["n_log"], "pos": yp["pos"], "_k": []}
+                pmap[key] = td; players.append(td)
+            pmap[key]["_k"].append(k); lg["_key"] = key
+            continue
         if stat[0] == "anytime_td":
             carr, err = get_player(lg["player"], ("carries", "RB", "car"))            # el TD depende de los acarreos simulados del mismo jugador
             if err:
@@ -204,7 +226,7 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None) -> dict:
             if pl is None:
                 continue
             nm = pl["_label"]
-            if pl["stat"] == "td":
+            if pl["stat"] in ("td", "wrte_td"):
                 done = float(now.get(nm, {}).get("tds", 0))
                 p_full = float(x.mean())                         # P(TD en el juego completo) segun guion vivo
                 if done >= 1:
@@ -246,8 +268,10 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None) -> dict:
             if lg.get("_skip") or "_key" not in lg:
                 continue
             x = st[lg["_key"]]; pl = pmap[lg["_key"]]
-            if pl["stat"] == "td":
+            if pl["stat"] in ("td", "wrte_td"):
                 m = (x >= 1) if lg["side"] == "over" else (x < 1); lab = f"{pl['_label']} anota TD"
+            elif pl["stat"] == "long":
+                m = (x >= 1) if lg["side"] == "over" else (x < 1); lab = f"{pl['_label']} recepcion mas larga {'>=' if lg['side']=='over' else '<'}{pl['L']}"
             else:
                 m = x > lg["line"] if lg["side"] == "over" else x < lg["line"]; lab = f"{pl['_label']} {'>' if lg['side']=='over' else '<'}{lg['line']:g} ({lg['market']})"
         legs_mask.append(m); labels.append(lab)

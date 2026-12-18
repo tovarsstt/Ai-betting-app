@@ -11,8 +11,13 @@ Limite: el TD de equipo y las yardas del jugador salen del simulador, no hay rep
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
+
+DATA = Path(__file__).parent.parent / "data"
+GAMES_FILE, TEAM_TD_FILE = DATA / "nfl_wrte_games.parquet", DATA / "nfl_team_td.parquet"
 
 # Encogimiento del historial del jugador, elegido fuera de muestra (entrenar <=2024 probar 2025; entrenar <=2025 probar 2026, Brier):
 #   TD: el historial propio EMPEORA el Brier a cualquier k (mejor k=infinito) -> TD usa solo puntos del equipo y yardas simuladas.
@@ -125,3 +130,84 @@ def p_long(model: dict, hist: pd.DataFrame | None, yds, k: float = K_LONG) -> np
 
 def draw(p: np.ndarray, seed: int = 0) -> np.ndarray:
     return (np.random.default_rng(seed).random(len(p)) < p).astype(float)
+
+
+# ---------- TD del equipo y reparto conjunto ----------
+def build_team_tds(pbp: pd.DataFrame) -> pd.DataFrame:
+    """Una fila por equipo-partido (temporada regular): TD ofensivos de pase + carrera y puntos finales."""
+    d = pbp[(pbp.season_type == "REG") & pbp.posteam.notna() & (pbp.two_point_attempt.fillna(0) == 0)].copy()
+    d["pts"] = np.where(d.posteam == d.home_team, d.home_score, d.away_score)
+    d["tdp"] = d.pass_touchdown.fillna(0) + d.rush_touchdown.fillna(0)
+    return d.groupby(["game_id", "season", "week", "posteam"], as_index=False).agg(pts=("pts", "last"), n_td=("tdp", "sum")).rename(columns={"posteam": "team"})
+
+
+def team_td_sampler(team_games: pd.DataFrame, min_rows: int = 30):
+    """Devuelve f(pts, seed) -> (media de TD dado pts, TD simulados). Se muestrea de partidos REALES con los mismos puntos (si hay menos de min_rows, se ensancha la ventana)."""
+    pts = team_games.pts.to_numpy(float); n_td = team_games.n_td.to_numpy(float)
+
+    def pool(p: float) -> np.ndarray:
+        for r in (0, 1, 2, 3, 5, 8, 12, 20, 60):
+            sel = n_td[np.abs(pts - p) <= r]
+            if len(sel) >= min_rows:
+                return sel
+        return n_td
+
+    def f(sim_pts, seed: int = 0):
+        sim_pts = np.rint(np.asarray(sim_pts, float))
+        rng = np.random.default_rng(seed)
+        nbar, draws = np.zeros(len(sim_pts)), np.zeros(len(sim_pts), int)
+        for v in np.unique(sim_pts):
+            k = sim_pts == v; sel = pool(v)
+            nbar[k] = sel.mean(); draws[k] = rng.choice(sel, int(k.sum())).astype(int)
+        return nbar, draws
+    return f
+
+
+def _split(s: np.ndarray, n_td: np.ndarray, seed: int) -> np.ndarray:
+    """Reparte los TD del equipo: cada uno es del jugador i con prob s[i] (resto = otros); binomial secuencial."""
+    rng = np.random.default_rng(seed)
+    rem, mass = n_td.astype(int).copy(), np.ones(s.shape[1])
+    out = np.zeros(s.shape, int)
+    for i in range(len(s)):
+        q = np.clip(s[i] / np.maximum(mass, 1e-9), 0.0, 1.0)
+        out[i] = rng.binomial(rem, q); rem = rem - out[i]; mass = mass - s[i]
+    return out
+
+
+def allocate_tds(p: np.ndarray, nbar: np.ndarray, n_td: np.ndarray, seed: int = 0, iters: int = 8) -> np.ndarray:
+    """p (k, n): P(TD) marginal de cada jugador por partido simulado; nbar: TD esperados del equipo dado sus puntos; n_td: TD simulados del equipo.
+    Devuelve (k, n) bool: quien anota, con la restriccion de que entre todos no pasan de los TD del equipo (companeros compiten) y marginales ~ p."""
+    p = np.clip(np.asarray(p, float), 1e-6, 1 - 1e-6)
+    s = 1 - (1 - p) ** (1.0 / np.maximum(nbar, 1.0))[None, :]          # reparto por TD tal que, con nbar TD, P(>=1) = p
+    c = np.ones(len(p)); target = p.mean(axis=1)
+    for _ in range(iters):
+        sc = s * c[:, None]
+        tot = sc.sum(axis=0); sc = sc / np.maximum(tot, 0.98)[None, :] * np.minimum(tot, 0.98)[None, :]
+        got = (_split(sc, n_td, seed) >= 1).mean(axis=1)
+        c = np.clip(c * target / np.maximum(got, 1e-6), 0.2, 8.0)
+    sc = s * c[:, None]; tot = sc.sum(axis=0); sc = sc / np.maximum(tot, 0.98)[None, :] * np.minimum(tot, 0.98)[None, :]
+    return _split(sc, n_td, seed) >= 1
+
+
+# ---------- carga (una vez por proceso) ----------
+_CACHE: dict = {}
+
+
+def load() -> dict:
+    """{'games', 'td', 'sampler', 'long': {L: modelo}} desde data/*.parquet (los arma build_nfl_wrte_games.py)."""
+    if not _CACHE:
+        g = pd.read_parquet(GAMES_FILE)
+        _CACHE.update(games=g, td=fit_td(g), sampler=team_td_sampler(pd.read_parquet(TEAM_TD_FILE)), long={})
+    return _CACHE
+
+
+def long_model(L: int) -> dict:
+    c = load()
+    if L not in c["long"]:
+        c["long"][L] = fit_long(c["games"], L)
+    return c["long"][L]
+
+
+def player_games(player_id: str) -> pd.DataFrame:
+    g = load()["games"]
+    return g[g.player_id == player_id]
