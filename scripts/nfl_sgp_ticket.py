@@ -44,6 +44,47 @@ def _props_cal() -> dict:
     return _PROPS_CAL
 
 
+def _absence_cfg() -> dict:
+    f = Path(__file__).parent.parent / "data" / "nfl_props_calibration.json"
+    return json.loads(f.read_text()).get("absence", {}) if f.exists() else {}
+
+
+def absence_factor(stat: str, missing: float) -> float:
+    """1 + slope * volume missing (targets or carries per game of Out/Doubtful teammates), capped. Measured 2022-26: +1.1% receiving yards per missing target, +1.6% rushing yards per missing carry."""
+    c = _absence_cfg().get(stat)
+    return 1.0 if not c or missing <= 0 else min(1.0 + c["per_unit"] * missing, c["cap"])
+
+
+def missing_volume(injuries: list, team: str, logs: pd.DataFrame, col: str, min_vol: float | None = None) -> float:
+    """Sum of the recent per-game targets/carries (last 6 games) of this team's Out/Doubtful players."""
+    thr = min_vol if min_vol is not None else (2.0 if col == "targets" else 5.0)
+    names = {_norm(i["player"]) for i in injuries if i.get("team") == team and str(i.get("status", "")).lower() in ("out", "doubtful")}
+    tot = 0.0
+    for pid, g in logs[logs.player_display_name.map(_norm).isin(names)].groupby("player_id"):
+        g = g.sort_values(["season", "week"]).tail(6)
+        v = float(g[col].fillna(0).mean()) if len(g) >= 2 else 0.0
+        tot += v if v >= thr else 0.0
+    return tot
+
+
+def apply_absence(st: dict, pmap: dict, injuries: list, logs: pd.DataFrame) -> tuple[dict, dict]:
+    """Scale yardage of players whose teammates are Out/Doubtful. Returns (new st, {player: factor})."""
+    out, info = dict(st), {}
+    out_names = {_norm(i["player"]) for i in injuries if str(i.get("status", "")).lower() in ("out", "doubtful")}
+    col_of = {"receiving_yards": ("recY", "targets"), "rushing_yards": ("rushY", "carries")}
+    for key, x in st.items():
+        pl = pmap.get(key)
+        if pl is None or pl["stat"] != "val" or _norm(pl["_label"]) in out_names:
+            continue
+        stat, col = col_of.get(key.split("|")[1], (None, None))
+        if stat is None:
+            continue
+        f = absence_factor(stat, missing_volume(injuries, pl["team"], logs, col))
+        if f > 1.0:
+            out[key], info[key] = np.asarray(x, float) * f, round(f, 3)
+    return out, info
+
+
 def calibrate_stats(st: dict, pmap: dict) -> dict:
     """Same calibration as nfl_slate_props.calibrate_props applied to this ticket's simulated player stats (the raw logs-based means ran 10-17% over real results)."""
     if os.environ.get("NFL_PROPS_CAL", "1") == "0":
@@ -71,17 +112,62 @@ def calibrate_stats(st: dict, pmap: dict) -> dict:
     return out
 
 
-def anchor_to_market(M: np.ndarray, T: np.ndarray, home_spread: float, total: float, seed: int = 11) -> tuple[np.ndarray, np.ndarray]:
-    """Shift each team's simulated points so mean margin = -home_spread and mean total = total (market number; backtest 2024-25 gives the sim zero weight over the close).
-    Shifts are integers (stochastic rounding keeps the exact mean) so scores and margin/total parity stay valid."""
-    H, A = (T + M) / 2, (T - M) / 2
-    rng = np.random.default_rng(seed)
+def _quantile_map(x: np.ndarray, grid: np.ndarray, pmf: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """Replace x by the value of the same rank under the target pmf (keeps the ordering, so correlation with other legs survives)."""
+    order = np.argsort(x + rng.random(len(x)) * 1e-6, kind="stable")
+    u = np.empty(len(x)); u[order] = (np.arange(len(x)) + 0.5) / len(x)
+    cdf = np.cumsum(pmf) / np.sum(pmf)
+    return grid[np.minimum(np.searchsorted(cdf, u), len(grid) - 1)].astype(float)
 
-    def shift(x, target):
-        d = target - float(x.mean())
-        return x + np.floor(d) + (rng.random(len(x)) < d - np.floor(d))
-    H2, A2 = shift(H, (total - home_spread) / 2), shift(A, (total + home_spread) / 2)
-    return H2 - A2, H2 + A2
+
+def anchor_to_market(M: np.ndarray, T: np.ndarray, home_spread: float, total: float, q_cover: float = 0.5, q_over: float = 0.5, seed: int = 11) -> tuple[np.ndarray, np.ndarray]:
+    """Give the simulated script the MARKET's margin and total distribution (nfl_fair: key numbers, price-aware) keeping each game's rank, so the player legs keep their dependence on the script.
+    Backtest 2024-25: the raw sim carries zero weight over the close, so the margin/total marginals come from the market and the simulator only supplies the dependence."""
+    import nfl_fair
+    if not nfl_fair.PARAMS.exists():
+        return M, T
+    mp, tp = nfl_fair.distributions(json.loads(nfl_fair.PARAMS.read_text()), -float(home_spread), float(total), q_cover, q_over)
+    rng = np.random.default_rng(seed)
+    return _quantile_map(M, nfl_fair.MARGINS, mp[0], rng), _quantile_map(T, nfl_fair.TOTALS, tp[0], rng)
+
+
+def scale_to_prob(x: np.ndarray, line: float, p_over: float, side: str) -> np.ndarray:
+    """Multiply x by c so that P(x > line) = p_over (side over) or P(x < line) = 1 - p_over (under); keeps the rank order. c is searched in [0.3, 3]."""
+    x = np.asarray(x, float)
+    over = side == "over"
+    target = p_over if over else 1.0 - p_over
+    f = (lambda c: float((x * c > line).mean())) if over else (lambda c: float((x * c < line).mean()))
+    lo, hi = 0.3, 3.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if (f(mid) < target) == over:
+            lo = mid
+        else:
+            hi = mid
+    return x * (lo + hi) / 2
+
+
+def anchor_marginals(st: dict, pmap: dict, legs: list, margin_mean: float, total_mean: float, home: str, factors: dict | None = None) -> tuple[dict, dict]:
+    """Yardage legs get the per-player P(over) of nfl_prop_direct (validated out of sample) as marginal; the simulated rows only supply the dependence. NFL_PROP_DIRECT=0 disables."""
+    import nfl_prop_direct as D
+    if os.environ.get("NFL_PROP_DIRECT", "1") == "0":
+        return st, {}
+    model, out, info = D.load(), dict(st), {}
+    stat_of = {"receiving_yards": "recY", "rushing_yards": "rushY", "passing_yards": "passY"}
+    for lg in legs:
+        key = lg.get("_key")
+        pl = pmap.get(key) if key else None
+        if lg["kind"] != "prop" or pl is None or pl["stat"] != "val" or lg.get("_skip"):
+            continue
+        stat = stat_of.get(key.split("|")[1])
+        mu = margin_mean if pl["team"] == home else -margin_mean
+        f = (factors or {}).get(key, 1.0)                                  # teammates Out/Doubtful: P(f * yards > line)
+        p = D.p_over(model, stat, pl["log"], lg["line"] / f, total_mean / 2 + mu / 2, total_mean) if stat else None
+        if p is None:
+            continue
+        out[key] = scale_to_prob(out[key], lg["line"], p, lg["side"])
+        info[key] = round(p, 4)
+    return out, info
 
 
 def parse_sgp(text: str) -> dict | None:
@@ -201,8 +287,9 @@ def build_player(name: str, stat_col: str, role_hint: str, home: str, away: str,
     return {"name": name, "team": team, "role": role, "stat": "rec" if stat_col == "receptions" else "car" if stat_col == "carries" else "val", "log": vals, "log_exp": (le, lo), "pos": pos, "n_log": len(vals), "pid": pid}, None
 
 
-def analyze(text: str, n_sim: int = 12000, live: dict | None = None, market: dict | None = None) -> dict:
-    """market = {"home_spread": -3.0, "total": 44.5} (sportsbook sign: negative = home favoured) re-centres the simulated script on the market number."""
+def analyze(text: str, n_sim: int = 12000, live: dict | None = None, market: dict | None = None, injuries: list | None = None) -> dict:
+    """market = {"home_spread": -3.0, "total": 44.5} (sportsbook sign: negative = home favoured) re-centres the simulated script on the market number.
+    injuries = [{"team", "player", "status"}] (nfl_sim_service.espn_context(h, a)["injuries"]) scales teammates' yardage when key WR/TE/RB are Out or Doubtful."""
     P = parse_sgp(text)
     if P is None or not P["teams"]:
         return {"status": "NO_SGP"}
@@ -214,7 +301,7 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None, market: dic
         return {"status": "SIM_ERROR", "detalle": sim}
     M, T = np.asarray(sim["_arrays"][0], float), np.asarray(sim["_arrays"][1], float)
     if market:
-        M, T = anchor_to_market(M, T, float(market["home_spread"]), float(market["total"]))
+        M, T = anchor_to_market(M, T, float(market["home_spread"]), float(market["total"]), float(market.get("q_cover", 0.5)), float(market.get("q_over", 0.5)))
     logs = pd.read_parquet(LOGS)
     players, notes, masks, rows = [], [], {}, []
     pmap = {}
@@ -276,8 +363,12 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None, market: dic
         pl["_k"].append(k); lg["_key"] = pl["name"]
     r = S.simulate(players, script=(M, T), seed=5, home_team=home) if players else {"margin": M, "total": T, "stats": {}}
     mg, tt, st = r["margin"], r["total"], r["stats"]
+    absent, direct = {}, {}
     if not live:
         st = calibrate_stats(st, pmap)
+        if injuries:
+            st, absent = apply_absence(st, pmap, injuries, logs)
+        st, direct = anchor_marginals(st, pmap, P["legs"], float(M.mean()), float(T.mean()), home, absent)
     if live:                                                   # EN VIVO: final = lo que ya llevan + lo que falta (escala la media por la fraccion restante y la dispersion por su raiz)
         f0 = float(live["f_rem"]); now = live.get("now", {}); rng_l = np.random.default_rng(3)
         # TIEMPO EXTRA: con P(OT) del simulador (desde este estado) cada partido simulado suma f_ot de juego extra a lo que falta (OT promedio ~9% del volumen de un partido); las piernas de jugador pueden reabrirse
@@ -346,6 +437,10 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None, market: dic
            "cuota_justa_conjunta": round(1 / max(float(joint.mean()), 1e-9), 1), "cuota_ticket": odds, "stake": P["stake"], "estado_real": P["estado"], "avisos": notes,
            "jugadores": [{"nombre": p["_label"] + ("|" + p["stat"]), "rol": p["role"], "juegos_en_bitacora": p["n_log"], "media_sim": round(float(st[p['name']].mean()), 1), "p10_p90": [round(float(np.percentile(st[p['name']], 10)), 1), round(float(np.percentile(st[p['name']], 90)), 1)]} for p in players],
            "sim": {"margen_local_medio": round(float(M.mean()), 2), "total_medio": round(float(T.mean()), 1), "p_local_gana": round(float((M > 0).mean()), 3)}}
+    if absent:
+        out["ajuste_por_ausencias"] = {pmap[k]["_label"]: v for k, v in absent.items()}
+    if direct:
+        out["p_directo_por_jugador"] = direct
     if market:
         out["mercado"] = {"home_spread": float(market["home_spread"]), "total": float(market["total"])}
     declared = P.get("declared_legs") or len(P["legs"])
