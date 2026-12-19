@@ -40,3 +40,10 @@ def test_a_favourite_trailing_in_a_low_total_game_is_not_written_off():
     # visitante (spread +11.5 a favor) pierde por 4 al inicio del 3er cuarto con la bola: gana mas de la mitad de las veces
     p_win = 1 - _p(cur=4.0, f=0.454, mu=-11.5, total=40.5, sgn=-1.0, yl=45.0, T=0.0)
     assert 0.5 < p_win < 0.8
+
+
+def test_state_mean_sd_matches_analytic_state():
+    from math import erf, sqrt
+    m, s = L.state_mean_sd(-4.0, 0.43, -11.5, 40.5, -1.0, 31.0)
+    p = L.analytic_state(-4.0, 0.43, -11.5, 40.5, -1.0, 31.0, 2.0)
+    assert p == pytest.approx(1 - 0.5 * (1 + erf((2.0 - m) / s / sqrt(2))), abs=1e-9) and s > 4

@@ -114,7 +114,7 @@ def market_pmf(home_spread: float, absences=None, total: float = 44.0, q_cover: 
     V = lm._nfl_v2()
     mu = -float(home_spread)                                                          # nflverse: positivo = local favorito
     coef = dict(zip(V["feature_cols"], V["coef"])) if V else {}
-    adj = coef.get("hfa", 0.0)
+    adj = 0.0                                   # the market number already holds home field; adding the old "hfa" (0.04) moved -3/-7 off the integer and turned P(cover | no push) into P(margin >= 4)
     for t in (V["tiers"] if V else []):
         h = float((absences or {}).get("home", {}).get(t, 0.0)); a = float((absences or {}).get("away", {}).get(t, 0.0))
         adj += coef.get(f"d_{t}", 0.0) * (a - h)

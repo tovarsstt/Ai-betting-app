@@ -131,6 +131,57 @@ def anchor_to_market(M: np.ndarray, T: np.ndarray, home_spread: float, total: fl
     return _quantile_map(M, nfl_fair.MARGINS, mp[0], rng), _quantile_map(T, nfl_fair.TOTALS, tp[0], rng)
 
 
+def _live_pred(pl: dict, stat_name: str, live: dict, home: str, logs: pd.DataFrame) -> float | None:
+    """Pregame per-player prediction (nfl_prop_direct) for a live yardage leg; None when the stat is not modelled, the player is not a regular, or there is no pregame line."""
+    import nfl_prop_direct as D
+    stat, pre = _LIVE_STAT.get(stat_name), live.get("pregame")
+    if not stat or not pre or not pl.get("pid"):
+        return None
+    vals, vol6 = D.player_history(logs, pl["pid"], stat)
+    if not D.is_regular(stat, vol6):
+        return None
+    mu_home, total = pre
+    mu = mu_home if pl["team"] == home else -mu_home
+    return D.predict(D.load(), stat, vals, total / 2 + mu / 2, total)
+
+
+def anchor_live_margin(M: np.ndarray, mean: float, sd: float, seed: int = 13) -> np.ndarray:
+    """EN VIVO: give the simulated final margins the calibrated state distribution N(mean, sd) (nfl_live.state_mean_sd: score, clock, ball, field position) keeping each row's rank,
+    so player legs keep their dependence on the script. Rounded to whole points; a rounded 0 keeps the sign of the unrounded value (ties are ~0.3% in the NFL)."""
+    from scipy.stats import norm
+    M = np.asarray(M, float)
+    order = np.argsort(M + np.random.default_rng(seed).random(len(M)) * 1e-6, kind="stable")
+    u = np.empty(len(M)); u[order] = (np.arange(len(M)) + 0.5) / len(M)
+    x = mean + sd * norm.ppf(u)
+    r = np.round(x)
+    return np.where(r == 0, np.sign(x) + (x == 0), r)
+
+
+_LIVE_PROPS = None
+_LIVE_STAT = {"receiving_yards": "recY", "rushing_yards": "rushY", "passing_yards": "passY"}
+
+
+def live_remaining(rem_sim: np.ndarray, f: float, pred: float, cur: float, stat: str) -> np.ndarray:
+    """EN VIVO: map the simulated remaining yards (their ranks carry the script) onto the remaining-yards distribution fitted on nflverse play by play
+    (data/nfl_live_props.json): mean a*f*pred + c*cur, spread = empirical quantiles of remaining/mean, interpolated between f = 0.125, 0.25, 0.5, 0.75."""
+    global _LIVE_PROPS
+    if _LIVE_PROPS is None:
+        _LIVE_PROPS = json.loads((Path(__file__).resolve().parent.parent / "data" / "nfl_live_props.json").read_text())
+    P = _LIVE_PROPS[stat]
+    ks = sorted(float(k) for k in P)
+    fc = min(max(f, ks[0]), ks[-1])
+    hi = next(k for k in ks if k >= fc); lo = max(k for k in ks if k <= fc)
+    w = 0.0 if hi == lo else (fc - lo) / (hi - lo)
+    pick = lambda name: (1 - w) * np.array(P[str(lo)][name]) + w * np.array(P[str(hi)][name])
+    a, c = pick("coef")
+    m = max(a * f * pred + c * cur, 0.5)
+    z = pick("z")
+    x = np.asarray(rem_sim, float)
+    order = np.argsort(x + np.random.default_rng(17).random(len(x)) * 1e-6, kind="stable")
+    u = np.empty(len(x)); u[order] = (np.arange(len(x)) + 0.5) / len(x)
+    return m * np.interp(u, np.linspace(0.005, 0.995, len(z)), z)
+
+
 def scale_to_prob(x: np.ndarray, line: float, p_over: float, side: str) -> np.ndarray:
     """Multiply x by c so that P(x > line) = p_over (side over) or P(x < line) = 1 - p_over (under); keeps the rank order. c is searched in [0.3, 3]."""
     x = np.asarray(x, float)
@@ -337,6 +388,8 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None, market: dic
     M, T = np.asarray(sim["_arrays"][0], float), np.asarray(sim["_arrays"][1], float)
     if market:
         M, T = anchor_to_market(M, T, float(market["home_spread"]), float(market["total"]), float(market.get("q_cover", 0.5)), float(market.get("q_over", 0.5)))
+    if live and live.get("margin_dist"):
+        M = anchor_live_margin(M, *live["margin_dist"])
     logs = pd.read_parquet(LOGS)
     players, notes, masks, rows = [], [], {}, []
     pmap = {}
@@ -440,7 +493,10 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None, market: dic
                 if sc and stat_name in ("passing_yards", "receiving_yards"):      # ritmo por marcador: el que va ganando pasa menos (ver pass_script_mult)
                     m_pass = pass_script_mult((sc[0] - sc[1]) if pl["team"] == home else (sc[1] - sc[0]), f0)
                 rem = np.maximum(f * mu * m_pass + np.sqrt(f) * (x - mu), 0.0)
-                if "yards" in stat_name:                      # las yardas netas pueden BAJAR (carreras con perdida, sacks): ~2% de que lo que falta sea negativo (1 a 6 yardas)
+                pred = _live_pred(pl, stat_name, live, home, logs)
+                if pred is not None and os.environ.get("NFL_LIVE_PROPS", "1") != "0":     # calibrado con play by play (ver live_remaining); el simulador solo ordena las filas
+                    rem = live_remaining(rem, f0, pred, cur, _LIVE_STAT[stat_name])
+                elif "yards" in stat_name:                      # las yardas netas pueden BAJAR (carreras con perdida, sacks): ~2% de que lo que falta sea negativo (1 a 6 yardas)
                     neg = rng_l.random(len(x)) < 0.02
                     rem = np.where(neg, -rng_l.uniform(1, 6, len(x)), rem)
                 st[key] = cur + rem

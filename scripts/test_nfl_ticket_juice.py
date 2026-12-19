@@ -35,3 +35,21 @@ def test_market_pmf_honours_the_price_of_the_line():
     even = nt.cover_probs(nt.market_pmf(-3.5), True, -3.5)[0]
     leaned = nt.cover_probs(nt.market_pmf(-3.5, q_cover=0.543), True, -3.5)[0]
     assert even == pytest.approx(0.5, abs=0.01) and leaned == pytest.approx(0.543, abs=0.005)
+
+
+def test_integer_line_keeps_its_push_meaning_and_matches_history():
+    # home favoured by exactly 3 at an even price: nflverse 2015-2026 has P(home margin <= 0) = 0.405 (262 games) and P(<= 4) = 0.603.
+    # Adding any constant (the old hfa 0.042) moved the line off 3, so P(cover | no push) was read as P(margin >= 4) and the favourite gained ~1.5 points.
+    mk = nt.market_pmf(-3.0, total=44.0, q_cover=0.5)
+    le0 = sum(p for m, p in mk.items() if m <= 0)
+    le4 = sum(p for m, p in mk.items() if m <= 4)
+    assert le0 == pytest.approx(0.41, abs=0.03) and le4 == pytest.approx(0.60, abs=0.03)
+    mean = sum(m * p for m, p in mk.items())
+    assert mean == pytest.approx(3.0, abs=0.6)
+
+
+def test_market_line_is_not_shifted_by_a_home_edge_again():
+    # the market number already holds home field: an away favourite by 3 is symmetric to a home favourite by 3
+    home_fav = nt.market_pmf(-3.0, q_cover=0.5)
+    away_fav = nt.market_pmf(3.0, q_cover=0.5)
+    assert sum(p for m, p in home_fav.items() if m >= 1) == pytest.approx(sum(p for m, p in away_fav.items() if m <= -1), abs=0.01)

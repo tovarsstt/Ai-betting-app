@@ -186,20 +186,25 @@ def adjust_stale_line(ev: str | None, score: list, lm: dict | None, snap_path=No
 _STATE = None
 
 
-def analytic_state(cur_home: float, f: float, mu_home: float, total: float, sgn: float, yardline_100: float, T: float) -> float:
-    """P(margen FINAL del local > T) con posesion y campo: media = k*f*spread + sgn*min(1,6f)*(c0+c1*fp+c2*fp^2) (sgn = +1 si el local tiene la bola), fp = (100-yardline_100)/100;
-    varianza = a + b*f + c*f*(total-45)/10. Parametros de data/nfl_live_state.json (OLS 2021-24, 39,200 jugadas); en 2025-26 baja el log-loss de 0.3521 a 0.3447 y deja bien calibradas las bandas de probabilidad.
-    No usa el mercado en vivo (la linea viva de DK llega atrasada); mu_home es la media pregame del local (spread local positivo = local favorito)."""
+def state_mean_sd(cur_home: float, f: float, mu_home: float, total: float, sgn: float, yardline_100: float) -> tuple[float, float]:
+    """(media, sd) del margen FINAL del local desde el estado: media = actual + k*f*spread + sgn*min(1,6f)*(c0+c1*fp+c2*fp^2) (sgn = +1 si el local tiene la bola), fp = (100-yardline_100)/100;
+    varianza = a + b*f + c*f*(total-45)/10. Parametros de data/nfl_live_state.json (OLS 2021-24, 39,200 jugadas); en 2025-26 baja el log-loss de 0.3521 a 0.3447 y deja bien calibradas las bandas.
+    No usa el mercado en vivo (la linea viva de DK llega atrasada); mu_home es la media pregame del local (positivo = local favorito)."""
     global _STATE
-    if f <= 0:
-        return float(cur_home > T)
     if _STATE is None:
         _STATE = json.loads((Path(__file__).resolve().parent.parent / "data" / "nfl_live_state.json").read_text())
     b, vb = _STATE["b"], _STATE["vb"]
     fp, w = (100.0 - yardline_100) / 100.0, min(1.0, 6.0 * f)
-    mean = b[0] * f * mu_home + sgn * w * (b[1] + b[2] * fp + b[3] * fp * fp)
-    sd = sqrt(max(vb[0] + vb[1] * f + vb[2] * f * (total - 45.0) / 10.0, 4.0))
-    return 1 - Phi((T - cur_home - mean) / sd)
+    mean = cur_home + b[0] * f * mu_home + sgn * w * (b[1] + b[2] * fp + b[3] * fp * fp)
+    return mean, sqrt(max(vb[0] + vb[1] * f + vb[2] * f * (total - 45.0) / 10.0, 4.0))
+
+
+def analytic_state(cur_home: float, f: float, mu_home: float, total: float, sgn: float, yardline_100: float, T: float) -> float:
+    """P(margen FINAL del local > T) con posesion y campo (ver state_mean_sd)."""
+    if f <= 0:
+        return float(cur_home > T)
+    mean, sd = state_mean_sd(cur_home, f, mu_home, total, sgn, yardline_100)
+    return 1 - Phi((T - mean) / sd)
 
 
 def live_cover(cm: float, f: float, lm: dict, side_home: bool, hc: float, sd_full: float | None = None) -> float:

@@ -151,3 +151,29 @@ def test_anchor_td_reaches_the_direct_probability_even_after_calibrate_stats():
     st = T.calibrate_stats({key: a}, {key: {"stat": "wrte_td"}})
     b = T.set_binary_mean(st[key], 0.40, zlib.crc32((key + "|direct").encode()))
     assert abs(b.mean() - 0.40) < 0.01
+
+
+def test_anchor_live_margin_hits_the_state_distribution_and_keeps_ranks():
+    rng = np.random.default_rng(4)
+    M = rng.normal(2.0, 9.0, 30000).round()
+    A = T.anchor_live_margin(M, -6.0, 10.0)
+    assert abs(A.mean() + 6.0) < 0.3 and abs(A.std() - 10.0) < 0.4 and (A != 0).all()
+    hi = M > np.quantile(M, 0.9)
+    assert A[hi].min() >= np.quantile(A, 0.85)          # rows that were blow-outs stay blow-outs
+
+
+def test_live_remaining_keeps_ranks_and_follows_the_fitted_mean():
+    rng = np.random.default_rng(5)
+    rem_sim = rng.gamma(2.0, 20.0, 20000)
+    out = T.live_remaining(rem_sim, 0.5, 80.0, 30.0, "recY")
+    P = T._LIVE_PROPS["recY"]["0.5"]
+    m = P["coef"][0] * 0.5 * 80.0 + P["coef"][1] * 30.0
+    assert out.mean() == pytest.approx(m * np.mean(P["z"]), rel=0.03)
+    top = rem_sim > np.quantile(rem_sim, 0.95)
+    assert out[top].min() >= np.quantile(out, 0.9)
+
+
+def test_live_remaining_late_in_the_game_is_mostly_small():
+    # with 1/8 of the game left a receiver projected for 80 rarely adds another 40 (pbp 2025-26: about 0.14)
+    out = T.live_remaining(np.random.default_rng(6).gamma(2.0, 5.0, 20000), 0.125, 80.0, 40.0, "recY")
+    assert (out > 40).mean() < 0.2 and (out > 10).mean() < 0.55
