@@ -183,6 +183,25 @@ def adjust_stale_line(ev: str | None, score: list, lm: dict | None, snap_path=No
     return {**lm, "home_spread": lm["home_spread"] - shift, "p_home_win": None, "ajustada_por_marcador": shift}
 
 
+_STATE = None
+
+
+def analytic_state(cur_home: float, f: float, mu_home: float, total: float, sgn: float, yardline_100: float, T: float) -> float:
+    """P(margen FINAL del local > T) con posesion y campo: media = k*f*spread + sgn*min(1,6f)*(c0+c1*fp+c2*fp^2) (sgn = +1 si el local tiene la bola), fp = (100-yardline_100)/100;
+    varianza = a + b*f + c*f*(total-45)/10. Parametros de data/nfl_live_state.json (OLS 2021-24, 39,200 jugadas); en 2025-26 baja el log-loss de 0.3521 a 0.3447 y deja bien calibradas las bandas de probabilidad.
+    No usa el mercado en vivo (la linea viva de DK llega atrasada); mu_home es la media pregame del local (spread local positivo = local favorito)."""
+    global _STATE
+    if f <= 0:
+        return float(cur_home > T)
+    if _STATE is None:
+        _STATE = json.loads((Path(__file__).resolve().parent.parent / "data" / "nfl_live_state.json").read_text())
+    b, vb = _STATE["b"], _STATE["vb"]
+    fp, w = (100.0 - yardline_100) / 100.0, min(1.0, 6.0 * f)
+    mean = b[0] * f * mu_home + sgn * w * (b[1] + b[2] * fp + b[3] * fp * fp)
+    sd = sqrt(max(vb[0] + vb[1] * f + vb[2] * f * (total - 45.0) / 10.0, 4.0))
+    return 1 - Phi((T - cur_home - mean) / sd)
+
+
 def live_cover(cm: float, f: float, lm: dict, side_home: bool, hc: float, sd_full: float | None = None) -> float:
     """P(margen final del equipo + handicap > 0) usando el mercado EN VIVO: media del margen final = -spread (del equipo); dispersion implicita del moneyline si es consistente,
     si no sd_remaining(f) (o sd_full*sqrt(f) si se pasa sd_full). Con el juego terminado (f=0) es exacto."""

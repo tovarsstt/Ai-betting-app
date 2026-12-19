@@ -1,0 +1,14 @@
+{
+ "b": [
+  1.0585,
+  -1.6206,
+  10.0012,
+  -5.7732
+ ],
+ "vb": [
+  8.968,
+  163.094,
+  16.846
+ ],
+ "note": "OLS 2021-2024 sobre 39,200 jugadas (25 por partido): margen local restante = k*f*spread + sgn*w*(c0+c1*fp+c2*fp^2); varianza = a + b*f + c*f*(total-45)/10; fp=(100-yardline_100)/100, w=min(1,6f). Test 2025-26 logloss 0.3447 vs 0.3521 del modelo sin posesion."
+}

@@ -1,0 +1,42 @@
+"""analytic_state: cobertura en vivo con posesion y campo (ajustado con 39,200 jugadas 2021-24)."""
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).parent))
+import nfl_live as L
+
+
+def _p(cur=0.0, f=0.5, mu=0.0, total=45.0, sgn=1.0, yl=75.0, T=0.0):
+    return L.analytic_state(cur, f, mu, total, sgn, yl, T)
+
+
+def test_game_over_is_exact():
+    assert L.analytic_state(7, 0.0, 3.0, 45.0, 1.0, 75.0, 3.0) == 1.0
+    assert L.analytic_state(-7, 0.0, 3.0, 45.0, 1.0, 75.0, -10.0) == 1.0
+    assert L.analytic_state(3, 0.0, 3.0, 45.0, 1.0, 75.0, 3.0) == 0.0
+
+
+def test_having_the_ball_close_to_the_end_zone_helps_that_team():
+    near = _p(sgn=1.0, yl=10.0, f=0.4)         # local ataca en la yarda 10 rival
+    far = _p(sgn=1.0, yl=90.0, f=0.4)
+    other = _p(sgn=-1.0, yl=10.0, f=0.4)       # el visitante tiene la bola alli
+    assert near > far > other
+
+
+def test_possession_value_fades_at_the_end_of_the_game():
+    early = _p(sgn=1.0, yl=10.0, f=0.5) - _p(sgn=-1.0, yl=10.0, f=0.5)
+    late = _p(sgn=1.0, yl=10.0, f=0.02) - _p(sgn=-1.0, yl=10.0, f=0.02)
+    assert early > late
+
+
+def test_probability_is_monotone_in_the_threshold_and_bounded():
+    ps = [_p(T=t, cur=-4.0, f=0.45, mu=-11.5, sgn=-1.0, yl=45.0) for t in (-20, -10, -3, 0, 7, 14)]
+    assert all(0.0 <= p <= 1.0 for p in ps) and ps == sorted(ps, reverse=True)
+
+
+def test_a_favourite_trailing_in_a_low_total_game_is_not_written_off():
+    # visitante (spread +11.5 a favor) pierde por 4 al inicio del 3er cuarto con la bola: gana mas de la mitad de las veces
+    p_win = 1 - _p(cur=4.0, f=0.454, mu=-11.5, total=40.5, sgn=-1.0, yl=45.0, T=0.0)
+    assert 0.5 < p_win < 0.8
