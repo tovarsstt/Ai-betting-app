@@ -1,9 +1,9 @@
 {
   "tennis": {
-    "updated": "2026-11-20T05:22:43+00:00",
+    "updated": "2026-12-15T17:26:26+00:00",
     "atp": 150,
     "wta": 150,
-    "players": 983,
+    "players": 980,
     "source": "ESPN (official ATP/WTA ranks)"
   }
 }

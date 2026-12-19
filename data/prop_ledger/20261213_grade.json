@@ -1,0 +1,573 @@
+{
+ "fecha": "2026-12-13",
+ "stats": {
+  "passY": {
+   "n": 26,
+   "sim_media": 240.8,
+   "real_media": 227.5,
+   "ratio": 1.058,
+   "cobertura_p10_p90": 0.769
+  },
+  "rushY": {
+   "n": 32,
+   "sim_media": 55.2,
+   "real_media": 53.3,
+   "ratio": 1.035,
+   "cobertura_p10_p90": 0.719
+  },
+  "recY": {
+   "n": 58,
+   "sim_media": 48.0,
+   "real_media": 53.5,
+   "ratio": 0.897,
+   "cobertura_p10_p90": 0.793
+  },
+  "ATD": {
+   "n": 269,
+   "p_media": 0.1835,
+   "tasa_real": 0.2193,
+   "brier": 0.1508,
+   "brier_base": 0.1712
+  }
+ },
+ "juegos": {
+  "fecha": "2026-12-13",
+  "resumen": {
+   "n": 13,
+   "logloss_sim": 0.489,
+   "logloss_mkt": 0.5552,
+   "aciertos_sim": 0.769,
+   "aciertos_mkt": 0.615,
+   "mae_margen_sim": 11.18,
+   "mae_margen_mkt": 11.08,
+   "mae_total_sim": 12.54,
+   "mae_total_mkt": 12.19,
+   "sesgo_total_sim": -7.24,
+   "sesgo_total_mkt": -8.12
+  },
+  "juegos": [
+   {
+    "juego": "ATL@CLE",
+    "real": [
+     13,
+     27
+    ],
+    "margen_real": 14.0,
+    "total_real": 40.0,
+    "p_home_sim": 0.5413,
+    "p_home_mkt": 0.6042,
+    "home_gano": 1.0,
+    "margen_sim": 1.48,
+    "total_sim": 41.62,
+    "total_mkt": 37.5,
+    "spread_mkt": -3.0,
+    "cubre_home": 1.0,
+    "over_real": 1.0,
+    "stats": {
+     "CLE": {
+      "jugadas": 73,
+      "epa_jugada": 0.147,
+      "epa_pase": 0.187,
+      "epa_carrera": 0.107,
+      "yardas": 401,
+      "perdidas": 1,
+      "sacks_sufridos": 1,
+      "explosivas_20": 1
+     },
+     "ATL": {
+      "jugadas": 54,
+      "epa_jugada": 0.099,
+      "epa_pase": 0.133,
+      "epa_carrera": -0.1,
+      "yardas": 271,
+      "perdidas": 0,
+      "sacks_sufridos": 1,
+      "explosivas_20": 3
+     }
+    }
+   },
+   {
+    "juego": "BUF@GB",
+    "real": [
+     40,
+     37
+    ],
+    "margen_real": -3.0,
+    "total_real": 77.0,
+    "p_home_sim": 0.3799,
+    "p_home_mkt": 0.4322,
+    "home_gano": 0.0,
+    "margen_sim": -4.17,
+    "total_sim": 48.93,
+    "total_mkt": 51.5,
+    "spread_mkt": 2.5,
+    "cubre_home": 0.0,
+    "over_real": 1.0,
+    "stats": {
+     "GB": {
+      "jugadas": 62,
+      "epa_jugada": 0.281,
+      "epa_pase": 0.32,
+      "epa_carrera": 0.227,
+      "yardas": 421,
+      "perdidas": 0,
+      "sacks_sufridos": 0,
+      "explosivas_20": 6
+     },
+     "BUF": {
+      "jugadas": 65,
+      "epa_jugada": 0.294,
+      "epa_pase": 0.504,
+      "epa_carrera": -0.09,
+      "yardas": 395,
+      "perdidas": 2,
+      "sacks_sufridos": 0,
+      "explosivas_20": 2
+     }
+    }
+   },
+   {
+    "juego": "CHI@MIA",
+    "real": [
+     29,
+     23
+    ],
+    "margen_real": -6.0,
+    "total_real": 52.0,
+    "p_home_sim": 0.1293,
+    "p_home_mkt": 0.0882,
+    "home_gano": 0.0,
+    "margen_sim": -15.43,
+    "total_sim": 42.91,
+    "total_mkt": 39.5,
+    "spread_mkt": 16.5,
+    "cubre_home": 1.0,
+    "over_real": 1.0,
+    "stats": {
+     "MIA": {
+      "jugadas": 76,
+      "epa_jugada": -0.026,
+      "epa_pase": 0.044,
+      "epa_carrera": -0.134,
+      "yardas": 405,
+      "perdidas": 0,
+      "sacks_sufridos": 2,
+      "explosivas_20": 4
+     },
+     "CHI": {
+      "jugadas": 58,
+      "epa_jugada": 0.068,
+      "epa_pase": 0.109,
+      "epa_carrera": 0.022,
+      "yardas": 329,
+      "perdidas": 1,
+      "sacks_sufridos": 1,
+      "explosivas_20": 4
+     }
+    }
+   },
+   {
+    "juego": "DEN@NYJ",
+    "real": [
+     24,
+     22
+    ],
+    "margen_real": -2.0,
+    "total_real": 46.0,
+    "p_home_sim": 0.2542,
+    "p_home_mkt": 0.3798,
+    "home_gano": 0.0,
+    "margen_sim": -8.75,
+    "total_sim": 41.71,
+    "total_mkt": 43.5,
+    "spread_mkt": 3.0,
+    "cubre_home": 1.0,
+    "over_real": 1.0,
+    "stats": {
+     "NYJ": {
+      "jugadas": 73,
+      "epa_jugada": -0.071,
+      "epa_pase": -0.08,
+      "epa_carrera": -0.056,
+      "yardas": 299,
+      "perdidas": 0,
+      "sacks_sufridos": 1,
+      "explosivas_20": 3
+     },
+     "DEN": {
+      "jugadas": 61,
+      "epa_jugada": -0.011,
+      "epa_pase": 0.04,
+      "epa_carrera": -0.132,
+      "yardas": 358,
+      "perdidas": 1,
+      "sacks_sufridos": 3,
+      "explosivas_20": 5
+     }
+    }
+   },
+   {
+    "juego": "HOU@WAS",
+    "real": [
+     19,
+     22
+    ],
+    "margen_real": 3.0,
+    "total_real": 41.0,
+    "p_home_sim": 0.4032,
+    "p_home_mkt": 0.405,
+    "home_gano": 1.0,
+    "margen_sim": -3.18,
+    "total_sim": 44.18,
+    "total_mkt": 45.5,
+    "spread_mkt": 3.0,
+    "cubre_home": 1.0,
+    "over_real": 0.0,
+    "stats": {
+     "WAS": {
+      "jugadas": 56,
+      "epa_jugada": 0.085,
+      "epa_pase": -0.207,
+      "epa_carrera": 0.338,
+      "yardas": 319,
+      "perdidas": 0,
+      "sacks_sufridos": 3,
+      "explosivas_20": 3
+     },
+     "HOU": {
+      "jugadas": 83,
+      "epa_jugada": -0.001,
+      "epa_pase": 0.083,
+      "epa_carrera": -0.198,
+      "yardas": 333,
+      "perdidas": 1,
+      "sacks_sufridos": 1,
+      "explosivas_20": 3
+     }
+    }
+   },
+   {
+    "juego": "IND@PHI",
+    "real": [
+     27,
+     0
+    ],
+    "margen_real": -27.0,
+    "total_real": 27.0,
+    "p_home_sim": 0.4309,
+    "p_home_mkt": 0.5874,
+    "home_gano": 0.0,
+    "margen_sim": -2.23,
+    "total_sim": 43.49,
+    "total_mkt": 41.5,
+    "spread_mkt": -3.0,
+    "cubre_home": 0.0,
+    "over_real": 0.0,
+    "stats": {
+     "PHI": {
+      "jugadas": 46,
+      "epa_jugada": -0.423,
+      "epa_pase": -0.423,
+      "epa_carrera": -0.424,
+      "yardas": 168,
+      "perdidas": 2,
+      "sacks_sufridos": 4,
+      "explosivas_20": 2
+     },
+     "IND": {
+      "jugadas": 78,
+      "epa_jugada": 0.128,
+      "epa_pase": 0.199,
+      "epa_carrera": 0.065,
+      "yardas": 387,
+      "perdidas": 1,
+      "sacks_sufridos": 2,
+      "explosivas_20": 1
+     }
+    }
+   },
+   {
+    "juego": "KC@CIN",
+    "real": [
+     20,
+     30
+    ],
+    "margen_real": 10.0,
+    "total_real": 50.0,
+    "p_home_sim": 0.3707,
+    "p_home_mkt": 0.4409,
+    "home_gano": 1.0,
+    "margen_sim": -4.31,
+    "total_sim": 49.31,
+    "total_mkt": 49.5,
+    "spread_mkt": 2.5,
+    "cubre_home": 1.0,
+    "over_real": 1.0,
+    "stats": {
+     "CIN": {
+      "jugadas": 72,
+      "epa_jugada": 0.05,
+      "epa_pase": 0.087,
+      "epa_carrera": -0.014,
+      "yardas": 331,
+      "perdidas": 1,
+      "sacks_sufridos": 2,
+      "explosivas_20": 3,
+      "tds_no_ofensivos": 1
+     },
+     "KC": {
+      "jugadas": 62,
+      "epa_jugada": -0.017,
+      "epa_pase": -0.035,
+      "epa_carrera": 0.014,
+      "yardas": 319,
+      "perdidas": 3,
+      "sacks_sufridos": 2,
+      "explosivas_20": 4
+     }
+    }
+   },
+   {
+    "juego": "LAC@LV",
+    "real": [
+     41,
+     18
+    ],
+    "margen_real": -23.0,
+    "total_real": 59.0,
+    "p_home_sim": 0.4238,
+    "p_home_mkt": 0.6012,
+    "home_gano": 0.0,
+    "margen_sim": -2.44,
+    "total_sim": 41.62,
+    "total_mkt": 43.5,
+    "spread_mkt": -3.0,
+    "cubre_home": 0.0,
+    "over_real": 1.0,
+    "stats": {
+     "LV": {
+      "jugadas": 85,
+      "epa_jugada": -0.064,
+      "epa_pase": -0.046,
+      "epa_carrera": -0.102,
+      "yardas": 400,
+      "perdidas": 0,
+      "sacks_sufridos": 7,
+      "explosivas_20": 4
+     },
+     "LAC": {
+      "jugadas": 55,
+      "epa_jugada": 0.303,
+      "epa_pase": 0.436,
+      "epa_carrera": 0.028,
+      "yardas": 371,
+      "perdidas": 1,
+      "sacks_sufridos": 3,
+      "explosivas_20": 4
+     }
+    }
+   },
+   {
+    "juego": "LA@SF",
+    "real": [
+     12,
+     27
+    ],
+    "margen_real": 15.0,
+    "total_real": 39.0,
+    "p_home_sim": 0.6912,
+    "p_home_mkt": 0.6742,
+    "home_gano": 1.0,
+    "margen_sim": 6.39,
+    "total_sim": 52.17,
+    "total_mkt": 46.5,
+    "spread_mkt": -5.5,
+    "cubre_home": 1.0,
+    "over_real": 0.0,
+    "stats": {
+     "SF": {
+      "jugadas": 61,
+      "epa_jugada": 0.149,
+      "epa_pase": 0.2,
+      "epa_carrera": 0.084,
+      "yardas": 363,
+      "perdidas": 0,
+      "sacks_sufridos": 1,
+      "explosivas_20": 3
+     },
+     "LA": {
+      "jugadas": 59,
+      "epa_jugada": -0.096,
+      "epa_pase": -0.144,
+      "epa_carrera": 0.012,
+      "yardas": 323,
+      "perdidas": 2,
+      "sacks_sufridos": 4,
+      "explosivas_20": 4
+     }
+    }
+   },
+   {
+    "juego": "NO@CAR",
+    "real": [
+     35,
+     52
+    ],
+    "margen_real": 17.0,
+    "total_real": 87.0,
+    "p_home_sim": 0.7004,
+    "p_home_mkt": 0.6882,
+    "home_gano": 1.0,
+    "margen_sim": 6.9,
+    "total_sim": 45.3,
+    "total_mkt": 45.5,
+    "spread_mkt": -5.5,
+    "cubre_home": 1.0,
+    "over_real": 1.0,
+    "stats": {
+     "CAR": {
+      "jugadas": 73,
+      "epa_jugada": 0.338,
+      "epa_pase": 0.389,
+      "epa_carrera": 0.296,
+      "yardas": 502,
+      "perdidas": 0,
+      "sacks_sufridos": 2,
+      "explosivas_20": 4
+     },
+     "NO": {
+      "jugadas": 56,
+      "epa_jugada": 0.122,
+      "epa_pase": 0.159,
+      "epa_carrera": 0.029,
+      "yardas": 358,
+      "perdidas": 2,
+      "sacks_sufridos": 3,
+      "explosivas_20": 6
+     }
+    }
+   },
+   {
+    "juego": "NYG@SEA",
+    "real": [
+     10,
+     38
+    ],
+    "margen_real": 28.0,
+    "total_real": 48.0,
+    "p_home_sim": 0.8264,
+    "p_home_mkt": 0.7701,
+    "home_gano": 1.0,
+    "margen_sim": 12.33,
+    "total_sim": 45.16,
+    "total_mkt": 39.5,
+    "spread_mkt": -8.5,
+    "cubre_home": 1.0,
+    "over_real": 1.0,
+    "stats": {
+     "SEA": {
+      "jugadas": 51,
+      "epa_jugada": 0.261,
+      "epa_pase": 0.734,
+      "epa_carrera": -0.071,
+      "yardas": 358,
+      "perdidas": 0,
+      "sacks_sufridos": 2,
+      "explosivas_20": 2
+     },
+     "NYG": {
+      "jugadas": 65,
+      "epa_jugada": -0.039,
+      "epa_pase": -0.013,
+      "epa_carrera": -0.09,
+      "yardas": 219,
+      "perdidas": 2,
+      "sacks_sufridos": 6,
+      "explosivas_20": 3
+     }
+    }
+   },
+   {
+    "juego": "TB@BAL",
+    "real": [
+     33,
+     32
+    ],
+    "margen_real": -1.0,
+    "total_real": 65.0,
+    "p_home_sim": 0.5611,
+    "p_home_mkt": 0.5514,
+    "home_gano": 0.0,
+    "margen_sim": 1.93,
+    "total_sim": 45.47,
+    "total_mkt": 43.5,
+    "spread_mkt": -2.5,
+    "cubre_home": 0.0,
+    "over_real": 1.0,
+    "stats": {
+     "BAL": {
+      "jugadas": 56,
+      "epa_jugada": 0.013,
+      "epa_pase": 0.023,
+      "epa_carrera": -0.003,
+      "yardas": 408,
+      "perdidas": 3,
+      "sacks_sufridos": 1,
+      "explosivas_20": 7
+     },
+     "TB": {
+      "jugadas": 76,
+      "epa_jugada": 0.152,
+      "epa_pase": 0.221,
+      "epa_carrera": -0.029,
+      "yardas": 340,
+      "perdidas": 0,
+      "sacks_sufridos": 6,
+      "explosivas_20": 3,
+      "tds_no_ofensivos": 1
+     }
+    }
+   },
+   {
+    "juego": "TEN@DET",
+    "real": [
+     24,
+     31
+    ],
+    "margen_real": 7.0,
+    "total_real": 55.0,
+    "p_home_sim": 0.9249,
+    "p_home_mkt": 0.8026,
+    "home_gano": 1.0,
+    "margen_sim": 19.35,
+    "total_sim": 50.07,
+    "total_mkt": 53.5,
+    "spread_mkt": -9.5,
+    "cubre_home": 0.0,
+    "over_real": 1.0,
+    "stats": {
+     "DET": {
+      "jugadas": 65,
+      "epa_jugada": 0.172,
+      "epa_pase": 0.282,
+      "epa_carrera": 0.018,
+      "yardas": 390,
+      "perdidas": 0,
+      "sacks_sufridos": 1,
+      "explosivas_20": 4
+     },
+     "TEN": {
+      "jugadas": 68,
+      "epa_jugada": 0.125,
+      "epa_pase": 0.139,
+      "epa_carrera": 0.092,
+      "yardas": 323,
+      "perdidas": 0,
+      "sacks_sufridos": 4,
+      "explosivas_20": 2
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-20T05:30:17+00:00",
+ "fetched_at": "2026-12-15T17:29:08+00:00",
  "source": "ESPN NFL rosters (free)",
  "teams": {
   "Arizona Cardinals": [
@@ -19,11 +19,6 @@
     "exp": 0
    },
    {
-    "name": "Shawn Bowman",
-    "pos": "TE",
-    "exp": 1
-   },
-   {
     "name": "Jalen Brooks",
     "pos": "WR",
     "exp": 4
@@ -34,14 +29,9 @@
     "exp": 2
    },
    {
-    "name": "Devin Duvernay",
+    "name": "Phillip Dorsett II",
     "pos": "WR",
-    "exp": 6
-   },
-   {
-    "name": "Kingsley Eguakun",
-    "pos": "C",
-    "exp": 2
+    "exp": 9
    },
    {
     "name": "Simi Fehoko",
@@ -84,11 +74,6 @@
     "exp": 13
    },
    {
-    "name": "Zay Jones",
-    "pos": "WR",
-    "exp": 9
-   },
-   {
     "name": "Bam Knight",
     "pos": "RB",
     "exp": 4
@@ -114,6 +99,11 @@
     "exp": 11
    },
    {
+    "name": "Kedon Slovis",
+    "pos": "QB",
+    "exp": 2
+   },
+   {
     "name": "Reggie Virgil",
     "pos": "WR",
     "exp": 0
@@ -134,6 +124,11 @@
     "exp": 0
    },
    {
+    "name": "Ke'Shawn Williams",
+    "pos": "WR",
+    "exp": 2
+   },
+   {
     "name": "Jedrick Wills Jr.",
     "pos": "OT",
     "exp": 6
@@ -141,11 +136,6 @@
    {
     "name": "Budda Baker",
     "pos": "S",
-    "exp": 10
-   },
-   {
-    "name": "Andrew Billings",
-    "pos": "DT",
     "exp": 10
    },
    {
@@ -157,6 +147,11 @@
     "name": "Denzel Burke",
     "pos": "CB",
     "exp": 2
+   },
+   {
+    "name": "Zachary Carter",
+    "pos": "DT",
+    "exp": 4
    },
    {
     "name": "Kei'Trel Clark",
@@ -182,11 +177,6 @@
     "name": "Jack Gibbens",
     "pos": "LB",
     "exp": 4
-   },
-   {
-    "name": "Art Green",
-    "pos": "CB",
-    "exp": 3
    },
    {
     "name": "Jared Harrison-Hunte",
@@ -217,11 +207,6 @@
     "name": "Walter Nolen III",
     "pos": "DT",
     "exp": 2
-   },
-   {
-    "name": "Cameron Robertson",
-    "pos": "LB",
-    "exp": 0
    },
    {
     "name": "Darius Robinson",
@@ -266,6 +251,11 @@
    {
     "name": "Wydett Williams Jr.",
     "pos": "S",
+    "exp": 0
+   },
+   {
+    "name": "Riley Wilson",
+    "pos": "LB",
     "exp": 0
    },
    {
@@ -317,11 +307,6 @@
     "name": "Jordan Burch",
     "pos": "LB",
     "exp": 2
-   },
-   {
-    "name": "Zachary Carter",
-    "pos": "DT",
-    "exp": 4
    },
    {
     "name": "James Conner",
@@ -384,24 +369,29 @@
     "exp": 3
    },
    {
-    "name": "Austin Deculus",
-    "pos": "OT",
-    "exp": 4
-   },
-   {
-    "name": "Phillip Dorsett II",
-    "pos": "WR",
-    "exp": 9
-   },
-   {
-    "name": "Shedrick Jackson",
-    "pos": "WR",
+    "name": "Shawn Bowman",
+    "pos": "TE",
     "exp": 1
+   },
+   {
+    "name": "Kingsley Eguakun",
+    "pos": "C",
+    "exp": 2
    },
    {
     "name": "Demontrey Jacobs",
     "pos": "OT",
     "exp": 3
+   },
+   {
+    "name": "Zay Jones",
+    "pos": "WR",
+    "exp": 9
+   },
+   {
+    "name": "Kobe King",
+    "pos": "LB",
+    "exp": 2
    },
    {
     "name": "Bub Means",
@@ -412,6 +402,11 @@
     "name": "Jerrick Reed II",
     "pos": "S",
     "exp": 4
+   },
+   {
+    "name": "Cameron Robertson",
+    "pos": "LB",
+    "exp": 0
    },
    {
     "name": "Jamaree Salyer",
@@ -431,11 +426,6 @@
    {
     "name": "Damonic Williams",
     "pos": "DT",
-    "exp": 0
-   },
-   {
-    "name": "Riley Wilson",
-    "pos": "LB",
     "exp": 0
    },
    {
@@ -469,6 +459,11 @@
     "name": "Andy Dalton",
     "pos": "QB",
     "exp": 16
+   },
+   {
+    "name": "Kam Dewberry",
+    "pos": "G",
+    "exp": 0
    },
    {
     "name": "Jahan Dotson",
@@ -511,6 +506,11 @@
     "exp": 13
    },
    {
+    "name": "Jam Miller",
+    "pos": "RB",
+    "exp": 0
+   },
+   {
     "name": "Nick Muse",
     "pos": "TE",
     "exp": 3
@@ -519,11 +519,6 @@
     "name": "Ethan Onianwa",
     "pos": "OT",
     "exp": 0
-   },
-   {
-    "name": "Michael Penix Jr.",
-    "pos": "QB",
-    "exp": 3
    },
    {
     "name": "Kyle Pitts Sr.",
@@ -539,11 +534,6 @@
     "name": "Jack Strand",
     "pos": "QB",
     "exp": 0
-   },
-   {
-    "name": "Tua Tagovailoa",
-    "pos": "QB",
-    "exp": 7
    },
    {
     "name": "Jawaan Taylor",
@@ -576,6 +566,11 @@
     "exp": 4
    },
    {
+    "name": "Brian Asamoah II",
+    "pos": "LB",
+    "exp": 4
+   },
+   {
     "name": "Billy Bowman Jr.",
     "pos": "CB",
     "exp": 2
@@ -591,11 +586,6 @@
     "exp": 0
    },
    {
-    "name": "Divine Deablo",
-    "pos": "LB",
-    "exp": 6
-   },
-   {
     "name": "Gervon Dexter Sr.",
     "pos": "DT",
     "exp": 4
@@ -606,13 +596,18 @@
     "exp": 3
    },
    {
+    "name": "Samson Ebukam",
+    "pos": "DE",
+    "exp": 10
+   },
+   {
     "name": "Mike Ford Jr.",
     "pos": "CB",
     "exp": 9
    },
    {
-    "name": "Christian Harris",
-    "pos": "LB",
+    "name": "Darren Hall",
+    "pos": "S",
     "exp": 5
    },
    {
@@ -629,6 +624,11 @@
     "name": "C.J. Henderson",
     "pos": "CB",
     "exp": 6
+   },
+   {
+    "name": "Jamal Hill",
+    "pos": "LB",
+    "exp": 3
    },
    {
     "name": "Mike Hughes",
@@ -674,11 +674,6 @@
     "name": "Za'Darius Smith",
     "pos": "DE",
     "exp": 11
-   },
-   {
-    "name": "Charles Snowden",
-    "pos": "LB",
-    "exp": 3
    },
    {
     "name": "Avieon Terrell",
@@ -731,9 +726,9 @@
     "exp": 3
    },
    {
-    "name": "Samson Ebukam",
-    "pos": "DE",
-    "exp": 10
+    "name": "Divine Deablo",
+    "pos": "LB",
+    "exp": 6
    },
    {
     "name": "Da'Shawn Hand",
@@ -756,6 +751,11 @@
     "exp": 7
    },
    {
+    "name": "Michael Penix Jr.",
+    "pos": "QB",
+    "exp": 3
+   },
+   {
     "name": "Brian Robinson Jr.",
     "pos": "RB",
     "exp": 5
@@ -771,28 +771,18 @@
     "exp": 0
    },
    {
+    "name": "Delarrin Turner-Yell",
+    "pos": "S",
+    "exp": 4
+   },
+   {
     "name": "Vinny Anthony II",
     "pos": "WR",
     "exp": 0
    },
    {
-    "name": "Brian Asamoah II",
-    "pos": "LB",
-    "exp": 4
-   },
-   {
-    "name": "Kam Dewberry",
-    "pos": "G",
-    "exp": 0
-   },
-   {
     "name": "Dylan Drummond",
     "pos": "WR",
-    "exp": 2
-   },
-   {
-    "name": "Gus Hartwig",
-    "pos": "C",
     "exp": 2
    },
    {
@@ -811,13 +801,13 @@
     "exp": 2
    },
    {
-    "name": "Riley Mahlman",
-    "pos": "OT",
-    "exp": 0
+    "name": "Daniel Jones",
+    "pos": "QB",
+    "exp": 8
    },
    {
-    "name": "Jam Miller",
-    "pos": "RB",
+    "name": "Riley Mahlman",
+    "pos": "OT",
     "exp": 0
    },
    {
@@ -826,14 +816,19 @@
     "exp": 3
    },
    {
+    "name": "Terell Smith",
+    "pos": "CB",
+    "exp": 5
+   },
+   {
+    "name": "Charles Snowden",
+    "pos": "LB",
+    "exp": 3
+   },
+   {
     "name": "Josh Thompson",
     "pos": "G",
     "exp": 0
-   },
-   {
-    "name": "Delarrin Turner-Yell",
-    "pos": "S",
-    "exp": 4
    },
    {
     "name": "Antwane Wells Jr.",
@@ -923,6 +918,11 @@
     "exp": 0
    },
    {
+    "name": "Gage Larvadain",
+    "pos": "WR",
+    "exp": 2
+   },
+   {
     "name": "Gerad Lichtenhan",
     "pos": "OT",
     "exp": 1
@@ -963,11 +963,6 @@
     "exp": 7
    },
    {
-    "name": "Kedon Slovis",
-    "pos": "QB",
-    "exp": 2
-   },
-   {
     "name": "Ronnie Stanley",
     "pos": "OT",
     "exp": 11
@@ -986,11 +981,6 @@
     "name": "Devontez Walker",
     "pos": "WR",
     "exp": 3
-   },
-   {
-    "name": "LaJohntay Wester",
-    "pos": "WR",
-    "exp": 2
    },
    {
     "name": "Chidobe Awuzie",
@@ -1073,6 +1063,11 @@
     "exp": 2
    },
    {
+    "name": "David Olajiga",
+    "pos": "DT",
+    "exp": 1
+   },
+   {
     "name": "Aeneas Peebles",
     "pos": "DT",
     "exp": 2
@@ -1101,11 +1096,6 @@
     "name": "T.J. Tampa",
     "pos": "CB",
     "exp": 3
-   },
-   {
-    "name": "K'Von Wallace",
-    "pos": "CB",
-    "exp": 7
    },
    {
     "name": "Broderick Washington Jr.",
@@ -1193,6 +1183,11 @@
     "exp": 0
    },
    {
+    "name": "Devin Duvernay",
+    "pos": "WR",
+    "exp": 6
+   },
+   {
     "name": "Rayshawn Jenkins",
     "pos": "S",
     "exp": 10
@@ -1208,19 +1203,9 @@
     "exp": 7
    },
    {
-    "name": "Gage Larvadain",
-    "pos": "WR",
-    "exp": 2
-   },
-   {
     "name": "Harrison Mevis",
     "pos": "PK",
     "exp": 2
-   },
-   {
-    "name": "David Olajiga",
-    "pos": "DT",
-    "exp": 1
    },
    {
     "name": "Amani Oruwariye",
@@ -1231,6 +1216,11 @@
     "name": "Ty Pezza",
     "pos": "TE",
     "exp": 0
+   },
+   {
+    "name": "Austin Reed",
+    "pos": "QB",
+    "exp": 1
    },
    {
     "name": "Kaimon Rucker",
@@ -1278,11 +1268,6 @@
     "name": "Spencer Brown",
     "pos": "OT",
     "exp": 6
-   },
-   {
-    "name": "Shane Buechele",
-    "pos": "QB",
-    "exp": 4
    },
    {
     "name": "Keon Coleman",
@@ -1495,14 +1480,19 @@
     "exp": 3
    },
    {
+    "name": "Shaq Thompson",
+    "pos": "LB",
+    "exp": 11
+   },
+   {
     "name": "Deone Walker",
     "pos": "DT",
     "exp": 2
    },
    {
-    "name": "Kani Walker",
+    "name": "Tre'Davious White",
     "pos": "CB",
-    "exp": 0
+    "exp": 9
    },
    {
     "name": "Dorian Williams",
@@ -1585,11 +1575,6 @@
     "exp": 1
    },
    {
-    "name": "Chase Lundt",
-    "pos": "OT",
-    "exp": 2
-   },
-   {
     "name": "Ja'Mori Maclin",
     "pos": "WR",
     "exp": 0
@@ -1610,36 +1595,31 @@
     "exp": 7
    },
    {
-    "name": "Shaq Thompson",
-    "pos": "LB",
-    "exp": 11
+    "name": "Clayton Tune",
+    "pos": "QB",
+    "exp": null
    },
    {
-    "name": "Tre'Davious White",
+    "name": "Kani Walker",
     "pos": "CB",
-    "exp": 9
+    "exp": 0
    }
   ],
   "Carolina Panthers": [
+   {
+    "name": "Jonathon Brooks",
+    "pos": "RB",
+    "exp": 3
+   },
    {
     "name": "Corey Bullock",
     "pos": "C",
     "exp": 2
    },
    {
-    "name": "Brady Christensen",
-    "pos": "G",
-    "exp": 6
-   },
-   {
     "name": "Jalen Coker",
     "pos": "WR",
     "exp": 3
-   },
-   {
-    "name": "AJ Dillon",
-    "pos": "RB",
-    "exp": 7
    },
    {
     "name": "Trevor Etienne",
@@ -1692,11 +1672,6 @@
     "exp": 0
    },
    {
-    "name": "Xavier Legette",
-    "pos": "WR",
-    "exp": 3
-   },
-   {
     "name": "Damien Lewis",
     "pos": "G",
     "exp": 7
@@ -1720,11 +1695,6 @@
     "name": "Ja'seem Reed",
     "pos": "WR",
     "exp": 1
-   },
-   {
-    "name": "Albert Reese IV",
-    "pos": "OT",
-    "exp": 0
    },
    {
     "name": "Ja'Tavion Sanders",
@@ -1802,9 +1772,24 @@
     "exp": 0
    },
    {
+    "name": "Nick Hampton",
+    "pos": "LB",
+    "exp": 4
+   },
+   {
     "name": "Lee Hunter",
     "pos": "DT",
     "exp": 0
+   },
+   {
+    "name": "Thomas Incoom",
+    "pos": "LB",
+    "exp": 4
+   },
+   {
+    "name": "Mike Jackson",
+    "pos": "CB",
+    "exp": 6
    },
    {
     "name": "Patrick Jones II",
@@ -1862,22 +1847,17 @@
     "exp": 8
    },
    {
-    "name": "Isaiah Simmons",
-    "pos": "S",
-    "exp": 6
-   },
-   {
     "name": "Chau Smith-Wade",
     "pos": "CB",
     "exp": 3
    },
    {
-    "name": "Corey Thornton",
-    "pos": "CB",
+    "name": "Princely Umanmielen",
+    "pos": "LB",
     "exp": 2
    },
    {
-    "name": "Princely Umanmielen",
+    "name": "Ja'Markis Weston",
     "pos": "LB",
     "exp": 2
    },
@@ -1917,9 +1897,9 @@
     "exp": 0
    },
    {
-    "name": "Jonathon Brooks",
-    "pos": "RB",
-    "exp": 3
+    "name": "Brady Christensen",
+    "pos": "G",
+    "exp": 6
    },
    {
     "name": "Ikem Ekwonu",
@@ -1937,19 +1917,14 @@
     "exp": 6
    },
    {
-    "name": "Thomas Incoom",
-    "pos": "LB",
-    "exp": 4
-   },
-   {
     "name": "Cam Jackson",
     "pos": "DT",
     "exp": 2
    },
    {
-    "name": "Mike Jackson",
-    "pos": "CB",
-    "exp": 6
+    "name": "Xavier Legette",
+    "pos": "WR",
+    "exp": 3
    },
    {
     "name": "Taylor Moton",
@@ -1960,6 +1935,11 @@
     "name": "Nic Scourton",
     "pos": "LB",
     "exp": 2
+   },
+   {
+    "name": "Isaiah Simmons",
+    "pos": "S",
+    "exp": 6
    },
    {
     "name": "Jakorian Bennett",
@@ -1987,14 +1967,9 @@
     "exp": 6
    },
    {
-    "name": "Nick Hampton",
-    "pos": "LB",
-    "exp": 4
-   },
-   {
-    "name": "Cam Horsley",
-    "pos": "DT",
-    "exp": 1
+    "name": "Dan Jackson",
+    "pos": "S",
+    "exp": 2
    },
    {
     "name": "Ahmani Marshall",
@@ -2017,6 +1992,16 @@
     "exp": 0
    },
    {
+    "name": "C.J. Ravenell",
+    "pos": "DE",
+    "exp": 2
+   },
+   {
+    "name": "Albert Reese IV",
+    "pos": "OT",
+    "exp": 0
+   },
+   {
     "name": "Joshua Simon",
     "pos": "TE",
     "exp": 1
@@ -2030,11 +2015,6 @@
     "name": "Casey Washington",
     "pos": "WR",
     "exp": 3
-   },
-   {
-    "name": "Ja'Markis Weston",
-    "pos": "LB",
-    "exp": 2
    }
   ],
   "Chicago Bears": [
@@ -2069,8 +2049,13 @@
     "exp": 4
    },
    {
-    "name": "Kaden Davis",
-    "pos": "WR",
+    "name": "C.J. Hanson",
+    "pos": "G",
+    "exp": 3
+   },
+   {
+    "name": "Qadir Ismail",
+    "pos": "TE",
     "exp": 1
    },
    {
@@ -2107,11 +2092,6 @@
     "name": "Kyle Monangai",
     "pos": "RB",
     "exp": 2
-   },
-   {
-    "name": "Miller Moss",
-    "pos": "QB",
-    "exp": 0
    },
    {
     "name": "Luke Newman",
@@ -2167,11 +2147,6 @@
     "name": "Darnell Wright",
     "pos": "OT",
     "exp": 4
-   },
-   {
-    "name": "Josh Blackwell",
-    "pos": "CB",
-    "exp": 5
    },
    {
     "name": "Austin Booker",
@@ -2274,11 +2249,6 @@
     "exp": 8
    },
    {
-    "name": "Tyrique Stevenson Sr.",
-    "pos": "CB",
-    "exp": 4
-   },
-   {
     "name": "Montez Sweat",
     "pos": "DE",
     "exp": 8
@@ -2304,6 +2274,11 @@
     "exp": 0
    },
    {
+    "name": "Isaac Yiadom",
+    "pos": "CB",
+    "exp": 9
+   },
+   {
     "name": "Scott Daly",
     "pos": "LS",
     "exp": 6
@@ -2317,6 +2292,11 @@
     "name": "Tory Taylor",
     "pos": "P",
     "exp": 3
+   },
+   {
+    "name": "Josh Blackwell",
+    "pos": "CB",
+    "exp": 5
    },
    {
     "name": "Brittain Brown",
@@ -2399,14 +2379,24 @@
     "exp": 3
    },
    {
-    "name": "Beau Gardner",
-    "pos": "LS",
+    "name": "Kaden Davis",
+    "pos": "WR",
+    "exp": 1
+   },
+   {
+    "name": "KC Eziomume",
+    "pos": "CB",
     "exp": 0
    },
    {
-    "name": "Qadir Ismail",
+    "name": "Rivaldo Fairweather",
     "pos": "TE",
     "exp": 1
+   },
+   {
+    "name": "Beau Gardner",
+    "pos": "LS",
+    "exp": 0
    },
    {
     "name": "Buddy Johnson",
@@ -2420,8 +2410,13 @@
    },
    {
     "name": "Elijah Jones",
-    "pos": "DB",
-    "exp": 0
+    "pos": "CB",
+    "exp": 3
+   },
+   {
+    "name": "Jamree Kromah",
+    "pos": "DE",
+    "exp": 1
    },
    {
     "name": "Wayne Matthews III",
@@ -2432,6 +2427,11 @@
     "name": "Scotty Miller",
     "pos": "WR",
     "exp": 8
+   },
+   {
+    "name": "Dameon Pierce",
+    "pos": "RB",
+    "exp": 5
    },
    {
     "name": "JP Richardson",
@@ -2481,6 +2481,11 @@
     "exp": 6
    },
    {
+    "name": "Sean Clifford",
+    "pos": "QB",
+    "exp": 2
+   },
+   {
     "name": "Jack Endries",
     "pos": "TE",
     "exp": 0
@@ -2516,9 +2521,9 @@
     "exp": 7
    },
    {
-    "name": "Myles Hinton",
-    "pos": "OT",
-    "exp": 2
+    "name": "Andrei Iosivas",
+    "pos": "WR",
+    "exp": 4
    },
    {
     "name": "Ted Karras",
@@ -2539,6 +2544,11 @@
     "name": "Amarius Mims",
     "pos": "OT",
     "exp": 3
+   },
+   {
+    "name": "Brian Parker II",
+    "pos": "OT",
+    "exp": 0
    },
    {
     "name": "Samaje Perine",
@@ -2581,9 +2591,9 @@
     "exp": 4
    },
    {
-    "name": "Oren Burks",
+    "name": "Swayze Bozeman",
     "pos": "LB",
-    "exp": 9
+    "exp": 2
    },
    {
     "name": "Barrett Carter",
@@ -2594,6 +2604,11 @@
     "name": "Bryan Cook",
     "pos": "S",
     "exp": 5
+   },
+   {
+    "name": "Jalen Davis",
+    "pos": "CB",
+    "exp": 6
    },
    {
     "name": "Tacario Davis",
@@ -2696,11 +2711,6 @@
     "exp": 4
    },
    {
-    "name": "Russ Yeast",
-    "pos": "S",
-    "exp": 3
-   },
-   {
     "name": "Evan McPherson",
     "pos": "PK",
     "exp": 6
@@ -2721,14 +2731,9 @@
     "exp": 3
    },
    {
-    "name": "Swayze Bozeman",
+    "name": "Oren Burks",
     "pos": "LB",
-    "exp": 2
-   },
-   {
-    "name": "Jalen Davis",
-    "pos": "CB",
-    "exp": 6
+    "exp": 9
    },
    {
     "name": "Cashius Howell",
@@ -2739,16 +2744,6 @@
     "name": "Tanner Hudson",
     "pos": "TE",
     "exp": 7
-   },
-   {
-    "name": "Andrei Iosivas",
-    "pos": "WR",
-    "exp": 4
-   },
-   {
-    "name": "Brian Parker II",
-    "pos": "OT",
-    "exp": 0
    },
    {
     "name": "Ja'Sir Taylor",
@@ -2771,11 +2766,6 @@
     "exp": 0
    },
    {
-    "name": "Sean Clifford",
-    "pos": "QB",
-    "exp": 2
-   },
-   {
     "name": "Howard Cross III",
     "pos": "DT",
     "exp": 2
@@ -2786,14 +2776,14 @@
     "exp": 4
    },
    {
+    "name": "Myles Hinton",
+    "pos": "OT",
+    "exp": 2
+   },
+   {
     "name": "Emany Johnson",
     "pos": "LB",
     "exp": 1
-   },
-   {
-    "name": "Josh Kattus",
-    "pos": "TE",
-    "exp": 0
    },
    {
     "name": "Kendall Milton",
@@ -2821,15 +2811,20 @@
     "exp": 0
    },
    {
-    "name": "Ke'Shawn Williams",
-    "pos": "WR",
-    "exp": 2
+    "name": "Russ Yeast",
+    "pos": "S",
+    "exp": 3
    }
   ],
   "Cleveland Browns": [
    {
     "name": "Austin Barber",
     "pos": "OT",
+    "exp": 0
+   },
+   {
+    "name": "Dillon Bell",
+    "pos": "WR",
     "exp": 0
    },
    {
@@ -2883,6 +2878,11 @@
     "exp": 0
    },
    {
+    "name": "Jimmy Horn Jr.",
+    "pos": "WR",
+    "exp": 2
+   },
+   {
     "name": "Tytus Howard",
     "pos": "OT",
     "exp": 8
@@ -2913,11 +2913,6 @@
     "exp": 2
    },
    {
-    "name": "Jaleel McLaughlin",
-    "pos": "RB",
-    "exp": 4
-   },
-   {
     "name": "Zaire Mitchell-Paden",
     "pos": "TE",
     "exp": 2
@@ -2933,6 +2928,11 @@
     "exp": 2
    },
    {
+    "name": "Raheim Sanders",
+    "pos": "RB",
+    "exp": 2
+   },
+   {
     "name": "Shedeur Sanders",
     "pos": "QB",
     "exp": 2
@@ -2941,11 +2941,6 @@
     "name": "Tylan Wallace",
     "pos": "WR",
     "exp": 6
-   },
-   {
-    "name": "Deshaun Watson",
-    "pos": "QB",
-    "exp": 10
    },
    {
     "name": "Blake Whiteheart",
@@ -3028,11 +3023,6 @@
     "exp": 4
    },
    {
-    "name": "Jamree Kromah",
-    "pos": "DE",
-    "exp": 1
-   },
-   {
     "name": "Easton Mascarenas-Arnold",
     "pos": "LB",
     "exp": 2
@@ -3061,11 +3051,6 @@
     "name": "Winston Reid",
     "pos": "LB",
     "exp": 3
-   },
-   {
-    "name": "Carson Schwesinger",
-    "pos": "LB",
-    "exp": 2
    },
    {
     "name": "Daniel Thomas",
@@ -3138,14 +3123,19 @@
     "exp": 0
    },
    {
-    "name": "Raheim Sanders",
-    "pos": "RB",
+    "name": "Carson Schwesinger",
+    "pos": "LB",
     "exp": 2
    },
    {
     "name": "Edefuan Ulofoshio",
     "pos": "LB",
     "exp": 2
+   },
+   {
+    "name": "Deshaun Watson",
+    "pos": "QB",
+    "exp": 10
    },
    {
     "name": "Alex Wright",
@@ -3156,6 +3146,11 @@
     "name": "Krys Barnes",
     "pos": "LB",
     "exp": 7
+   },
+   {
+    "name": "Ulysses Bentley IV",
+    "pos": "RB",
+    "exp": null
    },
    {
     "name": "Michael Coats Jr.",
@@ -3183,11 +3178,6 @@
     "exp": 4
    },
    {
-    "name": "Jimmy Horn Jr.",
-    "pos": "WR",
-    "exp": 2
-   },
-   {
     "name": "KT Leveston",
     "pos": "OT",
     "exp": 3
@@ -3196,6 +3186,11 @@
     "name": "Wes Pahl",
     "pos": "P",
     "exp": 0
+   },
+   {
+    "name": "Germaine Pratt",
+    "pos": "LB",
+    "exp": 7
    },
    {
     "name": "Khordae Sydnor",
@@ -3224,16 +3219,6 @@
    }
   ],
   "Dallas Cowboys": [
-   {
-    "name": "Israel Abanikanda",
-    "pos": "RB",
-    "exp": 3
-   },
-   {
-    "name": "T.J. Bass",
-    "pos": "G",
-    "exp": 4
-   },
    {
     "name": "Cooper Beebe",
     "pos": "C",
@@ -3270,19 +3255,14 @@
     "exp": 5
    },
    {
-    "name": "Jordan Hudson",
-    "pos": "WR",
-    "exp": 0
-   },
-   {
     "name": "Broderick Jones",
     "pos": "OT",
     "exp": 4
    },
    {
-    "name": "Jake Kubas",
+    "name": "Elijah Klein",
     "pos": "G",
-    "exp": 2
+    "exp": 3
    },
    {
     "name": "CeeDee Lamb",
@@ -3297,6 +3277,11 @@
    {
     "name": "Hunter Luepke",
     "pos": "FB",
+    "exp": 4
+   },
+   {
+    "name": "Kendre Miller",
+    "pos": "RB",
     "exp": 4
    },
    {
@@ -3350,6 +3335,11 @@
     "exp": 5
    },
    {
+    "name": "Marquez Valdes-Scantling",
+    "pos": "WR",
+    "exp": 9
+   },
+   {
     "name": "Javonte Williams",
     "pos": "RB",
     "exp": 6
@@ -3367,11 +3357,6 @@
    {
     "name": "Markquese Bell",
     "pos": "S",
-    "exp": 5
-   },
-   {
-    "name": "DaRon Bland",
-    "pos": "CB",
     "exp": 5
    },
    {
@@ -3430,9 +3415,9 @@
     "exp": 2
    },
    {
-    "name": "Derion Kendrick",
-    "pos": "CB",
-    "exp": 5
+    "name": "Malachi Lawrence",
+    "pos": "LB",
+    "exp": 0
    },
    {
     "name": "Marist Liufau",
@@ -3445,9 +3430,9 @@
     "exp": 7
    },
    {
-    "name": "Von Miller",
-    "pos": "LB",
-    "exp": 16
+    "name": "Devin Moore",
+    "pos": "CB",
+    "exp": 0
    },
    {
     "name": "Otito Ogbonnia",
@@ -3460,11 +3445,6 @@
     "exp": 4
    },
    {
-    "name": "LT Overton",
-    "pos": "DT",
-    "exp": 0
-   },
-   {
     "name": "Joey Porter Jr.",
     "pos": "CB",
     "exp": 4
@@ -3475,24 +3455,14 @@
     "exp": 2
    },
    {
-    "name": "Curtis Robinson",
-    "pos": "LB",
-    "exp": 5
-   },
-   {
     "name": "Ameer Speed",
     "pos": "CB",
     "exp": 3
    },
    {
-    "name": "Juanyeh Thomas",
+    "name": "Jalen Thompson",
     "pos": "S",
-    "exp": 4
-   },
-   {
-    "name": "Bralen Trice",
-    "pos": "LB",
-    "exp": 3
+    "exp": 8
    },
    {
     "name": "Quinnen Williams",
@@ -3520,6 +3490,16 @@
     "exp": 9
    },
    {
+    "name": "T.J. Bass",
+    "pos": "G",
+    "exp": 4
+   },
+   {
+    "name": "DaRon Bland",
+    "pos": "CB",
+    "exp": 5
+   },
+   {
     "name": "Malik Davis",
     "pos": "RB",
     "exp": 3
@@ -3545,19 +3525,14 @@
     "exp": 7
    },
    {
-    "name": "Malachi Lawrence",
-    "pos": "LB",
+    "name": "LT Overton",
+    "pos": "DT",
     "exp": 0
    },
    {
-    "name": "Devin Moore",
-    "pos": "CB",
-    "exp": 0
-   },
-   {
-    "name": "Jalen Thompson",
-    "pos": "S",
-    "exp": 8
+    "name": "Israel Abanikanda",
+    "pos": "RB",
+    "exp": 3
    },
    {
     "name": "Jashaun Corbin",
@@ -3575,9 +3550,24 @@
     "exp": 2
    },
    {
+    "name": "Jordan Hudson",
+    "pos": "WR",
+    "exp": 0
+   },
+   {
     "name": "Marcellus Johnson",
     "pos": "OT",
     "exp": 1
+   },
+   {
+    "name": "Derion Kendrick",
+    "pos": "CB",
+    "exp": 5
+   },
+   {
+    "name": "Jake Kubas",
+    "pos": "G",
+    "exp": 2
    },
    {
     "name": "Isaiah Land",
@@ -3585,24 +3575,24 @@
     "exp": 3
    },
    {
-    "name": "Kendre Miller",
-    "pos": "RB",
-    "exp": 4
-   },
-   {
-    "name": "Wanya Morris",
-    "pos": "OT",
-    "exp": 4
-   },
-   {
     "name": "Adedayo Odeleye",
     "pos": "DT",
     "exp": 1
    },
    {
+    "name": "Curtis Robinson",
+    "pos": "LB",
+    "exp": 5
+   },
+   {
     "name": "Anthony Smith",
     "pos": "WR",
     "exp": 0
+   },
+   {
+    "name": "Juanyeh Thomas",
+    "pos": "S",
+    "exp": 4
    },
    {
     "name": "Kyle Trask",
@@ -3622,6 +3612,11 @@
     "exp": 4
    },
    {
+    "name": "Tyler Badie",
+    "pos": "RB",
+    "exp": 3
+   },
+   {
     "name": "Dallen Bentley",
     "pos": "TE",
     "exp": 0
@@ -3632,6 +3627,11 @@
     "exp": 10
    },
    {
+    "name": "Pat Bryant",
+    "pos": "WR",
+    "exp": 2
+   },
+   {
     "name": "Kage Casey",
     "pos": "OT",
     "exp": 0
@@ -3640,11 +3640,6 @@
     "name": "Jonah Coleman",
     "pos": "RB",
     "exp": 0
-   },
-   {
-    "name": "J.K. Dobbins",
-    "pos": "RB",
-    "exp": 7
    },
    {
     "name": "Sam Ehlinger",
@@ -3667,9 +3662,9 @@
     "exp": 3
    },
    {
-    "name": "Lil'Jordan Humphrey",
-    "pos": "WR",
-    "exp": 7
+    "name": "RJ Harvey",
+    "pos": "RB",
+    "exp": 2
    },
    {
     "name": "Kolbe Katsis",
@@ -3697,6 +3692,11 @@
     "exp": 3
    },
    {
+    "name": "Gavin Ortega",
+    "pos": "OT",
+    "exp": 0
+   },
+   {
     "name": "Alex Palczewski",
     "pos": "OT",
     "exp": 4
@@ -3715,11 +3715,6 @@
     "name": "Adam Prentice",
     "pos": "FB",
     "exp": 6
-   },
-   {
-    "name": "Cody Schrader",
-    "pos": "RB",
-    "exp": 3
    },
    {
     "name": "Jarrett Stidham",
@@ -3807,11 +3802,6 @@
     "exp": 10
    },
    {
-    "name": "Sai'vion Jones",
-    "pos": "DE",
-    "exp": 2
-   },
-   {
     "name": "Devon Key",
     "pos": "S",
     "exp": 3
@@ -3882,6 +3872,11 @@
     "exp": 2
    },
    {
+    "name": "Eyioma Uwazurike",
+    "pos": "DE",
+    "exp": 4
+   },
+   {
     "name": "Jeremy Crawshaw",
     "pos": "P",
     "exp": 2
@@ -3897,18 +3892,8 @@
     "exp": 11
    },
    {
-    "name": "Tyler Badie",
-    "pos": "RB",
-    "exp": 3
-   },
-   {
     "name": "Levelle Bailey",
     "pos": "LB",
-    "exp": 2
-   },
-   {
-    "name": "Pat Bryant",
-    "pos": "WR",
     "exp": 2
    },
    {
@@ -3932,24 +3917,19 @@
     "exp": 2
    },
    {
-    "name": "RJ Harvey",
-    "pos": "RB",
-    "exp": 2
-   },
-   {
     "name": "Matt Henningsen",
     "pos": "DE",
     "exp": 4
    },
    {
+    "name": "Sai'vion Jones",
+    "pos": "DE",
+    "exp": 2
+   },
+   {
     "name": "Caleb Lohner",
     "pos": "TE",
     "exp": 1
-   },
-   {
-    "name": "Eyioma Uwazurike",
-    "pos": "DE",
-    "exp": 4
    },
    {
     "name": "David Ebuka Agoha",
@@ -3967,6 +3947,11 @@
     "exp": 1
    },
    {
+    "name": "Lil'Jordan Humphrey",
+    "pos": "WR",
+    "exp": 7
+   },
+   {
     "name": "Dane Key",
     "pos": "WR",
     "exp": 0
@@ -3975,11 +3960,6 @@
     "name": "Lucas Krull",
     "pos": "TE",
     "exp": 4
-   },
-   {
-    "name": "Jordan Miller",
-    "pos": "DT",
-    "exp": 1
    },
    {
     "name": "Tyler Miller",
@@ -3992,12 +3972,17 @@
     "exp": 0
    },
    {
-    "name": "Gavin Ortega",
-    "pos": "OT",
-    "exp": 0
+    "name": "Jaret Patterson",
+    "pos": "RB",
+    "exp": 3
    },
    {
-    "name": "Jaret Patterson",
+    "name": "Khalen Saunders",
+    "pos": "DT",
+    "exp": 8
+   },
+   {
+    "name": "Cody Schrader",
     "pos": "RB",
     "exp": 3
    },
@@ -4027,6 +4012,11 @@
     "name": "DeAndre Carter",
     "pos": "WR",
     "exp": 9
+   },
+   {
+    "name": "Devin Cochran",
+    "pos": "OT",
+    "exp": 3
    },
    {
     "name": "Tyler Conklin",
@@ -4074,11 +4064,6 @@
     "exp": 1
    },
    {
-    "name": "Cade Mays",
-    "pos": "C",
-    "exp": 5
-   },
-   {
     "name": "Seth McLaughlin",
     "pos": "C",
     "exp": 1
@@ -4087,6 +4072,11 @@
     "name": "Blake Miller",
     "pos": "OT",
     "exp": 0
+   },
+   {
+    "name": "Isiah Pacheco",
+    "pos": "RB",
+    "exp": 5
    },
    {
     "name": "Tate Ratledge",
@@ -4102,16 +4092,6 @@
     "name": "Juice Scruggs",
     "pos": "G",
     "exp": 4
-   },
-   {
-    "name": "Penei Sewell",
-    "pos": "OT",
-    "exp": 6
-   },
-   {
-    "name": "Jabari Small",
-    "pos": "RB",
-    "exp": 1
    },
    {
     "name": "Amon-Ra St. Brown",
@@ -4144,11 +4124,6 @@
     "exp": 0
    },
    {
-    "name": "Joe Bachie",
-    "pos": "LB",
-    "exp": 7
-   },
-   {
     "name": "Derrick Barnes",
     "pos": "LB",
     "exp": 6
@@ -4179,11 +4154,6 @@
     "exp": 6
    },
    {
-    "name": "Skyler Gill-Howard",
-    "pos": "DT",
-    "exp": 0
-   },
-   {
     "name": "Thomas Harper",
     "pos": "S",
     "exp": 3
@@ -4207,11 +4177,6 @@
     "name": "Tyler Lacy",
     "pos": "DT",
     "exp": 4
-   },
-   {
-    "name": "Anthony Lucas",
-    "pos": "DE",
-    "exp": 0
    },
    {
     "name": "Roger McCreary",
@@ -4249,11 +4214,6 @@
     "exp": 6
    },
    {
-    "name": "Owen Pappoe",
-    "pos": "LB",
-    "exp": 4
-   },
-   {
     "name": "Ennis Rakestraw Jr.",
     "pos": "CB",
     "exp": 3
@@ -4264,19 +4224,24 @@
     "exp": 9
    },
    {
-    "name": "Malcolm Rodriguez",
-    "pos": "LB",
-    "exp": 5
-   },
-   {
     "name": "Ben Stille",
     "pos": "DT",
     "exp": 3
    },
    {
+    "name": "Bobby Wagner",
+    "pos": "LB",
+    "exp": 15
+   },
+   {
     "name": "Tyrus Wheat",
     "pos": "LB",
     "exp": 4
+   },
+   {
+    "name": "Devin White",
+    "pos": "LB",
+    "exp": 8
    },
    {
     "name": "Tyleik Williams",
@@ -4314,6 +4279,11 @@
     "exp": 3
    },
    {
+    "name": "Joe Bachie",
+    "pos": "LB",
+    "exp": 7
+   },
+   {
     "name": "Ben Bartch",
     "pos": "G",
     "exp": 7
@@ -4327,6 +4297,11 @@
     "name": "Damone Clark",
     "pos": "LB",
     "exp": 5
+   },
+   {
+    "name": "Skyler Gill-Howard",
+    "pos": "DT",
+    "exp": 0
    },
    {
     "name": "Aidan Hutchinson",
@@ -4354,8 +4329,13 @@
     "exp": 3
    },
    {
-    "name": "Isiah Pacheco",
-    "pos": "RB",
+    "name": "Cade Mays",
+    "pos": "C",
+    "exp": 5
+   },
+   {
+    "name": "Malcolm Rodriguez",
+    "pos": "LB",
     "exp": 5
    },
    {
@@ -4364,19 +4344,24 @@
     "exp": 0
    },
    {
+    "name": "Penei Sewell",
+    "pos": "OT",
+    "exp": 6
+   },
+   {
     "name": "Payton Turner",
     "pos": "DE",
     "exp": 6
    },
    {
-    "name": "Devin White",
-    "pos": "LB",
-    "exp": 8
-   },
-   {
     "name": "Luke Altmyer",
     "pos": "QB",
     "exp": 0
+   },
+   {
+    "name": "Kelvin Beachum",
+    "pos": "OT",
+    "exp": 14
    },
    {
     "name": "Aamaris Brown",
@@ -4389,14 +4374,14 @@
     "exp": 7
    },
    {
-    "name": "Devin Cochran",
-    "pos": "OT",
-    "exp": 3
-   },
-   {
     "name": "Thomas Gordon",
     "pos": "TE",
     "exp": 1
+   },
+   {
+    "name": "Chris Hubbard",
+    "pos": "G",
+    "exp": 12
    },
    {
     "name": "Lucky Jackson",
@@ -4414,14 +4399,14 @@
     "exp": 0
    },
    {
-    "name": "Elijah Klein",
-    "pos": "G",
-    "exp": 3
-   },
-   {
     "name": "Dominic Lovett",
     "pos": "WR",
     "exp": 2
+   },
+   {
+    "name": "Anthony Lucas",
+    "pos": "DE",
+    "exp": 0
    },
    {
     "name": "Jeffrey M'ba",
@@ -4439,6 +4424,26 @@
     "exp": 1
    },
    {
+    "name": "Jimmy Morrissey",
+    "pos": "C",
+    "exp": 3
+   },
+   {
+    "name": "Owen Pappoe",
+    "pos": "LB",
+    "exp": 4
+   },
+   {
+    "name": "Jabari Small",
+    "pos": "RB",
+    "exp": 1
+   },
+   {
+    "name": "Taki Taimani",
+    "pos": "DT",
+    "exp": 2
+   },
+   {
     "name": "Nick Whiteside",
     "pos": "CB",
     "exp": 2
@@ -4449,11 +4454,6 @@
     "name": "Aaron Banks",
     "pos": "G",
     "exp": 6
-   },
-   {
-    "name": "Mekhi Becton",
-    "pos": "G",
-    "exp": 7
    },
    {
     "name": "Anthony Belton",
@@ -4469,11 +4469,6 @@
     "name": "Jager Burton",
     "pos": "C",
     "exp": 0
-   },
-   {
-    "name": "Drake Dabney",
-    "pos": "TE",
-    "exp": 1
    },
    {
     "name": "Travis Glover",
@@ -4518,6 +4513,11 @@
    {
     "name": "Bo Melton",
     "pos": "WR",
+    "exp": 3
+   },
+   {
+    "name": "Jacob Monk",
+    "pos": "C",
     "exp": 3
    },
    {
@@ -4611,6 +4611,11 @@
     "exp": 0
    },
    {
+    "name": "Jonathan Ford",
+    "pos": "DT",
+    "exp": 4
+   },
+   {
     "name": "Zaire Franklin",
     "pos": "LB",
     "exp": 9
@@ -4656,9 +4661,9 @@
     "exp": 3
    },
    {
-    "name": "Jordon Riley",
-    "pos": "DT",
-    "exp": 3
+    "name": "Micah Parsons",
+    "pos": "DE",
+    "exp": 6
    },
    {
     "name": "Barryn Sorrell",
@@ -4731,19 +4736,9 @@
     "exp": 3
    },
    {
-    "name": "Jonathan Ford",
-    "pos": "DT",
-    "exp": 4
-   },
-   {
     "name": "Javon Hargrave",
     "pos": "DT",
     "exp": 11
-   },
-   {
-    "name": "Jacob Monk",
-    "pos": "C",
-    "exp": 3
    },
    {
     "name": "Luke Musgrave",
@@ -4754,11 +4749,6 @@
     "name": "Collin Oliver",
     "pos": "DE",
     "exp": 2
-   },
-   {
-    "name": "Micah Parsons",
-    "pos": "DE",
-    "exp": 6
    },
    {
     "name": "Jayden Reed",
@@ -4776,11 +4766,6 @@
     "exp": 1
    },
    {
-    "name": "David Blay Jr.",
-    "pos": "DT",
-    "exp": 0
-   },
-   {
     "name": "Dalton Cooper",
     "pos": "OT",
     "exp": 1
@@ -4789,6 +4774,16 @@
     "name": "Elijah Culp",
     "pos": "CB",
     "exp": null
+   },
+   {
+    "name": "Drake Dabney",
+    "pos": "TE",
+    "exp": 1
+   },
+   {
+    "name": "Mohamoud Diabate",
+    "pos": "LB",
+    "exp": 4
    },
    {
     "name": "Kenny Fletcher Jr.",
@@ -4801,11 +4796,6 @@
     "exp": 0
    },
    {
-    "name": "DJ Johnson",
-    "pos": "DE",
-    "exp": 4
-   },
-   {
     "name": "Nyjalik Kelly",
     "pos": "DE",
     "exp": 0
@@ -4814,11 +4804,6 @@
     "name": "Cam Miller",
     "pos": "QB",
     "exp": 1
-   },
-   {
-    "name": "Arron Mosby",
-    "pos": "DE",
-    "exp": 4
    },
    {
     "name": "Haggai Ndubuisi",
@@ -4836,6 +4821,11 @@
     "exp": 1
    },
    {
+    "name": "Jason Pinnock",
+    "pos": "S",
+    "exp": 6
+   },
+   {
     "name": "John Saunders Jr.",
     "pos": "S",
     "exp": 1
@@ -4849,6 +4839,11 @@
     "name": "Mazi Smith",
     "pos": "DT",
     "exp": 5
+   },
+   {
+    "name": "Pierre Strong Jr.",
+    "pos": "RB",
+    "exp": 4
    },
    {
     "name": "Dillon Wade",
@@ -4888,6 +4883,11 @@
     "exp": 6
    },
    {
+    "name": "Tank Dell",
+    "pos": "WR",
+    "exp": 4
+   },
+   {
     "name": "Emari Demercado",
     "pos": "RB",
     "exp": 4
@@ -4923,11 +4923,6 @@
     "exp": 6
    },
    {
-    "name": "Jawhar Jordan",
-    "pos": "RB",
-    "exp": 1
-   },
-   {
     "name": "Marlin Klein",
     "pos": "TE",
     "exp": 0
@@ -4943,11 +4938,6 @@
     "exp": 6
    },
    {
-    "name": "David Montgomery",
-    "pos": "RB",
-    "exp": 8
-   },
-   {
     "name": "Foster Moreau",
     "pos": "TE",
     "exp": 8
@@ -4961,11 +4951,6 @@
     "name": "Febechi Nwaiwu",
     "pos": "G",
     "exp": 0
-   },
-   {
-    "name": "Dare Ogunbowale",
-    "pos": "RB",
-    "exp": 9
    },
    {
     "name": "Nikko Remigio",
@@ -5018,11 +5003,6 @@
     "exp": 5
    },
    {
-    "name": "Chris Braswell",
-    "pos": "DE",
-    "exp": 3
-   },
-   {
     "name": "Calen Bullock",
     "pos": "S",
     "exp": 3
@@ -5048,19 +5028,14 @@
     "exp": 5
    },
    {
-    "name": "Jake Hummel",
-    "pos": "LB",
-    "exp": 5
-   },
-   {
     "name": "Danielle Hunter",
     "pos": "DE",
     "exp": 12
    },
    {
-    "name": "Ja'Marcus Ingram",
-    "pos": "CB",
-    "exp": 3
+    "name": "Caleb Johnson",
+    "pos": "LB",
+    "exp": 5
    },
    {
     "name": "Naquan Jones",
@@ -5178,11 +5153,6 @@
     "exp": 1
    },
    {
-    "name": "Tank Dell",
-    "pos": "WR",
-    "exp": 4
-   },
-   {
     "name": "Mario Edwards Jr.",
     "pos": "DT",
     "exp": 11
@@ -5208,9 +5178,19 @@
     "exp": 4
    },
    {
+    "name": "Jake Hummel",
+    "pos": "LB",
+    "exp": 5
+   },
+   {
     "name": "Graham Mertz",
     "pos": "QB",
     "exp": 2
+   },
+   {
+    "name": "David Montgomery",
+    "pos": "RB",
+    "exp": 8
    },
    {
     "name": "K.C. Ossai",
@@ -5223,8 +5203,13 @@
     "exp": 8
    },
    {
-    "name": "Jaden Crumedy",
-    "pos": "DT",
+    "name": "Evan Beerntsen",
+    "pos": "G",
+    "exp": 0
+   },
+   {
+    "name": "Chris Braswell",
+    "pos": "DE",
     "exp": 3
    },
    {
@@ -5233,14 +5218,24 @@
     "exp": 2
    },
    {
+    "name": "Austin Deculus",
+    "pos": "OT",
+    "exp": 4
+   },
+   {
     "name": "Sabastian Harsh",
     "pos": "DE",
     "exp": 0
    },
    {
-    "name": "Caleb Johnson",
-    "pos": "LB",
-    "exp": 5
+    "name": "Ja'Marcus Ingram",
+    "pos": "CB",
+    "exp": 3
+   },
+   {
+    "name": "Jawhar Jordan",
+    "pos": "RB",
+    "exp": 1
    },
    {
     "name": "Josh Kelly",
@@ -5248,9 +5243,19 @@
     "exp": 1
    },
    {
+    "name": "Jesse Luketa",
+    "pos": "LB",
+    "exp": 4
+   },
+   {
     "name": "James Neal III",
     "pos": "OT",
     "exp": 0
+   },
+   {
+    "name": "Dare Ogunbowale",
+    "pos": "RB",
+    "exp": 9
    },
    {
     "name": "Bryce Oliver",
@@ -5263,12 +5268,12 @@
     "exp": 1
    },
    {
-    "name": "Josh Pitsenberger",
-    "pos": "RB",
+    "name": "Treyvhon Saunders",
+    "pos": "WR",
     "exp": 0
    },
    {
-    "name": "Treyvhon Saunders",
+    "name": "Daniel Sobkowicz",
     "pos": "WR",
     "exp": 0
    },
@@ -5293,6 +5298,11 @@
     "name": "Pharaoh Brown",
     "pos": "TE",
     "exp": 9
+   },
+   {
+    "name": "Shane Buechele",
+    "pos": "QB",
+    "exp": 4
    },
    {
     "name": "Deion Burks",
@@ -5325,19 +5335,9 @@
     "exp": 3
    },
    {
-    "name": "Charlie Heck",
-    "pos": "OT",
-    "exp": 7
-   },
-   {
-    "name": "Reid Holskey",
-    "pos": "OT",
+    "name": "Easton Kilty",
+    "pos": "G",
     "exp": 1
-   },
-   {
-    "name": "Daniel Jones",
-    "pos": "QB",
-    "exp": 8
    },
    {
     "name": "Riley Leonard",
@@ -5353,6 +5353,11 @@
     "name": "Seth McGowan",
     "pos": "RB",
     "exp": 0
+   },
+   {
+    "name": "Wanya Morris",
+    "pos": "OT",
+    "exp": 4
    },
    {
     "name": "Drew Ogletree",
@@ -5410,11 +5415,6 @@
     "exp": 5
    },
    {
-    "name": "Nick Westbrook-Ikhine",
-    "pos": "WR",
-    "exp": 7
-   },
-   {
     "name": "Adetomiwa Adebawore",
     "pos": "DT",
     "exp": 4
@@ -5435,22 +5435,12 @@
     "exp": 0
    },
    {
-    "name": "Natrone Brooks",
-    "pos": "CB",
-    "exp": 3
-   },
-   {
     "name": "Cam Bynum",
     "pos": "S",
     "exp": 6
    },
    {
     "name": "Tahj Chambers",
-    "pos": "LB",
-    "exp": 0
-   },
-   {
-    "name": "Caden Curry",
     "pos": "LB",
     "exp": 0
    },
@@ -5480,11 +5470,6 @@
     "exp": 0
    },
    {
-    "name": "Kenneth Harris",
-    "pos": "CB",
-    "exp": 0
-   },
-   {
     "name": "A.J. Haulcy",
     "pos": "S",
     "exp": 0
@@ -5500,6 +5485,11 @@
     "exp": 3
    },
    {
+    "name": "Carl Lawson",
+    "pos": "DE",
+    "exp": 9
+   },
+   {
     "name": "Jonathan Owens",
     "pos": "S",
     "exp": 8
@@ -5513,6 +5503,11 @@
     "name": "Grover Stewart",
     "pos": "DT",
     "exp": 10
+   },
+   {
+    "name": "Cam Taylor-Britt",
+    "pos": "CB",
+    "exp": 5
    },
    {
     "name": "Jerry Tillery",
@@ -5550,11 +5545,6 @@
     "exp": 2
    },
    {
-    "name": "Jacob Bobenmoyer",
-    "pos": "LS",
-    "exp": 7
-   },
-   {
     "name": "Luke Rhodes",
     "pos": "LS",
     "exp": 10
@@ -5585,19 +5575,14 @@
     "exp": 5
    },
    {
+    "name": "Caden Curry",
+    "pos": "LB",
+    "exp": 0
+   },
+   {
     "name": "Akeem Davis-Gaither",
     "pos": "LB",
     "exp": 7
-   },
-   {
-    "name": "Sean McKeon",
-    "pos": "TE",
-    "exp": 5
-   },
-   {
-    "name": "Cameron Mitchell",
-    "pos": "CB",
-    "exp": 4
    },
    {
     "name": "D.J. Montgomery",
@@ -5607,11 +5592,6 @@
    {
     "name": "Alec Pierce",
     "pos": "WR",
-    "exp": 5
-   },
-   {
-    "name": "Cam Taylor-Britt",
-    "pos": "CB",
     "exp": 5
    },
    {
@@ -5640,9 +5620,9 @@
     "exp": 7
    },
    {
-    "name": "Joshua Gray",
-    "pos": "G",
-    "exp": 2
+    "name": "Eric Gray",
+    "pos": "RB",
+    "exp": 4
    },
    {
     "name": "Mecole Hardman Jr.",
@@ -5650,9 +5630,14 @@
     "exp": 7
    },
    {
-    "name": "Carl Lawson",
-    "pos": "DE",
-    "exp": 9
+    "name": "Kenneth Harris",
+    "pos": "CB",
+    "exp": 0
+   },
+   {
+    "name": "Reid Holskey",
+    "pos": "OT",
+    "exp": 1
    },
    {
     "name": "Roy Mbaeteka",
@@ -5670,6 +5655,11 @@
     "exp": 0
    },
    {
+    "name": "Cameron Sample",
+    "pos": "DE",
+    "exp": 5
+   },
+   {
     "name": "Daniel Scott",
     "pos": "S",
     "exp": 4
@@ -5678,6 +5668,11 @@
     "name": "Samori Toure",
     "pos": "WR",
     "exp": null
+   },
+   {
+    "name": "Nick Westbrook-Ikhine",
+    "pos": "WR",
+    "exp": 7
    }
   ],
   "Jacksonville Jaguars": [
@@ -5702,8 +5697,23 @@
     "exp": 0
    },
    {
+    "name": "Geron Christian",
+    "pos": "OT",
+    "exp": 9
+   },
+   {
     "name": "Ezra Cleveland",
     "pos": "G",
+    "exp": 7
+   },
+   {
+    "name": "Eli Cox",
+    "pos": "C",
+    "exp": 1
+   },
+   {
+    "name": "J.K. Dobbins",
+    "pos": "RB",
     "exp": 7
    },
    {
@@ -5737,11 +5747,6 @@
     "exp": 6
    },
    {
-    "name": "Walker Little",
-    "pos": "OT",
-    "exp": 6
-   },
-   {
     "name": "Jakobi Meyers",
     "pos": "WR",
     "exp": 8
@@ -5762,11 +5767,6 @@
     "exp": 5
    },
    {
-    "name": "Nick Mullens",
-    "pos": "QB",
-    "exp": 8
-   },
-   {
     "name": "Emmanuel Pregnon",
     "pos": "G",
     "exp": 0
@@ -5785,6 +5785,11 @@
     "name": "Brian Thomas Jr.",
     "pos": "WR",
     "exp": 3
+   },
+   {
+    "name": "Austin Trammell",
+    "pos": "WR",
+    "exp": 4
    },
    {
     "name": "Bhayshul Tuten",
@@ -5832,11 +5837,6 @@
     "exp": 5
    },
    {
-    "name": "Matt Dickerson",
-    "pos": "DE",
-    "exp": 6
-   },
-   {
     "name": "Dennis Gardeck",
     "pos": "LB",
     "exp": 9
@@ -5857,14 +5857,14 @@
     "exp": 0
    },
    {
+    "name": "Alijah Huzzie",
+    "pos": "CB",
+    "exp": 1
+   },
+   {
     "name": "Antonio Johnson",
     "pos": "S",
     "exp": 4
-   },
-   {
-    "name": "Jarrian Jones",
-    "pos": "CB",
-    "exp": 3
    },
    {
     "name": "Jaylon Jones",
@@ -5910,6 +5910,11 @@
     "name": "Ruke Orhorhoro",
     "pos": "DT",
     "exp": 3
+   },
+   {
+    "name": "Caleb Ransaw",
+    "pos": "S",
+    "exp": 2
    },
    {
     "name": "Albert Regis",
@@ -5967,6 +5972,11 @@
     "exp": 1
    },
    {
+    "name": "Matt Dickerson",
+    "pos": "DE",
+    "exp": 6
+   },
+   {
     "name": "Garrett DiGiorgio",
     "pos": "OT",
     "exp": 0
@@ -5997,6 +6007,16 @@
     "exp": 0
    },
    {
+    "name": "Jarrian Jones",
+    "pos": "CB",
+    "exp": 3
+   },
+   {
+    "name": "Walker Little",
+    "pos": "OT",
+    "exp": 6
+   },
+   {
     "name": "Devon Marshall",
     "pos": "CB",
     "exp": 0
@@ -6017,11 +6037,6 @@
     "exp": 6
    },
    {
-    "name": "Caleb Ransaw",
-    "pos": "S",
-    "exp": 2
-   },
-   {
     "name": "Brenden Bates",
     "pos": "TE",
     "exp": 3
@@ -6032,34 +6047,24 @@
     "exp": 0
    },
    {
-    "name": "Geron Christian",
+    "name": "Carter Bradley",
+    "pos": "QB",
+    "exp": 1
+   },
+   {
+    "name": "Cody Ford",
     "pos": "OT",
-    "exp": 9
-   },
-   {
-    "name": "Eli Cox",
-    "pos": "C",
-    "exp": 1
-   },
-   {
-    "name": "Jamal Hill",
-    "pos": "LB",
-    "exp": 3
-   },
-   {
-    "name": "Alijah Huzzie",
-    "pos": "CB",
-    "exp": 1
-   },
-   {
-    "name": "Austin Johnson",
-    "pos": "DT",
-    "exp": 9
+    "exp": 8
    },
    {
     "name": "Tim Jones",
     "pos": "WR",
     "exp": 4
+   },
+   {
+    "name": "Maema Njongmeta",
+    "pos": "LB",
+    "exp": 3
    },
    {
     "name": "Jimto Obidegwu",
@@ -6082,8 +6087,8 @@
     "exp": 0
    },
    {
-    "name": "Austin Trammell",
-    "pos": "WR",
+    "name": "Keith Taylor",
+    "pos": "CB",
     "exp": 4
    },
    {
@@ -6124,16 +6129,6 @@
     "exp": 4
    },
    {
-    "name": "Nate Carter",
-    "pos": "RB",
-    "exp": 2
-   },
-   {
-    "name": "Jacob De Jesus",
-    "pos": "WR",
-    "exp": 0
-   },
-   {
     "name": "Josh Downs",
     "pos": "WR",
     "exp": 4
@@ -6149,6 +6144,11 @@
     "exp": 6
    },
    {
+    "name": "John FitzPatrick",
+    "pos": "TE",
+    "exp": 4
+   },
+   {
     "name": "Noah Gray",
     "pos": "TE",
     "exp": 6
@@ -6162,6 +6162,11 @@
     "name": "Emmett Johnson",
     "pos": "RB",
     "exp": 0
+   },
+   {
+    "name": "Fred Johnson",
+    "pos": "OT",
+    "exp": 8
    },
    {
     "name": "Travis Kelce",
@@ -6204,11 +6209,6 @@
     "exp": 4
    },
    {
-    "name": "Jalen Royals",
-    "pos": "WR",
-    "exp": 2
-   },
-   {
     "name": "Trey Smith",
     "pos": "G",
     "exp": 6
@@ -6219,19 +6219,9 @@
     "exp": 3
    },
    {
-    "name": "Ben VanSumeren",
-    "pos": "FB",
-    "exp": 4
-   },
-   {
     "name": "Kenneth Walker III",
     "pos": "RB",
     "exp": 5
-   },
-   {
-    "name": "Justin Watson",
-    "pos": "WR",
-    "exp": 9
    },
    {
     "name": "Xavier Worthy",
@@ -6399,6 +6389,11 @@
     "exp": 1
    },
    {
+    "name": "Jalen Royals",
+    "pos": "WR",
+    "exp": 2
+   },
+   {
     "name": "Josh Simmons",
     "pos": "OT",
     "exp": 2
@@ -6419,6 +6414,11 @@
     "exp": 5
    },
    {
+    "name": "Ben VanSumeren",
+    "pos": "FB",
+    "exp": 4
+   },
+   {
     "name": "Matt Waletzko",
     "pos": "OT",
     "exp": 4
@@ -6427,6 +6427,16 @@
     "name": "Jared Wiley",
     "pos": "TE",
     "exp": 3
+   },
+   {
+    "name": "Nate Carter",
+    "pos": "RB",
+    "exp": 2
+   },
+   {
+    "name": "Cole Christiansen",
+    "pos": "LB",
+    "exp": 2
    },
    {
     "name": "Ethan Driskell",
@@ -6444,24 +6454,19 @@
     "exp": 0
    },
    {
-    "name": "John FitzPatrick",
-    "pos": "TE",
-    "exp": 4
-   },
-   {
     "name": "Michael Heldman",
     "pos": "LB",
     "exp": 0
    },
    {
-    "name": "Fred Johnson",
-    "pos": "OT",
-    "exp": 8
+    "name": "Pete Nygra",
+    "pos": "C",
+    "exp": 0
    },
    {
-    "name": "Pete Nygra",
-    "pos": "OT",
-    "exp": 0
+    "name": "Thomas Odukoya",
+    "pos": "TE",
+    "exp": 2
    },
    {
     "name": "Emmanuel Ogbah",
@@ -6474,14 +6479,29 @@
     "exp": 0
    },
    {
+    "name": "Jack Pyburn",
+    "pos": "LB",
+    "exp": 0
+   },
+   {
+    "name": "Cameron Ross",
+    "pos": "WR",
+    "exp": 0
+   },
+   {
+    "name": "Devin Singletary",
+    "pos": "RB",
+    "exp": 8
+   },
+   {
     "name": "DeShon Singleton",
     "pos": "S",
     "exp": 0
    },
    {
-    "name": "EJ Smith",
-    "pos": "RB",
-    "exp": 0
+    "name": "J.R. Singleton",
+    "pos": "DT",
+    "exp": 1
    },
    {
     "name": "Tyreke Smith",
@@ -6491,7 +6511,12 @@
    {
     "name": "Justin Tucker",
     "pos": "PK",
-    "exp": 13
+    "exp": 14
+   },
+   {
+    "name": "Justin Watson",
+    "pos": "WR",
+    "exp": 9
    }
   ],
   "Las Vegas Raiders": [
@@ -6586,11 +6611,6 @@
     "exp": 4
    },
    {
-    "name": "Jackson Powers-Johnson",
-    "pos": "G",
-    "exp": 3
-   },
-   {
     "name": "Caleb Rogers",
     "pos": "G",
     "exp": 2
@@ -6606,11 +6626,6 @@
     "exp": 9
    },
    {
-    "name": "Deven Thompkins",
-    "pos": "WR",
-    "exp": 5
-   },
-   {
     "name": "Dont'e Thornton Jr.",
     "pos": "WR",
     "exp": 2
@@ -6624,11 +6639,6 @@
     "name": "Mike Washington Jr.",
     "pos": "RB",
     "exp": 0
-   },
-   {
-    "name": "Cody White",
-    "pos": "WR",
-    "exp": 6
    },
    {
     "name": "Dareke Young",
@@ -6676,6 +6686,11 @@
     "exp": 8
    },
    {
+    "name": "Anthony Goodlow",
+    "pos": "DE",
+    "exp": 1
+   },
+   {
     "name": "Tonka Hemingway",
     "pos": "DT",
     "exp": 2
@@ -6686,14 +6701,14 @@
     "exp": 0
    },
    {
+    "name": "Patrick Johnson",
+    "pos": "DE",
+    "exp": 6
+   },
+   {
     "name": "Taron Johnson",
     "pos": "CB",
     "exp": 9
-   },
-   {
-    "name": "Tim Keenan III",
-    "pos": "DT",
-    "exp": 0
    },
    {
     "name": "Malcolm Koonce",
@@ -6766,6 +6781,11 @@
     "exp": 5
    },
    {
+    "name": "Chris Williams",
+    "pos": "DT",
+    "exp": 5
+   },
+   {
     "name": "AJ Cole",
     "pos": "P",
     "exp": 8
@@ -6796,9 +6816,9 @@
     "exp": 3
    },
    {
-    "name": "Patrick Johnson",
-    "pos": "DE",
-    "exp": 6
+    "name": "Tim Keenan III",
+    "pos": "DT",
+    "exp": 0
    },
    {
     "name": "Justin Pickett",
@@ -6806,14 +6826,14 @@
     "exp": 0
    },
    {
+    "name": "Jackson Powers-Johnson",
+    "pos": "G",
+    "exp": 3
+   },
+   {
     "name": "Brandon Cleveland",
     "pos": "DT",
     "exp": 0
-   },
-   {
-    "name": "Anthony Goodlow",
-    "pos": "DE",
-    "exp": 1
    },
    {
     "name": "Patrick Gurd",
@@ -6824,6 +6844,16 @@
     "name": "Niklas Henning",
     "pos": "OT",
     "exp": 0
+   },
+   {
+    "name": "Amari Kight",
+    "pos": "OT",
+    "exp": null
+   },
+   {
+    "name": "Vershon Lee",
+    "pos": "G",
+    "exp": 1
    },
    {
     "name": "Kansei Matsuzawa",
@@ -6856,14 +6886,14 @@
     "exp": 0
    },
    {
-    "name": "Greedy Vance",
-    "pos": "CB",
-    "exp": 2
+    "name": "Deven Thompkins",
+    "pos": "WR",
+    "exp": 5
    },
    {
-    "name": "Chris Williams",
-    "pos": "DT",
-    "exp": 5
+    "name": "A.J. Woods",
+    "pos": "CB",
+    "exp": 1
    },
    {
     "name": "Owen Wright",
@@ -6888,6 +6918,11 @@
     "exp": 7
    },
    {
+    "name": "Jake Browning",
+    "pos": "QB",
+    "exp": 4
+   },
+   {
     "name": "Travis Burke",
     "pos": "OT",
     "exp": 0
@@ -6898,9 +6933,9 @@
     "exp": 4
    },
    {
-    "name": "Josiah Deguara",
-    "pos": "TE",
-    "exp": 6
+    "name": "Greg Desrosiers Jr.",
+    "pos": "RB",
+    "exp": 0
    },
    {
     "name": "Oronde Gadsden",
@@ -6958,6 +6993,11 @@
     "exp": 3
    },
    {
+    "name": "Jaleel McLaughlin",
+    "pos": "RB",
+    "exp": null
+   },
+   {
     "name": "Keaton Mitchell",
     "pos": "RB",
     "exp": 4
@@ -6993,11 +7033,6 @@
     "exp": 0
    },
    {
-    "name": "Brenen Thompson",
-    "pos": "WR",
-    "exp": 0
-   },
-   {
     "name": "DJ Uiagalelei",
     "pos": "QB",
     "exp": 1
@@ -7008,13 +7043,13 @@
     "exp": 3
    },
    {
-    "name": "Theo Wease Jr.",
-    "pos": "WR",
-    "exp": 1
-   },
-   {
     "name": "Myles Adams",
     "pos": "DE",
+    "exp": 4
+   },
+   {
+    "name": "Jalyn Armour-Davis",
+    "pos": "CB",
     "exp": 4
    },
    {
@@ -7028,9 +7063,9 @@
     "exp": 2
    },
    {
-    "name": "Bud Dupree",
+    "name": "Andre Carter II",
     "pos": "LB",
-    "exp": 12
+    "exp": 3
    },
    {
     "name": "Troy Dye",
@@ -7063,9 +7098,9 @@
     "exp": 12
    },
    {
-    "name": "Deane Leonard",
+    "name": "Kyu Blu Kelly",
     "pos": "CB",
-    "exp": 5
+    "exp": 2
    },
    {
     "name": "Khalil Mack",
@@ -7093,17 +7128,17 @@
     "exp": 4
    },
    {
-    "name": "Denzel Perryman",
-    "pos": "LB",
-    "exp": 12
-   },
-   {
     "name": "Del'Shawn Phillips",
     "pos": "LB",
     "exp": 7
    },
    {
     "name": "Rodney Shelley",
+    "pos": "CB",
+    "exp": 0
+   },
+   {
+    "name": "Avery Smith",
     "pos": "CB",
     "exp": 0
    },
@@ -7178,9 +7213,19 @@
     "exp": 6
    },
    {
+    "name": "Deane Leonard",
+    "pos": "CB",
+    "exp": 5
+   },
+   {
     "name": "Trevor Penning",
     "pos": "G",
     "exp": 5
+   },
+   {
+    "name": "Denzel Perryman",
+    "pos": "LB",
+    "exp": 12
    },
    {
     "name": "Rashawn Slater",
@@ -7193,29 +7238,19 @@
     "exp": 1
    },
    {
+    "name": "Brenen Thompson",
+    "pos": "WR",
+    "exp": 0
+   },
+   {
     "name": "Isaiah World",
     "pos": "OT",
     "exp": 0
    },
    {
-    "name": "Jalyn Armour-Davis",
-    "pos": "CB",
-    "exp": 4
-   },
-   {
     "name": "Lander Barton",
     "pos": "LB",
     "exp": 0
-   },
-   {
-    "name": "Jake Browning",
-    "pos": "QB",
-    "exp": 4
-   },
-   {
-    "name": "Andre Carter II",
-    "pos": "LB",
-    "exp": 3
    },
    {
     "name": "Zion Childress",
@@ -7248,11 +7283,6 @@
     "exp": 1
    },
    {
-    "name": "Kyu Blu Kelly",
-    "pos": "CB",
-    "exp": 2
-   },
-   {
     "name": "Tejhaun Palmer",
     "pos": "WR",
     "exp": 1
@@ -7266,14 +7296,14 @@
     "name": "Terry Webb",
     "pos": "DT",
     "exp": 0
+   },
+   {
+    "name": "Ian Wheeler",
+    "pos": "RB",
+    "exp": 2
    }
   ],
   "Los Angeles Rams": [
-   {
-    "name": "Davis Allen",
-    "pos": "TE",
-    "exp": 4
-   },
    {
     "name": "Tutu Atwell",
     "pos": "WR",
@@ -7298,6 +7328,11 @@
     "name": "CJ Daniels",
     "pos": "WR",
     "exp": 0
+   },
+   {
+    "name": "Justin Dedich",
+    "pos": "G",
+    "exp": 3
    },
    {
     "name": "Kevin Dotson",
@@ -7335,14 +7370,14 @@
     "exp": 2
    },
    {
-    "name": "Bill Murray",
-    "pos": "G",
-    "exp": 2
-   },
-   {
     "name": "Colby Parkinson",
     "pos": "TE",
     "exp": 7
+   },
+   {
+    "name": "Brennan Presley",
+    "pos": "WR",
+    "exp": 1
    },
    {
     "name": "David Quessenberry",
@@ -7373,6 +7408,11 @@
     "name": "Matthew Stafford",
     "pos": "QB",
     "exp": 18
+   },
+   {
+    "name": "Jack Stoll",
+    "pos": "TE",
+    "exp": 6
    },
    {
     "name": "Keagen Trost",
@@ -7435,11 +7475,6 @@
     "exp": 4
    },
    {
-    "name": "Eric Kendricks",
-    "pos": "LB",
-    "exp": 11
-   },
-   {
     "name": "Kamren Kinchens",
     "pos": "S",
     "exp": 3
@@ -7500,12 +7535,12 @@
     "exp": 6
    },
    {
-    "name": "Josh Wallace",
-    "pos": "CB",
-    "exp": 3
+    "name": "Kobie Turner",
+    "pos": "DE",
+    "exp": 4
    },
    {
-    "name": "Damarion Williams",
+    "name": "Josh Wallace",
     "pos": "CB",
     "exp": 3
    },
@@ -7515,14 +7550,14 @@
     "exp": 4
    },
    {
+    "name": "Bryce Baringer",
+    "pos": "P",
+    "exp": 4
+   },
+   {
     "name": "Joe Cardona",
     "pos": "LS",
     "exp": 12
-   },
-   {
-    "name": "Ethan Evans",
-    "pos": "P",
-    "exp": 4
    },
    {
     "name": "Joshua Karty",
@@ -7535,14 +7570,14 @@
     "exp": 13
    },
    {
-    "name": "Jake McQuaide",
-    "pos": "LS",
-    "exp": 15
-   },
-   {
     "name": "Davante Adams",
     "pos": "WR",
     "exp": 13
+   },
+   {
+    "name": "Davis Allen",
+    "pos": "TE",
+    "exp": 4
    },
    {
     "name": "Matthew Caldwell",
@@ -7555,9 +7590,9 @@
     "exp": 0
    },
    {
-    "name": "Justin Dedich",
-    "pos": "G",
-    "exp": 3
+    "name": "Ethan Evans",
+    "pos": "P",
+    "exp": 4
    },
    {
     "name": "Terrance Ferguson",
@@ -7585,6 +7620,11 @@
     "exp": 5
    },
    {
+    "name": "Bill Murray",
+    "pos": "G",
+    "exp": 2
+   },
+   {
     "name": "Puka Nacua",
     "pos": "WR",
     "exp": 4
@@ -7597,11 +7637,6 @@
    {
     "name": "Keir Thomas II",
     "pos": "LB",
-    "exp": 4
-   },
-   {
-    "name": "Kobie Turner",
-    "pos": "DE",
     "exp": 4
    },
    {
@@ -7625,9 +7660,19 @@
     "exp": 0
    },
    {
+    "name": "Alex Bachman",
+    "pos": "WR",
+    "exp": 3
+   },
+   {
     "name": "Jack Bouwmeester",
     "pos": "P",
     "exp": 0
+   },
+   {
+    "name": "Wyatt Bowles",
+    "pos": "G",
+    "exp": 1
    },
    {
     "name": "Nyzier Fourqurean",
@@ -7645,6 +7690,11 @@
     "exp": 1
    },
    {
+    "name": "Eric Kendricks",
+    "pos": "LB",
+    "exp": 11
+   },
+   {
     "name": "David Long Jr.",
     "pos": "CB",
     "exp": 4
@@ -7655,13 +7705,13 @@
     "exp": 0
    },
    {
-    "name": "Bill Norton",
-    "pos": "DT",
-    "exp": 1
+    "name": "Michael Niese",
+    "pos": "C",
+    "exp": null
    },
    {
-    "name": "Brennan Presley",
-    "pos": "WR",
+    "name": "Bill Norton",
+    "pos": "DT",
     "exp": 1
    },
    {
@@ -7683,6 +7733,11 @@
     "name": "Jordan Waters",
     "pos": "RB",
     "exp": 1
+   },
+   {
+    "name": "Damarion Williams",
+    "pos": "CB",
+    "exp": 3
    }
   ],
   "Miami Dolphins": [
@@ -7720,11 +7775,6 @@
     "name": "Greg Dulcich",
     "pos": "TE",
     "exp": 5
-   },
-   {
-    "name": "Chukwuebuka Godrick",
-    "pos": "OT",
-    "exp": 1
    },
    {
     "name": "Ollie Gordon II",
@@ -7797,24 +7847,9 @@
     "exp": 5
    },
    {
-    "name": "Seydou Traore",
-    "pos": "TE",
-    "exp": 0
-   },
-   {
     "name": "Caedan Wallace",
     "pos": "OT",
     "exp": 3
-   },
-   {
-    "name": "Malik Washington",
-    "pos": "WR",
-    "exp": 3
-   },
-   {
-    "name": "Carlos Washington Jr.",
-    "pos": "RB",
-    "exp": 0
    },
    {
     "name": "Jared Wayne",
@@ -7834,6 +7869,11 @@
    {
     "name": "Zayne Anderson",
     "pos": "S",
+    "exp": 4
+   },
+   {
+    "name": "Darrell Baker Jr.",
+    "pos": "CB",
     "exp": 4
    },
    {
@@ -7872,19 +7912,9 @@
     "exp": 6
    },
    {
-    "name": "Shaka Heyward",
-    "pos": "LB",
-    "exp": 3
-   },
-   {
     "name": "Jordan Jefferson",
     "pos": "DT",
     "exp": null
-   },
-   {
-    "name": "Chris Johnson",
-    "pos": "CB",
-    "exp": 0
    },
    {
     "name": "Max Llewellyn",
@@ -7900,11 +7930,6 @@
     "name": "Jason Marshall Jr.",
     "pos": "CB",
     "exp": 2
-   },
-   {
-    "name": "Rodney McGraw",
-    "pos": "DE",
-    "exp": 0
    },
    {
     "name": "Chop Robinson",
@@ -7957,18 +7982,18 @@
     "exp": 2
    },
    {
-    "name": "Bradley Pinion",
+    "name": "Jack Browning",
     "pos": "P",
-    "exp": 12
+    "exp": 1
+   },
+   {
+    "name": "Daniel Carlson",
+    "pos": "PK",
+    "exp": 9
    },
    {
     "name": "De'Von Achane",
     "pos": "RB",
-    "exp": 4
-   },
-   {
-    "name": "Darrell Baker Jr.",
-    "pos": "CB",
     "exp": 4
    },
    {
@@ -7977,13 +8002,28 @@
     "exp": 2
    },
    {
+    "name": "Chukwuebuka Godrick",
+    "pos": "OT",
+    "exp": 1
+   },
+   {
     "name": "Ronnie Harrison Jr.",
     "pos": "LB",
     "exp": 9
    },
    {
+    "name": "Chris Johnson",
+    "pos": "CB",
+    "exp": 0
+   },
+   {
     "name": "Rene Konga",
     "pos": "DT",
+    "exp": 0
+   },
+   {
+    "name": "Rodney McGraw",
+    "pos": "DE",
     "exp": 0
    },
    {
@@ -7997,13 +8037,28 @@
     "exp": 2
    },
    {
+    "name": "Bradley Pinion",
+    "pos": "P",
+    "exp": 12
+   },
+   {
     "name": "Zach Sieler",
     "pos": "DT",
     "exp": 9
    },
    {
+    "name": "Seydou Traore",
+    "pos": "TE",
+    "exp": 0
+   },
+   {
     "name": "Cole Turner",
     "pos": "TE",
+    "exp": 3
+   },
+   {
+    "name": "Malik Washington",
+    "pos": "WR",
     "exp": 3
    },
    {
@@ -8022,11 +8077,6 @@
     "exp": 0
    },
    {
-    "name": "Jack Browning",
-    "pos": "P",
-    "exp": 1
-   },
-   {
     "name": "Major Burns",
     "pos": "S",
     "exp": 1
@@ -8042,19 +8092,14 @@
     "exp": 0
    },
    {
-    "name": "Daniel Carlson",
-    "pos": "KR",
-    "exp": 9
-   },
-   {
     "name": "James Ester",
     "pos": "G",
     "exp": 1
    },
    {
-    "name": "Amari Gainer",
-    "pos": "LB",
-    "exp": 3
+    "name": "Jameson Geers",
+    "pos": "TE",
+    "exp": 0
    },
    {
     "name": "AJ Henning",
@@ -8062,14 +8107,34 @@
     "exp": 1
    },
    {
+    "name": "Jamon Johnson",
+    "pos": "LB",
+    "exp": 1
+   },
+   {
+    "name": "Malick Meiga",
+    "pos": "WR",
+    "exp": 0
+   },
+   {
     "name": "Will Sheppard",
     "pos": "WR",
     "exp": 1
    },
    {
-    "name": "Chris Smith",
+    "name": "Tyrique Stevenson Sr.",
+    "pos": "CB",
+    "exp": null
+   },
+   {
+    "name": "Junior Tafuna",
     "pos": "DT",
     "exp": 1
+   },
+   {
+    "name": "Carlos Washington Jr.",
+    "pos": "RB",
+    "exp": 0
    },
    {
     "name": "Tre Watson",
@@ -8079,14 +8144,14 @@
   ],
   "Minnesota Vikings": [
    {
+    "name": "Jordan Addison",
+    "pos": "WR",
+    "exp": 4
+   },
+   {
     "name": "Gavin Bartholomew",
     "pos": "TE",
     "exp": 2
-   },
-   {
-    "name": "Dillon Bell",
-    "pos": "WR",
-    "exp": 0
    },
    {
     "name": "Blake Brandel",
@@ -8102,6 +8167,11 @@
     "name": "Max Brosmer",
     "pos": "QB",
     "exp": 2
+   },
+   {
+    "name": "Henry Byrd",
+    "pos": "G",
+    "exp": 1
    },
    {
     "name": "Kirk Cousins",
@@ -8147,11 +8217,6 @@
     "name": "Justin Jefferson",
     "pos": "WR",
     "exp": 7
-   },
-   {
-    "name": "Jauan Jennings",
-    "pos": "WR",
-    "exp": 6
    },
    {
     "name": "Jeshaun Jones",
@@ -8204,6 +8269,11 @@
     "exp": 11
    },
    {
+    "name": "Cody White",
+    "pos": "WR",
+    "exp": null
+   },
+   {
     "name": "Ben Yurosek",
     "pos": "TE",
     "exp": 2
@@ -8227,6 +8297,11 @@
     "name": "Charles Demmings",
     "pos": "CB",
     "exp": 0
+   },
+   {
+    "name": "Kenny Dyson Jr.",
+    "pos": "LB",
+    "exp": 1
    },
    {
     "name": "Jake Golday",
@@ -8304,11 +8379,6 @@
     "exp": 3
    },
    {
-    "name": "Andrew Van Ginkel",
-    "pos": "LB",
-    "exp": 8
-   },
-   {
     "name": "Kyle Van Noy",
     "pos": "LB",
     "exp": 13
@@ -8322,6 +8392,11 @@
     "name": "Jay Ward",
     "pos": "S",
     "exp": 4
+   },
+   {
+    "name": "Jihad Ward",
+    "pos": "LB",
+    "exp": 10
    },
    {
     "name": "Elijah Williams",
@@ -8352,11 +8427,6 @@
     "name": "Jamal Adams",
     "pos": "LB",
     "exp": 10
-   },
-   {
-    "name": "Jordan Addison",
-    "pos": "WR",
-    "exp": 4
    },
    {
     "name": "Tyler Batty",
@@ -8394,6 +8464,11 @@
     "exp": 3
    },
    {
+    "name": "Andrew Van Ginkel",
+    "pos": "LB",
+    "exp": 8
+   },
+   {
     "name": "Da'Veawn Armstead",
     "pos": "CB",
     "exp": 0
@@ -8429,16 +8504,6 @@
     "exp": 0
    },
    {
-    "name": "Henry Byrd",
-    "pos": "G",
-    "exp": 1
-   },
-   {
-    "name": "Kenny Dyson Jr.",
-    "pos": "LB",
-    "exp": 1
-   },
-   {
     "name": "Dee Eskridge",
     "pos": "WR",
     "exp": 5
@@ -8451,6 +8516,11 @@
    {
     "name": "Matt Lauter",
     "pos": "TE",
+    "exp": 0
+   },
+   {
+    "name": "Tristan Leigh",
+    "pos": "OT",
     "exp": 0
    },
    {
@@ -8469,27 +8539,12 @@
     "exp": 1
    },
    {
-    "name": "Josh Ross",
-    "pos": "LB",
-    "exp": 3
-   },
-   {
-    "name": "Taki Taimani",
-    "pos": "DT",
+    "name": "Dayton Wade",
+    "pos": "WR",
     "exp": 2
-   },
-   {
-    "name": "Jihad Ward",
-    "pos": "LB",
-    "exp": 10
    }
   ],
   "New England Patriots": [
-   {
-    "name": "A.J. Brown",
-    "pos": "WR",
-    "exp": 8
-   },
    {
     "name": "Ben Brown",
     "pos": "C",
@@ -8519,6 +8574,11 @@
     "name": "Tommy DeVito",
     "pos": "QB",
     "exp": 4
+   },
+   {
+    "name": "Romeo Doubs",
+    "pos": "WR",
+    "exp": 5
    },
    {
     "name": "DeMario Douglas",
@@ -8601,9 +8661,9 @@
     "exp": 6
    },
    {
-    "name": "Greg Van Roten",
+    "name": "Alijah Vera-Tucker",
     "pos": "G",
-    "exp": 12
+    "exp": 6
    },
    {
     "name": "Kyle Williams",
@@ -8614,11 +8674,6 @@
     "name": "Jared Wilson",
     "pos": "C",
     "exp": 2
-   },
-   {
-    "name": "Christian Barmore",
-    "pos": "DT",
-    "exp": 6
    },
    {
     "name": "Mike Brown",
@@ -8659,6 +8714,11 @@
     "name": "Christian Gonzalez",
     "pos": "CB",
     "exp": 4
+   },
+   {
+    "name": "Eric Gregory",
+    "pos": "DT",
+    "exp": 2
    },
    {
     "name": "Erick Hunter",
@@ -8726,6 +8786,11 @@
     "exp": 3
    },
    {
+    "name": "Benton Whitley",
+    "pos": "LB",
+    "exp": 4
+   },
+   {
     "name": "Milton Williams",
     "pos": "DT",
     "exp": 6
@@ -8756,9 +8821,9 @@
     "exp": 8
    },
    {
-    "name": "Romeo Doubs",
+    "name": "A.J. Brown",
     "pos": "WR",
-    "exp": 5
+    "exp": 8
    },
    {
     "name": "TreVeyon Henderson",
@@ -8801,9 +8866,14 @@
     "exp": 3
    },
    {
-    "name": "Alijah Vera-Tucker",
-    "pos": "G",
-    "exp": 6
+    "name": "Tommy Akingbesote",
+    "pos": "DT",
+    "exp": 1
+   },
+   {
+    "name": "Brandon Allen",
+    "pos": "QB",
+    "exp": 10
    },
    {
     "name": "Tanner Arkin",
@@ -8816,11 +8886,6 @@
     "exp": 1
    },
    {
-    "name": "Tanner Conner",
-    "pos": "TE",
-    "exp": 4
-   },
-   {
     "name": "Elliott Davison",
     "pos": "S",
     "exp": 1
@@ -8831,19 +8896,14 @@
     "exp": 0
    },
    {
-    "name": "Eric Gregory",
-    "pos": "DT",
-    "exp": 2
-   },
-   {
     "name": "Al'zillion Hamilton",
     "pos": "CB",
     "exp": 0
    },
    {
-    "name": "Xavier Holmes",
+    "name": "Shaka Heyward",
     "pos": "LB",
-    "exp": 0
+    "exp": 3
    },
    {
     "name": "Terrell Jennings",
@@ -8861,14 +8921,9 @@
     "exp": 3
    },
    {
-    "name": "Elias Neal",
-    "pos": "LB",
-    "exp": 2
-   },
-   {
-    "name": "Xavier Newman-Johnson",
-    "pos": "G",
-    "exp": 4
+    "name": "Arron Mosby",
+    "pos": "DE",
+    "exp": null
    },
    {
     "name": "Jeremiah Pharms Jr.",
@@ -8876,14 +8931,14 @@
     "exp": 3
    },
    {
+    "name": "Greg Van Roten",
+    "pos": "G",
+    "exp": 12
+   },
+   {
     "name": "Kindle Vildor",
     "pos": "CB",
     "exp": 7
-   },
-   {
-    "name": "Benton Whitley",
-    "pos": "LB",
-    "exp": 4
    }
   ],
   "New Orleans Saints": [
@@ -8900,11 +8955,6 @@
    {
     "name": "Oscar Delp",
     "pos": "TE",
-    "exp": 0
-   },
-   {
-    "name": "CJ Donaldson",
-    "pos": "RB",
     "exp": 0
    },
    {
@@ -8943,11 +8993,6 @@
     "exp": 10
    },
    {
-    "name": "Easton Kilty",
-    "pos": "OT",
-    "exp": 1
-   },
-   {
     "name": "Bryce Lance",
     "pos": "WR",
     "exp": 0
@@ -8956,11 +9001,6 @@
     "name": "Erik McCoy",
     "pos": "C",
     "exp": 8
-   },
-   {
-    "name": "Jalen Moreno-Cropper",
-    "pos": "WR",
-    "exp": 1
    },
    {
     "name": "Mason Murphy",
@@ -8998,9 +9038,14 @@
     "exp": 2
    },
    {
+    "name": "Colby Sorsdal",
+    "pos": "OT",
+    "exp": 4
+   },
+   {
     "name": "Cedric Tillman",
     "pos": "WR",
-    "exp": 5
+    "exp": 4
    },
    {
     "name": "Jordyn Tyson",
@@ -9011,6 +9056,11 @@
     "name": "Devaughn Vele",
     "pos": "WR",
     "exp": 3
+   },
+   {
+    "name": "Treyton Welch",
+    "pos": "TE",
+    "exp": 1
    },
    {
     "name": "Zamir White",
@@ -9038,6 +9088,11 @@
     "exp": 3
    },
    {
+    "name": "Christian Braswell",
+    "pos": "CB",
+    "exp": 3
+   },
+   {
     "name": "Vernon Broughton",
     "pos": "DT",
     "exp": 2
@@ -9061,6 +9116,11 @@
     "name": "Carl Granderson",
     "pos": "DE",
     "exp": 8
+   },
+   {
+    "name": "TJ Hall Jr.",
+    "pos": "CB",
+    "exp": 0
    },
    {
     "name": "Jordan Howden",
@@ -9178,6 +9238,11 @@
     "exp": 5
    },
    {
+    "name": "CJ Donaldson",
+    "pos": "RB",
+    "exp": 0
+   },
+   {
     "name": "Moliki Matavao",
     "pos": "TE",
     "exp": 2
@@ -9213,18 +9278,33 @@
     "exp": 3
    },
    {
+    "name": "Tanner Brown",
+    "pos": "PK",
+    "exp": 1
+   },
+   {
     "name": "Fadil Diggs",
     "pos": "DE",
     "exp": 1
    },
    {
-    "name": "TJ Hall Jr.",
-    "pos": "CB",
+    "name": "Alan Herron",
+    "pos": "OT",
     "exp": 0
    },
    {
-    "name": "Alan Herron",
-    "pos": "OT",
+    "name": "Jalen Hunt",
+    "pos": "DT",
+    "exp": 0
+   },
+   {
+    "name": "Jalen Moreno-Cropper",
+    "pos": "WR",
+    "exp": 1
+   },
+   {
+    "name": "Patrick Murtagh",
+    "pos": "TE",
     "exp": 0
    },
    {
@@ -9238,14 +9318,14 @@
     "exp": 1
    },
    {
-    "name": "Jackson Sirmon",
-    "pos": "LB",
+    "name": "Kyrese Rowan",
+    "pos": "WR",
     "exp": 1
    },
    {
-    "name": "Colby Sorsdal",
-    "pos": "OT",
-    "exp": 4
+    "name": "Jackson Sirmon",
+    "pos": "LB",
+    "exp": 1
    },
    {
     "name": "Jay'viar Suggs",
@@ -9253,9 +9333,9 @@
     "exp": 0
    },
    {
-    "name": "Treyton Welch",
+    "name": "Evan Svoboda",
     "pos": "TE",
-    "exp": 1
+    "exp": 0
    },
    {
     "name": "Jonah Williams",
@@ -9280,11 +9360,6 @@
     "exp": 0
    },
    {
-    "name": "Greg Desrosiers Jr.",
-    "pos": "RB",
-    "exp": 0
-   },
-   {
     "name": "Jermaine Eluemunor",
     "pos": "OT",
     "exp": 10
@@ -9303,6 +9378,11 @@
     "name": "Xavier Gipson",
     "pos": "WR",
     "exp": 4
+   },
+   {
+    "name": "Jake Haener",
+    "pos": "QB",
+    "exp": 3
    },
    {
     "name": "Bryan Hudson",
@@ -9333,6 +9413,11 @@
     "name": "Chris Manhertz",
     "pos": "TE",
     "exp": 11
+   },
+   {
+    "name": "Francis Mauigoa",
+    "pos": "OT",
+    "exp": 0
    },
    {
     "name": "Marcus Mbow",
@@ -9375,11 +9460,6 @@
     "exp": 3
    },
    {
-    "name": "Devin Singletary",
-    "pos": "RB",
-    "exp": 8
-   },
-   {
     "name": "Cam Skattebo",
     "pos": "RB",
     "exp": 2
@@ -9403,6 +9483,11 @@
     "name": "Jameis Winston",
     "pos": "QB",
     "exp": 12
+   },
+   {
+    "name": "Paulson Adebo",
+    "pos": "CB",
+    "exp": 6
    },
    {
     "name": "Darius Alexander",
@@ -9475,14 +9560,19 @@
     "exp": 3
    },
    {
+    "name": "Dean Lowry",
+    "pos": "DE",
+    "exp": 11
+   },
+   {
     "name": "Micah McFadden",
     "pos": "LB",
     "exp": 5
    },
    {
-    "name": "Greg Newsome II",
-    "pos": "CB",
-    "exp": 6
+    "name": "Von Miller",
+    "pos": "LB",
+    "exp": 16
    },
    {
     "name": "Tyler Nubin",
@@ -9500,11 +9590,6 @@
     "exp": 3
    },
    {
-    "name": "Jason Pinnock",
-    "pos": "S",
-    "exp": 6
-   },
-   {
     "name": "DJ Reader",
     "pos": "DT",
     "exp": 11
@@ -9515,14 +9600,14 @@
     "exp": 0
    },
    {
+    "name": "Dawuane Smoot",
+    "pos": "LB",
+    "exp": 10
+   },
+   {
     "name": "Kayvon Thibodeaux",
     "pos": "LB",
     "exp": 5
-   },
-   {
-    "name": "Tavierre Thomas",
-    "pos": "S",
-    "exp": null
    },
    {
     "name": "Ar'Darius Washington",
@@ -9543,11 +9628,6 @@
     "name": "Dominic Zvada",
     "pos": "PK",
     "exp": 0
-   },
-   {
-    "name": "Paulson Adebo",
-    "pos": "CB",
-    "exp": 6
    },
    {
     "name": "Calvin Austin III",
@@ -9600,9 +9680,9 @@
     "exp": 1
    },
    {
-    "name": "Francis Mauigoa",
-    "pos": "OT",
-    "exp": 0
+    "name": "Greg Newsome II",
+    "pos": "CB",
+    "exp": 6
    },
    {
     "name": "Gunner Olszewski",
@@ -9620,6 +9700,11 @@
     "exp": 10
    },
    {
+    "name": "Tavierre Thomas",
+    "pos": "S",
+    "exp": null
+   },
+   {
     "name": "Grant Finley",
     "pos": "FB",
     "exp": 0
@@ -9635,11 +9720,6 @@
     "exp": 0
    },
    {
-    "name": "Eric Gray",
-    "pos": "RB",
-    "exp": 4
-   },
-   {
     "name": "Jarrod Gray",
     "pos": "OT",
     "exp": 0
@@ -9650,11 +9730,6 @@
     "exp": 5
    },
    {
-    "name": "Jake Haener",
-    "pos": "QB",
-    "exp": 3
-   },
-   {
     "name": "Charlie Jones",
     "pos": "WR",
     "exp": 5
@@ -9663,11 +9738,6 @@
     "name": "Chandler Martin",
     "pos": "LB",
     "exp": 1
-   },
-   {
-    "name": "C.J. Ravenell",
-    "pos": "DE",
-    "exp": 2
    },
    {
     "name": "Nikko Reed",
@@ -9685,9 +9755,14 @@
     "exp": 0
    },
    {
-    "name": "Dawuane Smoot",
-    "pos": "LB",
-    "exp": 10
+    "name": "Geno VanDeMark",
+    "pos": "OL",
+    "exp": 0
+   },
+   {
+    "name": "LaJohntay Wester",
+    "pos": "WR",
+    "exp": 2
    }
   ],
   "New York Jets": [
@@ -9780,6 +9855,11 @@
     "name": "Dylan Parham",
     "pos": "G",
     "exp": 5
+   },
+   {
+    "name": "Tim Patrick",
+    "pos": "WR",
+    "exp": 9
    },
    {
     "name": "Jeremy Ruckert",
@@ -9877,11 +9957,6 @@
     "exp": 0
    },
    {
-    "name": "Nate Lynn",
-    "pos": "DE",
-    "exp": 2
-   },
-   {
     "name": "Kiko Mauigoa",
     "pos": "LB",
     "exp": 2
@@ -9897,14 +9972,14 @@
     "exp": 2
    },
    {
+    "name": "David Onyemata",
+    "pos": "DT",
+    "exp": 11
+   },
+   {
     "name": "Joseph Ossai",
     "pos": "DE",
     "exp": 6
-   },
-   {
-    "name": "Payton Page",
-    "pos": "DT",
-    "exp": 1
    },
    {
     "name": "VJ Payne",
@@ -9939,6 +10014,11 @@
    {
     "name": "Qwan'tez Stiggers",
     "pos": "CB",
+    "exp": 3
+   },
+   {
+    "name": "T'Vondre Sweat",
+    "pos": "DT",
     "exp": 3
    },
    {
@@ -9992,11 +10072,6 @@
     "exp": 0
    },
    {
-    "name": "Marcelino McCrary-Ball",
-    "pos": "LB",
-    "exp": 3
-   },
-   {
     "name": "Braiden McGregor",
     "pos": "DE",
     "exp": 3
@@ -10007,24 +10082,9 @@
     "exp": 5
    },
    {
-    "name": "David Onyemata",
-    "pos": "DT",
-    "exp": 11
-   },
-   {
-    "name": "Tim Patrick",
-    "pos": "WR",
-    "exp": 9
-   },
-   {
     "name": "Arian Smith",
     "pos": "WR",
     "exp": 2
-   },
-   {
-    "name": "T'Vondre Sweat",
-    "pos": "DT",
-    "exp": 3
    },
    {
     "name": "Chip Trayanum",
@@ -10072,9 +10132,9 @@
     "exp": 1
    },
    {
-    "name": "Isaiahh Loudermilk",
-    "pos": "DT",
-    "exp": 6
+    "name": "Nate Lynn",
+    "pos": "DE",
+    "exp": 2
    },
    {
     "name": "Joseph Manjack IV",
@@ -10087,9 +10147,9 @@
     "exp": 0
    },
    {
-    "name": "Jimmy Morrissey",
-    "pos": "C",
-    "exp": null
+    "name": "Payton Page",
+    "pos": "DT",
+    "exp": 1
    },
    {
     "name": "Jamaal Pritchett",
@@ -10097,14 +10157,14 @@
     "exp": 1
    },
    {
+    "name": "Reddy Steward",
+    "pos": "CB",
+    "exp": 2
+   },
+   {
     "name": "Nathan Voorhis",
     "pos": "LB",
     "exp": 0
-   },
-   {
-    "name": "Mykal Walker",
-    "pos": "LB",
-    "exp": 6
    },
    {
     "name": "Samuel Womack III",
@@ -10127,11 +10187,6 @@
     "name": "Tank Bigsby",
     "pos": "RB",
     "exp": 4
-   },
-   {
-    "name": "Jaydon Blue",
-    "pos": "RB",
-    "exp": 2
    },
    {
     "name": "Grant Calcaterra",
@@ -10157,6 +10212,11 @@
     "name": "Landon Dickerson",
     "pos": "G",
     "exp": 6
+   },
+   {
+    "name": "AJ Dillon",
+    "pos": "RB",
+    "exp": 7
    },
    {
     "name": "Zach Ertz",
@@ -10189,24 +10249,14 @@
     "exp": 9
    },
    {
-    "name": "Jake Majors",
-    "pos": "C",
-    "exp": 1
-   },
-   {
     "name": "Tanner McKee",
     "pos": "QB",
     "exp": 4
    },
    {
-    "name": "Joe Milton",
+    "name": "Joe Milton III",
     "pos": "QB",
     "exp": 3
-   },
-   {
-    "name": "Elijah Mitchell",
-    "pos": "RB",
-    "exp": 6
    },
    {
     "name": "Elijah Moore",
@@ -10234,9 +10284,9 @@
     "exp": 0
    },
    {
-    "name": "Dameon Pierce",
+    "name": "Will Shipley",
     "pos": "RB",
-    "exp": 5
+    "exp": 3
    },
    {
     "name": "DeVonta Smith",
@@ -10254,14 +10304,9 @@
     "exp": 0
    },
    {
-    "name": "Dontayvion Wicks",
-    "pos": "WR",
-    "exp": 4
-   },
-   {
-    "name": "Zack Baun",
+    "name": "Chance Campbell",
     "pos": "LB",
-    "exp": 7
+    "exp": 4
    },
    {
     "name": "Jihaad Campbell",
@@ -10289,11 +10334,6 @@
     "exp": 5
    },
    {
-    "name": "AJ Epenesa",
-    "pos": "DE",
-    "exp": 7
-   },
-   {
     "name": "Marcus Epps",
     "pos": "S",
     "exp": 8
@@ -10307,11 +10347,6 @@
     "name": "Jalyx Hunt",
     "pos": "LB",
     "exp": 3
-   },
-   {
-    "name": "Keyshawn James-Newby",
-    "pos": "LB",
-    "exp": 0
    },
    {
     "name": "Jonathan Jones",
@@ -10347,6 +10382,11 @@
     "name": "Moro Ojomo",
     "pos": "DT",
     "exp": 4
+   },
+   {
+    "name": "Mason Reiger",
+    "pos": "LB",
+    "exp": 0
    },
    {
     "name": "Kelee Ringo",
@@ -10399,9 +10439,9 @@
     "exp": 0
    },
    {
-    "name": "Tariq Castro-Fields",
-    "pos": "CB",
-    "exp": 3
+    "name": "Zack Baun",
+    "pos": "LB",
+    "exp": 7
    },
    {
     "name": "Jalen Hurts",
@@ -10419,9 +10459,9 @@
     "exp": 1
    },
    {
-    "name": "Will Shipley",
-    "pos": "RB",
-    "exp": 3
+    "name": "Dontayvion Wicks",
+    "pos": "WR",
+    "exp": 4
    },
    {
     "name": "Johnny Wilson",
@@ -10439,14 +10479,14 @@
     "exp": 0
    },
    {
-    "name": "Christian Braswell",
+    "name": "Tariq Castro-Fields",
     "pos": "CB",
     "exp": 3
    },
    {
-    "name": "Chance Campbell",
-    "pos": "LB",
-    "exp": 4
+    "name": "Dean Clark",
+    "pos": "S",
+    "exp": 2
    },
    {
     "name": "Erik Ezukanma",
@@ -10464,19 +10504,24 @@
     "exp": 1
    },
    {
+    "name": "Keyshawn James-Newby",
+    "pos": "LB",
+    "exp": 0
+   },
+   {
+    "name": "Jake Majors",
+    "pos": "C",
+    "exp": 1
+   },
+   {
     "name": "Evan Neal",
     "pos": "G",
-    "exp": null
+    "exp": 5
    },
    {
     "name": "Anfernee Orji",
     "pos": "LB",
-    "exp": null
-   },
-   {
-    "name": "Mason Reiger",
-    "pos": "LB",
-    "exp": 0
+    "exp": 3
    },
    {
     "name": "Hayden Rucci",
@@ -10484,9 +10529,24 @@
     "exp": 1
    },
    {
+    "name": "Justin Shorter",
+    "pos": "WR",
+    "exp": 4
+   },
+   {
     "name": "Quentin Skinner",
     "pos": "WR",
     "exp": 1
+   },
+   {
+    "name": "Carson Steele",
+    "pos": "RB",
+    "exp": 2
+   },
+   {
+    "name": "Shaun Wade",
+    "pos": "CB",
+    "exp": 4
    },
    {
     "name": "Joshua Weru",
@@ -10526,6 +10586,11 @@
     "exp": 7
    },
    {
+    "name": "Gennings Dunker",
+    "pos": "G",
+    "exp": 0
+   },
+   {
     "name": "Troy Fautanu",
     "pos": "OT",
     "exp": 3
@@ -10561,6 +10626,11 @@
     "exp": 2
    },
    {
+    "name": "Max Hurleman",
+    "pos": "WR",
+    "exp": 1
+   },
+   {
     "name": "Max Iheanachor",
     "pos": "OT",
     "exp": 0
@@ -10576,6 +10646,11 @@
     "exp": 8
    },
    {
+    "name": "Doug Nester",
+    "pos": "G",
+    "exp": 1
+   },
+   {
     "name": "Lew Nichols",
     "pos": "RB",
     "exp": 1
@@ -10586,19 +10661,14 @@
     "exp": 0
    },
    {
-    "name": "Aaron Rodgers",
-    "pos": "QB",
-    "exp": 22
+    "name": "Michael Pittman Jr.",
+    "pos": "WR",
+    "exp": 7
    },
    {
     "name": "Mason Rudolph",
     "pos": "QB",
     "exp": 9
-   },
-   {
-    "name": "Ben Skowronek",
-    "pos": "WR",
-    "exp": 6
    },
    {
     "name": "Robert Tonyan",
@@ -10621,6 +10691,11 @@
     "exp": 0
    },
    {
+    "name": "Roman Wilson",
+    "pos": "WR",
+    "exp": 3
+   },
+   {
     "name": "Keeanu Benton",
     "pos": "DT",
     "exp": 4
@@ -10641,6 +10716,11 @@
     "exp": 2
    },
    {
+    "name": "Sebastian Castro",
+    "pos": "S",
+    "exp": 2
+   },
+   {
     "name": "Jamel Dean",
     "pos": "CB",
     "exp": 8
@@ -10654,11 +10734,6 @@
     "name": "Daylen Everette",
     "pos": "CB",
     "exp": 0
-   },
-   {
-    "name": "Derrick Harmon",
-    "pos": "DT",
-    "exp": 2
    },
    {
     "name": "Nick Herbig",
@@ -10689,6 +10764,11 @@
     "name": "Sean Murphy-Bunting",
     "pos": "CB",
     "exp": 7
+   },
+   {
+    "name": "Esezi Otomewo",
+    "pos": "DT",
+    "exp": 4
    },
    {
     "name": "Patrick Queen",
@@ -10736,6 +10816,11 @@
     "exp": 3
    },
    {
+    "name": "Jacoby Windmon",
+    "pos": "LB",
+    "exp": 2
+   },
+   {
     "name": "Chris Boswell",
     "pos": "PK",
     "exp": 12
@@ -10761,11 +10846,6 @@
     "exp": 6
    },
    {
-    "name": "Gennings Dunker",
-    "pos": "G",
-    "exp": 0
-   },
-   {
     "name": "DeShon Elliott",
     "pos": "S",
     "exp": 9
@@ -10774,6 +10854,11 @@
     "name": "Daequan Hardy",
     "pos": "CB",
     "exp": 1
+   },
+   {
+    "name": "Derrick Harmon",
+    "pos": "DT",
+    "exp": 2
    },
    {
     "name": "Sebastian Joseph-Day",
@@ -10796,14 +10881,9 @@
     "exp": 3
    },
    {
-    "name": "Michael Pittman Jr.",
+    "name": "Ben Skowronek",
     "pos": "WR",
-    "exp": 7
-   },
-   {
-    "name": "Roman Wilson",
-    "pos": "WR",
-    "exp": 3
+    "exp": 6
    },
    {
     "name": "Kyler Baugh",
@@ -10811,14 +10891,24 @@
     "exp": 1
    },
    {
-    "name": "Sebastian Castro",
-    "pos": "S",
-    "exp": 2
-   },
-   {
     "name": "AJ Finley",
     "pos": "S",
     "exp": 4
+   },
+   {
+    "name": "Bishop Fitzgerald",
+    "pos": "S",
+    "exp": 0
+   },
+   {
+    "name": "Art Green",
+    "pos": "CB",
+    "exp": 3
+   },
+   {
+    "name": "Kyonte Hamilton",
+    "pos": "DT",
+    "exp": 2
    },
    {
     "name": "KJ Henry",
@@ -10826,9 +10916,9 @@
     "exp": 3
    },
    {
-    "name": "Max Hurleman",
-    "pos": "RB",
-    "exp": 1
+    "name": "Isaiah Hodgins",
+    "pos": "WR",
+    "exp": 5
    },
    {
     "name": "Brandon Johnson",
@@ -10851,16 +10941,6 @@
     "exp": 0
    },
    {
-    "name": "Doug Nester",
-    "pos": "G",
-    "exp": 1
-   },
-   {
-    "name": "Esezi Otomewo",
-    "pos": "DT",
-    "exp": 4
-   },
-   {
     "name": "Elandon Roberts",
     "pos": "LB",
     "exp": 10
@@ -10871,9 +10951,9 @@
     "exp": 3
    },
    {
-    "name": "Marquez Valdes-Scantling",
+    "name": "Brandon Smith",
     "pos": "WR",
-    "exp": 9
+    "exp": 1
    },
    {
     "name": "Car'lin Vigers",
@@ -10884,19 +10964,9 @@
     "name": "Julius Welschof",
     "pos": "LB",
     "exp": 1
-   },
-   {
-    "name": "Jacoby Windmon",
-    "pos": "LB",
-    "exp": 2
    }
   ],
   "San Francisco 49ers": [
-   {
-    "name": "Brandon Aiyuk",
-    "pos": "WR",
-    "exp": 6
-   },
    {
     "name": "Keenan Allen",
     "pos": "WR",
@@ -10978,14 +11048,14 @@
     "exp": 10
    },
    {
-    "name": "Colton McKivitz",
-    "pos": "OT",
-    "exp": 7
-   },
-   {
     "name": "Jarrett Patterson",
     "pos": "G",
     "exp": 4
+   },
+   {
+    "name": "Austen Pleasants",
+    "pos": "OT",
+    "exp": 2
    },
    {
     "name": "Dominick Puni",
@@ -11013,11 +11083,6 @@
     "exp": 8
    },
    {
-    "name": "Jack Stoll",
-    "pos": "TE",
-    "exp": 6
-   },
-   {
     "name": "Jordan Watkins",
     "pos": "WR",
     "exp": 2
@@ -11036,11 +11101,6 @@
     "name": "Carver Willis",
     "pos": "OT",
     "exp": 0
-   },
-   {
-    "name": "Tatum Bethune",
-    "pos": "LB",
-    "exp": 3
    },
    {
     "name": "Nick Bosa",
@@ -11093,6 +11153,16 @@
     "exp": 0
    },
    {
+    "name": "Nate Hobbs",
+    "pos": "CB",
+    "exp": 6
+   },
+   {
+    "name": "McKinnley Jackson",
+    "pos": "DT",
+    "exp": 3
+   },
+   {
     "name": "Khalid Kareem",
     "pos": "DE",
     "exp": 4
@@ -11101,11 +11171,6 @@
     "name": "Deommodore Lenoir",
     "pos": "CB",
     "exp": 6
-   },
-   {
-    "name": "Malik Mustapha",
-    "pos": "S",
-    "exp": 3
    },
    {
     "name": "Siran Neal",
@@ -11208,11 +11273,6 @@
     "exp": 0
    },
    {
-    "name": "Nate Hobbs",
-    "pos": "CB",
-    "exp": 6
-   },
-   {
     "name": "Mikail Kamara",
     "pos": "DE",
     "exp": 0
@@ -11228,6 +11288,16 @@
     "exp": 2
    },
    {
+    "name": "Colton McKivitz",
+    "pos": "OT",
+    "exp": 7
+   },
+   {
+    "name": "Malik Mustapha",
+    "pos": "S",
+    "exp": 3
+   },
+   {
     "name": "Sam Okuayinonu",
     "pos": "DT",
     "exp": 4
@@ -11236,11 +11306,6 @@
     "name": "Ricky Pearsall",
     "pos": "WR",
     "exp": 3
-   },
-   {
-    "name": "Austen Pleasants",
-    "pos": "OT",
-    "exp": 2
    },
    {
     "name": "De'Zhaun Stribling",
@@ -11278,14 +11343,14 @@
     "exp": 0
    },
    {
-    "name": "Robert Beal Jr.",
-    "pos": "DE",
-    "exp": 4
-   },
-   {
     "name": "Brandon Codrington",
     "pos": "CB",
     "exp": 3
+   },
+   {
+    "name": "Josiah Deguara",
+    "pos": "TE",
+    "exp": 6
    },
    {
     "name": "Khalil Dinkins",
@@ -11303,9 +11368,9 @@
     "exp": 0
    },
    {
-    "name": "McKinnley Jackson",
+    "name": "Timmy Horne",
     "pos": "DT",
-    "exp": 3
+    "exp": 4
    },
    {
     "name": "Jack Jones",
@@ -11345,11 +11410,6 @@
     "exp": 3
    },
    {
-    "name": "Anthony Bradford",
-    "pos": "G",
-    "exp": 4
-   },
-   {
     "name": "Zach Charbonnet",
     "pos": "RB",
     "exp": 4
@@ -11380,11 +11440,6 @@
     "exp": 10
    },
    {
-    "name": "George Holani",
-    "pos": "RB",
-    "exp": 3
-   },
-   {
     "name": "Tory Horton",
     "pos": "WR",
     "exp": 2
@@ -11393,6 +11448,11 @@
     "name": "Josh Jones",
     "pos": "G",
     "exp": 7
+   },
+   {
+    "name": "Velus Jones Jr.",
+    "pos": "RB",
+    "exp": 6
    },
    {
     "name": "Nick Kallerup",
@@ -11405,19 +11465,24 @@
     "exp": 10
    },
    {
-    "name": "Drew Lock",
-    "pos": "QB",
-    "exp": 8
-   },
-   {
     "name": "Abraham Lucas",
     "pos": "OT",
     "exp": 5
    },
    {
+    "name": "Chase Lundt",
+    "pos": "OT",
+    "exp": 2
+   },
+   {
     "name": "Jalen Milroe",
     "pos": "QB",
     "exp": 2
+   },
+   {
+    "name": "Nick Mullens",
+    "pos": "QB",
+    "exp": 8
    },
    {
     "name": "Quenton Nelson",
@@ -11428,11 +11493,6 @@
     "name": "Olu Oluwatimi",
     "pos": "C",
     "exp": 4
-   },
-   {
-    "name": "Jadarian Price",
-    "pos": "RB",
-    "exp": 0
    },
    {
     "name": "Brady Russell",
@@ -11483,6 +11543,11 @@
     "name": "Trevon Diggs",
     "pos": "CB",
     "exp": 6
+   },
+   {
+    "name": "Deven Eastern",
+    "pos": "DT",
+    "exp": 0
    },
    {
     "name": "Nick Emmanwori",
@@ -11580,11 +11645,6 @@
     "exp": 11
    },
    {
-    "name": "Avery Smith",
-    "pos": "CB",
-    "exp": 0
-   },
-   {
     "name": "Chazz Surratt",
     "pos": "LB",
     "exp": 5
@@ -11610,6 +11670,11 @@
     "exp": 4
    },
    {
+    "name": "Jacob Bobenmoyer",
+    "pos": "LS",
+    "exp": 7
+   },
+   {
     "name": "Michael Dickson",
     "pos": "P",
     "exp": 9
@@ -11618,11 +11683,6 @@
     "name": "Jason Myers",
     "pos": "PK",
     "exp": 12
-   },
-   {
-    "name": "Chris Stoll",
-    "pos": "LS",
-    "exp": 4
    },
    {
     "name": "Elijah Arroyo",
@@ -11635,9 +11695,24 @@
     "exp": 4
    },
    {
+    "name": "Anthony Bradford",
+    "pos": "G",
+    "exp": 4
+   },
+   {
     "name": "Bud Clark",
     "pos": "S",
     "exp": 0
+   },
+   {
+    "name": "George Holani",
+    "pos": "RB",
+    "exp": 3
+   },
+   {
+    "name": "Drew Lock",
+    "pos": "QB",
+    "exp": 8
    },
    {
     "name": "Julian Neal",
@@ -11650,14 +11725,24 @@
     "exp": 2
    },
    {
+    "name": "Jadarian Price",
+    "pos": "RB",
+    "exp": 0
+   },
+   {
     "name": "Mason Richman",
     "pos": "G",
     "exp": 2
    },
    {
-    "name": "Cole Brevard",
-    "pos": "DT",
-    "exp": 0
+    "name": "Chris Stoll",
+    "pos": "LS",
+    "exp": 4
+   },
+   {
+    "name": "Tyrone Broden",
+    "pos": "CB",
+    "exp": 1
    },
    {
     "name": "Logan Brown",
@@ -11675,8 +11760,8 @@
     "exp": 0
    },
    {
-    "name": "Deven Eastern",
-    "pos": "DT",
+    "name": "Jacob De Jesus",
+    "pos": "WR",
     "exp": 0
    },
    {
@@ -11700,13 +11785,18 @@
     "exp": 0
    },
    {
-    "name": "Velus Jones Jr.",
-    "pos": "RB",
-    "exp": 6
-   },
-   {
     "name": "Federico Maranges",
     "pos": "C",
+    "exp": 1
+   },
+   {
+    "name": "Joe Mixon",
+    "pos": "RB",
+    "exp": 9
+   },
+   {
+    "name": "Mark Perry",
+    "pos": "S",
     "exp": 1
    },
    {
@@ -11777,11 +11867,6 @@
     "exp": 10
    },
    {
-    "name": "Kenny Gainwell",
-    "pos": "RB",
-    "exp": 6
-   },
-   {
     "name": "Chris Godwin Jr.",
     "pos": "WR",
     "exp": 10
@@ -11812,11 +11897,6 @@
     "exp": 2
    },
    {
-    "name": "Trevor Keegan",
-    "pos": "G",
-    "exp": 3
-   },
-   {
     "name": "Ko Kieft",
     "pos": "TE",
     "exp": 5
@@ -11830,6 +11910,11 @@
     "name": "Baker Mayfield",
     "pos": "QB",
     "exp": 9
+   },
+   {
+    "name": "Jalen McMillan",
+    "pos": "WR",
+    "exp": 3
    },
    {
     "name": "Cade Otton",
@@ -11882,11 +11967,6 @@
     "exp": 0
    },
    {
-    "name": "DeMonte Capehart",
-    "pos": "DT",
-    "exp": 0
-   },
-   {
     "name": "SirVocea Dennis",
     "pos": "LB",
     "exp": 4
@@ -11932,11 +12012,6 @@
     "exp": 6
    },
    {
-    "name": "Benjamin Morrison",
-    "pos": "CB",
-    "exp": 2
-   },
-   {
     "name": "Al-Quadin Muhammad",
     "pos": "LB",
     "exp": 9
@@ -11962,14 +12037,14 @@
     "exp": 2
    },
    {
-    "name": "JJ Roberts",
-    "pos": "S",
-    "exp": 2
-   },
-   {
     "name": "A'Shawn Robinson",
     "pos": "DT",
     "exp": 11
+   },
+   {
+    "name": "Christian Rozeboom",
+    "pos": "LB",
+    "exp": 6
    },
    {
     "name": "Keionte Scott",
@@ -12022,24 +12097,14 @@
     "exp": 8
    },
    {
-    "name": "Josh Hayes",
-    "pos": "CB",
-    "exp": 4
-   },
-   {
-    "name": "Mohamed Kamara",
-    "pos": "LB",
-    "exp": 2
-   },
-   {
-    "name": "Jalen McMillan",
-    "pos": "WR",
-    "exp": 3
-   },
-   {
-    "name": "Christian Rozeboom",
-    "pos": "LB",
+    "name": "Kenny Gainwell",
+    "pos": "RB",
     "exp": 6
+   },
+   {
+    "name": "Benjamin Morrison",
+    "pos": "CB",
+    "exp": 2
    },
    {
     "name": "CJ Dippre",
@@ -12057,19 +12122,24 @@
     "exp": 2
    },
    {
+    "name": "Josh Hayes",
+    "pos": "CB",
+    "exp": 4
+   },
+   {
     "name": "Yasir Holmes",
     "pos": "LB",
     "exp": 0
    },
    {
-    "name": "Brandon Johnson",
-    "pos": "CB",
-    "exp": 1
-   },
-   {
     "name": "Jayson Jones",
     "pos": "DT",
     "exp": 1
+   },
+   {
+    "name": "Trevor Keegan",
+    "pos": "G",
+    "exp": 3
    },
    {
     "name": "Henry Lutovsky",
@@ -12082,19 +12152,24 @@
     "exp": 0
    },
    {
+    "name": "Craig Reynolds",
+    "pos": "RB",
+    "exp": 7
+   },
+   {
     "name": "Eric Rivers Jr.",
     "pos": "WR",
     "exp": 0
    },
    {
+    "name": "JJ Roberts",
+    "pos": "S",
+    "exp": 2
+   },
+   {
     "name": "Paul Rubelt",
     "pos": "OT",
     "exp": 0
-   },
-   {
-    "name": "Cooper Rush",
-    "pos": "QB",
-    "exp": 9
    },
    {
     "name": "Ben Scott",
@@ -12121,6 +12196,16 @@
    {
     "name": "Daniel Bellinger",
     "pos": "TE",
+    "exp": 5
+   },
+   {
+    "name": "Fernando Carmona",
+    "pos": "G",
+    "exp": 0
+   },
+   {
+    "name": "Michael Carter",
+    "pos": "RB",
     "exp": 5
    },
    {
@@ -12189,11 +12274,6 @@
     "exp": 2
    },
    {
-    "name": "K.J. Osborn",
-    "pos": "WR",
-    "exp": 6
-   },
-   {
     "name": "Tony Pollard",
     "pos": "RB",
     "exp": 8
@@ -12217,11 +12297,6 @@
     "name": "Nicholas Singleton",
     "pos": "RB",
     "exp": 0
-   },
-   {
-    "name": "Tyjae Spears",
-    "pos": "RB",
-    "exp": 4
    },
    {
     "name": "Carnell Tate",
@@ -12254,14 +12329,14 @@
     "exp": 8
    },
    {
+    "name": "Tatum Bethune",
+    "pos": "LB",
+    "exp": null
+   },
+   {
     "name": "Terrell Burgess",
     "pos": "S",
     "exp": 6
-   },
-   {
-    "name": "Mohamoud Diabate",
-    "pos": "LB",
-    "exp": 4
    },
    {
     "name": "Keldric Faulk",
@@ -12284,8 +12359,8 @@
     "exp": 3
    },
    {
-    "name": "Dominique Hampton",
-    "pos": "LB",
+    "name": "Erick Hallett II",
+    "pos": "S",
     "exp": 2
    },
    {
@@ -12297,11 +12372,6 @@
     "name": "Anthony Hill Jr.",
     "pos": "LB",
     "exp": 0
-   },
-   {
-    "name": "Timmy Horne",
-    "pos": "DT",
-    "exp": 4
    },
    {
     "name": "Jermaine Johnson II",
@@ -12369,6 +12439,11 @@
     "exp": 10
    },
    {
+    "name": "Corey Thornton",
+    "pos": "CB",
+    "exp": 2
+   },
+   {
     "name": "Joshua Williams",
     "pos": "CB",
     "exp": 5
@@ -12399,16 +12474,6 @@
     "exp": 2
    },
    {
-    "name": "Fernando Carmona",
-    "pos": "G",
-    "exp": 0
-   },
-   {
-    "name": "Milo Eifler",
-    "pos": "LB",
-    "exp": 3
-   },
-   {
     "name": "Jaylen Harrell",
     "pos": "LB",
     "exp": 3
@@ -12417,11 +12482,6 @@
     "name": "Jaren Kanak",
     "pos": "TE",
     "exp": 0
-   },
-   {
-    "name": "Tanoh Kpassagnon",
-    "pos": "DE",
-    "exp": 8
    },
    {
     "name": "Wan'Dale Robinson",
@@ -12439,6 +12499,11 @@
     "exp": 2
    },
    {
+    "name": "Tyjae Spears",
+    "pos": "RB",
+    "exp": 4
+   },
+   {
     "name": "Tommy Townsend",
     "pos": "P",
     "exp": 7
@@ -12454,23 +12519,13 @@
     "exp": 3
    },
    {
-    "name": "Michael Carter",
-    "pos": "RB",
-    "exp": 5
-   },
-   {
-    "name": "Bishop Fitzgerald",
-    "pos": "S",
-    "exp": 0
+    "name": "Derrick Canteen",
+    "pos": "CB",
+    "exp": 1
    },
    {
     "name": "Mario Goodrich III",
     "pos": "CB",
-    "exp": 2
-   },
-   {
-    "name": "Erick Hallett II",
-    "pos": "S",
     "exp": 2
    },
    {
@@ -12482,6 +12537,11 @@
     "name": "Hendon Hooker",
     "pos": "QB",
     "exp": 3
+   },
+   {
+    "name": "Nazeeh Johnson",
+    "pos": "S",
+    "exp": 5
    },
    {
     "name": "Jalen McMurray",
@@ -12504,9 +12564,24 @@
     "exp": 2
    },
    {
+    "name": "K.J. Osborn",
+    "pos": "WR",
+    "exp": 6
+   },
+   {
+    "name": "James Proche II",
+    "pos": "WR",
+    "exp": 7
+   },
+   {
     "name": "Jakob Robinson",
     "pos": "CB",
     "exp": 2
+   },
+   {
+    "name": "Chris Smith",
+    "pos": "DT",
+    "exp": 0
    },
    {
     "name": "Laki Tasi",
@@ -12536,9 +12611,9 @@
     "exp": 6
    },
    {
-    "name": "Jaden Bradley",
+    "name": "Dyami Brown",
     "pos": "WR",
-    "exp": 0
+    "exp": 6
    },
    {
     "name": "Treylon Burks",
@@ -12561,9 +12636,19 @@
     "exp": 6
    },
    {
+    "name": "Jacory Croskey-Merritt",
+    "pos": "RB",
+    "exp": 2
+   },
+   {
     "name": "Jayden Daniels",
     "pos": "QB",
     "exp": 3
+   },
+   {
+    "name": "Nick DeGennaro",
+    "pos": "WR",
+    "exp": 0
    },
    {
     "name": "Stefon Diggs",
@@ -12579,11 +12664,6 @@
     "name": "Matt Gulbin",
     "pos": "C",
     "exp": 0
-   },
-   {
-    "name": "Malik Heath",
-    "pos": "WR",
-    "exp": 3
    },
    {
     "name": "Robert Henry Jr.",
@@ -12611,11 +12691,6 @@
     "exp": 12
    },
    {
-    "name": "Luke McCaffrey",
-    "pos": "WR",
-    "exp": 3
-   },
-   {
     "name": "Chig Okonkwo",
     "pos": "TE",
     "exp": 5
@@ -12631,9 +12706,9 @@
     "exp": 5
    },
    {
-    "name": "Craig Reynolds",
-    "pos": "RB",
-    "exp": 7
+    "name": "Esa Pole",
+    "pos": "OT",
+    "exp": 2
    },
    {
     "name": "Ben Sinnott",
@@ -12666,14 +12741,14 @@
     "exp": 3
    },
    {
+    "name": "Trey Amos",
+    "pos": "CB",
+    "exp": 2
+   },
+   {
     "name": "Dorance Armstrong",
     "pos": "DE",
     "exp": 9
-   },
-   {
-    "name": "Ricky Barber",
-    "pos": "DT",
-    "exp": 1
    },
    {
     "name": "Percy Butler",
@@ -12696,11 +12771,6 @@
     "exp": 9
    },
    {
-    "name": "Darren Hall",
-    "pos": "S",
-    "exp": 5
-   },
-   {
     "name": "Javontae Jean-Baptiste",
     "pos": "LB",
     "exp": 3
@@ -12711,9 +12781,9 @@
     "exp": 0
    },
    {
-    "name": "Ale Kaho",
+    "name": "Austin Keys",
     "pos": "LB",
-    "exp": 2
+    "exp": 3
    },
    {
     "name": "Frankie Luvu",
@@ -12796,11 +12866,6 @@
     "exp": 9
    },
    {
-    "name": "Isaac Yiadom",
-    "pos": "CB",
-    "exp": 9
-   },
-   {
     "name": "Tyler Ott",
     "pos": "LS",
     "exp": 12
@@ -12816,29 +12881,24 @@
     "exp": 13
    },
    {
-    "name": "Trey Amos",
-    "pos": "CB",
-    "exp": 2
-   },
-   {
-    "name": "Dyami Brown",
-    "pos": "WR",
-    "exp": 6
-   },
-   {
     "name": "Leo Chenal",
     "pos": "LB",
     "exp": 5
    },
    {
-    "name": "Jacory Croskey-Merritt",
-    "pos": "RB",
+    "name": "Ale Kaho",
+    "pos": "LB",
     "exp": 2
    },
    {
     "name": "Javon Kinlaw",
     "pos": "DT",
     "exp": 7
+   },
+   {
+    "name": "Luke McCaffrey",
+    "pos": "WR",
+    "exp": 3
    },
    {
     "name": "Terry McLaurin",
@@ -12861,6 +12921,21 @@
     "exp": 11
    },
    {
+    "name": "Brandon Aiyuk",
+    "pos": "WR",
+    "exp": 6
+   },
+   {
+    "name": "Ricky Barber",
+    "pos": "DT",
+    "exp": 1
+   },
+   {
+    "name": "Jaden Bradley",
+    "pos": "WR",
+    "exp": 0
+   },
+   {
     "name": "Byron Cowart",
     "pos": "DT",
     "exp": 6
@@ -12868,11 +12943,6 @@
    {
     "name": "Fred Davis II",
     "pos": "CB",
-    "exp": 0
-   },
-   {
-    "name": "Nick DeGennaro",
-    "pos": "WR",
     "exp": 0
    },
    {
@@ -12896,11 +12966,6 @@
     "exp": 2
    },
    {
-    "name": "Austin Keys",
-    "pos": "LB",
-    "exp": 3
-   },
-   {
     "name": "T.J. Maguranyanga",
     "pos": "DE",
     "exp": 1
@@ -12916,14 +12981,14 @@
     "exp": null
    },
    {
-    "name": "Esa Pole",
-    "pos": "OT",
-    "exp": 2
-   },
-   {
     "name": "Trent Scott",
     "pos": "OT",
     "exp": 9
+   },
+   {
+    "name": "Ambry Thomas",
+    "pos": "CB",
+    "exp": 5
    },
    {
     "name": "Jack Westover",

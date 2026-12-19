@@ -82,12 +82,25 @@ def shift_for(indoor: bool, wind_mph: float | None = None, precip_pct: float | N
     return float(np.clip(e["shrink"] * raw, -e["cap"], e["cap"]))
 
 
+def _indoor_from_core(venue_id) -> bool | None:
+    """ESPN's summary venue block has no `indoor` flag (a dome then reads as open air); the core venue record does. None when it cannot be read."""
+    import urllib.request
+    try:
+        d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/venues/{venue_id}"), timeout=20))
+        return bool(d["indoor"]) if "indoor" in d else None
+    except Exception:
+        return None
+
+
 def game_shift(event_id: str) -> dict:
     """Forecast at the ESPN venue for this event -> {'shift','indoor','wind_mph','precip_pct','temp_f'}; shift 0 when nothing is known."""
     import urllib.request
     import game_weather as gw
     d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={event_id}"), timeout=25))
     venue = d["gameInfo"]["venue"]; ko = d["header"]["competitions"][0]["date"]
+    if "indoor" not in venue and venue.get("id"):
+        ind = _indoor_from_core(venue["id"])
+        if ind is not None: venue = {**venue, "indoor": ind}
     w = gw.game_weather(venue, ko); wx = w.get("weather") or {}
     out = {"venue": w.get("name"), "indoor": bool(w.get("indoor")), "wind_mph": wx.get("wind_mph"), "precip_pct": wx.get("precip_pct"), "temp_f": wx.get("temp_f")}
     out["shift"] = shift_for(out["indoor"], out["wind_mph"], out["precip_pct"])

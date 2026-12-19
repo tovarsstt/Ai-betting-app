@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import nfl_sim_service as ns
 from nfl_slate_report import dk_lines, devig_ml, DEF_DIR
+from nfl_slate_props import latest_slate_dir
 
 KEYS = ["att", "comp", "pyds", "rush", "ryds", "sacks", "ints", "td", "ptd", "fgm", "fga", "fum"]
 
@@ -69,7 +70,7 @@ if __name__ == "__main__":
     ap.add_argument("--game", default="")
     ap.add_argument("--date", default="20261101")
     a = ap.parse_args()
-    sd = Path(a.dir)
+    sd = Path(a.dir or latest_slate_dir())
     summary = {f"{r['away']}@{r['home']}": r for r in json.loads((sd / "slate_summary.json").read_text())}
     allp = pickle.load(open(sd / "slate_props.pkl", "rb"))
     fx = lambda t: ns._ABBR_ALIASES.get(t, t)
