@@ -147,7 +147,7 @@ def scale_to_prob(x: np.ndarray, line: float, p_over: float, side: str) -> np.nd
     return x * (lo + hi) / 2
 
 
-def anchor_marginals(st: dict, pmap: dict, legs: list, margin_mean: float, total_mean: float, home: str, factors: dict | None = None) -> tuple[dict, dict]:
+def anchor_marginals(st: dict, pmap: dict, legs: list, margin_mean: float, total_mean: float, home: str, logs: pd.DataFrame, factors: dict | None = None) -> tuple[dict, dict]:
     """Yardage legs get the per-player P(over) of nfl_prop_direct (validated out of sample) as marginal; the simulated rows only supply the dependence. NFL_PROP_DIRECT=0 disables."""
     import nfl_prop_direct as D
     if os.environ.get("NFL_PROP_DIRECT", "1") == "0":
@@ -162,10 +162,45 @@ def anchor_marginals(st: dict, pmap: dict, legs: list, margin_mean: float, total
         stat = stat_of.get(key.split("|")[1])
         mu = margin_mean if pl["team"] == home else -margin_mean
         f = (factors or {}).get(key, 1.0)                                  # teammates Out/Doubtful: P(f * yards > line)
-        p = D.p_over(model, stat, pl["log"], lg["line"] / f, total_mean / 2 + mu / 2, total_mean) if stat else None
+        vals, vol6 = D.player_history(logs, pl["pid"], stat) if stat else ([], 0.0)
+        p = D.p_over(model, stat, vals, lg["line"] / f, total_mean / 2 + mu / 2, total_mean) if stat and D.is_regular(stat, vol6) else None
         if p is None:
             continue
         out[key] = scale_to_prob(out[key], lg["line"], p, lg["side"])
+        info[key] = round(p, 4)
+    return out, info
+
+
+def _wrte_games() -> pd.DataFrame:
+    return pd.read_parquet(Path(__file__).resolve().parent.parent / "data" / "nfl_wrte_games.parquet")
+
+
+def set_binary_mean(a: np.ndarray, q: float, seed: int = 0) -> np.ndarray:
+    """Move the mean of a 0/1 array to q by thinning ones or adding ones, so rows stay binary and the dependence with other legs survives."""
+    a = (np.asarray(a, float) >= 1).astype(float)                    # TD counts (0, 1, 2) -> scored or not
+    p = float(np.clip(a.mean(), 1e-3, 1 - 1e-3))
+    u = np.random.default_rng(seed).random(a.shape)
+    if q < p:
+        return np.where(a > 0, (u < q / p).astype(float), 0.0)
+    return np.where(a > 0, 1.0, (u < (q - p) / (1 - p)).astype(float))
+
+
+def anchor_td(st: dict, pmap: dict, margin_mean: float, total_mean: float, home: str, wrte: pd.DataFrame) -> tuple[dict, dict]:
+    """WR/TE anytime-TD legs get the per-player P(receiving TD) of nfl_prop_direct.p_td as marginal (own TD-game rate, targets, team implied points; validated out of sample)."""
+    import nfl_prop_direct as D
+    if os.environ.get("NFL_PROP_DIRECT", "1") == "0":
+        return st, {}
+    model, out, info = D.load().get("tdWR", {}), dict(st), {}
+    for key, pl in pmap.items():
+        if pl["stat"] != "wrte_td" or key not in out:
+            continue
+        pid = (pmap.get(pl.get("yds_key")) or {}).get("pid")
+        mu = margin_mean if pl["team"] == home else -margin_mean
+        flags, tgt6 = D.td_history(wrte, pid) if pid else ([], 0.0)
+        p = D.p_td(model, flags, tgt6, total_mean / 2 + mu / 2)
+        if p is None:
+            continue
+        out[key] = set_binary_mean(out[key], p, zlib.crc32((key + "|direct").encode()))    # other seed than calibrate_stats: the same uniforms would pick the same rows
         info[key] = round(p, 4)
     return out, info
 
@@ -368,7 +403,9 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None, market: dic
         st = calibrate_stats(st, pmap)
         if injuries:
             st, absent = apply_absence(st, pmap, injuries, logs)
-        st, direct = anchor_marginals(st, pmap, P["legs"], float(M.mean()), float(T.mean()), home, absent)
+        st, direct = anchor_marginals(st, pmap, P["legs"], float(M.mean()), float(T.mean()), home, logs, absent)
+        st, direct_td = anchor_td(st, pmap, float(M.mean()), float(T.mean()), home, _wrte_games())
+        direct = {**direct, **direct_td}
     if live:                                                   # EN VIVO: final = lo que ya llevan + lo que falta (escala la media por la fraccion restante y la dispersion por su raiz)
         f0 = float(live["f_rem"]); now = live.get("now", {}); rng_l = np.random.default_rng(3)
         # TIEMPO EXTRA: con P(OT) del simulador (desde este estado) cada partido simulado suma f_ot de juego extra a lo que falta (OT promedio ~9% del volumen de un partido); las piernas de jugador pueden reabrirse

@@ -49,3 +49,59 @@ def test_model_roundtrips_through_json(model):
 
 def test_too_few_games_gives_no_estimate(model):
     assert D.p_over(model, "recY", [60.0, 70.0], 55.0, 22.0, 44.0) is None
+
+
+def test_player_history_is_recent_first_and_reports_prior_volume():
+    logs = _logs(n_players=2)
+    vals, vol6 = D.player_history(logs, "p0", "recY")
+    g = logs[logs.player_id == "p0"].sort_values(["season", "week"], ascending=False)
+    assert vals[0] == pytest.approx(g.receiving_yards.iloc[0]) and len(vals) == 17
+    assert vol6 == pytest.approx(g.targets.head(6).mean())
+
+
+def test_a_player_without_regular_volume_is_not_modelled():
+    assert D.is_regular("recY", 6.0) and not D.is_regular("recY", 2.0)
+    assert D.is_regular("rushY", 10.0) and not D.is_regular("rushY", 3.0)
+
+
+def test_training_rows_never_use_the_predicted_games_own_volume():
+    logs = _logs(n_players=5)
+    base = D.build_base(logs, "recY")
+    spiked = logs.copy(); spiked.loc[(spiked.season == 2025) & (spiked.week == 10), "targets"] = 0     # the game being predicted gets zero targets
+    again = D.build_base(spiked, "recY")
+    key = ["player_id", "season", "week"]
+    m = base.merge(again, on=key, suffixes=("", "_b"))
+    m = m[(m.season < 2025) | (m.week <= 10)]                                                  # later weeks legitimately see week 10 as history
+    assert len(m) > 100 and (m.m17 == m.m17_b).all() and (m.v6 == m.v6_b).all()                 # features of week 10 are unchanged (only later weeks see it as history)
+
+
+def _wrte(seed=0):
+    rng = np.random.default_rng(seed); rows = []
+    for p in range(80):
+        rate = rng.uniform(0.05, 0.5)
+        for season in (2023, 2024, 2025):
+            for week in range(1, 18):
+                rows.append((f"p{p}", season, week, rng.integers(2, 12), float(rng.random() < rate)))
+    return pd.DataFrame(rows, columns=["player_id", "season", "week", "tgt", "td"])
+
+
+def _ctx():
+    return pd.DataFrame([(f"p{p}", s, w, 1.5, 44.0) for p in range(80) for s in (2023, 2024, 2025) for w in range(1, 18)], columns=["player_id", "season", "week", "exp_own", "total_line"])
+
+
+def test_td_model_ranks_scorers_above_non_scorers_and_stays_a_probability():
+    m = D.fit_td(_wrte(), _ctx())
+    hot = D.p_td(m, [1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1], 9.0, 25.0)
+    cold = D.p_td(m, [0] * 12, 3.0, 19.0)
+    assert 0.01 <= cold < hot <= 0.99
+
+
+def test_td_history_returns_recent_games_first_and_tgt6():
+    flags, tgt6 = D.td_history(_wrte(), "p3")
+    w = _wrte(); w = w[w.player_id == "p3"].sort_values(["season", "week"], ascending=False)
+    assert flags[0] == (w.td.iloc[0] >= 1) and len(flags) == 17 and tgt6 == pytest.approx(w.tgt.head(6).mean())
+
+
+def test_td_needs_four_games_and_regular_targets():
+    m = D.fit_td(_wrte(), _ctx())
+    assert D.p_td(m, [1, 0], 9.0, 25.0) is None and D.p_td(m, [1, 0, 1, 0, 1], 1.0, 25.0) is None

@@ -1,5 +1,6 @@
 """analyze(): calibracion de props (data/nfl_props_calibration.json) y anclaje opcional al mercado (simulador mockeado, sin red)."""
 import sys
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -127,3 +128,26 @@ def test_out_teammates_also_raise_the_direct_marginal(monkeypatch):
     monkeypatch.setattr(T, "missing_volume", lambda inj, team, logs, col: 10.0)
     T.analyze(_slip(REC), injuries=[{"team": "LAC", "player": "Someone Else", "status": "Out"}])
     assert seen and seen[0] < 60.5                                  # P(f * yards > 60.5) is asked as P(yards > 60.5 / f)
+
+
+def test_set_binary_mean_hits_target_and_keeps_rows_binary_and_nested():
+    a = (np.random.default_rng(1).random(40000) < 0.4).astype(float)
+    for q in (0.25, 0.55):
+        b = T.set_binary_mean(a, q)
+        assert set(np.unique(b)) <= {0.0, 1.0} and abs(b.mean() - q) < 0.01
+    assert T.set_binary_mean(a, 0.2)[a == 0].sum() == 0          # thinning never creates a TD where the script had none
+
+
+def test_set_binary_mean_treats_multi_td_games_as_one_scored_game():
+    a = np.random.default_rng(2).choice([0, 1, 2], size=40000, p=[0.6, 0.3, 0.1]).astype(float)
+    b = T.set_binary_mean(a, 0.5)
+    assert abs(b.mean() - 0.5) < 0.01 and set(np.unique(b)) <= {0.0, 1.0}
+
+
+def test_anchor_td_reaches_the_direct_probability_even_after_calibrate_stats():
+    # calibrate_stats thins/adds rows with the seed crc32(key); anchor_td must not reuse that stream or it would pick the very same rows and not move the mean
+    key = "Jaxon Smith-Njigba|td"
+    a = (np.random.default_rng(3).random(20000) < 0.60).astype(float)
+    st = T.calibrate_stats({key: a}, {key: {"stat": "wrte_td"}})
+    b = T.set_binary_mean(st[key], 0.40, zlib.crc32((key + "|direct").encode()))
+    assert abs(b.mean() - 0.40) < 0.01
