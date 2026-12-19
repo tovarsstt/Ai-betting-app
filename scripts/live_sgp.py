@@ -47,6 +47,8 @@ def analyze_text(text: str, n: int = 12000, rb_share: dict | None = None, overri
     info = nt.espn_lines().get((home, away)) or {}
     sp, tot = info.get("home_spread"), info.get("total")
     if sp is None:
+        sp, tot = L.summary_pregame_line(ev)
+    if sp is None:
         sp, tot = L.pregame_line(home, away)
     if sp is not None and st["state"] == "in":                  # margen final calibrado (marcador, reloj, bola, campo): el simulador solo pone la dependencia con los jugadores
         sgn = 0.0 if st.get("poss") is None else (1.0 if st["poss"] == 0 else -1.0)

@@ -188,7 +188,8 @@ _STATE = None
 
 def state_mean_sd(cur_home: float, f: float, mu_home: float, total: float, sgn: float, yardline_100: float) -> tuple[float, float]:
     """(media, sd) del margen FINAL del local desde el estado: media = actual + k*f*spread + sgn*min(1,6f)*(c0+c1*fp+c2*fp^2) (sgn = +1 si el local tiene la bola), fp = (100-yardline_100)/100;
-    varianza = a + b*f + c*f*(total-45)/10. Parametros de data/nfl_live_state.json (OLS 2021-24, 39,200 jugadas); en 2025-26 baja el log-loss de 0.3521 a 0.3447 y deja bien calibradas las bandas.
+    mas efecto marcador s1*actual*f + s2*actual*sqrt(f); varianza = a + b*f + c*f*(total-45)/10. Parametros de data/nfl_live_state.json (OLS, 39,200 jugadas 2021-26;
+    entrenado 2021-24 y probado en 2025-26 baja el log-loss de 0.3747 a 0.3635).
     No usa el mercado en vivo (la linea viva de DK llega atrasada); mu_home es la media pregame del local (positivo = local favorito)."""
     global _STATE
     if _STATE is None:
@@ -196,6 +197,8 @@ def state_mean_sd(cur_home: float, f: float, mu_home: float, total: float, sgn: 
     b, vb = _STATE["b"], _STATE["vb"]
     fp, w = (100.0 - yardline_100) / 100.0, min(1.0, 6.0 * f)
     mean = cur_home + b[0] * f * mu_home + sgn * w * (b[1] + b[2] * fp + b[3] * fp * fp)
+    if len(b) >= 6:                                    # efecto marcador: el que va ganando juega a cuidar la ventaja y esta se encoge
+        mean += b[4] * cur_home * f + b[5] * cur_home * sqrt(f)
     return mean, sqrt(max(vb[0] + vb[1] * f + vb[2] * f * (total - 45.0) / 10.0, 4.0))
 
 
@@ -283,6 +286,20 @@ if __name__ == "__main__":
     r = run(legs, 5000)
     for x in r["piernas"]: print(x)
     print({k: v for k, v in r.items() if k != "piernas"})
+
+
+def summary_pregame_line(event_id: str | None) -> tuple[float | None, float | None]:
+    """(spread del local, total) de cierre desde el 'pickcenter' del resumen de ESPN, que sigue publicado con el juego en curso (el scoreboard quita las cuotas)."""
+    if not event_id:
+        return None, None
+    try:
+        d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={event_id}"), timeout=20))
+    except Exception:
+        return None, None
+    for p in d.get("pickcenter") or []:
+        if p.get("spread") is not None:
+            return float(p["spread"]), (float(p["overUnder"]) if p.get("overUnder") is not None else None)
+    return None, None
 
 
 def pregame_line(h: str, a: str):

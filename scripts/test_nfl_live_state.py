@@ -47,3 +47,17 @@ def test_state_mean_sd_matches_analytic_state():
     m, s = L.state_mean_sd(-4.0, 0.43, -11.5, 40.5, -1.0, 31.0)
     p = L.analytic_state(-4.0, 0.43, -11.5, 40.5, -1.0, 31.0, 2.0)
     assert p == pytest.approx(1 - 0.5 * (1 + erf((2.0 - m) / s / sqrt(2))), abs=1e-9) and s > 4
+
+
+def test_summary_pregame_line_reads_the_pickcenter(monkeypatch):
+    import io, json as _j
+    body = _j.dumps({"pickcenter": [{"provider": {"name": "DraftKings"}, "spread": 11.5, "overUnder": 40.5}]}).encode()
+    monkeypatch.setattr(L.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(body))
+    assert L.summary_pregame_line("1") == (11.5, 40.5)
+    assert L.summary_pregame_line(None) == (None, None)
+
+
+def test_a_lead_shrinks_a_little_with_the_score_effect():
+    # same game, same ball: a 14-point lead is expected to give back part of it
+    m, _ = L.state_mean_sd(14.0, 0.5, 0.0, 45.0, 0.0, 75.0)
+    assert 10.0 < m < 14.0
