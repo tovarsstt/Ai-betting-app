@@ -130,3 +130,22 @@ def test_rb_td_needs_four_games_and_regular_carries():
     flags, car6, tgt6 = D.rb_td_history(_rb(), "p3")
     r = _rb(); r = r[r.player_id == "p3"].sort_values(["season", "week"], ascending=False)
     assert flags[0] == (r.td.iloc[0] >= 1) and len(flags) == 17 and car6 == pytest.approx(r.car.head(6).mean()) and tgt6 == pytest.approx(r.tgt.head(6).mean())
+
+
+def _qb(attempts, yards):
+    n = len(attempts)
+    return pd.DataFrame({"player_id": "qb", "position": "QB", "season": 2026, "week": range(1, n + 1), "attempts": attempts, "passing_yards": yards})
+
+
+def test_a_backup_turned_starter_is_projected_from_his_starts_not_his_relief_cameos():
+    # oldest first: 5 starts of ~250 yards, then 6 relief cameos; his all-games volume says "not regular" and the cameos would drag the mean down
+    logs = _qb([35, 33, 30, 34, 32, 2, 0, 3, 1, 0, 4], [260, 240, 250, 255, 245, 12, 0, 20, 5, 0, 30])
+    vals, vol6 = D.player_history(logs, "qb", "passY")
+    assert vals == [245.0, 255.0, 250.0, 240.0, 260.0]
+    assert D.is_regular("passY", vol6)
+
+
+def test_a_regular_starters_history_keeps_every_game():
+    logs = _qb([35, 33, 30, 34, 32, 8, 31, 36], [260, 240, 250, 255, 245, 40, 230, 270])     # one early exit (8 attempts) inside a regular run
+    vals, vol6 = D.player_history(logs, "qb", "passY")
+    assert vals == [270.0, 230.0, 40.0, 245.0, 255.0, 250.0, 240.0, 260.0] and D.is_regular("passY", vol6)

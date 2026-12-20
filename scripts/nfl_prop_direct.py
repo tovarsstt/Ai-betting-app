@@ -23,6 +23,9 @@ MODEL = ROOT / "data" / "nfl_prop_direct.json"
 STATS = {"recY": ("receiving_yards", "targets", 4), "rushY": ("rushing_yards", "carries", 8), "passY": ("passing_yards", "attempts", 20)}
 POS = {"recY": ["WR", "TE"], "rushY": ["RB"], "passY": ["QB"]}
 MIN_GAMES, WINDOW, RECENT, VOL_WINDOW = 4, 17, 5, 6
+# A QB who is not regular by his last 6 games (cameos) is projected from his past starts (>= 15 attempts). Out of sample 2025-26, 55 such starters:
+# mean error 83 -> 66 yards, pinball 31.0 -> 23.6, mean prediction 146 -> 190 against 199 real. Regular starters stay on every game (doing the same for them was a wash).
+START_ATTEMPTS = 15
 QUANTILES = np.linspace(0.005, 0.995, 199)
 
 
@@ -51,6 +54,8 @@ def player_history(logs: pd.DataFrame, player_id: str, stat: str) -> tuple[list,
     """(last 17 values, most recent first, volume mean of the last 6 games) for one player, from every game he has played."""
     col, vol, _ = STATS[stat]
     g = logs[logs.player_id == player_id].sort_values(["season", "week"], ascending=False)
+    if stat == "passY" and len(g) and not is_regular(stat, float(g[vol].fillna(0).head(VOL_WINDOW).mean())):
+        g = g[g[vol].fillna(0) >= START_ATTEMPTS]          # backup turned starter: a passing line is posted only when he starts, so his relief cameos say nothing
     return [float(v) for v in g[col].fillna(0).head(WINDOW)], float(g[vol].fillna(0).head(VOL_WINDOW).mean()) if len(g) else 0.0
 
 
