@@ -23,6 +23,9 @@ from pathlib import Path
 
 from scipy.stats import binomtest
 
+sys.path.insert(0, str(Path(__file__).parent))
+import betting_math as bm
+
 LEDGER = Path(__file__).parent.parent / "data" / "pick_ledger.json"
 OVERCONF_PTS = 7.0  # predicted - actual above this => model is overconfident here
 SIGNIFICANCE_ALPHA = 0.05  # two-sided binomial test threshold
@@ -129,6 +132,24 @@ def _binomial_significance(wins: int, n: int, p0: float) -> dict:
             "significant": bool(result.pvalue < SIGNIFICANCE_ALPHA)}
 
 
+MIN_SCORED, ECE_WATCH, ECE_RECALIBRATE = 30, 0.03, 0.05
+
+
+def _scores(picks: list) -> dict:
+    """Brier, log loss and ECE (same BUCKETS as the table) of settled picks that carry predicted_prob. ECE above 0.05 with n >= 30 means: fit a calibrator on data held out from training."""
+    if not picks:
+        return {"n": 0, "brier": None, "log_loss": None, "ece": None, "verdict": "insufficient data (n < 30)"}
+    p = [float(x["predicted_prob"]) for x in picks]
+    y = [1 if x["result"] == "W" else 0 for x in picks]
+    by_bucket: dict[str, list] = {}
+    for pi, yi in zip(p, y):
+        by_bucket.setdefault(_bucket(pi), []).append((pi, yi))
+    ece = sum(len(v) * abs(sum(a for a, _ in v) / len(v) - sum(b for _, b in v) / len(v)) for v in by_bucket.values()) / len(p)
+    verdict = ("insufficient data (n < 30)" if len(p) < MIN_SCORED else
+               "calibrated" if ece <= ECE_WATCH else "watch" if ece <= ECE_RECALIBRATE else "recalibrate (ECE > 0.05)")
+    return {"n": len(p), "brier": round(bm.brier(p, y), 4), "log_loss": round(bm.log_loss(p, y), 4), "ece": round(ece, 4), "verdict": verdict}
+
+
 def calibration_report(ledger: list) -> dict:
     settled = [p for p in ledger if p.get("result") in ("W", "L")
                and isinstance(p.get("predicted_prob"), (int, float))]
@@ -159,6 +180,8 @@ def calibration_report(ledger: list) -> dict:
         "settled_with_prob": len(settled),
         "settled_missing_prob": no_prob,
         "enough_volume": len(settled) >= 30,
+        "scores": _scores(settled),
+        "scores_by_sport": {sp: _scores([p for p in settled if p.get("sport") == sp]) for sp in sorted({p.get("sport", "?") for p in settled})},
         "buckets": rows,
     }
 
@@ -180,6 +203,11 @@ def _print(report: dict) -> None:
     if not cal["enough_volume"]:
         print(f"  only {cal['settled_with_prob']} settled picks carry predicted_prob "
               f"(need ~30 for signal; {cal['settled_missing_prob']} settled picks pre-date prob capture)")
+    sc = cal["scores"]
+    if sc["n"]:
+        print(f"  n={sc['n']} | Brier {sc['brier']} | log loss {sc['log_loss']} | ECE {sc['ece']} -> {sc['verdict']}")
+    for sp, v in cal["scores_by_sport"].items():
+        print(f"    {sp:8} n={v['n']:3} Brier {v['brier']} log loss {v['log_loss']} ECE {v['ece']}")
     for r in cal["buckets"]:
         bt = r["binomial_test"]
         sig = f" [p={bt['p_value']}, STATISTICALLY SIGNIFICANT]" if bt["significant"] else ""
