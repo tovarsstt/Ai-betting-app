@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """cfb_live.py: tickets de COLLEGE FOOTBALL en vivo (spread, ML, Mas/Menos). Mismo metodo que NFL pero SIN simulador (no existe uno para college):
 P = mercado en vivo de DraftKings (ESPN core, proveedor 'Live Odds', desplazado si va atrasado) + marcador y reloj reales.
-Supuestos (no validados en vivo todavia): sd del margen final de todo el juego = 15.0, del total = 14.5 (el historial muestra sd de residuo 14.0 favoritos grandes a 15.9; ver docs).
+sd del margen final de todo el juego = 15.1 y del total = 15.7: medidas contra la linea de cierre de ESPN BET en 2,710 partidos FBS 2023-25 (API core de ESPN), planas por tamano del spread y por total;
+con ellas la normal acierta las lineas alternas (favorito -7: real 0.691, normal 0.680; total +10: real 0.271, normal 0.263). La escala sqrt(f) en vivo sigue sin validar para college.
 Juego terminado -> exacto. No empezado -> spread/total de mercado pregame con la misma normal. Sin linea de mercado -> se dice, no se inventa."""
 from __future__ import annotations
 import json, re, sys, urllib.request
@@ -12,7 +13,7 @@ import nfl_live as L
 import cfb_ticket as ct
 import ticket_parser as tp
 
-SD_MARGIN, SD_TOTAL, MODEL_SE = 15.0, 14.5, 0.04
+SD_MARGIN, SD_TOTAL, MODEL_SE = 15.1, 15.7, 0.04
 
 
 def board(iso: str) -> list[dict]:

@@ -33,3 +33,9 @@ Datos nuevos: nflverse `injuries` 2012-2026 y `depth_charts` 2012-2024 (releases
 **Yardas que faltan en vivo (`nfl_sgp_ticket.live_remaining`).** Media a*f*pred + c*actual y dispersion empirica por fraccion restante, ajustadas en pbp 2022-24 y probadas en 2025-26. La regla vieja (f*media + sqrt(f)*desvio) daba P(over) 0.437 contra 0.324 real con 1/8 de juego en recepcion, y 0.432 contra 0.290 en acarreo; la nueva da 0.331 y 0.293.
 
 **Correlaciones de la SGP pre partido, verificadas con datos 2022-26.** QB sobre su media y WR1/WR2 sobre la suya: alza 1.27 real (el simulador da ~1.34 en TEN-IND). TD y yardas del mismo receptor: alza 1.49 a 1.59 real. Recepcion contra margen: casi plana salvo cuando el equipo pierde por 10 o mas (0.92 de su media); acarreo sube con el margen (1.26 de su media ganando por 10 o mas). No se corrige: las diferencias estan dentro del ruido.
+
+**College football (`cfb_live.py`).** 2,710 partidos FBS 2023-25 con la linea de cierre de ESPN BET (API core de ESPN): sd del margen 15.1 (antes supuesto 15.0) y del total 15.7 (antes 14.5), planas por tamano del spread y total. Con ellas la normal acierta las lineas alternas (favorito -7: real 0.691, normal 0.680).
+
+**TD en vivo.** La regla 1-(1-p)^f subestimaba el final (f=0.125: 0.030 contra 0.039 real; f=0.25: 0.059 contra 0.068) porque los TD se concentran en los minutos finales. Ahora 1-(1-p)^(f*a(f)) con a = 1.08, 1.01, 1.16, 1.32 en f = 0.75, 0.5, 0.25, 0.125 (pbp 2022-26).
+
+**Probado y descartado.** Gradient boosting en vivo (estado completo con down, distancia y tiempos fuera, 2016-24): peor en 2025-26 (log-loss 0.3755 contra 0.3689 del modelo normal); solo gana con menos de 6 minutos.

@@ -161,6 +161,18 @@ _LIVE_PROPS = None
 _LIVE_STAT = {"receiving_yards": "recY", "rushing_yards": "rushY", "passing_yards": "passY"}
 
 
+def td_time_factor(f: float) -> float:
+    """a(f) of the live TD rule 1-(1-p)^(f*a): measured on nflverse play by play 2022-26 (data/nfl_live_props.json 'td_time'); 1.0 without data."""
+    global _LIVE_PROPS
+    if _LIVE_PROPS is None:
+        _LIVE_PROPS = json.loads((Path(__file__).resolve().parent.parent / "data" / "nfl_live_props.json").read_text())
+    tab = _LIVE_PROPS.get("td_time")
+    if not tab:
+        return 1.0
+    ks = sorted(float(k) for k in tab)
+    return float(np.interp(min(max(f, ks[0]), ks[-1]), ks, [tab[str(k)] for k in ks]))
+
+
 def live_remaining(rem_sim: np.ndarray, f: float, pred: float, cur: float, stat: str) -> np.ndarray:
     """EN VIVO: map the simulated remaining yards (their ranks carry the script) onto the remaining-yards distribution fitted on nflverse play by play
     (data/nfl_live_props.json): mean a*f*pred + c*cur, spread = empirical quantiles of remaining/mean, interpolated between f = 0.125, 0.25, 0.5, 0.75."""
@@ -476,7 +488,7 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None, market: dic
                     st[key] = np.ones_like(x)
                 else:
                     # tasa restante (hazard): 1-(1-p)^f ; ademas, si su equipo tiene la bola en zona roja AHORA, se suma la probabilidad de esa serie (supuesto de tasas de la liga)
-                    p_rem = 1 - (1 - p_full) ** f
+                    p_rem = 1 - (1 - p_full) ** (f * td_time_factor(f0))      # reloj efectivo: los TD se concentran al final (pbp 2022-26)
                     sit = live.get("sit") or {}
                     if sit.get("team") == pl["team"] and sit.get("yl") is not None and sit["yl"] <= 10:
                         p_drive = {1: .80, 2: .62, 3: .48, 4: .36}.get(int(sit.get("down") or 1), .6) if sit["yl"] <= 4 else .5

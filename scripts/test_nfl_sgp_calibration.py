@@ -177,3 +177,7 @@ def test_live_remaining_late_in_the_game_is_mostly_small():
     # with 1/8 of the game left a receiver projected for 80 rarely adds another 40 (pbp 2025-26: about 0.14)
     out = T.live_remaining(np.random.default_rng(6).gamma(2.0, 5.0, 20000), 0.125, 80.0, 40.0, "recY")
     assert (out > 40).mean() < 0.2 and (out > 10).mean() < 0.55
+
+
+def test_td_clock_runs_faster_late_in_the_game():
+    assert T.td_time_factor(0.125) > T.td_time_factor(0.5) and 0.8 < T.td_time_factor(0.5) < 1.2
