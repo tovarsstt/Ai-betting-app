@@ -39,3 +39,11 @@ Datos nuevos: nflverse `injuries` 2012-2026 y `depth_charts` 2012-2024 (releases
 **TD en vivo.** La regla 1-(1-p)^f subestimaba el final (f=0.125: 0.030 contra 0.039 real; f=0.25: 0.059 contra 0.068) porque los TD se concentran en los minutos finales. Ahora 1-(1-p)^(f*a(f)) con a = 1.08, 1.01, 1.16, 1.32 en f = 0.75, 0.5, 0.25, 0.125 (pbp 2022-26).
 
 **Probado y descartado.** Gradient boosting en vivo (estado completo con down, distancia y tiempos fuera, 2016-24): peor en 2025-26 (log-loss 0.3755 contra 0.3689 del modelo normal); solo gana con menos de 6 minutos.
+
+## Cuarta ronda (2026-12-19, 4to cuarto PHI-SEA)
+
+**Marcador en las props en vivo.** `live_remaining` ignoraba la ventaja del equipo. En pbp 2022-26 pesa mucho al final: con 1/8 de juego, el receptor de un equipo que gana por 9+ supera su ritmo 0.11 de las veces (el modelo decia 0.33) y el que pierde por 4-8, 0.50; el RB que gana por 4-8 lo supera 0.47 (modelo 0.34). Ahora la media que falta se multiplica por un factor por cubeta de ventaja (<=-9, -8..-4, -3..-1, 0, 1..3, 4..8, >=9; encogido con 30 juegos), con su dispersion. Entrenado 2022-24, probado 2025-26, log-loss: recepcion f=0.125 0.624 -> 0.592, f=0.25 0.648 -> 0.623; acarreo f=0.125 0.591 -> 0.570; pase f=0.25 0.632 -> 0.563. Solo acarreo f=0.75 empeora apenas (0.574 -> 0.577).
+
+**Linea de cierre tarde en el juego.** ESPN vacia el `pickcenter` del resumen en los ultimos minutos; el endpoint core de cuotas conserva el cierre y ahora es el respaldo. Sin linea la SGP en vivo no anclaba el margen al modelo calibrado.
+
+**Posesion tras el extra point.** Si ESPN publica un tiempo fuera justo despues de anotar, su campo de posesion sigue en el que anoto; ahora, si la serie de la ultima jugada termino en TD o FG, la bola pasa al rival (recibe la patada).

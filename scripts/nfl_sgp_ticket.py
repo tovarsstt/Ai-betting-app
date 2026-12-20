@@ -173,9 +173,18 @@ def td_time_factor(f: float) -> float:
     return float(np.interp(min(max(f, ks[0]), ks[-1]), ks, [tab[str(k)] for k in ks]))
 
 
-def live_remaining(rem_sim: np.ndarray, f: float, pred: float, cur: float, stat: str) -> np.ndarray:
+def lead_bucket(lead: float) -> int:
+    """Cubeta de ventaja del equipo del jugador: <=-9, -8..-4, -3..-1, 0, 1..3, 4..8, >=9 -> 0..6 (edges en data/nfl_live_props.json)."""
+    global _LIVE_PROPS
+    if _LIVE_PROPS is None:
+        _LIVE_PROPS = json.loads((Path(__file__).resolve().parent.parent / "data" / "nfl_live_props.json").read_text())
+    return int(np.searchsorted(np.array(_LIVE_PROPS["lead_edges"]) + 0.5, lead))
+
+
+def live_remaining(rem_sim: np.ndarray, f: float, pred: float, cur: float, stat: str, lead: float | None = None) -> np.ndarray:
     """EN VIVO: map the simulated remaining yards (their ranks carry the script) onto the remaining-yards distribution fitted on nflverse play by play
-    (data/nfl_live_props.json): mean a*f*pred + c*cur, spread = empirical quantiles of remaining/mean, interpolated between f = 0.125, 0.25, 0.5, 0.75."""
+    (data/nfl_live_props.json): mean a*f*pred + c*cur, spread = empirical quantiles of remaining/mean, interpolated between f = 0.125, 0.25, 0.5, 0.75.
+    lead (ventaja actual del equipo del jugador): multiplica la media por lead_mult de su cubeta (el que gana por 9+ al final recibe y lanza mucho menos, el RB que gana por poco corre mas)."""
     global _LIVE_PROPS
     if _LIVE_PROPS is None:
         _LIVE_PROPS = json.loads((Path(__file__).resolve().parent.parent / "data" / "nfl_live_props.json").read_text())
@@ -188,6 +197,9 @@ def live_remaining(rem_sim: np.ndarray, f: float, pred: float, cur: float, stat:
     a, c = pick("coef")
     m = max(a * f * pred + c * cur, 0.5)
     z = pick("z")
+    if lead is not None and "lead_mult" in P[str(lo)]:
+        m = max(m * float(pick("lead_mult")[lead_bucket(lead)]), 0.5)
+        z = pick("z_lead")
     x = np.asarray(rem_sim, float)
     order = np.argsort(x + np.random.default_rng(17).random(len(x)) * 1e-6, kind="stable")
     u = np.empty(len(x)); u[order] = (np.arange(len(x)) + 0.5) / len(x)
@@ -507,7 +519,8 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None, market: dic
                 rem = np.maximum(f * mu * m_pass + np.sqrt(f) * (x - mu), 0.0)
                 pred = _live_pred(pl, stat_name, live, home, logs)
                 if pred is not None and os.environ.get("NFL_LIVE_PROPS", "1") != "0":     # calibrado con play by play (ver live_remaining); el simulador solo ordena las filas
-                    rem = live_remaining(rem, f0, pred, cur, _LIVE_STAT[stat_name])
+                    lead = None if not sc else float((sc[0] - sc[1]) if pl["team"] == home else (sc[1] - sc[0]))
+                    rem = live_remaining(rem, f0, pred, cur, _LIVE_STAT[stat_name], lead=lead)
                 elif "yards" in stat_name:                      # las yardas netas pueden BAJAR (carreras con perdida, sacks): ~2% de que lo que falta sea negativo (1 a 6 yardas)
                     neg = rng_l.random(len(x)) < 0.02
                     rem = np.where(neg, -rng_l.uniform(1, 6, len(x)), rem)

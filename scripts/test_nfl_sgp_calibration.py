@@ -179,5 +179,17 @@ def test_live_remaining_late_in_the_game_is_mostly_small():
     assert (out > 40).mean() < 0.2 and (out > 10).mean() < 0.55
 
 
+def test_live_remaining_follows_the_score_late_in_the_game():
+    # pbp 2022-26: up 9+ with 1/8 left a receiver adds far less, a back up 4-8 runs more (clock killing)
+    rem = np.random.default_rng(7).gamma(2.0, 5.0, 20000)
+    rec_base = T.live_remaining(rem, 0.125, 80.0, 40.0, "recY")
+    rec_up = T.live_remaining(rem, 0.125, 80.0, 40.0, "recY", lead=14)
+    rec_down = T.live_remaining(rem, 0.125, 80.0, 40.0, "recY", lead=-6)
+    assert rec_up.mean() < 0.6 * rec_base.mean() and rec_down.mean() > 1.2 * rec_base.mean()
+    rush_up = T.live_remaining(rem, 0.125, 80.0, 40.0, "rushY", lead=5)
+    assert rush_up.mean() > 1.2 * T.live_remaining(rem, 0.125, 80.0, 40.0, "rushY").mean()
+    assert T.lead_bucket(-9) == 0 and T.lead_bucket(-8) == 1 and T.lead_bucket(0) == 3 and T.lead_bucket(3) == 4 and T.lead_bucket(9) == 6
+
+
 def test_td_clock_runs_faster_late_in_the_game():
     assert T.td_time_factor(0.125) > T.td_time_factor(0.5) and 0.8 < T.td_time_factor(0.5) < 1.2
