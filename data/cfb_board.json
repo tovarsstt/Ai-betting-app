@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T17:29:14+00:00",
+ "generated_at": "2026-12-20T21:32:24+00:00",
  "source": "ESPN college-football scoreboard (free)",
  "week": 1,
  "n_games": 47,
@@ -7,26 +7,20 @@
   {
    "name": "Kennesaw State Owls at Tulsa Golden Hurricane",
    "date": "2026-12-15T22:30Z",
-   "status": "Scheduled",
+   "status": "Final",
    "home": {
     "team": "Tulsa Golden Hurricane",
     "rank": null,
-    "record": "7-5",
-    "score": "0"
+    "record": "8-5",
+    "score": "29"
    },
    "away": {
     "team": "Kennesaw State Owls",
     "rank": null,
-    "record": "6-6",
-    "score": "0"
+    "record": "6-7",
+    "score": "23"
    },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "TLSA -4",
-    "over_under": 53.5,
-    "home_ml": "-192",
-    "away_ml": "+160"
-   },
+   "odds": null,
    "venue": {
     "name": "Cramton Bowl",
     "city": "Montgomery",
@@ -37,26 +31,20 @@
   {
    "name": "Buffalo Bulls at North Texas Mean Green",
    "date": "2026-12-16T02:00Z",
-   "status": "Scheduled",
+   "status": "Final",
    "home": {
     "team": "North Texas Mean Green",
     "rank": null,
-    "record": "8-5",
-    "score": "0"
+    "record": "9-5",
+    "score": "44"
    },
    "away": {
     "team": "Buffalo Bulls",
     "rank": null,
-    "record": "9-4",
-    "score": "0"
+    "record": "9-5",
+    "score": "35"
    },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "UNT -12.5",
-    "over_under": 57.5,
-    "home_ml": "-440",
-    "away_ml": "+340"
-   },
+   "odds": null,
    "venue": {
     "name": "Ford Center At The Star",
     "city": "Frisco",
@@ -67,26 +55,20 @@
   {
    "name": "South Alabama Jaguars at Fresno State Bulldogs",
    "date": "2026-12-17T00:30Z",
-   "status": "Scheduled",
+   "status": "Final",
    "home": {
     "team": "Fresno State Bulldogs",
     "rank": null,
-    "record": "6-6",
-    "score": "0"
+    "record": "7-6",
+    "score": "38"
    },
    "away": {
     "team": "South Alabama Jaguars",
     "rank": null,
-    "record": "7-5",
-    "score": "0"
+    "record": "7-6",
+    "score": "7"
    },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "FRES -4.5",
-    "over_under": 55.5,
-    "home_ml": "-192",
-    "away_ml": "+160"
-   },
+   "odds": null,
    "venue": {
     "name": "Hiram Bithorn Stadium",
     "city": "San Juan",
@@ -95,88 +77,22 @@
    }
   },
   {
-   "name": "UConn Huskies at Florida Atlantic Owls",
-   "date": "2026-12-18T16:00Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Florida Atlantic Owls",
-    "rank": null,
-    "record": "8-4",
-    "score": "0"
-   },
-   "away": {
-    "team": "UConn Huskies",
-    "rank": null,
-    "record": "7-5",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "CONN -2.5",
-    "over_under": 65.5,
-    "home_ml": "+110",
-    "away_ml": "-130"
-   },
-   "venue": {
-    "name": "Flagler Credit Union Stadium",
-    "city": "Boca Raton",
-    "state": "FL",
-    "indoor": false
-   }
-  },
-  {
-   "name": "Cincinnati Bearcats at Alabama Crimson Tide",
-   "date": "2026-12-18T19:30Z",
-   "status": "Scheduled",
-   "home": {
-    "team": "Alabama Crimson Tide",
-    "rank": 13,
-    "record": "9-3",
-    "score": "0"
-   },
-   "away": {
-    "team": "Cincinnati Bearcats",
-    "rank": null,
-    "record": "6-6",
-    "score": "0"
-   },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "ALA -14",
-    "over_under": 54.5,
-    "home_ml": "-550",
-    "away_ml": "+410"
-   },
-   "venue": {
-    "name": "Raymond James Stadium",
-    "city": "Tampa",
-    "state": "FL",
-    "indoor": false
-   }
-  },
-  {
    "name": "Indiana Hoosiers at BYU Cougars",
    "date": "2026-12-19T01:00Z",
-   "status": "Scheduled",
+   "status": "Final",
    "home": {
     "team": "BYU Cougars",
     "rank": 8,
-    "record": "10-2",
-    "score": "0"
+    "record": "11-2",
+    "score": "31"
    },
    "away": {
     "team": "Indiana Hoosiers",
     "rank": 9,
-    "record": "11-2",
-    "score": "0"
+    "record": "11-3",
+    "score": "21"
    },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "BYU -1.5",
-    "over_under": 44.5,
-    "home_ml": "-112",
-    "away_ml": "-108"
-   },
+   "odds": null,
    "venue": {
     "name": "LaVell Edwards Stadium",
     "city": "Provo",
@@ -185,58 +101,70 @@
    }
   },
   {
-   "name": "Iowa Hawkeyes at Tennessee Volunteers",
-   "date": "2026-12-19T17:00Z",
-   "status": "Scheduled",
+   "name": "Cincinnati Bearcats at Alabama Crimson Tide",
+   "date": "2026-12-18T19:30Z",
+   "status": "Final",
    "home": {
-    "team": "Tennessee Volunteers",
-    "rank": 6,
-    "record": "10-2",
-    "score": "0"
+    "team": "Alabama Crimson Tide",
+    "rank": 13,
+    "record": "10-3",
+    "score": "37"
    },
    "away": {
-    "team": "Iowa Hawkeyes",
-    "rank": 11,
-    "record": "10-2",
-    "score": "0"
+    "team": "Cincinnati Bearcats",
+    "rank": null,
+    "record": "6-7",
+    "score": "27"
    },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "TENN -4.5",
-    "over_under": 36.5,
-    "home_ml": "-225",
-    "away_ml": "+185"
-   },
+   "odds": null,
    "venue": {
-    "name": "Neyland Stadium",
-    "city": "Knoxville",
-    "state": "TN",
+    "name": "Raymond James Stadium",
+    "city": "Tampa",
+    "state": "FL",
+    "indoor": false
+   }
+  },
+  {
+   "name": "UConn Huskies at Florida Atlantic Owls",
+   "date": "2026-12-18T16:00Z",
+   "status": "Final",
+   "home": {
+    "team": "Florida Atlantic Owls",
+    "rank": null,
+    "record": "8-5",
+    "score": "17"
+   },
+   "away": {
+    "team": "UConn Huskies",
+    "rank": null,
+    "record": "8-5",
+    "score": "42"
+   },
+   "odds": null,
+   "venue": {
+    "name": "Flagler Credit Union Stadium",
+    "city": "Boca Raton",
+    "state": "FL",
     "indoor": false
    }
   },
   {
    "name": "Boise State Broncos at Texas Longhorns",
    "date": "2026-12-19T20:30Z",
-   "status": "Scheduled",
+   "status": "Final",
    "home": {
     "team": "Texas Longhorns",
     "rank": 5,
-    "record": "10-3",
-    "score": "0"
+    "record": "11-3",
+    "score": "44"
    },
    "away": {
     "team": "Boise State Broncos",
     "rank": 12,
-    "record": "11-2",
-    "score": "0"
+    "record": "11-3",
+    "score": "18"
    },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "TEX -18.5",
-    "over_under": 51.5,
-    "home_ml": "-1200",
-    "away_ml": "+750"
-   },
+   "odds": null,
    "venue": {
     "name": "DKR-Texas Memorial Stadium",
     "city": "Austin",
@@ -245,28 +173,46 @@
    }
   },
   {
+   "name": "Iowa Hawkeyes at Tennessee Volunteers",
+   "date": "2026-12-19T17:00Z",
+   "status": "Final",
+   "home": {
+    "team": "Tennessee Volunteers",
+    "rank": 6,
+    "record": "10-3",
+    "score": "24"
+   },
+   "away": {
+    "team": "Iowa Hawkeyes",
+    "rank": 11,
+    "record": "11-2",
+    "score": "25"
+   },
+   "odds": null,
+   "venue": {
+    "name": "Neyland Stadium",
+    "city": "Knoxville",
+    "state": "TN",
+    "indoor": false
+   }
+  },
+  {
    "name": "Texas Tech Red Raiders at Miami Hurricanes",
    "date": "2026-12-20T00:30Z",
-   "status": "Scheduled",
+   "status": "Final",
    "home": {
     "team": "Miami Hurricanes",
     "rank": 7,
-    "record": "11-2",
-    "score": "0"
+    "record": "12-2",
+    "score": "35"
    },
    "away": {
     "team": "Texas Tech Red Raiders",
     "rank": 10,
-    "record": "11-2",
-    "score": "0"
+    "record": "11-3",
+    "score": "33"
    },
-   "odds": {
-    "provider": "DraftKings",
-    "details": "MIA -7",
-    "over_under": 64.5,
-    "home_ml": "-278",
-    "away_ml": "+225"
-   },
+   "odds": null,
    "venue": {
     "name": "Hard Rock Stadium",
     "city": "Miami Gardens",
@@ -292,10 +238,10 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "APP -6",
-    "over_under": 52.5,
-    "home_ml": "+185",
-    "away_ml": "-225"
+    "details": "APP -7",
+    "over_under": 51.5,
+    "home_ml": "+220",
+    "away_ml": "-270"
    },
    "venue": {
     "name": "Brooks Stadium (SC)",
@@ -323,9 +269,9 @@
    "odds": {
     "provider": "DraftKings",
     "details": "TXST -13.5",
-    "over_under": 55.5,
-    "home_ml": "-440",
-    "away_ml": "+340"
+    "over_under": 56.5,
+    "home_ml": "-535",
+    "away_ml": "+400"
    },
    "venue": {
     "name": "Albertsons Stadium",
@@ -352,10 +298,10 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "DEL -3",
+    "details": "DEL -2.5",
     "over_under": 55.5,
-    "home_ml": "+120",
-    "away_ml": "-142"
+    "home_ml": "+114",
+    "away_ml": "-135"
    },
    "venue": {
     "name": "Juan Ram\u00f3n Loubriel Stadium",
@@ -382,10 +328,10 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "GASO -7.5",
+    "details": "GASO -10.5",
     "over_under": 53.5,
-    "home_ml": "-290",
-    "away_ml": "+235"
+    "home_ml": "-425",
+    "away_ml": "+330"
    },
    "venue": {
     "name": "Acrisure Bounce House",
@@ -412,10 +358,10 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "WASH -6",
-    "over_under": 50.5,
-    "home_ml": "-230",
-    "away_ml": "+190"
+    "details": "WASH -8.5",
+    "over_under": 49.5,
+    "home_ml": "-325",
+    "away_ml": "+260"
    },
    "venue": {
     "name": "Independence Stadium",
@@ -442,10 +388,10 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "UL -2.5",
-    "over_under": 50.5,
-    "home_ml": "+114",
-    "away_ml": "-135"
+    "details": "UL -3",
+    "over_under": 48.5,
+    "home_ml": "+130",
+    "away_ml": "-155"
    },
    "venue": {
     "name": "Caesars Superdome",
@@ -472,10 +418,10 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "AF -8.5",
-    "over_under": 53.5,
-    "home_ml": "-305",
-    "away_ml": "+245"
+    "details": "AF -10",
+    "over_under": 54.5,
+    "home_ml": "-355",
+    "away_ml": "+280"
    },
    "venue": {
     "name": "Amon G. Carter Stadium",
@@ -502,10 +448,10 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "ORST -2.5",
-    "over_under": 65.5,
-    "home_ml": "-130",
-    "away_ml": "+110"
+    "details": "ORST -1.5",
+    "over_under": 64.5,
+    "home_ml": "-125",
+    "away_ml": "+105"
    },
    "venue": {
     "name": "Snapdragon Stadium",
@@ -533,9 +479,9 @@
    "odds": {
     "provider": "DraftKings",
     "details": "LIB -3",
-    "over_under": 41.5,
-    "home_ml": "+130",
-    "away_ml": "-155"
+    "over_under": 44.5,
+    "home_ml": "+136",
+    "away_ml": "-162"
    },
    "venue": {
     "name": "Ford Center At The Star",
@@ -622,10 +568,10 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "NU -1.5",
-    "over_under": 42.5,
-    "home_ml": "-120",
-    "away_ml": "+100"
+    "details": "NU -2.5",
+    "over_under": 43.5,
+    "home_ml": "-142",
+    "away_ml": "+120"
    },
    "venue": {
     "name": "Yankee Stadium",
@@ -652,10 +598,10 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "JMU -3.5",
+    "details": "JMU -5.5",
     "over_under": 51.5,
-    "home_ml": "+154",
-    "away_ml": "-185"
+    "home_ml": "+170",
+    "away_ml": "-205"
    },
    "venue": {
     "name": "Fenway Park",
@@ -712,10 +658,10 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "MRSH -3",
-    "over_under": 48.5,
-    "home_ml": "+130",
-    "away_ml": "-155"
+    "details": "MRSH -3.5",
+    "over_under": 47.5,
+    "home_ml": "+140",
+    "away_ml": "-166"
    },
    "venue": {
     "name": "Hancock Whitney Stadium",
@@ -742,7 +688,7 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "UCF -3.5",
+    "details": "UCF -3",
     "over_under": 41.5,
     "home_ml": "-162",
     "away_ml": "+136"
@@ -772,10 +718,10 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "VT -3.5",
+    "details": "VT -2.5",
     "over_under": 49.5,
-    "home_ml": "-166",
-    "away_ml": "+140"
+    "home_ml": "-130",
+    "away_ml": "+110"
    },
    "venue": {
     "name": "Navy-Marine Corps Memorial Stadium",
@@ -802,10 +748,10 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "ARIZ -4.5",
+    "details": "ARIZ -5.5",
     "over_under": 51.5,
-    "home_ml": "-205",
-    "away_ml": "+170"
+    "home_ml": "-218",
+    "away_ml": "+180"
    },
    "venue": {
     "name": "Snapdragon Stadium",
@@ -833,9 +779,9 @@
    "odds": {
     "provider": "DraftKings",
     "details": "SC -14.5",
-    "over_under": 45.5,
-    "home_ml": "-575",
-    "away_ml": "+425"
+    "over_under": 46.5,
+    "home_ml": "-650",
+    "away_ml": "+470"
    },
    "venue": {
     "name": "Protective Stadium",
@@ -893,9 +839,9 @@
    "odds": {
     "provider": "DraftKings",
     "details": "ORE -3.5",
-    "over_under": 55.5,
-    "home_ml": "-175",
-    "away_ml": "+145"
+    "over_under": 56.5,
+    "home_ml": "-166",
+    "away_ml": "+140"
    },
    "venue": {
     "name": "Alamodome",
@@ -922,8 +868,8 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "AUB -7",
-    "over_under": 49.5,
+    "details": "AUB -7.5",
+    "over_under": 50.5,
     "home_ml": "-270",
     "away_ml": "+220"
    },
@@ -953,7 +899,7 @@
    "odds": {
     "provider": "DraftKings",
     "details": "UK -3",
-    "over_under": 46.5,
+    "over_under": 45.5,
     "home_ml": "-148",
     "away_ml": "+124"
    },
@@ -965,7 +911,7 @@
    }
   },
   {
-   "name": "TBD at Utah Utes",
+   "name": "Miami Hurricanes at Utah Utes",
    "date": "2026-12-31T00:30Z",
    "status": "Scheduled",
    "home": {
@@ -975,12 +921,18 @@
     "score": "0"
    },
    "away": {
-    "team": "TBD",
-    "rank": null,
-    "record": null,
+    "team": "Miami Hurricanes",
+    "rank": 7,
+    "record": "12-2",
     "score": "0"
    },
-   "odds": null,
+   "odds": {
+    "provider": "DraftKings",
+    "details": "MIA -1.5",
+    "over_under": 59.5,
+    "home_ml": "+100",
+    "away_ml": "-120"
+   },
    "venue": {
     "name": "State Farm Stadium",
     "city": "Glendale",
@@ -1006,8 +958,8 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "FLA -3",
-    "over_under": 46.5,
+    "details": "FLA -2.5",
+    "over_under": 47.5,
     "home_ml": "+120",
     "away_ml": "-142"
    },
@@ -1067,7 +1019,7 @@
    "odds": {
     "provider": "DraftKings",
     "details": "USC -1.5",
-    "over_under": 60.5,
+    "over_under": 61.5,
     "home_ml": "-102",
     "away_ml": "-118"
    },
@@ -1098,8 +1050,8 @@
     "provider": "DraftKings",
     "details": "MIZ -3",
     "over_under": 41.5,
-    "home_ml": "-155",
-    "away_ml": "+130"
+    "home_ml": "-148",
+    "away_ml": "+124"
    },
    "venue": {
     "name": "Reliant Stadium",
@@ -1109,7 +1061,7 @@
    }
   },
   {
-   "name": "TBD at Notre Dame Fighting Irish",
+   "name": "Iowa Hawkeyes at Notre Dame Fighting Irish",
    "date": "2027-01-01T17:00Z",
    "status": "Scheduled",
    "home": {
@@ -1119,12 +1071,18 @@
     "score": "0"
    },
    "away": {
-    "team": "TBD",
-    "rank": null,
-    "record": null,
+    "team": "Iowa Hawkeyes",
+    "rank": 11,
+    "record": "11-2",
     "score": "0"
    },
-   "odds": null,
+   "odds": {
+    "provider": "DraftKings",
+    "details": "ND -10",
+    "over_under": 43.5,
+    "home_ml": "-395",
+    "away_ml": "+310"
+   },
    "venue": {
     "name": "AT&T Stadium",
     "city": "Arlington",
@@ -1133,7 +1091,7 @@
    }
   },
   {
-   "name": "TBD at Georgia Bulldogs",
+   "name": "BYU Cougars at Georgia Bulldogs",
    "date": "2027-01-01T21:00Z",
    "status": "Scheduled",
    "home": {
@@ -1143,12 +1101,18 @@
     "score": "0"
    },
    "away": {
-    "team": "TBD",
-    "rank": null,
-    "record": null,
+    "team": "BYU Cougars",
+    "rank": 8,
+    "record": "11-2",
     "score": "0"
    },
-   "odds": null,
+   "odds": {
+    "provider": "DraftKings",
+    "details": "UGA -17.5",
+    "over_under": 49.5,
+    "home_ml": "-900",
+    "away_ml": "+600"
+   },
    "venue": {
     "name": "Mercedes-Benz Stadium",
     "city": "Atlanta",
@@ -1157,7 +1121,7 @@
    }
   },
   {
-   "name": "TBD at Wake Forest Demon Deacons",
+   "name": "Texas Longhorns at Wake Forest Demon Deacons",
    "date": "2027-01-02T01:00Z",
    "status": "Scheduled",
    "home": {
@@ -1167,12 +1131,18 @@
     "score": "0"
    },
    "away": {
-    "team": "TBD",
-    "rank": null,
-    "record": null,
+    "team": "Texas Longhorns",
+    "rank": 5,
+    "record": "11-3",
     "score": "0"
    },
-   "odds": null,
+   "odds": {
+    "provider": "DraftKings",
+    "details": "TEX -3",
+    "over_under": 51.5,
+    "home_ml": "+140",
+    "away_ml": "-166"
+   },
    "venue": {
     "name": "Rose Bowl",
     "city": "Pasadena",
@@ -1198,10 +1168,10 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "OU -4",
+    "details": "OU -3",
     "over_under": 37.5,
-    "home_ml": "+164",
-    "away_ml": "-198"
+    "home_ml": "+140",
+    "away_ml": "-166"
    },
    "venue": {
     "name": "Camping World Stadium",
@@ -1228,10 +1198,10 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "MEM -4",
-    "over_under": 56.5,
-    "home_ml": "+150",
-    "away_ml": "-180"
+    "details": "MEM -7.5",
+    "over_under": 55.5,
+    "home_ml": "+240",
+    "away_ml": "-298"
    },
    "venue": {
     "name": "Gerald J. Ford Stadium",
@@ -1258,7 +1228,7 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "NDSU -10",
+    "details": "NDSU -10.5",
     "over_under": 44.5,
     "home_ml": "-395",
     "away_ml": "+310"
@@ -1288,10 +1258,10 @@
    },
    "odds": {
     "provider": "DraftKings",
-    "details": "LSU -6.5",
-    "over_under": 51.5,
-    "home_ml": "-245",
-    "away_ml": "+200"
+    "details": "LSU -7",
+    "over_under": 52.5,
+    "home_ml": "-278",
+    "away_ml": "+225"
    },
    "venue": {
     "name": "Simmons Bank Liberty Stadium",

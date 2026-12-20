@@ -1,25 +1,25 @@
 {
  "meta": {
-  "fetched_at": "2026-11-09T17:33:52+00:00",
+  "fetched_at": "2026-12-20T21:32:20+00:00",
   "source": "ICC official ratings via Wikipedia rankings pages",
   "source_dates": {
-   "t20i": "1 November 2026",
-   "odi": "4 November 2026",
-   "test": "31 October 2026"
+   "t20i": "19 December 2026",
+   "odi": "19 December 2026",
+   "test": "25 November 2026"
   },
   "method": "ICC ratings + per-format logistic win-prob, scale MLE-fitted on real results (cricsheet-derived matches CSV); current ratings treated as quasi-static over each fit window",
   "fits": {
    "t20i": {
     "k": 0.0175,
     "n": 940,
-    "favorite_accuracy": 0.6872,
+    "favorite_accuracy": 0.6915,
     "window_since": "2025-01-01",
     "draw_or_nr_rate": 0.0339
    },
    "odi": {
-    "k": 0.0275,
+    "k": 0.027,
     "n": 421,
-    "favorite_accuracy": 0.6128,
+    "favorite_accuracy": 0.62,
     "window_since": "2023-07-01",
     "draw_or_nr_rate": 0.0582
    },
@@ -35,8 +35,8 @@
  },
  "t20i": {
   "England": {
-   "matches": 41,
-   "points": 11021,
+   "matches": 46,
+   "points": 12369,
    "rating": 269,
    "rank": 1
   },
@@ -47,8 +47,8 @@
    "rank": 2
   },
   "Australia": {
-   "matches": 38,
-   "points": 9868,
+   "matches": 43,
+   "points": 11161,
    "rating": 260,
    "rank": 3
   },
@@ -59,15 +59,15 @@
    "rank": 4
   },
   "South Africa": {
-   "matches": 53,
-   "points": 12881,
-   "rating": 243,
+   "matches": 54,
+   "points": 13153,
+   "rating": 244,
    "rank": 5
   },
   "Pakistan": {
    "matches": 62,
    "points": 14883,
-   "rating": 241,
+   "rating": 240,
    "rank": 6
   },
   "West Indies": {
@@ -77,8 +77,8 @@
    "rank": 7
   },
   "Bangladesh": {
-   "matches": 55,
-   "points": 12220,
+   "matches": 56,
+   "points": 12413,
    "rating": 222,
    "rank": 8
   },
@@ -202,15 +202,15 @@
    "rating": 120,
    "rank": 28
   },
+  "Bahrain": {
+   "matches": 79,
+   "points": 9422,
+   "rating": 119,
+   "rank": 29
+  },
   "Jersey": {
    "matches": 21,
    "points": 2484,
-   "rating": 118,
-   "rank": 29
-  },
-  "Bahrain": {
-   "matches": 71,
-   "points": 8393,
    "rating": 118,
    "rank": 30
   },
@@ -281,9 +281,9 @@
    "rank": 41
   },
   "Singapore": {
-   "matches": 36,
-   "points": 2555,
-   "rating": 71,
+   "matches": 40,
+   "points": 2800,
+   "rating": 70,
    "rank": 42
   },
   "Austria": {
@@ -376,28 +376,28 @@
    "rating": 43,
    "rank": 57
   },
-  "Philippines": {
-   "matches": 29,
-   "points": 1191,
-   "rating": 41,
+  "Thailand": {
+   "matches": 49,
+   "points": 1956,
+   "rating": 40,
    "rank": 58
   },
-  "Thailand": {
-   "matches": 41,
-   "points": 1635,
-   "rating": 40,
+  "Philippines": {
+   "matches": 31,
+   "points": 1200,
+   "rating": 39,
    "rank": 59
-  },
-  "Cambodia": {
-   "matches": 29,
-   "points": 1435,
-   "rating": 38,
-   "rank": 60
   },
   "Bahamas": {
    "matches": 20,
    "points": 762,
    "rating": 38,
+   "rank": 60
+  },
+  "Indonesia": {
+   "matches": 92,
+   "points": 3367,
+   "rating": 37,
    "rank": 61
   },
   "Cyprus": {
@@ -418,28 +418,28 @@
    "rating": 34,
    "rank": 64
   },
-  "Indonesia": {
-   "matches": 87,
-   "points": 2943,
-   "rating": 34,
-   "rank": 65
-  },
   "Vanuatu": {
    "matches": 15,
    "points": 491,
    "rating": 33,
-   "rank": 66
+   "rank": 65
   },
   "Eswatini": {
    "matches": 22,
    "points": 713,
    "rating": 32,
-   "rank": 67
+   "rank": 66
   },
   "Zambia": {
    "matches": 21,
    "points": 677,
    "rating": 32,
+   "rank": 67
+  },
+  "Cambodia": {
+   "matches": 34,
+   "points": 1034,
+   "rating": 30,
    "rank": 68
   },
   "South Korea": {
@@ -472,88 +472,88 @@
    "rating": 24,
    "rank": 73
   },
+  "Bhutan": {
+   "matches": 42,
+   "points": 906,
+   "rating": 22,
+   "rank": 74
+  },
   "Cameroon": {
    "matches": 10,
    "points": 213,
    "rating": 21,
-   "rank": 74
-  },
-  "Bhutan": {
-   "matches": 32,
-   "points": 642,
-   "rating": 20,
    "rank": 75
+  },
+  "Falkland Islands": {
+   "matches": 11,
+   "points": 223,
+   "rating": 20,
+   "rank": 76
   },
   "Belize": {
    "matches": 7,
    "points": 139,
    "rating": 20,
-   "rank": 76
+   "rank": 77
   },
   "Mexico": {
    "matches": 25,
    "points": 445,
    "rating": 18,
-   "rank": 77
+   "rank": 78
   },
   "Luxembourg": {
    "matches": 24,
    "points": 410,
    "rating": 17,
-   "rank": 78
+   "rank": 79
   },
   "Brazil": {
    "matches": 21,
    "points": 353,
    "rating": 17,
-   "rank": 79
+   "rank": 80
   },
   "Gibraltar": {
    "matches": 25,
    "points": 412,
    "rating": 16,
-   "rank": 80
+   "rank": 81
   },
   "Mozambique": {
    "matches": 22,
    "points": 347,
    "rating": 16,
-   "rank": 81
+   "rank": 82
   },
   "Israel": {
    "matches": 12,
    "points": 160,
    "rating": 13,
-   "rank": 82
+   "rank": 83
   },
   "Sierra Leone": {
    "matches": 38,
    "points": 452,
    "rating": 12,
-   "rank": 83
+   "rank": 84
   },
   "Maldives": {
-   "matches": 17,
-   "points": 167,
-   "rating": 10,
-   "rank": 84
+   "matches": 26,
+   "points": 231,
+   "rating": 9,
+   "rank": 85
   },
   "Suriname": {
    "matches": 10,
    "points": 82,
    "rating": 8,
-   "rank": 85
+   "rank": 86
   },
   "Bulgaria": {
    "matches": 25,
    "points": 202,
    "rating": 8,
-   "rank": 86
-  },
-  "Gambia": {
-   "matches": 8,
-   "points": 57,
-   "rating": 7,
    "rank": 87
   },
   "Croatia": {
@@ -568,108 +568,114 @@
    "rating": 7,
    "rank": 89
   },
+  "Gambia": {
+   "matches": 12,
+   "points": 71,
+   "rating": 6,
+   "rank": 90
+  },
+  "Mali": {
+   "matches": 14,
+   "points": 69,
+   "rating": 5,
+   "rank": 91
+  },
   "Serbia": {
    "matches": 27,
    "points": 112,
    "rating": 4,
-   "rank": 90
+   "rank": 92
   },
   "Lesotho": {
    "matches": 21,
    "points": 80,
    "rating": 4,
-   "rank": 91
+   "rank": 93
   },
   "Turkey": {
    "matches": 17,
    "points": 63,
    "rating": 4,
-   "rank": 92
+   "rank": 94
+  },
+  "Costa Rica": {
+   "matches": 20,
+   "points": 55,
+   "rating": 3,
+   "rank": 95
   },
   "Fiji": {
    "matches": 9,
    "points": 19,
    "rating": 2,
-   "rank": 93
+   "rank": 96
   },
   "Myanmar": {
    "matches": 29,
    "points": 50,
    "rating": 2,
-   "rank": 94
+   "rank": 97
   },
   "Timor-Leste": {
    "matches": 8,
    "points": 0,
    "rating": 0,
-   "rank": 95
+   "rank": 98
   },
   "Ivory Coast": {
    "matches": 9,
    "points": 0,
    "rating": 0,
-   "rank": 96
+   "rank": 99
   },
   "Mongolia": {
    "matches": 12,
    "points": 0,
    "rating": 0,
-   "rank": 97
+   "rank": 100
   },
   "Saint Helena": {
    "matches": 7,
    "points": 0,
    "rating": 0,
-   "rank": 98
+   "rank": 101
   },
   "Slovenia": {
    "matches": 17,
    "points": 0,
    "rating": 0,
-   "rank": 99
-  },
-  "Mali": {
-   "matches": 10,
-   "points": 0,
-   "rating": 0,
-   "rank": 100
+   "rank": 102
   },
   "Greece": {
    "matches": 6,
    "points": 0,
    "rating": 0,
-   "rank": 101
-  },
-  "Costa Rica": {
-   "matches": 12,
-   "points": 0,
-   "rating": 0,
-   "rank": 102
+   "rank": 103
   },
   "China": {
    "matches": 13,
    "points": 0,
    "rating": 0,
-   "rank": 103
+   "rank": 104
   }
  },
  "odi": {
   "India": {
-   "matches": 37,
-   "points": 4281,
+   "matches": 43,
+   "points": 4988,
    "rating": 116,
    "rank": 1
   },
   "New Zealand": {
-   "matches": 36,
-   "points": 3874,
-   "rating": 108,
+   "matches": 39,
+   "points": 4172,
+   "rating": 107,
    "rank": 2
   },
   "South Africa": {
-   "matches": 34,
-   "points": 3547,
-   "rating": 104,
+   "matches": 37,
+   "points": 3937,
+   "rating": 106,
    "rank": 3
   },
   "Pakistan": {
@@ -679,38 +685,38 @@
    "rank": 4
   },
   "Australia": {
-   "matches": 35,
-   "points": 3568,
-   "rating": 102,
+   "matches": 38,
+   "points": 3796,
+   "rating": 100,
    "rank": 5
+  },
+  "England": {
+   "matches": 41,
+   "points": 3886,
+   "rating": 95,
+   "rank": 6
+  },
+  "Sri Lanka": {
+   "matches": 47,
+   "points": 4440,
+   "rating": 94,
+   "rank": 7
   },
   "Afghanistan": {
    "matches": 31,
    "points": 2926,
    "rating": 94,
-   "rank": 6
-  },
-  "Sri Lanka": {
-   "matches": 44,
-   "points": 4144,
-   "rating": 94,
-   "rank": 7
-  },
-  "England": {
-   "matches": 38,
-   "points": 3530,
-   "rating": 93,
    "rank": 8
-  },
-  "Bangladesh": {
-   "matches": 41,
-   "points": 3304,
-   "rating": 81,
-   "rank": 9
   },
   "West Indies": {
    "matches": 37,
    "points": 2924,
+   "rating": 79,
+   "rank": 9
+  },
+  "Bangladesh": {
+   "matches": 44,
+   "points": 3469,
    "rating": 79,
    "rank": 10
   },
@@ -744,42 +750,42 @@
    "rating": 41,
    "rank": 15
   },
-  "Namibia": {
-   "matches": 31,
-   "points": 1131,
-   "rating": 36,
+  "Nepal": {
+   "matches": 41,
+   "points": 1395,
+   "rating": 34,
    "rank": 16
   },
-  "Nepal": {
-   "matches": 37,
-   "points": 1108,
-   "rating": 30,
+  "Namibia": {
+   "matches": 33,
+   "points": 1078,
+   "rating": 33,
    "rank": 17
-  },
-  "United Arab Emirates": {
-   "matches": 34,
-   "points": 663,
-   "rating": 20,
-   "rank": 18
   },
   "Oman": {
    "matches": 32,
    "points": 550,
    "rating": 17,
+   "rank": 18
+  },
+  "United Arab Emirates": {
+   "matches": 37,
+   "points": 586,
+   "rating": 16,
    "rank": 19
   },
   "Canada": {
-   "matches": 26,
-   "points": 307,
-   "rating": 12,
+   "matches": 29,
+   "points": 443,
+   "rating": 15,
    "rank": 20
   }
  },
  "test": {
   "South Africa": {
-   "matches": 23,
-   "points": 2860,
-   "rating": 124,
+   "matches": 26,
+   "points": 3262,
+   "rating": 125,
    "rank": 1
   },
   "Australia": {
@@ -806,34 +812,34 @@
    "rating": 102,
    "rank": 5
   },
-  "Bangladesh": {
-   "matches": 25,
-   "points": 1916,
-   "rating": 77,
+  "West Indies": {
+   "matches": 30,
+   "points": 2339,
+   "rating": 78,
    "rank": 6
   },
-  "Sri Lanka": {
-   "matches": 19,
-   "points": 1434,
+  "Pakistan": {
+   "matches": 26,
+   "points": 1948,
    "rating": 75,
    "rank": 7
   },
-  "West Indies": {
-   "matches": 27,
-   "points": 2008,
-   "rating": 74,
+  "Bangladesh": {
+   "matches": 31,
+   "points": 2227,
+   "rating": 72,
    "rank": 8
   },
-  "Pakistan": {
-   "matches": 23,
-   "points": 1623,
-   "rating": 71,
+  "Sri Lanka": {
+   "matches": 22,
+   "points": 1547,
+   "rating": 70,
    "rank": 9
   },
   "Zimbabwe": {
-   "matches": 13,
-   "points": 217,
-   "rating": 17,
+   "matches": 16,
+   "points": 338,
+   "rating": 21,
    "rank": 10
   }
  }
