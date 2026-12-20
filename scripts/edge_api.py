@@ -1699,6 +1699,7 @@ def predict_soccer(req: SoccerMarketReq):
     rho_used = sm.ANCHORED_RHO if (calibrated and req.rho == sm.DEFAULT_RHO) else req.rho       # lambdas del mercado -> rho medido (-0.06), no el generico (-0.13)
     live_mat = calibrated and req.rho == sm.DEFAULT_RHO      # lambdas del mercado -> matriz del modelo en vivo al minuto 0 (ver sm.live_score_matrix)
     matrix = sm.live_score_matrix(lh, la) if live_mat else sm.score_matrix(lh, la, rho=rho_used)
+    _form, _ = _league_form(req.league, req.home_team, req.away_team, req.referee)
     book = sm.derive_markets(matrix)
     market_odds = sm.MarketOdds(
         home=req.home_odds, draw=req.draw_odds, away=req.away_odds,
@@ -1809,7 +1810,8 @@ def predict_soccer(req: SoccerMarketReq):
                        for ln, v in book.over_under.items()},
             "btts": {"yes": round(book.btts_yes, 4), "no": round(book.btts_no, 4)},
             "expected_total_goals": round(book.expected_total_goals, 3),
-            "corners": sm.estimate_corners(lh, la, league=req.league),
+            "corners": sm.estimate_corners(lh, la, league=req.league, form=_form),
+            "cards": sm.estimate_cards(lh, la, _form),
             "correct_score": book.correct_score,
         },
         "simulation": sm.simulate_match(lh, la, rho=rho_used, n_sims=req.n_sims) if req.simulate else None,
@@ -2187,6 +2189,21 @@ def _d2a(d: float) -> float:
     return (d - 1) * 100 if d >= 2 else -100 / (d - 1)
 
 
+def _league_form(league: Optional[str], home: str, away: str, referee: Optional[str] = None) -> tuple[Optional[dict], str]:
+    """football-data form of the league (soccer_league_form.match_form) for corners and cards -> (form or None, why not)."""
+    if not league:
+        return None, "no league given (pass league: E0, E1, SP1, I1, D1, F1 or the Odds API key)"
+    code = sm._corners_model()["aliases"].get(league, league)
+    if code not in sm._corners_model()["leagues"]:
+        return None, f"league {league} has no football-data model"
+    try:
+        import soccer_league_form as _lf
+        form = _lf.match_form(code, home, away, referee)
+    except Exception as e:                       # football-data offline or malformed: corners fall back to the base model
+        return None, f"football-data unavailable for {code}: {type(e).__name__}"
+    return (form, "ok") if form else (None, f"team not found with certainty in {code} football-data")
+
+
 def _h2_ratio(p_win: float, side: str) -> float:
     """razon real/modelo de 'gana por 2+' segun la P de victoria (24,000 partidos de cierre, data/soccer_handicap_cal.json): el modelo Poisson+Dixon-Coles sobreestima la
     diferencia de 2+ goles ~1.1-1.3 pp (ganar por 1 es mas frecuente que lo que dice la matriz)."""
@@ -2222,7 +2239,8 @@ class FullBoardReq(BaseModel):
     over_odds: Optional[float] = Field(None, gt=1, lt=1000)    # decimal O/U 2.5 (opcional): ancla el total de goles al mercado en vez de estimarlo del 1X2
     under_odds: Optional[float] = Field(None, gt=1, lt=1000)
     ou_line: float = Field(2.5, gt=0, le=20)                   # linea del O/U que se manda (2.5 por defecto)
-    league: Optional[str] = Field(None, max_length=40)         # codigo football-data (E0, SP1...) o llave Odds API: intercepto de liga en corners
+    league: Optional[str] = Field(None, max_length=40)         # codigo football-data (E0, SP1...) o llave Odds API: corners por liga, forma y tarjetas
+    referee: Optional[str] = Field(None, max_length=60)        # arbitro (solo Premier y Championship publican arbitro en football-data)
 
 
 @app.post("/full-board")
@@ -2242,6 +2260,7 @@ def full_board(req: FullBoardReq):
     b = sm.derive_markets(mat)
     P = lambda c: round(sum(mat[h][a] for h in range(N) for a in range(M) if c(h, a)), 4)
     _r = (lambda p, side: 1.0) if live else _h2_ratio        # la matriz en vivo ya acierta 'gana por 2+' (22.0% vs 21.7% real); la razon era para Dixon-Coles
+    _form, _form_why = _league_form(req.league, req.home_team, req.away_team, req.referee)
     _hm1 = min(0.999, P(lambda h, a: h - a > 1) * _r(b.home_win, "home"))        # gana por 2+ (local), calibrado con datos reales
     _am1 = min(0.999, P(lambda h, a: a - h > 1) * _r(b.away_win, "away"))
     return {
@@ -2259,7 +2278,8 @@ def full_board(req: FullBoardReq):
             "handicap": {"home_-1": round(_hm1, 4), "home_+1": P(lambda h, a: h - a > -1),
                          "away_-1": round(_am1, 4), "away_+1": P(lambda h, a: a - h > -1)},
         },
-        "corners_proxy": sm.estimate_corners(lh, la, league=req.league),
+        "corners_proxy": sm.estimate_corners(lh, la, league=req.league, form=_form),
+        "cards": sm.estimate_cards(lh, la, _form),
         "fair_odds": _to_fair({
             "1x2": {"home": b.home_win, "draw": b.draw, "away": b.away_win},
             "double_chance": {"1X": b.dc_home_draw, "X2": b.dc_away_draw, "12": b.dc_home_away},
@@ -2276,7 +2296,8 @@ def full_board(req: FullBoardReq):
                         "matches, calibrated but never tested against corner odds. cards/props have NO fair number — never fire "
                         "off an invented one."),
         "needs_data": {
-            "cards_bookings": "no per-team card-rate feed — Phase 2 (no fair odds, never invented)",
+            "cards_bookings": ("priced from football-data league form" if _form else
+                               f"no card price: {_form_why} (never invented)"),
             "player_props": "no per-90 player feed — Phase 2 (no fair odds, never invented)",
         },
     }

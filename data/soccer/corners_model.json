@@ -78,5 +78,49 @@
   ],
   "r": 11.913867563472838
  },
- "note": "Fit on football-data.co.uk 2019-27 (Premier, Championship, LaLiga, Serie A, Bundesliga, Ligue 1). Validation, train 2019-24 / test 2024-27 (5,196 matches): log-loss of total corners over 8.5/9.5/10.5/11.5 0.6552/0.6853/0.6660/0.6001 vs the old proxy 0.6967/0.7277/0.7098/0.6391; team corners over 3.5/4.5/5.5 home 0.5664/0.6476/0.6469 away 0.6467/0.6481/0.5684 vs 0.5941/0.6859/0.6873 and 0.6752/0.6797/0.6000. Test calibration: total over 9.5 pred 51.9% real 51.4%, home over 4.5 57.6% vs 57.1%. Not tested against corner odds (the data has none)."
+ "note": "Fit on football-data.co.uk 2019-27 (Premier, Championship, LaLiga, Serie A, Bundesliga, Ligue 1). Validation, train 2019-24 / test 2024-27 (5,196 matches): log-loss of total corners over 8.5/9.5/10.5/11.5 0.6552/0.6853/0.6660/0.6001 vs the old proxy 0.6967/0.7277/0.7098/0.6391; team corners over 3.5/4.5/5.5 home 0.5664/0.6476/0.6469 away 0.6467/0.6481/0.5684 vs 0.5941/0.6859/0.6873 and 0.6752/0.6797/0.6000. Test calibration: total over 9.5 pred 51.9% real 51.4%, home over 4.5 57.6% vs 57.1%. Not tested against corner odds (the data has none).",
+ "form": {
+  "n": 15002,
+  "total": {
+   "x": [
+    "h_corner_for",
+    "h_corner_against",
+    "a_corner_for",
+    "a_corner_against"
+   ],
+   "c": -0.0014598004782779323,
+   "b": [
+    0.24649261619758495,
+    0.19627598554891063,
+    0.17179240357093814,
+    0.19386673302702045
+   ],
+   "r": 74.73943574021658
+  },
+  "home": {
+   "x": [
+    "h_corner_for",
+    "a_corner_against"
+   ],
+   "c": 0.00018383517789514488,
+   "b": [
+    0.5224321538265995,
+    0.410928626012331
+   ],
+   "r": 12.817664707269588
+  },
+  "away": {
+   "x": [
+    "a_corner_for",
+    "h_corner_against"
+   ],
+   "c": -0.005494531346878164,
+   "b": [
+    0.3405099841528937,
+    0.4213737427883583
+   ],
+   "r": 12.351787883950019
+  },
+  "note": "Team corner form (for/against vs this model's expectation, half-life 20 matches, 30-corner prior). Validation train 2020-24 / test 2024-27 (5,564 matches) over the base: total lines -0.0127 +/- 0.0033, home -0.0103 +/- 0.0028, away -0.0054 +/- 0.0022 (summed log-loss)."
+ }
 }

@@ -318,29 +318,42 @@ def _nb_pmf(k: int, mu: float, r: float) -> float:
     return math.exp(math.lgamma(k + r) - math.lgamma(r) - math.lgamma(k + 1) + r * math.log(r / (r + mu)) + k * math.log(mu / (r + mu)))
 
 
-def estimate_corners(lh: float, la: float, league: str | None = None) -> dict:
+def _match_prices(lh: float, la: float) -> tuple[float, float]:
+    """x1 = log(P home / P away), x2 = logit P(over 2.5), read off the live model's kickoff matrix."""
+    m = live_score_matrix(lh, la)
+    N = len(m)
+    ph = sum(m[i][j] for i in range(N) for j in range(N) if i > j)
+    pa = sum(m[i][j] for i in range(N) for j in range(N) if i < j)
+    po = sum(m[i][j] for i in range(N) for j in range(N) if i + j > 2.5)
+    return math.log(ph / pa), math.log(po / (1 - po))
+
+
+def estimate_corners(lh: float, la: float, league: str | None = None, form: dict | None = None) -> dict:
     """
     Total and team corners from a negative binomial fit on 16,862 matches (data/soccer/corners_model.json, scripts/build_soccer_corners_model.py):
     league intercept + the match's prices (home/away win and over 2.5, read off the live model's kickoff matrix of lh, la).
     Corners barely follow the goal total: the old proxy (3.57 corners per goal of lambda, Poisson) was worse than a coin on
     totals (test 2024-27 log-loss over 9.5: 0.7277; this fit 0.6853). Team corners are overdispersed (home variance 8.7 on a mean of 5.4).
     league: football-data code (E0, E1, SP1, I1, D1, F1) or Odds API key; anything else uses the pooled intercept.
+    form: soccer_league_form.match_form output; adds each team's corners for/against vs expected (test 2024-27: total lines -0.013 log-loss).
     """
     P = _corners_model()
     lg = P["aliases"].get(league, league) if league else None
     lg = lg if lg in P["leagues"] else None
-    m = live_score_matrix(lh, la)
-    N = len(m)
-    ph = sum(m[i][j] for i in range(N) for j in range(N) if i > j)
-    pa = sum(m[i][j] for i in range(N) for j in range(N) if i < j)
-    po = sum(m[i][j] for i in range(N) for j in range(N) if i + j > 2.5)
-    x1 = math.log(ph / pa)
-    x = (x1, math.log(po / (1 - po)), abs(x1))
+    x1, x2 = _match_prices(lh, la)
+    x = (x1, x2, abs(x1))
+    use_form = bool(form) and "form" in P
 
     def dist(key: str):
         p = P[key]
-        mu = math.exp((p["a"][lg] if lg else p["a_pooled"]) + sum(b * v for b, v in zip(p["b"], x)))
-        return mu, [_nb_pmf(k, mu, p["r"]) for k in range(60)]
+        eta = (p["a"][lg] if lg else p["a_pooled"]) + sum(b * v for b, v in zip(p["b"], x))
+        r = p["r"]
+        if use_form:                    # team corner form (soccer_league_form): offset over the base
+            fp = P["form"][key]
+            eta += fp["c"] + sum(b * form[c] for b, c in zip(fp["b"], fp["x"]))
+            r = fp["r"]
+        mu = math.exp(eta)
+        return mu, [_nb_pmf(k, mu, r) for k in range(60)]
 
     def lines(pmf, ls):
         return {str(L): {"over": round(1 - sum(pmf[:int(L) + 1]), 4), "under": round(sum(pmf[:int(L) + 1]), 4)} for L in ls}
@@ -356,7 +369,40 @@ def estimate_corners(lh: float, la: float, league: str | None = None) -> dict:
         "expected_total_corners": round(mu_t, 1),
         "lines": lines(pt, (8.5, 9.5, 10.5, 11.5)),
         "team": team,
+        "form": use_form,
         "note": "fit on 16,862 matches 2019-27 (six leagues), calibrated out of sample; never tested against corner odds",
+    }
+
+
+_CARDS: dict | None = None
+
+
+def estimate_cards(lh: float, la: float, form: dict | None) -> dict | None:
+    """
+    Total yellow cards (as football-data records them: a red does not add) from a negative binomial fit on 15,002 matches
+    (data/soccer/cards_model.json, scripts/build_soccer_form_models.py): the league's recent rate (it drifts a lot: Serie A 5.09 a
+    match in 2019-20, 3.29 in 2026-27), how close the match is (closer = more cards), the referee where published, and each team's
+    own and drawn yellows vs expected. Needs form (soccer_league_form.match_form): without the league's recent rate it returns None.
+    """
+    global _CARDS
+    if not form:
+        return None
+    if _CARDS is None:
+        import json
+        from pathlib import Path
+        _CARDS = json.loads((Path(__file__).resolve().parent.parent / "data" / "soccer" / "cards_model.json").read_text())
+    P = _CARDS
+    x1, x2 = _match_prices(lh, la)
+    v = {"lg_rate": math.log(math.exp(form["lg_hy"]) + math.exp(form["lg_ay"])), "abs_x1": abs(x1), "x2": x2,
+         **{k: form[k] for k in ("ref", "h_card_for", "h_card_drawn", "a_card_for", "a_card_drawn")}}
+    mu = math.exp(P["c"] + sum(b * v[x] for b, x in zip(P["b"], P["x"])))
+    pmf = [_nb_pmf(k, mu, P["r"]) for k in range(40)]
+    return {
+        "method": "negative_binomial_fit_with_league_form",
+        "expected_yellow_cards": round(mu, 2),
+        "lines": {str(L): {"over": round(1 - sum(pmf[:int(L) + 1]), 4), "under": round(sum(pmf[:int(L) + 1]), 4)} for L in (2.5, 3.5, 4.5, 5.5)},
+        "referee": form.get("referee"),
+        "note": "yellow cards only, as football-data counts them; books that count a red as 2 differ. Calibrated out of sample, never tested against card odds",
     }
 
 

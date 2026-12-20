@@ -72,9 +72,11 @@ def test_builder_recovers_known_parameters(tmp_path):
     assert P["n"] == 2 * n
 
 
-def test_endpoints_pass_the_league_to_the_corners_model():
+def test_endpoints_pass_the_league_to_the_corners_model(monkeypatch):
     from fastapi.testclient import TestClient
     import edge_api
+    import soccer_league_form as lf
+    monkeypatch.setattr(lf, "league_frame", lambda code: (_ for _ in ()).throw(RuntimeError("no network in tests")))
     c = TestClient(edge_api.app)
     fb = c.post("/full-board", json={"home_odds": 2.0, "draw_odds": 3.6, "away_odds": 3.9, "league": "soccer_epl"}).json()
     assert fb["corners_proxy"]["league"] == "E0"
