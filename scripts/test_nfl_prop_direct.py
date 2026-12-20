@@ -105,3 +105,28 @@ def test_td_history_returns_recent_games_first_and_tgt6():
 def test_td_needs_four_games_and_regular_targets():
     m = D.fit_td(_wrte(), _ctx())
     assert D.p_td(m, [1, 0], 9.0, 25.0) is None and D.p_td(m, [1, 0, 1, 0, 1], 1.0, 25.0) is None
+
+
+def _rb(seed=1):
+    rng = np.random.default_rng(seed); rows = []
+    for p in range(80):
+        rate, car = rng.uniform(0.15, 0.6), rng.uniform(6, 22)
+        for season in (2023, 2024, 2025):
+            for week in range(1, 18):
+                rows.append((f"p{p}", season, week, rng.poisson(car), rng.poisson(2.5), int(rng.random() < rate)))
+    return pd.DataFrame(rows, columns=["player_id", "season", "week", "car", "tgt", "td"])
+
+
+def test_rb_td_model_ranks_workhorse_scorers_above_backups():
+    m = D.fit_rb_td(_rb(), _ctx())
+    hot = D.p_rb_td(m, [1, 1, 0, 1, 1, 0, 1, 1, 0, 1], 20.0, 3.0, 26.0)
+    cold = D.p_rb_td(m, [0] * 10, 7.0, 1.0, 18.0)
+    assert 0.01 <= cold < hot <= 0.99
+
+
+def test_rb_td_needs_four_games_and_regular_carries():
+    m = D.fit_rb_td(_rb(), _ctx())
+    assert D.p_rb_td(m, [1, 0], 18.0, 3.0, 24.0) is None and D.p_rb_td(m, [1, 0, 1, 0, 1], 3.0, 3.0, 24.0) is None
+    flags, car6, tgt6 = D.rb_td_history(_rb(), "p3")
+    r = _rb(); r = r[r.player_id == "p3"].sort_values(["season", "week"], ascending=False)
+    assert flags[0] == (r.td.iloc[0] >= 1) and len(flags) == 17 and car6 == pytest.approx(r.car.head(6).mean()) and tgt6 == pytest.approx(r.tgt.head(6).mean())

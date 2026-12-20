@@ -264,19 +264,31 @@ def set_binary_mean(a: np.ndarray, q: float, seed: int = 0) -> np.ndarray:
     return np.where(a > 0, 1.0, (u < (q - p) / (1 - p)).astype(float))
 
 
-def anchor_td(st: dict, pmap: dict, margin_mean: float, total_mean: float, home: str, wrte: pd.DataFrame) -> tuple[dict, dict]:
-    """WR/TE anytime-TD legs get the per-player P(receiving TD) of nfl_prop_direct.p_td as marginal (own TD-game rate, targets, team implied points; validated out of sample)."""
+def _rb_games() -> pd.DataFrame | None:
+    f = Path(__file__).resolve().parent.parent / "data" / "nfl_rb_games.parquet"
+    return pd.read_parquet(f) if f.exists() else None
+
+
+def anchor_td(st: dict, pmap: dict, margin_mean: float, total_mean: float, home: str, wrte: pd.DataFrame, rb: pd.DataFrame | None = None) -> tuple[dict, dict]:
+    """WR/TE anytime-TD legs get the per-player P(receiving TD) of nfl_prop_direct.p_td as marginal (own TD-game rate, targets, team implied points; validated out of sample).
+    RB anytime-TD legs (stat 'td') get nfl_prop_direct.p_rb_td (own TD-game rate, carries, targets, implied points) when the RB game table is given."""
     import nfl_prop_direct as D
     if os.environ.get("NFL_PROP_DIRECT", "1") == "0":
         return st, {}
-    model, out, info = D.load().get("tdWR", {}), dict(st), {}
+    models, out, info = D.load(), dict(st), {}
     for key, pl in pmap.items():
-        if pl["stat"] != "wrte_td" or key not in out:
+        if pl["stat"] not in ("wrte_td", "td") or key not in out or (pl["stat"] == "td" and rb is None):
             continue
-        pid = (pmap.get(pl.get("yds_key")) or {}).get("pid")
         mu = margin_mean if pl["team"] == home else -margin_mean
-        flags, tgt6 = D.td_history(wrte, pid) if pid else ([], 0.0)
-        p = D.p_td(model, flags, tgt6, total_mean / 2 + mu / 2)
+        imp = total_mean / 2 + mu / 2
+        if pl["stat"] == "td":
+            pid = (pmap.get(pl.get("car_key")) or {}).get("pid")
+            flags, car6, tgt6 = D.rb_td_history(rb, pid) if pid else ([], 0.0, 0.0)
+            p = D.p_rb_td(models.get("tdRB", {}), flags, car6, tgt6, imp)
+        else:
+            pid = (pmap.get(pl.get("yds_key")) or {}).get("pid")
+            flags, tgt6 = D.td_history(wrte, pid) if pid else ([], 0.0)
+            p = D.p_td(models.get("tdWR", {}), flags, tgt6, imp)
         if p is None:
             continue
         out[key] = set_binary_mean(out[key], p, zlib.crc32((key + "|direct").encode()))    # other seed than calibrate_stats: the same uniforms would pick the same rows
@@ -485,7 +497,7 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None, market: dic
         if injuries:
             st, absent = apply_absence(st, pmap, injuries, logs)
         st, direct = anchor_marginals(st, pmap, P["legs"], float(M.mean()), float(T.mean()), home, logs, absent)
-        st, direct_td = anchor_td(st, pmap, float(M.mean()), float(T.mean()), home, _wrte_games())
+        st, direct_td = anchor_td(st, pmap, float(M.mean()), float(T.mean()), home, _wrte_games(), _rb_games())
         direct = {**direct, **direct_td}
     if live:                                                   # EN VIVO: final = lo que ya llevan + lo que falta (escala la media por la fraccion restante y la dispersion por su raiz)
         f0 = float(live["f_rem"]); now = live.get("now", {}); rng_l = np.random.default_rng(3)

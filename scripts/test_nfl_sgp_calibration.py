@@ -203,3 +203,17 @@ def test_anchor_live_margin_can_use_an_empirical_sample():
     assert set(np.unique(A)) <= {-5.0, -12.0, 2.0}
     assert abs((A == -12.0).mean() - 0.2) < 0.01 and abs((A == 2.0).mean() - 0.1) < 0.01
     assert A[M < np.quantile(M, 0.15)].max() == -12.0                     # lowest sim margins map to the lowest sample values
+
+
+def test_anchor_td_moves_rb_touchdown_legs_to_the_direct_model(monkeypatch):
+    import pandas as pd
+    import nfl_prop_direct as D
+    rb = pd.DataFrame([("rb1", 2025, w, 18, 3, int(w % 2 == 0)) for w in range(1, 15)], columns=["player_id", "season", "week", "car", "tgt", "td"])
+    monkeypatch.setattr(D, "load", lambda: {"tdRB": {"b": [-1.5, 0.25, 1.2, 0.26, 0.38]}})
+    key = "Kenneth Walker III|td"
+    st = {key: (np.random.default_rng(5).random(20000) < 0.7).astype(float)}
+    pmap = {key: {"stat": "td", "team": "SEA", "car_key": "Kenneth Walker III|carries"}, "Kenneth Walker III|carries": {"pid": "rb1", "stat": "car"}}
+    out, info = T.anchor_td(st, pmap, -3.0, 44.0, "PHI", pd.DataFrame(columns=["player_id", "season", "week", "tgt", "td"]), rb=rb)
+    flags, car6, tgt6 = D.rb_td_history(rb, "rb1")
+    p = D.p_rb_td(D.load()["tdRB"], flags, car6, tgt6, 44.0 / 2 + 3.0 / 2)
+    assert info[key] == pytest.approx(p, abs=1e-4) and abs(out[key].mean() - p) < 0.01

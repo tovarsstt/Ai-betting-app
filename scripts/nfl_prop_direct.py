@@ -110,6 +110,49 @@ def p_td(model: dict, flags_recent_first, tgt6: float, imp: float) -> float | No
     return float(np.clip(1 / (1 + np.exp(-(_td_features(sum(flags), len(flags), tgt6, imp) @ np.array(model["b"])))), 0.01, 0.99))
 
 
+RB_TD_PRIOR, RB_TD_MIN_CAR = 0.25, 6.0
+
+
+def _rb_td_features(flags_sum, n, car6, tgt6, imp) -> np.ndarray:
+    rate = (np.asarray(flags_sum, float) + RB_TD_PRIOR * TD_PRIOR_N) / (np.asarray(n, float) + TD_PRIOR_N)
+    return np.stack([np.ones_like(rate), np.log(rate / (1 - rate)), np.asarray(car6, float) / 15, np.asarray(tgt6, float) / 4, (np.asarray(imp, float) - 22.5) / 5], axis=-1)
+
+
+def fit_rb_td(rb: pd.DataFrame, logs: pd.DataFrame) -> dict:
+    """Logistic model of a RB scoring any TD (rush or catch): own shrunk TD-game rate (last 17), carries and targets per game (last 6), team implied points.
+    Out of sample (train 2022-24, test 2025-26, 3,470 RB games): log-loss 0.625 vs 0.667 constant; by quintile 0.22/0.25, 0.30/0.31, 0.37/0.32, 0.45/0.42, 0.60/0.63.
+    The team share of carries at the 5 or closer added nothing over volume."""
+    from scipy.optimize import minimize
+    w = rb.merge(logs[["player_id", "season", "week", "exp_own", "total_line"]], on=["player_id", "season", "week"], how="left").sort_values(["player_id", "season", "week"])
+    w["y"] = (w.td >= 1).astype(float)
+    g = w.groupby("player_id")
+    w["s17"] = g.y.transform(lambda s: s.shift(1).rolling(WINDOW, min_periods=1).sum())
+    w["n"] = g.y.transform(lambda s: s.shift(1).rolling(WINDOW, min_periods=1).count())
+    w["car6"] = g.car.transform(lambda s: s.shift(1).rolling(VOL_WINDOW, min_periods=3).mean())
+    w["tgt6"] = g.tgt.transform(lambda s: s.shift(1).rolling(VOL_WINDOW, min_periods=3).mean())
+    w["imp"] = w.total_line / 2 + w.exp_own / 2
+    w = w[(w.n >= TD_MIN_GAMES) & (w.car6 >= RB_TD_MIN_CAR) & w.imp.notna() & w.tgt6.notna()]
+    X, y = _rb_td_features(w.s17, w.n, w.car6, w.tgt6, w.imp), w.y.values
+    nll = lambda b: float(-(y * -np.logaddexp(0, -X @ b) + (1 - y) * -np.logaddexp(0, X @ b)).mean())
+    return {"b": minimize(nll, np.zeros(X.shape[1]), method="BFGS").x.round(5).tolist(), "n": int(len(w)), "seasons": [int(w.season.min()), int(w.season.max())]}
+
+
+def rb_td_history(rb: pd.DataFrame, player_id: str) -> tuple[list, float, float]:
+    """(TD-game flags of the last 17 games, most recent first; carries and targets per game over the last 6)."""
+    g = rb[rb.player_id == player_id].sort_values(["season", "week"], ascending=False)
+    if not len(g):
+        return [], 0.0, 0.0
+    return [bool(v >= 1) for v in g.td.head(WINDOW)], float(g.car.head(VOL_WINDOW).mean()), float(g.tgt.head(VOL_WINDOW).mean())
+
+
+def p_rb_td(model: dict, flags_recent_first, car6: float, tgt6: float, imp: float) -> float | None:
+    """P(RB scores any TD) or None without enough games or regular carries."""
+    flags = list(flags_recent_first)[:WINDOW]
+    if "b" not in model or len(flags) < TD_MIN_GAMES or car6 < RB_TD_MIN_CAR:
+        return None
+    return float(np.clip(1 / (1 + np.exp(-(_rb_td_features(sum(flags), len(flags), car6, tgt6, imp) @ np.array(model["b"])))), 0.01, 0.99))
+
+
 def load() -> dict:
     return json.loads(MODEL.read_text()) if MODEL.exists() else {}
 
@@ -139,6 +182,9 @@ if __name__ == "__main__":
         import nfl_wrte_props as W
         logs = pd.read_parquet(LOGS)
         m["tdWR"] = fit_td(pd.read_parquet(W.GAMES_FILE), logs)
+        rb_file = ROOT / "data" / "nfl_rb_games.parquet"                # scripts/build_nfl_rb_games.py
+        if rb_file.exists():
+            m["tdRB"] = fit_rb_td(pd.read_parquet(rb_file), logs)
         MODEL.write_text(json.dumps(m))
         print({k: (v["n"], v["seasons"]) for k, v in m.items()})
     else:
