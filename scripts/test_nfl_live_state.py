@@ -69,3 +69,18 @@ def test_a_lead_shrinks_a_little_with_the_score_effect():
     # same game, same ball: a 14-point lead is expected to give back part of it
     m, _ = L.state_mean_sd(14.0, 0.5, 0.0, 45.0, 0.0, 75.0)
     assert 10.0 < m < 14.0
+
+
+def test_late_final_margins_only_late_and_mostly_no_change_when_the_leader_kneels():
+    assert L.late_final_margins(-5.0, 0.5, -11.5, 1.0, 70.0) is None            # half left: the normal model handles it
+    assert L.late_final_margins(-5.0, 0.1, -11.5, 0.0, 70.0) is None            # unknown ball
+    # SEA (away) up 5 with 1:00 left and the ball at its own 30: the margin mostly does not move.
+    # pbp 2016-26: a 4-8 point leader with the ball and < 2 min left fails to win ~3%; the neighbours give ~5% (a known, small overstatement)
+    m = L.late_final_margins(-5.0, 1.0 / 60.0, -11.5, -1.0, 70.0, down=1.0)
+    assert len(m) == 500 and (m == -5.0).mean() > 0.6 and (m < 0).mean() > 0.93
+
+
+def test_late_final_margins_are_discrete_like_real_scoring():
+    # with 7 minutes left a 5-point leader needs a TD to win by 10+: -9.5 and -10.5 are nearly the same
+    m = L.late_final_margins(-5.0, 7.0 / 60.0, -11.5, -1.0, 64.0, down=1.0)
+    assert abs((m <= -10).mean() - (m <= -11).mean()) < 0.03 and 0.1 < (m <= -10).mean() < 0.35

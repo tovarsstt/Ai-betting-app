@@ -145,13 +145,17 @@ def _live_pred(pl: dict, stat_name: str, live: dict, home: str, logs: pd.DataFra
     return D.predict(D.load(), stat, vals, total / 2 + mu / 2, total)
 
 
-def anchor_live_margin(M: np.ndarray, mean: float, sd: float, seed: int = 13) -> np.ndarray:
+def anchor_live_margin(M: np.ndarray, mean: float, sd: float, seed: int = 13, sample: np.ndarray | None = None) -> np.ndarray:
     """EN VIVO: give the simulated final margins the calibrated state distribution N(mean, sd) (nfl_live.state_mean_sd: score, clock, ball, field position) keeping each row's rank,
-    so player legs keep their dependence on the script. Rounded to whole points; a rounded 0 keeps the sign of the unrounded value (ties are ~0.3% in the NFL)."""
+    so player legs keep their dependence on the script. Rounded to whole points; a rounded 0 keeps the sign of the unrounded value (ties are ~0.3% in the NFL).
+    sample (ultimos 18 min, nfl_live.late_final_margins): margenes finales empiricos; se usan sus cuantiles en vez de la normal."""
     from scipy.stats import norm
     M = np.asarray(M, float)
     order = np.argsort(M + np.random.default_rng(seed).random(len(M)) * 1e-6, kind="stable")
     u = np.empty(len(M)); u[order] = (np.arange(len(M)) + 0.5) / len(M)
+    if sample is not None and len(sample):
+        s = np.sort(np.asarray(sample, float))
+        return s[np.minimum((u * len(s)).astype(int), len(s) - 1)]
     x = mean + sd * norm.ppf(u)
     r = np.round(x)
     return np.where(r == 0, np.sign(x) + (x == 0), r)
@@ -413,7 +417,7 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None, market: dic
     if market:
         M, T = anchor_to_market(M, T, float(market["home_spread"]), float(market["total"]), float(market.get("q_cover", 0.5)), float(market.get("q_over", 0.5)))
     if live and live.get("margin_dist"):
-        M = anchor_live_margin(M, *live["margin_dist"])
+        M = anchor_live_margin(M, *live["margin_dist"], sample=live.get("margin_sample"))
     logs = pd.read_parquet(LOGS)
     players, notes, masks, rows = [], [], {}, []
     pmap = {}

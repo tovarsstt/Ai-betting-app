@@ -193,3 +193,13 @@ def test_live_remaining_follows_the_score_late_in_the_game():
 
 def test_td_clock_runs_faster_late_in_the_game():
     assert T.td_time_factor(0.125) > T.td_time_factor(0.5) and 0.8 < T.td_time_factor(0.5) < 1.2
+
+
+def test_anchor_live_margin_can_use_an_empirical_sample():
+    rng = np.random.default_rng(3)
+    M = rng.normal(0, 10, 5000)
+    sample = np.array([-5.0] * 70 + [-12.0] * 20 + [2.0] * 10)
+    A = T.anchor_live_margin(M, 0.0, 1.0, sample=sample)
+    assert set(np.unique(A)) <= {-5.0, -12.0, 2.0}
+    assert abs((A == -12.0).mean() - 0.2) < 0.01 and abs((A == 2.0).mean() - 0.1) < 0.01
+    assert A[M < np.quantile(M, 0.15)].max() == -12.0                     # lowest sim margins map to the lowest sample values
