@@ -1,16 +1,16 @@
 {
  "b": [
-  1.1343,
-  -1.1879,
-  7.4797,
-  -3.5385,
-  0.2892,
-  -0.3759
+  1.1336,
+  -0.5931,
+  3.8505,
+  1.1425,
+  0.3329,
+  -0.3947
  ],
  "vb": [
-  7.827,
-  159.449,
-  10.456
+  8.153,
+  159.071,
+  10.901
  ],
- "note": "OLS 2021-2026 sobre 39,200 jugadas (25 por partido, temporada regular): margen local restante = k*f*spread + sgn*w*(c0+c1*fp+c2*fp^2) + s1*actual*f + s2*actual*sqrt(f); varianza = a + b*f + c*f*(total-45)/10; fp=(100-yardline_100)/100, w=min(1,6f). Validacion (entrena 2021-24, prueba 2025-26): log-loss 0.3635 contra 0.3670 sin el efecto marcador y 0.3747 sin posesion ni campo."
+ "note": "OLS 2021-2026 sobre 39,200 jugadas (25 por partido, temporada regular), marcador ANTES de la jugada (posteam_score/defteam_score; total_home_score de nflverse es el de despues y en la jugada de TD ya traia los puntos): margen local restante = k*f*spread + sgn*w*(c0+c1*fp+c2*fp^2) + s1*actual*f + s2*actual*sqrt(f); varianza = a + b*f + c*f*(total-45)/10; fp=(100-yardline_100)/100, w=min(1,6f). Validacion (entrena 2021-24, prueba 2025-26): log-loss 0.3639 contra 0.3642 con el marcador de despues; con la bola en la 5 rival la media sube 4.1 puntos (antes 2.7)."
 }
