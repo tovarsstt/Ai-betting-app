@@ -208,13 +208,13 @@ def state_mean_sd(cur_home: float, f: float, mu_home: float, total: float, sgn: 
 
 _LATE = None
 LATE_F_MAX = 0.3                                   # 18 minutos: la tabla solo trae jugadas con 1080 s o menos
-LATE_SCALE = (0.03, 15.0, 3.0, 4.0, 1.5)           # escala de distancia: f, yardline_100, ventaja, spread, down
+LATE_SCALE = (0.02, 5.0, 2.0, 4.0, 1.0)            # escala de distancia: f, yardline_100, ventaja, spread, down (yarda estricta: en zona roja cada yarda cambia la chance de TD)
 
 
 def late_final_margins(cur_home: float, f: float, mu_home: float, sgn: float, yardline_100: float, down: float = 1.0, k: int = 500) -> np.ndarray | None:
     """Margen FINAL del local en los ultimos 18 minutos: las k jugadas historicas mas parecidas (data/nfl_late_states.npz, nflverse 2016-26) y lo que cambio
     el margen desde ahi hasta el final. Discreto como el marcador real (masa en 'no cambia', saltos de 3 y 7) en vez de la normal, que con poco reloj
-    inventaba cambios chicos: entrenado 2016-24 y probado 2025-26, log-loss 0.380 -> 0.354 (ultimos 3 min 0.265 -> 0.199).
+    inventaba cambios chicos: entrenado 2016-24 y probado 2025-26, log-loss 0.385 -> 0.355 (zona roja con 3.6 min o menos 0.438 -> 0.293).
     None si falta mas de 18 minutos o no se sabe quien tiene la bola (sgn = 0)."""
     global _LATE
     if f > LATE_F_MAX or not sgn:

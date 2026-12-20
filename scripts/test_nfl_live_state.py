@@ -84,3 +84,9 @@ def test_late_final_margins_are_discrete_like_real_scoring():
     # with 7 minutes left a 5-point leader needs a TD to win by 10+: -9.5 and -10.5 are nearly the same
     m = L.late_final_margins(-5.0, 7.0 / 60.0, -11.5, -1.0, 64.0, down=1.0)
     assert abs((m <= -10).mean() - (m <= -11).mean()) < 0.03 and 0.1 < (m <= -10).mean() < 0.35
+
+
+def test_late_final_margins_goal_line_leader_scores_like_history():
+    # pbp 2016-26 (pre-play score): leader up 3-8, 1st/2nd and goal inside the 8, 1:30-3:00 left -> wins by 5+ more in 36% of 56 games
+    m = L.late_final_margins(-5.0, 2.4 / 60.0, -11.5, -1.0, 5.0, down=2.0)
+    assert 0.25 < (m <= -10).mean() < 0.45
