@@ -26,7 +26,7 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 CLUB_RATINGS = os.path.join(DATA_DIR, "soccer", "club_ratings.json")
 
 REGULATION_MIN = 90
-STOPPAGE_MIN = 5  # FIFA-era average added time, both halves combined effect (ever_leads_prob)
+STOPPAGE_MIN = 5  # old flat-clock allowance; the added time now comes from live_model.json
 MAX_GOALS = 12
 LIVE_MODEL = os.path.join(DATA_DIR, "soccer", "live_model.json")
 STEP_MIN = 0.5
@@ -63,22 +63,25 @@ def remaining_share(minute: int, added: float | None = None) -> float:
     return out
 
 
-def remaining_goal_matrix(
+def _forward(
     lam_home_full: float, lam_away_full: float, minute: int, score_home: int, score_away: int,
-    added: float | None = None, red_home: int = 0, red_away: int = 0, tempo_mult: float = 1.0,
-) -> list[list[float]]:
-    """P(home scores i MORE, away j MORE) from this clock to the final whistle. The rate of each side moves
-    with the score (diff clipped at +-2) and with the red cards already shown; exact recursion in 0.5 min steps."""
+    added: float | None, red_home: int, red_away: int, tempo_mult: float, absorb_lead: int | None = None,
+) -> tuple[np.ndarray, float]:
+    """Exact forward recursion over the grid of MORE goals (home i, away j) in 0.5 min steps; the rate of each side moves with
+    the score (diff clipped at +-2) and the red cards already shown. absorb_lead: mass that reaches a home lead of that size
+    is taken out and returned as the second value (P(home ever leads by it))."""
     M = _live_model()
     sm = {int(k): v for k, v in M["score_mult"].items()}
     rm = {int(k): v for k, v in M["red_mult"].items()} | {0: 1.0}
     K = MAX_GOALS + 1
     I, J = np.meshgrid(np.arange(K), np.arange(K), indexing="ij")
-    dif = np.clip(score_home + I - score_away - J, -2, 2)
+    lead = score_home + I - score_away - J
+    dif = np.clip(lead, -2, 2)
     rate_h = lam_home_full * tempo_mult * rm[max(-1, min(1, red_away - red_home))] * np.vectorize(sm.get)(dif)
     rate_a = lam_away_full * tempo_mult * rm[max(-1, min(1, red_home - red_away))] * np.vectorize(sm.get)(-dif)
     G = np.zeros((K, K))
     G[0, 0] = 1.0
+    hit = 0.0
     t = _axis_pos(minute, added)
     for (lo, hi), wb in zip(M["edges"], M["w"]):
         t = max(t, lo)
@@ -90,8 +93,20 @@ def remaining_goal_matrix(
             N[1:, :] += (G * ph * (1 - pa))[:-1, :]
             N[:, 1:] += (G * (1 - ph) * pa)[:, :-1]
             N[1:, 1:] += (G * ph * pa)[:-1, :-1]
+            if absorb_lead is not None:
+                up = lead >= absorb_lead
+                hit += float(N[up].sum())
+                N[up] = 0.0
             G, t = N, t + dt
-    return G.tolist()
+    return G, hit
+
+
+def remaining_goal_matrix(
+    lam_home_full: float, lam_away_full: float, minute: int, score_home: int, score_away: int,
+    added: float | None = None, red_home: int = 0, red_away: int = 0, tempo_mult: float = 1.0,
+) -> list[list[float]]:
+    """P(home scores i MORE, away j MORE) from this clock to the final whistle (see _forward)."""
+    return _forward(lam_home_full, lam_away_full, minute, score_home, score_away, added, red_home, red_away, tempo_mult)[0].tolist()
 
 
 def lambdas_from_ratings(league: str, home: str, away: str) -> tuple[float, float]:
@@ -269,6 +284,11 @@ def total_pmf(
     return totals, margins
 
 
+def _ever_lead_raw(lam_home_full: float, lam_away_full: float, by: int, minute: int, score_home: int, score_away: int,
+                   added: float | None = None, red_home: int = 0, red_away: int = 0) -> float:
+    return _forward(lam_home_full, lam_away_full, minute, score_home, score_away, added, red_home, red_away, 1.0, absorb_lead=by)[1]
+
+
 def ever_leads_prob(
     lam_home_full: float,
     lam_away_full: float,
@@ -276,59 +296,28 @@ def ever_leads_prob(
     minute: int = 0,
     score_home: int = 0,
     score_away: int = 0,
-    n_sims: int = 60_000,
-    seed: int = 0,
-    stoppage_min: int = STOPPAGE_MIN,
+    added: float | None = None,
+    red_home: int = 0,
+    red_away: int = 0,
 ) -> float:
     """P(home team's lead reaches `by` at ANY point) — the 1UP / 2UP markets.
 
     Stake's "1x2 (1UP)" pays the moment your side goes a goal ahead, even if
     the match is later drawn or lost, so it CANNOT be read off the final-score
-    matrix. Simulated as two independent Poisson processes over the remaining
-    clock, tracking the running lead.
+    matrix. Exact: the live model's recursion with the mass that reaches the
+    lead taken out as it gets there. 1UP gets the logit shift of
+    live_model.json (ever_lead_logit_shift: the Poisson from the close
+    under-states it ~2 points, stable 2021-24 and 2024-26); 2UP has none.
     """
     if by < 1:
         raise ValueError("by must be at least 1")
     if score_home - score_away >= by:
         return 1.0
-    total = REGULATION_MIN + stoppage_min
-    frac_left = max(0.0, (total - minute) / total)
-    if frac_left <= 0.0:
-        return 0.0
-
-    import random
-
-    rng = random.Random(seed)
-    lam_h = lam_home_full * frac_left
-    lam_a = lam_away_full * frac_left
-    hits = 0
-    for _ in range(n_sims):
-        # goal counts then uniform arrival times: equivalent to the process,
-        # far cheaper than stepping minute by minute
-        n_h = _poisson_draw(rng, lam_h)
-        n_a = _poisson_draw(rng, lam_a)
-        if n_h == 0:
-            continue  # cannot extend a lead without scoring
-        events = [(rng.random(), 1) for _ in range(n_h)] + [(rng.random(), -1) for _ in range(n_a)]
-        events.sort()
-        lead = score_home - score_away
-        for _, delta in events:
-            lead += delta
-            if lead >= by:
-                hits += 1
-                break
-    return hits / n_sims
-
-
-def _poisson_draw(rng, lam: float) -> int:
-    """Knuth sampler — small lambdas here, so the loop is short."""
-    limit = math.exp(-lam)
-    k, p = 0, 1.0
-    while True:
-        p *= rng.random()
-        if p <= limit:
-            return k
-        k += 1
+    p = _ever_lead_raw(lam_home_full, lam_away_full, by, minute, score_home, score_away, added, red_home, red_away)
+    c = _live_model().get("ever_lead_logit_shift", {}).get(str(by), 0.0)
+    if c == 0.0 or not 0.0 < p < 1.0:
+        return p
+    return 1.0 / (1.0 + math.exp(-(math.log(p / (1.0 - p)) + c)))
 
 
 def lambdas_from_market(p_home: float, p_draw: float, p_away: float) -> tuple[float, float]:

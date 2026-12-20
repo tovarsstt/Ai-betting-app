@@ -176,34 +176,47 @@ class TestEverLeads(unittest.TestCase):
 
     def test_ever_leads_exceeds_win_prob(self):
         from soccer_live import ever_leads_prob, live_probs
-        p_ever = ever_leads_prob(1.4, 1.2, by=1, seed=11)
+        p_ever = ever_leads_prob(1.4, 1.2, by=1)
         p_win = live_probs(1.4, 1.2, 0, 0, 0)["home"]
         self.assertGreater(p_ever, p_win)  # leading at some point is easier than winning
 
     def test_already_leading_is_certain(self):
         from soccer_live import ever_leads_prob
-        p = ever_leads_prob(1.0, 1.0, by=1, score_home=1, score_away=0, seed=3)
+        p = ever_leads_prob(1.0, 1.0, by=1, score_home=1, score_away=0)
         self.assertEqual(p, 1.0)
 
     def test_two_up_is_harder_than_one_up(self):
         from soccer_live import ever_leads_prob
-        self.assertLess(ever_leads_prob(1.5, 1.0, by=2, seed=5),
-                        ever_leads_prob(1.5, 1.0, by=1, seed=5))
+        self.assertLess(ever_leads_prob(1.5, 1.0, by=2),
+                        ever_leads_prob(1.5, 1.0, by=1))
 
     def test_no_time_left_means_no_chance(self):
-        from soccer_live import ever_leads_prob, REGULATION_MIN, STOPPAGE_MIN
-        p = ever_leads_prob(1.5, 1.0, by=1, minute=REGULATION_MIN + STOPPAGE_MIN, seed=5)
+        from soccer_live import ever_leads_prob, REGULATION_MIN
+        p = ever_leads_prob(1.5, 1.0, by=1, minute=REGULATION_MIN, added=10)
         self.assertEqual(p, 0.0)
+
+    def test_one_up_is_recalibrated_up_two_up_is_not(self):
+        # 2021-26 kickoff: Poisson from the Pinnacle close says a side ever leads in 53.4% (train), real 55.4%;
+        # a logit shift of +0.108 fitted on 2021-24 fixes it on 2024-26 (log-loss 0.4967 -> 0.4955). 2UP: no gain, no shift
+        from soccer_live import ever_leads_prob, _ever_lead_raw
+        raw1, raw2 = _ever_lead_raw(1.5, 1.1, 1, 0, 0, 0), _ever_lead_raw(1.5, 1.1, 2, 0, 0, 0)
+        logit = lambda p: math.log(p / (1 - p))
+        self.assertAlmostEqual(logit(ever_leads_prob(1.5, 1.1, by=1)) - logit(raw1), 0.108, places=6)
+        self.assertAlmostEqual(ever_leads_prob(1.5, 1.1, by=2), raw2, places=9)
+
+    def test_ever_leads_follows_the_red_cards(self):
+        from soccer_live import ever_leads_prob
+        self.assertLess(ever_leads_prob(1.4, 1.2, by=1, minute=20, red_home=1), ever_leads_prob(1.4, 1.2, by=1, minute=20) - 0.1)
 
     def test_stronger_team_leads_more_often(self):
         from soccer_live import ever_leads_prob
-        self.assertGreater(ever_leads_prob(2.2, 0.6, by=1, seed=9),
-                           ever_leads_prob(1.0, 1.0, by=1, seed=9))
+        self.assertGreater(ever_leads_prob(2.2, 0.6, by=1),
+                           ever_leads_prob(1.0, 1.0, by=1))
 
     def test_trailing_team_can_still_go_up(self):
         from soccer_live import ever_leads_prob
         # 0-1 down at 30': must score twice net to ever lead — possible, not likely
-        p = ever_leads_prob(1.6, 0.8, by=1, minute=30, score_home=0, score_away=1, seed=7)
+        p = ever_leads_prob(1.6, 0.8, by=1, minute=30, score_home=0, score_away=1)
         self.assertTrue(0.05 < p < 0.5)
 
 
