@@ -16,6 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import nfl_sim_service as _ns  # noqa: E402
 _SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={}"
 _TD_CATS = ("rushing", "receiving", "kickReturns", "puntReturns", "interceptions", "defensive")
 
@@ -35,7 +36,7 @@ def _num(x) -> float:
 def parse_game(d: dict) -> dict:
     comp = d["header"]["competitions"][0]
     final = comp["status"]["type"]["name"] == "STATUS_FINAL"
-    score = {c["team"]["abbreviation"]: int(c["score"]) for c in comp["competitors"]} if final else {}
+    score = {_ns._ABBR_ALIASES.get(c["team"]["abbreviation"], c["team"]["abbreviation"]): int(c["score"]) for c in comp["competitors"]} if final else {}
     players: dict[str, dict] = {}
     for t in d.get("boxscore", {}).get("players", []):
         for cat in t.get("statistics", []):

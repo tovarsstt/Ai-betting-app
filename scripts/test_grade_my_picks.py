@@ -41,6 +41,17 @@ def test_player_props_and_void_when_the_player_has_no_stats():
     assert G.grade({"market": "rush_yds", "player": "Nobody Here", "side": "over", "line": 10.5}, g) == "VOID"
 
 
+def test_espn_abbreviations_are_normalized_to_nflverse_codes():
+    """ESPN's summary endpoint names Washington WSH, not the WAS used everywhere else in picks/odds data."""
+    box = {"header": {"competitions": [{"status": {"type": {"name": "STATUS_FINAL"}}, "competitors": [
+               {"homeAway": "home", "team": {"abbreviation": "WSH"}, "score": "21"}, {"homeAway": "away", "team": {"abbreviation": "ATL"}, "score": "22"}]}]},
+           "boxscore": {"players": []}}
+    g = G.parse_game(box)
+    assert g["score"] == {"WAS": 21, "ATL": 22}
+    assert G.grade({"market": "ml", "team": "WAS"}, g) == "L"
+    assert G.grade({"market": "ml", "team": "ATL"}, g) == "W"
+
+
 def test_unfinished_games_stay_pending_and_parlays_need_every_leg():
     pre = {"final": False, "score": {}, "players": {}}
     assert G.grade({"market": "ml", "team": "GB"}, pre) == "PENDING"
