@@ -103,7 +103,7 @@
  },
  "OT": {
   "sim": 0.0622,
-  "real": 0.0
+  "real": null
  },
  "MC_error_estandar_Pgana_pp": 0.77,
  "ATS_edge_sim_mayor_3pts": {

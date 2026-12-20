@@ -70,7 +70,9 @@ def main():
     out["cobertura_margen_sim_puro"] = cov("margin_q", "margin_real", np.zeros(n)); out["cobertura_margen_centrado_mercado"] = cov("margin_q", "margin_real", (d.spread - d.sim_margin).to_numpy())
     out["cobertura_total_sim_puro"] = cov("total_q", "total_real", np.zeros(n)); out["cobertura_total_centrado_mercado"] = cov("total_q", "total_real", (d.total - d.sim_total).to_numpy())
     out["sd_margen"] = {"sim_medio": round(float(d.margin_sd.mean()), 2), "real_vs_linea": round(float((d.margin_real - d.spread).std()), 2)}; out["sd_total"] = {"sim_medio": round(float(d.total_sd.mean()), 2), "real_vs_linea": round(float((d.total_real - d.total).std()), 2)}
-    out["OT"] = {"sim": round(float(d.ot_rate.mean()), 4), "real": round(float(np.mean(np.abs(d.margin_real) < 0)), 4)}
+    # "real" OT rate: wf_*.jsonl never recorded whether the real game went to OT (only margin/total), and abs(margin) is never
+    # negative, so a prior `np.mean(np.abs(d.margin_real) < 0)` silently reported 0.0 for every run instead of the true rate.
+    out["OT"] = {"sim": round(float(d.ot_rate.mean()), 4), "real": None}
     out["MC_error_estandar_Pgana_pp"] = round(float(100 * np.mean(np.sqrt(d.sim_p_home * (1 - d.sim_p_home) / d.n))), 2)
     # apuestas con el edge del simulador (esperado ~50%)
     e = d.sim_margin - d.spread; big = e.abs() > 3; cov_ = np.where(e > 0, d.margin_real - d.spread > 0, d.margin_real - d.spread < 0)[big.to_numpy()]
