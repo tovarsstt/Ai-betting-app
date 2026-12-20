@@ -501,3 +501,40 @@ def test_stake_kb_void_y_promo():
     assert abs(kb.sgm_void_prob([0.03, 0.05]) - (1 - 0.97 * 0.95)) < 1e-12
     assert kb.promo_ev_pts("nfl", "ml") == 0.0118 and kb.promo_ev_pts("tenis", "ml") == 0.0
     assert "anytime_td" in kb.rules("american_football") and "Periodos" in kb.rules("ice_hockey")["pestañas"]
+
+
+def test_cfb_without_live_line_uses_the_state_model_with_ball_and_field(monkeypatch):
+    import cfb_live as C, nfl_live as L
+    monkeypatch.setattr(L, "live_market", lambda *a, **k: None)
+    ev = {"id": "E", "home": "Miami Hurricanes", "away": "Texas Tech Red Raiders", "state": "in", "score": [7, 7], "gsec": 1800, "detail": "x", "home_spread": -8.5, "total": 61.5, "sgn": 1.0, "yl": 5.0}
+    g = {"kind": "spread", "line": -10.5, "odds": 1.9, "team": "Miami Hurricanes"}
+    near = C._leg(g, ev)["p"]
+    assert near > C._leg(g, {**ev, "sgn": -1.0, "yl": 80.0})["p"]          # Miami at the 5 covers more often than Texas Tech with the ball at its 20
+    m, s = L.state_mean_sd(0.0, 0.5, 8.5, 61.5, 1.0, 5.0, params=C.STATE)
+    assert near == pytest.approx(round(1 - L.Phi((10.5 - m) / s), 4))
+    old = C._leg(g, {k: v for k, v in ev.items() if k not in ("sgn", "yl")})["p"]   # without ball/field: pregame + score, sd 15.1*sqrt(f)
+    assert old == pytest.approx(round(1 - L.Phi((10.5 - 0.5 * 8.5) / (15.1 * 0.5 ** 0.5)), 4))
+
+
+def test_cfb_state_builder_uses_the_score_before_each_play():
+    import build_cfb_live_state as B
+    play = lambda per, clk, team, yl, dn, hs, as_: {"period": {"number": per}, "clock": {"displayValue": clk}, "start": {"down": dn, "yardsToEndzone": yl, "team": {"id": team}}, "homeScore": hs, "awayScore": as_}
+    d = {"header": {"competitions": [{"competitors": [{"homeAway": "home", "team": {"id": "1"}}, {"homeAway": "away", "team": {"id": "2"}}]}]},
+         "drives": {"previous": [{"plays": [play(1, "15:00", "1", 75, 1, 0, 0), play(1, "10:00", "1", 3, 1, 7, 0)]},
+                                 {"plays": [play(2, "5:30", "2", 60, 2, 7, 0), play(5, "5:00", "2", 10, 1, 7, 6)]}]}}
+    rows = B.summary_states(d)
+    assert rows == [[3600, 0, 0, 1, 75, 1], [3300, 0, 0, 1, 3, 1], [2130, 7, 0, -1, 60, 2]]   # la jugada del TD aun no trae los 7; la prorroga no entra
+    games = [{"id": str(i), "season": 2024, "spread": -7.0, "total": 55.0, "hs": 30, "as": 20, "rows": [[3600 - 80 * k, 0, 0, 1, 50, 1] for k in range(45)]} for i in range(3)]
+    fr = B.state_frame(games)
+    assert len(fr) == 3 * B.PER_GAME and fr.mu.iloc[0] == 7.0 and fr.fin.iloc[0] == 10
+
+
+def test_cfb_board_keeps_the_close_when_the_scoreboard_drops_the_odds_in_play(monkeypatch):
+    import io, json as _j, cfb_live as C, nfl_live as L
+    comp = lambda side, name, pts: {"homeAway": side, "team": {"displayName": name, "id": "1" if side == "home" else "2"}, "score": str(pts)}
+    sb = {"events": [{"id": "401874298", "status": {"displayClock": "2:53", "period": 1, "type": {"state": "in", "detail": "Q1 2:53"}},
+                      "competitions": [{"competitors": [comp("home", "Miami Hurricanes", 0), comp("away", "Texas Tech Red Raiders", 0)]}]}]}
+    monkeypatch.setattr(C.urllib.request, "urlopen", lambda req, **k: io.BytesIO(_j.dumps(sb).encode()))
+    monkeypatch.setattr(L, "summary_pregame_line", lambda eid, league="nfl": (-8.5, 61.5) if (eid, league) == ("401874298", "college-football") else (None, None))
+    ev = C.board("2026-12-19")[0]
+    assert (ev["home_spread"], ev["total"]) == (-8.5, 61.5)

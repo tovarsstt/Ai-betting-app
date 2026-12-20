@@ -1,0 +1,19 @@
+{
+ "b": [
+  1.0089,
+  -1.586,
+  6.7944,
+  -1.0758,
+  0.3611,
+  -0.3522
+ ],
+ "vb": [
+  1.007,
+  227.724,
+  3.904
+ ],
+ "total_ref": 55.0,
+ "n": 103327,
+ "games": 2595,
+ "note": "OLS sobre jugadas FBS 2023-25 (40 por partido, play by play de ESPN, marcador ANTES de la jugada). Validacion entrenando 2023-24 y probando 2025 (915 partidos): log-loss de lineas alternas 0.3092 (actual + f*spread, sd 15.1*sqrt f) a 0.3009; mejora en todos los tramos (ultimo 10% del juego 0.186 a 0.166). Solo se usa sin linea en vivo."
+}

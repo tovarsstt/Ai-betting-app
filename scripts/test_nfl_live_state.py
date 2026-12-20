@@ -90,3 +90,17 @@ def test_late_final_margins_goal_line_leader_scores_like_history():
     # pbp 2016-26 (pre-play score): leader up 3-8, 1st/2nd and goal inside the 8, 1:30-3:00 left -> wins by 5+ more in 36% of 56 games
     m = L.late_final_margins(-5.0, 2.4 / 60.0, -11.5, -1.0, 5.0, down=2.0)
     assert 0.25 < (m <= -10).mean() < 0.45
+
+
+def test_summary_pregame_line_serves_college_and_skips_the_live_provider(monkeypatch):
+    # college: the scoreboard drops the odds once the game starts; core odds also lists 'DraftKings - Live Odds', which is not the close
+    import io, json as _j
+    seen = []
+    pages = {"summary": {"pickcenter": []}, "odds": {"items": [{"provider": {"name": "DraftKings - Live Odds"}, "spread": -7.5, "overUnder": 48.5},
+                                                                {"provider": {"name": "DraftKings"}, "spread": -8.5, "overUnder": 61.5}]}}
+    def fake(req, **k):
+        seen.append(req.full_url)
+        return io.BytesIO(_j.dumps(pages["odds" if "/odds" in req.full_url else "summary"]).encode())
+    monkeypatch.setattr(L.urllib.request, "urlopen", fake)
+    assert L.summary_pregame_line("401874298", "college-football") == (-8.5, 61.5)
+    assert all("college-football" in u for u in seen)
