@@ -1642,7 +1642,8 @@ def predict_soccer(req: SoccerMarketReq):
     """
     Full World-Cup-ready soccer board. Unlike /predict (which devigged soccer
     as a 2-way market and ignored the draw), this prices every market from one
-    bivariate Poisson + Dixon-Coles score matrix, then recommends draw-insured
+    score matrix (with odds: the live model's kickoff matrix, sm.live_score_matrix;
+    without odds or with an explicit rho: Poisson + Dixon-Coles), then recommends draw-insured
     plays (Double Chance / Draw No Bet) when the favourite is better but the
     draw is live.
     """
@@ -1680,7 +1681,7 @@ def predict_soccer(req: SoccerMarketReq):
         dv0 = sm.devig_3way(req.home_odds, req.draw_odds, req.away_odds)
         # total-anchored (estimated from the 1X2 when no totals price): the 1X2-only fit mis-priced Over 2.5 by ~7 pts
         import soccer_total_anchor as _sat
-        lh, la, _total_src = _sat.lambdas(dv0)
+        lh, la, _total_src = _sat.lambdas(dv0, live=(req.rho == sm.DEFAULT_RHO))
         calibrated = True
         lambda_source = "market_calibrated"
     elif intl is not None:
@@ -1695,7 +1696,8 @@ def predict_soccer(req: SoccerMarketReq):
         la = max(0.3, a_r.get("attack", 1.4) * h_r.get("defense", 1.2))
 
     rho_used = sm.ANCHORED_RHO if (calibrated and req.rho == sm.DEFAULT_RHO) else req.rho       # lambdas del mercado -> rho medido (-0.06), no el generico (-0.13)
-    matrix = sm.score_matrix(lh, la, rho=rho_used)
+    live_mat = calibrated and req.rho == sm.DEFAULT_RHO      # lambdas del mercado -> matriz del modelo en vivo al minuto 0 (ver sm.live_score_matrix)
+    matrix = sm.live_score_matrix(lh, la) if live_mat else sm.score_matrix(lh, la, rho=rho_used)
     book = sm.derive_markets(matrix)
     market_odds = sm.MarketOdds(
         home=req.home_odds, draw=req.draw_odds, away=req.away_odds,
@@ -1771,7 +1773,8 @@ def predict_soccer(req: SoccerMarketReq):
             resolve_club(req.away_team, {t: v for lg in
                          (CLUB_SOCCER_RATINGS.get("leagues") or {}).values()
                          for t, v in (lg.get("teams") or {}).items()}) or req.away_team),
-        "method": f"{'MarketCalibrated' if calibrated else 'Ratings'}Poisson+DixonColes(rho={rho_used})",
+        "method": ("MarketCalibrated+LiveModelKickoff" if live_mat else
+                   f"{'MarketCalibrated' if calibrated else 'Ratings'}Poisson+DixonColes(rho={rho_used})"),
         "data_fit_ratings": ({
             "home": intl_teams.get(req.home_team), "away": intl_teams.get(req.away_team),
             "note": "eigen_rating = Keener eigenvector strength (higher = stronger); "
@@ -2226,17 +2229,19 @@ def full_board(req: FullBoardReq):
     corners proxy and explicit NO-DATA markers for cards/props (no invention)."""
     dv = sm.devig_3way(_d2a(req.home_odds), _d2a(req.draw_odds), _d2a(req.away_odds))
     import soccer_total_anchor as _sat
+    live = req.rho == sm.DEFAULT_RHO               # por defecto: matriz del modelo en vivo al minuto 0; un rho explicito pide Dixon-Coles
     if req.over_odds and req.under_odds:
         _po = (1 / req.over_odds) / (1 / req.over_odds + 1 / req.under_odds)
-        lh, la, _total_src = _sat.lambdas(dv, float(req.ou_line), _po)
+        lh, la, _total_src = _sat.lambdas(dv, float(req.ou_line), _po, live=live)
     else:
-        lh, la, _total_src = _sat.lambdas(dv)             # goal total anchored (1X2-only fit put Over 2.5 ~7 pts low)
-    mat = sm.score_matrix(lh, la, rho=(sm.ANCHORED_RHO if req.rho == sm.DEFAULT_RHO else req.rho))      # lambdas del mercado -> rho medido
+        lh, la, _total_src = _sat.lambdas(dv, live=live)             # goal total anchored (1X2-only fit put Over 2.5 ~7 pts low)
+    mat = sm.live_score_matrix(lh, la) if live else sm.score_matrix(lh, la, rho=req.rho)
     N, M = len(mat), len(mat[0])
     b = sm.derive_markets(mat)
     P = lambda c: round(sum(mat[h][a] for h in range(N) for a in range(M) if c(h, a)), 4)
-    _hm1 = min(0.999, P(lambda h, a: h - a > 1) * _h2_ratio(b.home_win, "home"))        # gana por 2+ (local), calibrado con datos reales
-    _am1 = min(0.999, P(lambda h, a: a - h > 1) * _h2_ratio(b.away_win, "away"))
+    _r = (lambda p, side: 1.0) if live else _h2_ratio        # la matriz en vivo ya acierta 'gana por 2+' (22.0% vs 21.7% real); la razon era para Dixon-Coles
+    _hm1 = min(0.999, P(lambda h, a: h - a > 1) * _r(b.home_win, "home"))        # gana por 2+ (local), calibrado con datos reales
+    _am1 = min(0.999, P(lambda h, a: a - h > 1) * _r(b.away_win, "away"))
     return {
         "status": "OK", "home": req.home_team, "away": req.away_team,
         "total_source": _total_src,

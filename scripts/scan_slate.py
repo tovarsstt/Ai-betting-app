@@ -74,10 +74,10 @@ def scan_game(game: dict) -> dict:
     except Exception:
         pass
     anchor = _anchor_total(game)
-    lh, la, _src = sat.lambdas(dv, *(anchor or (None, None)))
+    lh, la, _src = sat.lambdas(dv, *(anchor or (None, None)), live=True)
     if anchor is not None and _src != "market_total":
         anchor = None
-    mat = sm.score_matrix(lh, la, rho=sm.ANCHORED_RHO)      # lambdas del mercado -> rho medido
+    mat = sm.live_score_matrix(lh, la)      # lambdas del mercado -> matriz del modelo en vivo al minuto 0 (ambos marcan y gana por 2+ calibrados; ver sm.live_score_matrix)
     N, M = len(mat), len(mat[0])
     tot = collections.defaultdict(float)
     for h in range(N):

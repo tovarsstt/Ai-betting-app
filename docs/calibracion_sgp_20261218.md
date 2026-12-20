@@ -83,3 +83,26 @@ Ejemplos (lambdas 1.5 y 1.1): 0-1 al 70': empate 0.211 -> 0.241; 1-0 al 88': gan
 `fetch_live_state` ahora lee el descuento ("90'+3'"), el medio tiempo y las rojas de ESPN; `/soccer-live` acepta `added`, `red_home` y `red_away`. `lambdas_from_market` sigue invirtiendo el Poisson independiente de la patada inicial (la definicion con que se ajustaron las lambdas). `ever_leads_prob` (1UP/2UP): ver el parrafo siguiente.
 
 **1UP / 2UP (`soccer_live.ever_leads_prob`).** Antes: simulacion de dos Poisson independientes con el reloj plano. Ahora: la misma recursion exacta del modelo en vivo, sacando la masa que llega a la ventaja en el momento en que llega (con marcador, rojas y descuento). Prueba 2024-26 en 5 momentos (0', 30', MT, 60', 75'): mejor en todos, local y visitante (1UP local al 30': 0.4246 -> 0.4186). Aun asi la Poisson del cierre subestima el 1UP unos 2 puntos, estable en 2021-24 (real 55.4%, modelo 53.4%) y 2024-26 (55.8% contra 53.9%), sobre todo en favoritos; un desplazamiento de +0.108 en logit ajustado en 2021-24 lo calibra y baja el log-loss de 2024-26 de 0.4967 a 0.4955. En 2UP no mejora (0.3424 igual) y no se aplica. Ejemplo lambdas 1.5 y 1.1: 1UP local prepartido 0.612 -> 0.642, visitante 0.449 -> 0.479, 2UP local 0.292 -> 0.278; local 0-1 al 30': 0.194 -> 0.245.
+
+## Septima ronda (2026-12-20): futbol prepartido con la matriz del modelo en vivo
+
+**Mercados derivados prepartido (`soccer_markets.live_score_matrix`).** Antes, `scan_slate`, `/full-board` y `/predict-soccer` (con cuotas) armaban la matriz de marcadores con Dixon-Coles rho -0.06. Ahora usan la matriz del modelo en vivo en el minuto 0 (tramos del partido y efecto del marcador: el que pierde ataca mas), con las lambdas ancladas al mismo cierre (local, visitante y mas 2.5; `soccer_total_anchor.fit_anchored(..., live=True)`). Prueba en 16,856 partidos de cierre de Pinnacle 2019-26 (seis ligas), cada matriz anclada a los mismos tres precios:
+
+| mercado | real | DC -0.06 | vivo | log-loss DC | log-loss vivo |
+|---|---|---|---|---|---|
+| ambos marcan | 53.8% | 51.9% | 54.0% | 0.6820 | 0.6812 |
+| 0-0 | 6.6% | 7.5% | 7.0% | 0.2390 | 0.2384 |
+| 1-1 | 12.3% | 11.7% | 12.1% | 0.3695 | 0.3693 |
+| 2-1 | 8.9% | 8.1% | 8.5% | 0.2979 | 0.2974 |
+| local marca | 77.0% | 75.8% | 77.0% | 0.5084 | 0.5081 |
+| visitante marca | 70.2% | 68.5% | 70.0% | 0.5802 | 0.5795 |
+| local gana por 2+ | 21.7% | 23.6% | 22.0% | 0.4695 | 0.4684 |
+| visitante gana por 2+ | 14.1% | 14.9% | 13.6% | 0.3626 | 0.3624 |
+| empate | 25.5% | 25.0% | 25.8% | 0.5607 | 0.5607 |
+
+Suma de log-loss de 15 mercados derivados: 6.9945 -> 6.9902; solo 2019-21 (temporadas fuera del ajuste del modelo en vivo): 7.0151 -> 7.0122. Marcador exacto: 2.8710 -> 2.8687. Mas 1.5 y mas 3.5 quedan iguales (0.5340/0.5341 y 0.5839/0.5839).
+
+Notas honestas:
+- Tres precios y dos lambdas: es minimos cuadrados. La matriz en vivo trae un poco mas de empate, asi que local y visitante quedan ~0.5 puntos debajo del 1X2 del mercado. No cuesta nada medido: local 0.61374 contra DC 0.61385, empate 0.56067 contra 0.56071, 1X y X2 iguales a DC. El ML se sigue cotizando con el 1X2 sin margen, no con la matriz.
+- `/full-board` multiplicaba "gana por 2+" de DC por una razon real/modelo (`_h2_ratio`). Con la matriz en vivo no se aplica: DC con razon y vivo sin razon empatan (local 0.46834 contra 0.46839, visitante 0.36230 contra 0.36239) y la razon se habia ajustado sobre datos que se solapan con esta prueba.
+- Pasar un `rho` explicito en `/full-board` o `/predict-soccer` sigue dando Dixon-Coles con ese rho (y la razon en `/full-board`). La simulacion opcional de `/predict-soccer` sigue siendo Dixon-Coles.
