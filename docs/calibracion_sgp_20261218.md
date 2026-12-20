@@ -106,3 +106,22 @@ Notas honestas:
 - Tres precios y dos lambdas: es minimos cuadrados. La matriz en vivo trae un poco mas de empate, asi que local y visitante quedan ~0.5 puntos debajo del 1X2 del mercado. No cuesta nada medido: local 0.61374 contra DC 0.61385, empate 0.56067 contra 0.56071, 1X y X2 iguales a DC. El ML se sigue cotizando con el 1X2 sin margen, no con la matriz.
 - `/full-board` multiplicaba "gana por 2+" de DC por una razon real/modelo (`_h2_ratio`). Con la matriz en vivo no se aplica: DC con razon y vivo sin razon empatan (local 0.46834 contra 0.46839, visitante 0.36230 contra 0.36239) y la razon se habia ajustado sobre datos que se solapan con esta prueba.
 - Pasar un `rho` explicito en `/full-board` o `/predict-soccer` sigue dando Dixon-Coles con ese rho (y la razon en `/full-board`). La simulacion opcional de `/predict-soccer` sigue siendo Dixon-Coles.
+
+## Octava ronda (2026-12-20): corners con datos reales
+
+**Antes** (`soccer_markets.estimate_corners`): total de corners = 3.57 x (lambda local + lambda visitante), Poisson. Nunca se habia medido. Medido ahora en 5,196 partidos 2024-27: en las lineas de total es peor que una moneda (mas 9.5: log-loss 0.7277, moneda 0.693). El total de corners casi no sigue al total de goles: en el quintil donde la regla decia 7.9 hubo 9.2 corners, donde decia 12.1 hubo 10.3. Y por equipo los corners tienen mucha mas varianza que Poisson (local: media 5.4, varianza 8.7) y el del local y el del visitante se mueven en contra (correlacion -0.25).
+
+**Ahora**: binomial negativa para total, local y visitante con intercepto por liga y los precios del partido (local/visitante y mas 2.5, leidos de la matriz del modelo en vivo), ajustada en 16,862 partidos de football-data.co.uk 2019-27 (`scripts/build_soccer_corners_model.py`, `data/soccer/corners_model.json`). Validacion entrenando 2019-24 y probando 2024-27, con la funcion de produccion y las lambdas ancladas igual que en produccion:
+
+| linea | regla vieja | modelo nuevo |
+|---|---|---|
+| total mas 8.5 | 0.6967 | 0.6551 |
+| total mas 9.5 | 0.7277 | 0.6853 |
+| total mas 10.5 | 0.7098 | 0.6660 |
+| total mas 11.5 | 0.6391 | 0.6000 |
+| local mas 3.5 / 4.5 / 5.5 | 0.5941 / 0.6859 / 0.6873 | 0.5662 / 0.6474 / 0.6468 |
+| visitante mas 3.5 / 4.5 / 5.5 | 0.6752 / 0.6797 / 0.6000 | 0.6464 / 0.6479 / 0.5682 |
+
+Calibracion en la prueba: total mas 9.5 predice 51.9%, real 51.4%; local mas 4.5 57.6% contra 57.1%. El favorito saca mas corners (lambdas 2.2 y 0.8: 6.7 contra 3.4). La Premier y la Championship dan ~0.4 corners mas por partido que la Bundesliga y LaLiga; `/full-board` y `/predict-soccer` aceptan `league` (codigo E0/SP1/... o llave de Odds API), sin liga usa el promedio.
+
+Limites honestos: no hay cuotas de corners en los datos, asi que nunca se probo contra el precio del libro; por eso los corners siguen fuera del ranking de picks. La forma reciente de corners de cada equipo (a favor y en contra respecto a lo esperado) mejora un poco mas (suma de 4 lineas de total -0.0135 +/- 0.0036; 6 lineas por equipo -0.0149 +/- 0.0036), pero exige bajar el CSV de la liga en cada consulta; queda pendiente.

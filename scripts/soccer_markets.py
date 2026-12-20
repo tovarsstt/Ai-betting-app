@@ -301,33 +301,62 @@ def ev_pct(model_prob: float, american_odds: float) -> float:
 
 
 # ── Corners (heuristic — NOT from goal matrix; flagged honestly) ──────────────
-def estimate_corners(lh: float, la: float) -> dict:
-    """
-    Heuristic team-corner expectation from attacking volume. We have no corner
-    data in ratings, so this is a documented proxy (corners track attacking
-    lambda), NOT a calibrated stat. League-average team corners ~5.0 at an
-    attacking lambda of ~1.4 goals.
-    """
-    CORNERS_PER_GOAL_LAMBDA = 5.0 / 1.4
-    ch = lh * CORNERS_PER_GOAL_LAMBDA
-    ca = la * CORNERS_PER_GOAL_LAMBDA
-    total_lambda = ch + ca
+_CORNERS: dict | None = None
 
-    def over_line(line: float) -> float:
-        # Total corners ~ Poisson(total_lambda); P(total > line)
-        floor = math.floor(line)
-        cdf = sum(_poisson_pmf(k, total_lambda) for k in range(floor + 1))
-        return round(1.0 - cdf, 4)
 
+def _corners_model() -> dict:
+    global _CORNERS
+    if _CORNERS is None:
+        import json
+        from pathlib import Path
+        _CORNERS = json.loads((Path(__file__).resolve().parent.parent / "data" / "soccer" / "corners_model.json").read_text())
+    return _CORNERS
+
+
+def _nb_pmf(k: int, mu: float, r: float) -> float:
+    """Negative binomial with mean mu and shape r (variance mu + mu^2 / r)."""
+    return math.exp(math.lgamma(k + r) - math.lgamma(r) - math.lgamma(k + 1) + r * math.log(r / (r + mu)) + k * math.log(mu / (r + mu)))
+
+
+def estimate_corners(lh: float, la: float, league: str | None = None) -> dict:
+    """
+    Total and team corners from a negative binomial fit on 16,862 matches (data/soccer/corners_model.json, scripts/build_soccer_corners_model.py):
+    league intercept + the match's prices (home/away win and over 2.5, read off the live model's kickoff matrix of lh, la).
+    Corners barely follow the goal total: the old proxy (3.57 corners per goal of lambda, Poisson) was worse than a coin on
+    totals (test 2024-27 log-loss over 9.5: 0.7277; this fit 0.6853). Team corners are overdispersed (home variance 8.7 on a mean of 5.4).
+    league: football-data code (E0, E1, SP1, I1, D1, F1) or Odds API key; anything else uses the pooled intercept.
+    """
+    P = _corners_model()
+    lg = P["aliases"].get(league, league) if league else None
+    lg = lg if lg in P["leagues"] else None
+    m = live_score_matrix(lh, la)
+    N = len(m)
+    ph = sum(m[i][j] for i in range(N) for j in range(N) if i > j)
+    pa = sum(m[i][j] for i in range(N) for j in range(N) if i < j)
+    po = sum(m[i][j] for i in range(N) for j in range(N) if i + j > 2.5)
+    x1 = math.log(ph / pa)
+    x = (x1, math.log(po / (1 - po)), abs(x1))
+
+    def dist(key: str):
+        p = P[key]
+        mu = math.exp((p["a"][lg] if lg else p["a_pooled"]) + sum(b * v for b, v in zip(p["b"], x)))
+        return mu, [_nb_pmf(k, mu, p["r"]) for k in range(60)]
+
+    def lines(pmf, ls):
+        return {str(L): {"over": round(1 - sum(pmf[:int(L) + 1]), 4), "under": round(sum(pmf[:int(L) + 1]), 4)} for L in ls}
+
+    mu_t, pt = dist("total")
+    team = {}
+    for side in ("home", "away"):
+        mu, pm = dist(side)
+        team[side] = {"expected": round(mu, 2), **lines(pm, (3.5, 4.5, 5.5))}
     return {
-        "method": "heuristic_from_attack",
-        "expected_total_corners": round(total_lambda, 1),
-        "lines": {
-            "8.5": {"over": over_line(8.5), "under": round(1 - over_line(8.5), 4)},
-            "9.5": {"over": over_line(9.5), "under": round(1 - over_line(9.5), 4)},
-            "10.5": {"over": over_line(10.5), "under": round(1 - over_line(10.5), 4)},
-        },
-        "note": "no corner data in ratings — proxy only, do not present as a hard stat",
+        "method": "negative_binomial_fit",
+        "league": lg,
+        "expected_total_corners": round(mu_t, 1),
+        "lines": lines(pt, (8.5, 9.5, 10.5, 11.5)),
+        "team": team,
+        "note": "fit on 16,862 matches 2019-27 (six leagues), calibrated out of sample; never tested against corner odds",
     }
 
 

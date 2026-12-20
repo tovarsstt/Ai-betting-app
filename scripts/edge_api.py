@@ -1564,6 +1564,7 @@ class SoccerMarketReq(BaseModel):
     under_2_5_odds: Optional[float] = None
     btts_yes_odds: Optional[float] = None
     btts_no_odds: Optional[float] = None
+    league: Optional[str] = Field(None, max_length=40)   # football-data code (E0, SP1...) or Odds API key: league intercept for corners
 
 
 # ── Totals validation (rule 21) — measured, so the O/U line can be trusted ───
@@ -1604,9 +1605,9 @@ def grade_soccer_markets(markets: dict) -> list[dict]:
     The pick is not always "who wins": over 2.5 goals, BTTS, a double chance and
     a handicap each have their own probability of landing, and that is the number
     to rank on. Walks the derived board and flattens every real probability into
-    one win-first list. Correct-score and the corner proxy are deliberately
-    EXCLUDED — correct score is a lottery by construction, and corners are a
-    heuristic proxy the board itself marks as "do not present as a hard stat".
+    one win-first list. Correct-score and corners are deliberately
+    EXCLUDED — correct score is a lottery by construction, and the corners fit,
+    though calibrated out of sample, was never tested against corner odds.
     """
     rows: list[dict] = []
 
@@ -1808,7 +1809,7 @@ def predict_soccer(req: SoccerMarketReq):
                        for ln, v in book.over_under.items()},
             "btts": {"yes": round(book.btts_yes, 4), "no": round(book.btts_no, 4)},
             "expected_total_goals": round(book.expected_total_goals, 3),
-            "corners": sm.estimate_corners(lh, la),
+            "corners": sm.estimate_corners(lh, la, league=req.league),
             "correct_score": book.correct_score,
         },
         "simulation": sm.simulate_match(lh, la, rho=rho_used, n_sims=req.n_sims) if req.simulate else None,
@@ -2221,6 +2222,7 @@ class FullBoardReq(BaseModel):
     over_odds: Optional[float] = Field(None, gt=1, lt=1000)    # decimal O/U 2.5 (opcional): ancla el total de goles al mercado en vez de estimarlo del 1X2
     under_odds: Optional[float] = Field(None, gt=1, lt=1000)
     ou_line: float = Field(2.5, gt=0, le=20)                   # linea del O/U que se manda (2.5 por defecto)
+    league: Optional[str] = Field(None, max_length=40)         # codigo football-data (E0, SP1...) o llave Odds API: intercepto de liga en corners
 
 
 @app.post("/full-board")
@@ -2257,7 +2259,7 @@ def full_board(req: FullBoardReq):
             "handicap": {"home_-1": round(_hm1, 4), "home_+1": P(lambda h, a: h - a > -1),
                          "away_-1": round(_am1, 4), "away_+1": P(lambda h, a: a - h > -1)},
         },
-        "corners_proxy": sm.estimate_corners(lh, la),
+        "corners_proxy": sm.estimate_corners(lh, la, league=req.league),
         "fair_odds": _to_fair({
             "1x2": {"home": b.home_win, "draw": b.draw, "away": b.away_win},
             "double_chance": {"1X": b.dc_home_draw, "X2": b.dc_away_draw, "12": b.dc_home_away},
@@ -2270,8 +2272,8 @@ def full_board(req: FullBoardReq):
                          "away_-1": round(_am1, 4), "away_+1": P(lambda h, a: a - h > -1)},
         }),
         "how_to_fire": ("book decimal >= fair_odds = +EV, fire it. within ~3% of "
-                        "fair = roughly fair, your call. corners are a PROXY fair "
-                        "(wide error). cards/props have NO fair number — never fire "
+                        "fair = roughly fair, your call. corners come from a fit on 16,862 "
+                        "matches, calibrated but never tested against corner odds. cards/props have NO fair number — never fire "
                         "off an invented one."),
         "needs_data": {
             "cards_bookings": "no per-team card-rate feed — Phase 2 (no fair odds, never invented)",
