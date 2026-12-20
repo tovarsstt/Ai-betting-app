@@ -66,6 +66,10 @@ def _state_from_event(e: dict):
         if scorer in (str(h["team"]["id"]), str(a["team"]["id"])):         # the last posted play is a score: the next snap is a kickoff, the scorer's rival receives (ESPN's possession field is not reliable in that window;
             poss = 1 if scorer == str(h["team"]["id"]) else 0              # without this the sim started the scorer at the goal line again or flipped a coin for the kickoff)
             sit = {**sit, "down": 1, "distance": 10, "possessionText": None}; post_score = True
+    drive_res = str((lp.get("drive") or {}).get("result") or "").upper()
+    if not post_score and s["type"]["state"] == "in" and poss is not None and drive_res in ("TD", "FG", "TOUCHDOWN", "FIELD GOAL"):
+        poss = 1 - poss                                                    # a timeout/no-play posted after the score: its drive already scored, ESPN still credits the scorer; the rival receives the kickoff
+        sit = {**sit, "down": 1, "distance": 10, "possessionText": None}; post_score = True
     st = {"state": s["type"]["state"], "score": [int(h["score"] or 0), int(a["score"] or 0)], "period": per, "clock": clk, "gsec": gsec, "ot": ot, "poss": poss, "detail": s["type"]["shortDetail"], "down": sit.get("down"), "dist": sit.get("distance"), "yl": 75.0 if post_score else _yards_to_goal(sit.get("possessionText"), (h if poss == 0 else a)["team"]["abbreviation"] if poss is not None else None),
           "tos": [sit.get("homeTimeouts"), sit.get("awayTimeouts")], "last": (sit.get("lastPlay") or {}).get("text"), "sit_text": sit.get("downDistanceText"), "espn_wp_home": ((sit.get("lastPlay") or {}).get("probability") or {}).get("homeWinPercentage")}
     return (hc, ac), st
@@ -297,6 +301,14 @@ def summary_pregame_line(event_id: str | None) -> tuple[float | None, float | No
     except Exception:
         return None, None
     for p in d.get("pickcenter") or []:
+        if p.get("spread") is not None:
+            return float(p["spread"]), (float(p["overUnder"]) if p.get("overUnder") is not None else None)
+    try:                                                 # tarde en el juego el pickcenter queda vacio; el endpoint core de cuotas conserva el cierre
+        u = f"https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/{event_id}/competitions/{event_id}/odds"
+        d = json.load(urllib.request.urlopen(urllib.request.Request(u), timeout=20))
+    except Exception:
+        return None, None
+    for p in d.get("items") or []:
         if p.get("spread") is not None:
             return float(p["spread"]), (float(p["overUnder"]) if p.get("overUnder") is not None else None)
     return None, None

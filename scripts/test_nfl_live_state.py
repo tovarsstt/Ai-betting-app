@@ -57,6 +57,14 @@ def test_summary_pregame_line_reads_the_pickcenter(monkeypatch):
     assert L.summary_pregame_line(None) == (None, None)
 
 
+def test_summary_pregame_line_falls_back_to_the_core_odds_when_the_pickcenter_is_gone(monkeypatch):
+    # late in a game ESPN empties the pickcenter, but the core odds endpoint keeps the close
+    import io, json as _j
+    pages = {"summary": {"pickcenter": []}, "odds": {"items": [{"provider": {"name": "DraftKings"}, "details": "SEA -11.5", "spread": 11.5, "overUnder": 40.5}]}}
+    monkeypatch.setattr(L.urllib.request, "urlopen", lambda req, **k: io.BytesIO(_j.dumps(pages["odds" if "/odds" in req.full_url else "summary"]).encode()))
+    assert L.summary_pregame_line("401873125") == (11.5, 40.5)
+
+
 def test_a_lead_shrinks_a_little_with_the_score_effect():
     # same game, same ball: a 14-point lead is expected to give back part of it
     m, _ = L.state_mean_sd(14.0, 0.5, 0.0, 45.0, 0.0, 75.0)
