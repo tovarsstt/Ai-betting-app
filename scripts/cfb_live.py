@@ -40,7 +40,7 @@ def board(iso: str) -> list[dict]:
         if ev["state"] == "in":                                   # bola y yarda (mismo lector que la NFL)
             try:
                 st = L._state_from_event(e)[1]
-                ev["sgn"] = 0.0 if st["poss"] is None else (1.0 if st["poss"] == 0 else -1.0); ev["yl"] = st["yl"]
+                ev["sgn"] = 0.0 if st["poss"] is None else (1.0 if st["poss"] == 0 else -1.0); ev["yl"] = st["yl"]; ev["down"] = st.get("down")
             except Exception:
                 pass
         out.append(ev)
@@ -61,8 +61,18 @@ def _leg(g: dict, ev: dict) -> dict:
         tot = (lm or {}).get("total") or ev["total"]
         if tot is None:
             r["p"] = None; r["nota"] = "sin total de mercado"; return r
-        sd = SD_TOTAL * sqrt(max(f, 1e-6)) if ev["state"] == "in" else SD_TOTAL
-        p = 1 - L.Phi((line - tot) / sd); r["p"] = round(p if over else 1 - p, 4); r["total_mercado"] = tot
+        mean, sd = tot, SD_TOTAL
+        if ev["state"] == "in" and not (lm or {}).get("total"):          # sin total en vivo: lo anotado + lo que falta del pregame (+ bola y yarda si se sabe)
+            TS = (STATE or {}).get("total")
+            if TS and ev.get("yl") is not None:
+                b, vb = TS["b"], TS["vb"]; fp, w = (100.0 - float(ev["yl"])) / 100.0, min(1.0, 6.0 * f)
+                mean = cur + b[0] * f * tot + w * (b[1] + b[2] * fp + b[3] * fp * fp)
+                sd = sqrt(max(vb[0] + vb[1] * f + vb[2] * f * (tot - STATE.get("total_ref", 55.0)) / 10.0, 4.0))
+            else:
+                mean, sd = cur + f * tot, SD_TOTAL * sqrt(max(f, 1e-6))
+        elif ev["state"] == "in":
+            sd = SD_TOTAL * sqrt(max(f, 1e-6))
+        p = 1 - L.Phi((line - mean) / sd); r["p"] = round(p if over else 1 - p, 4); r["total_mercado"] = tot
         if ev["state"] == "pre": r["nota"] = "aun no empieza: total de mercado pregame"
         return r
     # spread / ml: el equipo de la pierna es g['team']
@@ -80,6 +90,12 @@ def _leg(g: dict, ev: dict) -> dict:
     if sp is None:
         r["p"] = None; r["nota"] = "sin linea de mercado para este juego"; return r
     mean_h = -sp; mean_t = mean_h if team_is_home else -mean_h
+    late = L.late_final_margins(cm_home, f, mean_h, float(ev.get("sgn") or 0.0), float(ev["yl"]), float(ev.get("down") or 1.0), league="college-football") \
+        if ev["state"] == "in" and ev.get("yl") is not None else None
+    if late is not None:           # ultimos 18 min sin linea en vivo: margenes finales de las 500 jugadas historicas mas parecidas (discreto como el marcador real)
+        mt = (late if team_is_home else -late) + hc
+        r["p"] = round(float((mt > 0).mean() + 0.5 * (mt == 0).mean()), 4); r["fuente"] = "pregame + 500 vecinos historicos de final de partido (sin linea en vivo)"
+        return r
     if ev["state"] == "in" and STATE and ev.get("yl") is not None:   # sin linea en vivo: modelo de estado de college (pbp ESPN 2023-25; ver data/cfb_live_state.json)
         m_h, sd = L.state_mean_sd(cm_home, f, mean_h, float(ev.get("total") or 55.0), float(ev.get("sgn") or 0.0), float(ev["yl"]), params=STATE)
         mean_t = m_h if team_is_home else -m_h
