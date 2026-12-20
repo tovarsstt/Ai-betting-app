@@ -149,3 +149,18 @@ def test_a_regular_starters_history_keeps_every_game():
     logs = _qb([35, 33, 30, 34, 32, 8, 31, 36], [260, 240, 250, 255, 245, 40, 230, 270])     # one early exit (8 attempts) inside a regular run
     vals, vol6 = D.player_history(logs, "qb", "passY")
     assert vals == [270.0, 230.0, 40.0, 245.0, 255.0, 250.0, 240.0, 260.0] and D.is_regular("passY", vol6)
+
+
+def test_a_running_backs_receiving_yards_use_the_rb_model_not_the_wr_te_one():
+    assert D.stat_for("receiving_yards", "RB") == "rbRecY"
+    assert D.stat_for("receiving_yards", "WR") == "recY" and D.stat_for("receiving_yards", "TE") == "recY"
+    assert D.stat_for("rushing_yards", "RB") == "rushY" and D.stat_for("passing_yards", "QB") == "passY"
+    assert D.stat_for("receptions", "WR") is None
+
+
+def test_the_rb_receiving_model_is_fitted_on_running_backs():
+    logs = _logs(n_players=40)
+    logs.loc[logs.player_id.isin([f"p{i}" for i in range(20)]), "position"] = "RB"
+    m = D.fit(logs)
+    assert m["rbRecY"]["n"] == len(D.build_base(logs, "rbRecY")) > 0 and m["recY"]["n"] == len(D.build_base(logs, "recY"))
+    assert D.is_regular("rbRecY", 3.0) and not D.is_regular("rbRecY", 2.0)

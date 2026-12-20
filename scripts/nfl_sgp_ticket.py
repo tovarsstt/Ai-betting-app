@@ -134,7 +134,7 @@ def anchor_to_market(M: np.ndarray, T: np.ndarray, home_spread: float, total: fl
 def _live_pred(pl: dict, stat_name: str, live: dict, home: str, logs: pd.DataFrame) -> float | None:
     """Pregame per-player prediction (nfl_prop_direct) for a live yardage leg; None when the stat is not modelled, the player is not a regular, or there is no pregame line."""
     import nfl_prop_direct as D
-    stat, pre = _LIVE_STAT.get(stat_name), live.get("pregame")
+    stat, pre = D.stat_for(stat_name, pl.get("pos")), live.get("pregame")
     if not stat or not pre or not pl.get("pid"):
         return None
     vals, vol6 = D.player_history(logs, pl["pid"], stat)
@@ -232,13 +232,12 @@ def anchor_marginals(st: dict, pmap: dict, legs: list, margin_mean: float, total
     if os.environ.get("NFL_PROP_DIRECT", "1") == "0":
         return st, {}
     model, out, info = D.load(), dict(st), {}
-    stat_of = {"receiving_yards": "recY", "rushing_yards": "rushY", "passing_yards": "passY"}
     for lg in legs:
         key = lg.get("_key")
         pl = pmap.get(key) if key else None
         if lg["kind"] != "prop" or pl is None or pl["stat"] != "val" or lg.get("_skip"):
             continue
-        stat = stat_of.get(key.split("|")[1])
+        stat = D.stat_for(key.split("|")[1], pl.get("pos"))
         mu = margin_mean if pl["team"] == home else -margin_mean
         f = (factors or {}).get(key, 1.0)                                  # teammates Out/Doubtful: P(f * yards > line)
         vals, vol6 = D.player_history(logs, pl["pid"], stat) if stat else ([], 0.0)

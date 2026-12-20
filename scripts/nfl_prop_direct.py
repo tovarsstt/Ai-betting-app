@@ -20,8 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "data" / "nfl_player_logs.parquet"
 MODEL = ROOT / "data" / "nfl_prop_direct.json"
 # stat -> (columna, columna de volumen, volumen medio minimo de los ultimos 6 juegos para ser "regular" ANTES del partido)
-STATS = {"recY": ("receiving_yards", "targets", 4), "rushY": ("rushing_yards", "carries", 8), "passY": ("passing_yards", "attempts", 20)}
-POS = {"recY": ["WR", "TE"], "rushY": ["RB"], "passY": ["QB"]}
+STATS = {"recY": ("receiving_yards", "targets", 4), "rushY": ("rushing_yards", "carries", 8), "passY": ("passing_yards", "attempts", 20), "rbRecY": ("receiving_yards", "targets", 3)}
+POS = {"recY": ["WR", "TE"], "rushY": ["RB"], "passY": ["QB"], "rbRecY": ["RB"]}
 MIN_GAMES, WINDOW, RECENT, VOL_WINDOW = 4, 17, 5, 6
 # A QB who is not regular by his last 6 games (cameos) is projected from his past starts (>= 15 attempts). Out of sample 2025-26, 55 such starters:
 # mean error 83 -> 66 yards, pinball 31.0 -> 23.6, mean prediction 146 -> 190 against 199 real. Regular starters stay on every game (doing the same for them was a wash).
@@ -57,6 +57,14 @@ def player_history(logs: pd.DataFrame, player_id: str, stat: str) -> tuple[list,
     if stat == "passY" and len(g) and not is_regular(stat, float(g[vol].fillna(0).head(VOL_WINDOW).mean())):
         g = g[g[vol].fillna(0) >= START_ATTEMPTS]          # backup turned starter: a passing line is posted only when he starts, so his relief cameos say nothing
     return [float(v) for v in g[col].fillna(0).head(WINDOW)], float(g[vol].fillna(0).head(VOL_WINDOW).mean()) if len(g) else 0.0
+
+
+def stat_for(col: str, pos: str | None) -> str | None:
+    """Model key for a yardage column and the player's position. A RB's receiving yards have their own model: the WR/TE one overpredicted them
+    (out of sample 2025-26, RBs with 4+ targets: mean 33.1 predicted vs 29.2 real, P(over) 57% vs 47% real; log-loss on book-like lines 0.678 -> 0.641)."""
+    if col == "receiving_yards":
+        return "rbRecY" if pos == "RB" else "recY"
+    return {"rushing_yards": "rushY", "passing_yards": "passY"}.get(col)
 
 
 def is_regular(stat: str, vol6: float) -> bool:
