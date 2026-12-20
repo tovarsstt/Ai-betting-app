@@ -25,7 +25,13 @@
   "soccer_spain_la_liga": "SP1",
   "soccer_italy_serie_a": "I1",
   "soccer_germany_bundesliga": "D1",
-  "soccer_france_ligue_one": "F1"
+  "soccer_france_ligue_one": "F1",
+  "Premier League": "E0",
+  "Championship": "E1",
+  "La Liga": "SP1",
+  "Serie A": "I1",
+  "Bundesliga": "D1",
+  "Ligue 1": "F1"
  },
  "total": {
   "a": {

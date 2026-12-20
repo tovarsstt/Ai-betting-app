@@ -45,7 +45,7 @@ def test_prices_fall_back_row_by_row():
 
 
 def test_match_form_resolves_teams_and_referee(monkeypatch):
-    monkeypatch.setattr(lf, "league_frame", lambda code: _frame())
+    monkeypatch.setattr(lf, "league_frame", lambda code, **k: _frame())
     f = lf.match_form("E0", "Arsenal", "Liverpool FC", referee="Michael Oliver")
     assert f is not None and f["home"] == "Arsenal" and f["away"] == "Liverpool" and f["referee"] == "M Oliver"
     assert lf.match_form("E0", "Arsenal", "Nobody") is None
@@ -76,7 +76,7 @@ def test_endpoints_use_league_form_when_available(monkeypatch):
     import edge_api
     form = {k: 0.0 for k in lf.FEATURES} | {"lg_hy": math.log(1.9), "lg_ay": math.log(2.1), "league": "E0", "home": "Arsenal", "away": "Chelsea",
                                             "referee": None, "matches_seen": 500}
-    monkeypatch.setattr(lf, "match_form", lambda code, h, a, referee=None: form)
+    monkeypatch.setattr(lf, "match_form", lambda code, h, a, referee=None, fetch=True: form)
     c = TestClient(edge_api.app)
     fb = c.post("/full-board", json={"home_team": "Arsenal", "away_team": "Chelsea", "home_odds": 2.0, "draw_odds": 3.6, "away_odds": 3.9, "league": "E0"}).json()
     assert fb["cards"]["expected_yellow_cards"] > 3 and fb["corners_proxy"]["form"] is True
@@ -86,3 +86,28 @@ def test_endpoints_use_league_form_when_available(monkeypatch):
     off = c.post("/full-board", json={"home_odds": 2.0, "draw_odds": 3.6, "away_odds": 3.9, "league": "E0"}).json()
     assert off["cards"] is None and off["corners_proxy"]["form"] is False
     assert c.post("/full-board", json={"home_odds": 2.0, "draw_odds": 3.6, "away_odds": 3.9}).json()["cards"] is None
+
+
+def test_match_form_without_fetch_uses_only_the_cache_and_warms_it(monkeypatch):
+    calls = []
+    monkeypatch.setattr(lf, "_CACHE", {})
+    monkeypatch.setattr(lf, "_download", lambda code: calls.append(code) or _frame())
+    with pytest.raises(LookupError):                                             # nothing cached: no blocking download
+        lf.match_form("E0", "Arsenal", "Chelsea", fetch=False)
+    for t in list(lf._WARMING.values()):
+        t.join(5)
+    assert calls == ["E0"]
+    f = lf.match_form("E0", "Arsenal", "Chelsea", fetch=False)                 # warmed in the background
+    assert f is not None and f["home"] == "Arsenal"
+    assert calls == ["E0"]
+
+
+def test_predict_soccer_infers_the_club_league_and_never_blocks(monkeypatch):
+    from fastapi.testclient import TestClient
+    import edge_api
+    seen = []
+    monkeypatch.setattr(lf, "match_form", lambda code, h, a, referee=None, fetch=True: seen.append((code, fetch)) or None)
+    with TestClient(edge_api.app) as c:
+        r = c.post("/predict-soccer", json={"home_team": "Arsenal", "away_team": "Chelsea", "home_odds": -110, "draw_odds": 240, "away_odds": 290}).json()
+    assert seen == [("E0", False)]                 # league inferred from the club ratings, cache only
+    assert r["markets"]["corners"]["league"] == "E0"

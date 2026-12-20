@@ -13,6 +13,7 @@ import datetime as dt
 import io
 import json
 import math
+import threading
 import time
 import urllib.request
 from pathlib import Path
@@ -25,6 +26,7 @@ PRIOR_HY, PRIOR_AY, PRIOR_N = 1.85, 2.1, 20
 FEATURES = ["lg_hy", "lg_ay", "ref", "h_card_for", "h_card_drawn", "a_card_for", "a_card_drawn",
             "h_corner_for", "h_corner_against", "a_corner_for", "a_corner_against"]
 _CACHE: dict = {}
+_WARMING: dict = {}
 _CORNERS = Path(__file__).resolve().parent.parent / "data" / "soccer" / "corners_model.json"
 
 
@@ -122,11 +124,35 @@ def _seasons(today: dt.date | None = None) -> tuple[str, str]:
     return f"{y % 100:02d}{(y + 1) % 100:02d}", f"{(y - 1) % 100:02d}{y % 100:02d}"
 
 
-def league_frame(code: str, ttl: int = 6 * 3600) -> pd.DataFrame:
-    """Temporada anterior + en curso de football-data.co.uk, en orden de fecha (cache de 6 horas)."""
+def league_frame(code: str, ttl: int = 6 * 3600, fetch: bool = True) -> pd.DataFrame:
+    """Temporada anterior + en curso de football-data.co.uk, en orden de fecha (cache de 6 horas).
+    fetch=False: solo la cache; si no esta, la baja en segundo plano para la proxima consulta y levanta LookupError (no bloquea)."""
     hit = _CACHE.get(code)
     if hit and time.time() - hit[0] < ttl:
         return hit[1]
+    if not fetch:
+        _warm(code)
+        raise LookupError("not cached yet, downloading in the background for the next request")
+    d = _download(code)
+    _CACHE[code] = (time.time(), d)
+    return d
+
+
+def _warm(code: str) -> None:
+    t = _WARMING.get(code)
+    if t is not None and t.is_alive():
+        return
+
+    def run():
+        try:
+            _CACHE[code] = (time.time(), _download(code))
+        except Exception:                      # offline: the next request tries again
+            pass
+    _WARMING[code] = threading.Thread(target=run, daemon=True)
+    _WARMING[code].start()
+
+
+def _download(code: str) -> pd.DataFrame:
     cur, prev = _seasons()
     frames = []
     for season in (prev, cur):
@@ -140,15 +166,14 @@ def league_frame(code: str, ttl: int = 6 * 3600) -> pd.DataFrame:
         raise RuntimeError(f"sin datos de football-data para {code}")
     d = pd.concat(frames, ignore_index=True)
     d["Date"] = pd.to_datetime(d.Date, dayfirst=True, errors="coerce")
-    d = d.dropna(subset=["Date", "HomeTeam", "AwayTeam"]).sort_values("Date", kind="stable").reset_index(drop=True)
-    _CACHE[code] = (time.time(), d)
-    return d
+    return d.dropna(subset=["Date", "HomeTeam", "AwayTeam"]).sort_values("Date", kind="stable").reset_index(drop=True)
 
 
-def match_form(code: str, home: str, away: str, referee: str | None = None) -> dict | None:
-    """Features de un partido por jugar (mismas que en el ajuste) o None si un equipo no se encuentra con certeza."""
+def match_form(code: str, home: str, away: str, referee: str | None = None, fetch: bool = True) -> dict | None:
+    """Features de un partido por jugar (mismas que en el ajuste) o None si un equipo no se encuentra con certeza.
+    fetch=False: solo cache (LookupError si aun no esta)."""
     import soccer_profile as sp
-    d = league_frame(code)
+    d = league_frame(code, fetch=fetch)
     h, a = sp.find_team(d, home), sp.find_team(d, away)
     if not h or not a:
         return None

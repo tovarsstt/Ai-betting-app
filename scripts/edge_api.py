@@ -1699,7 +1699,8 @@ def predict_soccer(req: SoccerMarketReq):
     rho_used = sm.ANCHORED_RHO if (calibrated and req.rho == sm.DEFAULT_RHO) else req.rho       # lambdas del mercado -> rho medido (-0.06), no el generico (-0.13)
     live_mat = calibrated and req.rho == sm.DEFAULT_RHO      # lambdas del mercado -> matriz del modelo en vivo al minuto 0 (ver sm.live_score_matrix)
     matrix = sm.live_score_matrix(lh, la) if live_mat else sm.score_matrix(lh, la, rho=rho_used)
-    _form, _ = _league_form(req.league, req.home_team, req.away_team, req.referee)
+    _lg = req.league or _infer_league(req.home_team, req.away_team)
+    _form, _ = _league_form(_lg, req.home_team, req.away_team, req.referee, fetch=bool(req.league))
     book = sm.derive_markets(matrix)
     market_odds = sm.MarketOdds(
         home=req.home_odds, draw=req.draw_odds, away=req.away_odds,
@@ -1810,7 +1811,7 @@ def predict_soccer(req: SoccerMarketReq):
                        for ln, v in book.over_under.items()},
             "btts": {"yes": round(book.btts_yes, 4), "no": round(book.btts_no, 4)},
             "expected_total_goals": round(book.expected_total_goals, 3),
-            "corners": sm.estimate_corners(lh, la, league=req.league, form=_form),
+            "corners": sm.estimate_corners(lh, la, league=_lg, form=_form),
             "cards": sm.estimate_cards(lh, la, _form),
             "correct_score": book.correct_score,
         },
@@ -2189,8 +2190,20 @@ def _d2a(d: float) -> float:
     return (d - 1) * 100 if d >= 2 else -100 / (d - 1)
 
 
-def _league_form(league: Optional[str], home: str, away: str, referee: Optional[str] = None) -> tuple[Optional[dict], str]:
-    """football-data form of the league (soccer_league_form.match_form) for corners and cards -> (form or None, why not)."""
+def _infer_league(home: str, away: str) -> Optional[str]:
+    """Domestic league from the club ratings when both teams resolve to it (cups and 'Europe' pools skipped)."""
+    aliases = sm._corners_model()["aliases"]
+    for name, data in (CLUB_SOCCER_RATINGS.get("leagues") or {}).items():
+        teams = data.get("teams", {})
+        if name in aliases and resolve_club(home, teams) and resolve_club(away, teams):
+            return name
+    return None
+
+
+def _league_form(league: Optional[str], home: str, away: str, referee: Optional[str] = None,
+                 fetch: bool = True) -> tuple[Optional[dict], str]:
+    """football-data form of the league (soccer_league_form.match_form) for corners and cards -> (form or None, why not).
+    fetch=False (league inferred, not asked for): cache only, so the main board never waits on football-data."""
     if not league:
         return None, "no league given (pass league: E0, E1, SP1, I1, D1, F1 or the Odds API key)"
     code = sm._corners_model()["aliases"].get(league, league)
@@ -2198,7 +2211,9 @@ def _league_form(league: Optional[str], home: str, away: str, referee: Optional[
         return None, f"league {league} has no football-data model"
     try:
         import soccer_league_form as _lf
-        form = _lf.match_form(code, home, away, referee)
+        form = _lf.match_form(code, home, away, referee, fetch=fetch)
+    except LookupError as e:                     # cache only and not cached yet
+        return None, f"football-data for {code}: {e}"
     except Exception as e:                       # football-data offline or malformed: corners fall back to the base model
         return None, f"football-data unavailable for {code}: {type(e).__name__}"
     return (form, "ok") if form else (None, f"team not found with certainty in {code} football-data")
@@ -2260,7 +2275,8 @@ def full_board(req: FullBoardReq):
     b = sm.derive_markets(mat)
     P = lambda c: round(sum(mat[h][a] for h in range(N) for a in range(M) if c(h, a)), 4)
     _r = (lambda p, side: 1.0) if live else _h2_ratio        # la matriz en vivo ya acierta 'gana por 2+' (22.0% vs 21.7% real); la razon era para Dixon-Coles
-    _form, _form_why = _league_form(req.league, req.home_team, req.away_team, req.referee)
+    _lg = req.league or _infer_league(req.home_team, req.away_team)
+    _form, _form_why = _league_form(_lg, req.home_team, req.away_team, req.referee, fetch=bool(req.league))
     _hm1 = min(0.999, P(lambda h, a: h - a > 1) * _r(b.home_win, "home"))        # gana por 2+ (local), calibrado con datos reales
     _am1 = min(0.999, P(lambda h, a: a - h > 1) * _r(b.away_win, "away"))
     return {
@@ -2278,7 +2294,7 @@ def full_board(req: FullBoardReq):
             "handicap": {"home_-1": round(_hm1, 4), "home_+1": P(lambda h, a: h - a > -1),
                          "away_-1": round(_am1, 4), "away_+1": P(lambda h, a: a - h > -1)},
         },
-        "corners_proxy": sm.estimate_corners(lh, la, league=req.league, form=_form),
+        "corners_proxy": sm.estimate_corners(lh, la, league=_lg, form=_form),
         "cards": sm.estimate_cards(lh, la, _form),
         "fair_odds": _to_fair({
             "1x2": {"home": b.home_win, "draw": b.draw, "away": b.away_win},
