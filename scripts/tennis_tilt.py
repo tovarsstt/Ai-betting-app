@@ -33,7 +33,7 @@ def tilt_weights(r, p_a: float, tour: str, bo: int = 3, offset: float = 0.0):
     fs, os_ = (sa[:, 0], sa[:, 1]) if fav_is_a else (sa[:, 1], sa[:, 0])
     cat = np.where((fs == 2) & (os_ == 0), 0, np.where((fs == 2) & (os_ == 1), 1, np.where((os_ == 2) & (fs == 1), 2, 3)))     # 2-0, 2-1, 1-2, 0-2 (favorito primero)
     w = np.full(n, 1.0 / n)
-    for _ in range(14):
+    for _ in range(50):          # IPF convergence: 14 left the total-games marginal off by >1pp for some pairs (e.g. Svitolina/Li); 50 gets it under 0.1pp, still trivial cost
         for sign, p_side, tgt in side_tgt:                                      # paso 1: margen por lado
             sel = (mfav * sign) > 0
             cur = np.bincount(mfav[sel] + 40, weights=w[sel], minlength=81)
