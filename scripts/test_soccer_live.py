@@ -15,14 +15,40 @@ class TestLiveProbs(unittest.TestCase):
 
     def test_minute_zero_equals_prematch(self):
         live = live_probs(LAM_H, LAM_A, minute=0, score_home=0, score_away=0)
-        # full lambdas, no goals: this IS the pre-match matrix
+        # full lambdas, no goals: the pre-match match; the score effect adds ~1% goals (trailing sides push)
         self.assertGreater(live["away"], live["home"])
-        self.assertAlmostEqual(live["exp_goals_remaining"], LAM_H + LAM_A, places=9)
+        self.assertAlmostEqual(live["exp_goals_remaining"], LAM_H + LAM_A, delta=0.03 * (LAM_H + LAM_A))
 
     def test_full_time_collapses_to_score(self):
-        p = live_probs(LAM_H, LAM_A, minute=REGULATION_MIN + STOPPAGE_MIN, score_home=0, score_away=1)
+        # the whistle comes after the added time: 90'+10' leaves nothing (ESPN 2021-26: 99% of added-time goals by +9)
+        p = live_probs(LAM_H, LAM_A, minute=REGULATION_MIN, score_home=0, score_away=1, added=10)
         self.assertAlmostEqual(p["away"], 1.0, places=6)
         self.assertAlmostEqual(p["over_2_5"], 0.0, places=6)
+
+    def test_minute_past_90_is_added_time_not_the_end(self):
+        # minute 95 used to mean full time; 90'+5' still has about a quarter of the added-time goals to come
+        p = live_probs(LAM_H, LAM_A, minute=REGULATION_MIN + STOPPAGE_MIN, score_home=0, score_away=1)
+        self.assertLess(p["away"], 0.995)
+        self.assertGreater(p["away"], 0.97)
+
+    def test_second_half_carries_more_goals(self):
+        # 2021-26: 54.7% of goals after half time (a flat clock said 50/95 = 52.6%)
+        ht = live_probs(LAM_H, LAM_A, minute=45, score_home=0, score_away=0, added=10)
+        self.assertGreater(ht["frac_left"], 0.53)
+        self.assertLess(ht["frac_left"], 0.57)
+
+    def test_trailing_side_pushes_and_leader_sits(self):
+        from soccer_live import remaining_goal_matrix
+        import numpy as np
+        G = np.array(remaining_goal_matrix(1.4, 1.4, 60, 0, 1))
+        k = np.arange(G.shape[0])
+        e_home, e_away = float((G.sum(1) * k).sum()), float((G.sum(0) * k).sum())
+        self.assertGreater(e_home, 1.08 * e_away)       # fitted: trailing by one x1.12, leading by one x0.96
+
+    def test_red_card_moves_the_goals(self):
+        base = live_probs(1.4, 1.4, minute=30, score_home=0, score_away=0)
+        red = live_probs(1.4, 1.4, minute=30, score_home=0, score_away=0, red_home=1)
+        self.assertGreater(red["away"], base["away"] + 0.1)   # a man down: x0.54 for, x1.66 against
 
     def test_leader_prob_grows_as_clock_burns(self):
         early = live_probs(LAM_H, LAM_A, minute=20, score_home=0, score_away=1)
@@ -183,9 +209,11 @@ class TestEverLeads(unittest.TestCase):
 
 class TestLambdasFromMarket(unittest.TestCase):
     def test_recovers_known_lambdas(self):
-        from soccer_live import lambdas_from_market, live_probs
-        target = live_probs(1.6, 1.1, 0, 0, 0)
-        lam_h, lam_a = lambdas_from_market(target["home"], target["draw"], target["away"])
+        from soccer_live import lambdas_from_market, _poisson_pmf
+        # kickoff 1X2 of independent Poisson(1.6) x Poisson(1.1): the definition lambdas_from_market inverts
+        ph, pa = _poisson_pmf(1.6, 12), _poisson_pmf(1.1, 12)
+        h = sum(ph[i] * pa[j] for i in range(13) for j in range(13) if i > j); d = sum(ph[i] * pa[i] for i in range(13)); m = sum(ph) * sum(pa)
+        lam_h, lam_a = lambdas_from_market(h / m, d / m, 1 - (h + d) / m)
         self.assertAlmostEqual(lam_h, 1.6, delta=0.08)
         self.assertAlmostEqual(lam_a, 1.1, delta=0.08)
 
@@ -193,3 +221,63 @@ class TestLambdasFromMarket(unittest.TestCase):
         from soccer_live import lambdas_from_market
         with self.assertRaises(ValueError):
             lambdas_from_market(0.5, 0.5, 0.5)
+
+
+class TestTotalPmfFollowsTheLiveModel(unittest.TestCase):
+    def test_total_and_margin_pmfs_match_live_probs(self):
+        from soccer_live import total_pmf
+        p = live_probs(1.3, 1.1, minute=70, score_home=1, score_away=0, red_away=1)
+        totals, margins = total_pmf(1.3, 1.1, 70, 1, 0, red_away=1)
+        self.assertAlmostEqual(sum(v for k, v in totals.items() if k > 2.5), p["over_2_5"], places=6)
+        self.assertAlmostEqual(sum(v for k, v in margins.items() if k > 0), p["home"], places=6)
+
+    def test_tempo_scales_the_remaining_goals(self):
+        from soccer_live import total_pmf
+        cold, _ = total_pmf(1.3, 1.1, 60, 0, 0)
+        hot, _ = total_pmf(1.3, 1.1, 60, 0, 0, tempo_mult=1.4)
+        mean = lambda d: sum(k * v for k, v in d.items()) / sum(d.values())
+        self.assertGreater(mean(hot), mean(cold) * 1.3)
+
+
+class TestFetchLiveState(unittest.TestCase):
+    def _board(self, clock, status="STATUS_SECOND_HALF", details=()):
+        return {"events": [{"id": "1", "name": "Chelsea at Arsenal", "status": {"displayClock": clock, "type": {"name": status, "description": "x"}},
+                            "competitions": [{"competitors": [{"homeAway": "home", "score": "1", "team": {"id": "359"}},
+                                                              {"homeAway": "away", "score": "0", "team": {"id": "363"}}],
+                                              "details": list(details)}]}]}
+
+    def _fetch(self, board):
+        import io, json as _j, urllib.request
+        from unittest import mock
+        import soccer_live as S
+        pages = lambda req, **k: io.BytesIO(_j.dumps(board if "scoreboard" in req.full_url else {}).encode())
+        with mock.patch.object(urllib.request, "urlopen", pages):
+            return S.fetch_live_state("Premier League", "Arsenal")
+
+    def test_added_time_and_red_cards_are_read(self):
+        red = {"redCard": True, "team": {"id": "363"}, "clock": {"displayValue": "70'"}}
+        st = self._fetch(self._board("90'+3'", details=[red]))
+        self.assertEqual((st["minute"], st["added"], st["red_home"], st["red_away"]), (90, 3.0, 0, 1))
+
+    def test_half_time_means_the_first_half_added_time_is_gone(self):
+        st = self._fetch(self._board("45'", status="STATUS_HALFTIME"))
+        self.assertEqual((st["minute"], st["added"]), (45, 10.0))
+
+
+class TestBuildSoccerLiveModel(unittest.TestCase):
+    def test_espn_clock_maps_onto_the_model_axis(self):
+        from build_soccer_live_model import goal_pos
+        self.assertAlmostEqual(goal_pos(203, "4'"), 203 / 60)
+        self.assertAlmostEqual(goal_pos(2700, "45'+2'"), 45.2)       # first-half added time
+        self.assertAlmostEqual(goal_pos(2705, "46'"), 46 + 5 / 60)    # second half starts at 46 on the axis
+        self.assertAlmostEqual(goal_pos(5400, "90'+5'"), 91.5)
+
+    def test_segments_carry_the_score_and_the_red_cards(self):
+        from build_soccer_live_model import match_rows
+        rows = match_rows([(10.0, "h"), (60.0, "a")], [(30.0, "a")], 1.5, 1.0)
+        # segments: 0-10 (home goal), 10-30 (red away), 30-60 (away goal), 60-92 (end); two rows each
+        self.assertEqual(len(rows), 8)
+        lam, ex, dif, red, goal, b = rows[4]                           # home side, 30-60: up 1, away down to ten
+        self.assertEqual((lam, dif, red, goal), (1.5, 1, 1, 0))
+        self.assertAlmostEqual(ex.sum(), 30.0)                         # axis 30-45, the first-half added time (1), 46-60
+        self.assertEqual(rows[5][4], 1)                                # the away goal closes it

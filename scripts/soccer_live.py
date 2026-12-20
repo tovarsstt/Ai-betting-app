@@ -1,9 +1,13 @@
-"""Live in-play soccer pricing: time-decayed Poisson offset by the current score.
+"""Live in-play soccer pricing: remaining goals from the pre-match lambdas, offset by the current score.
 
 Implements the LIVE / IN-PLAY DISCIPLINE from skills/betting/soccer_skill.md:
-the pre-match model expires at kickoff; the only honest live fair price is
-remaining-lambda = pre-match lambda x (minutes left / total), rebuild the score
-matrix and offset by the current score. Analytic (no Monte Carlo needed).
+the pre-match model expires at kickoff; the live fair price comes from the
+remaining part of the pre-match lambdas. The remaining part follows
+data/soccer/live_model.json (fitted on 11,088 matches 2021-26, see its note):
+goals by stretch of the match (first minutes slow, added time of each half a
+stretch of its own), the trailing side scores more and the leader less, and a
+red card moves the rates. Exact forward recursion over the score grid
+(no Monte Carlo). Out of sample it beats the flat clock at every minute.
 
 Usage:
     from soccer_live import lambdas_from_ratings, live_probs
@@ -16,12 +20,78 @@ import json
 import math
 import os
 
+import numpy as np
+
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 CLUB_RATINGS = os.path.join(DATA_DIR, "soccer", "club_ratings.json")
 
 REGULATION_MIN = 90
-STOPPAGE_MIN = 5  # FIFA-era average added time, both halves combined effect
+STOPPAGE_MIN = 5  # FIFA-era average added time, both halves combined effect (ever_leads_prob)
 MAX_GOALS = 12
+LIVE_MODEL = os.path.join(DATA_DIR, "soccer", "live_model.json")
+STEP_MIN = 0.5
+_LM: dict | None = None
+
+
+def _live_model() -> dict:
+    global _LM
+    if _LM is None:
+        with open(LIVE_MODEL) as f:
+            _LM = json.load(f)
+    return _LM
+
+
+def _axis_pos(minute: int, added: float | None = None) -> float:
+    """Clock -> model axis (1st half 0-45, its added time 45-46, 2nd half 46-91, its added time 91-92).
+    minute 45 or 90 with `added` minutes into the added time; a minute past 90 without `added` is read as added time."""
+    if added is None and minute > REGULATION_MIN:
+        minute, added = REGULATION_MIN, minute - REGULATION_MIN
+    if added and minute in (45, REGULATION_MIN):
+        cdf = _live_model()["stoppage_cdf_1h" if minute == 45 else "stoppage_cdf_2h"]
+        x = min(max(added - 0.5, 0.0), 10.0)                 # displayed +k = k-th minute of added time
+        k = int(x)
+        share = 1.0 if added >= 10 else cdf[k] + (cdf[min(k + 1, 10)] - cdf[k]) * (x - k)
+        return (45.0 if minute == 45 else 91.0) + min(share, 1.0)
+    return float(minute) if minute <= 45 else float(minute) + 1.0
+
+
+def remaining_share(minute: int, added: float | None = None) -> float:
+    """Share of a match's goals still to come at this clock (level score, 11 v 11)."""
+    t, out = _axis_pos(minute, added), 0.0
+    for (lo, hi), wb in zip(_live_model()["edges"], _live_model()["w"]):
+        out += wb * max(0.0, hi - max(t, lo)) / (hi - lo)
+    return out
+
+
+def remaining_goal_matrix(
+    lam_home_full: float, lam_away_full: float, minute: int, score_home: int, score_away: int,
+    added: float | None = None, red_home: int = 0, red_away: int = 0, tempo_mult: float = 1.0,
+) -> list[list[float]]:
+    """P(home scores i MORE, away j MORE) from this clock to the final whistle. The rate of each side moves
+    with the score (diff clipped at +-2) and with the red cards already shown; exact recursion in 0.5 min steps."""
+    M = _live_model()
+    sm = {int(k): v for k, v in M["score_mult"].items()}
+    rm = {int(k): v for k, v in M["red_mult"].items()} | {0: 1.0}
+    K = MAX_GOALS + 1
+    I, J = np.meshgrid(np.arange(K), np.arange(K), indexing="ij")
+    dif = np.clip(score_home + I - score_away - J, -2, 2)
+    rate_h = lam_home_full * tempo_mult * rm[max(-1, min(1, red_away - red_home))] * np.vectorize(sm.get)(dif)
+    rate_a = lam_away_full * tempo_mult * rm[max(-1, min(1, red_home - red_away))] * np.vectorize(sm.get)(-dif)
+    G = np.zeros((K, K))
+    G[0, 0] = 1.0
+    t = _axis_pos(minute, added)
+    for (lo, hi), wb in zip(M["edges"], M["w"]):
+        t = max(t, lo)
+        while t < hi - 1e-9:
+            dt = min(STEP_MIN, hi - t)
+            ph = 1.0 - np.exp(-rate_h * wb / (hi - lo) * dt)
+            pa = 1.0 - np.exp(-rate_a * wb / (hi - lo) * dt)
+            N = G * (1 - ph) * (1 - pa)
+            N[1:, :] += (G * ph * (1 - pa))[:-1, :]
+            N[:, 1:] += (G * (1 - ph) * pa)[:, :-1]
+            N[1:, 1:] += (G * ph * pa)[:-1, :-1]
+            G, t = N, t + dt
+    return G.tolist()
 
 
 def lambdas_from_ratings(league: str, home: str, away: str) -> tuple[float, float]:
@@ -58,27 +128,25 @@ def live_probs(
     minute: int,
     score_home: int,
     score_away: int,
-    stoppage_min: int = STOPPAGE_MIN,
+    added: float | None = None,
+    red_home: int = 0,
+    red_away: int = 0,
 ) -> dict[str, float]:
-    """Full-time market probabilities conditioned on the live state."""
+    """Full-time market probabilities conditioned on the live state (clock, score, red cards)."""
     if minute < 0 or score_home < 0 or score_away < 0:
         raise ValueError("minute and scores must be non-negative")
-    total = REGULATION_MIN + stoppage_min
-    frac_left = max(0.0, (total - minute) / total)
-    lam_h = lam_home_full * frac_left
-    lam_a = lam_away_full * frac_left
-
-    pmf_h = _poisson_pmf(lam_h, MAX_GOALS)
-    pmf_a = _poisson_pmf(lam_a, MAX_GOALS)
+    G = remaining_goal_matrix(lam_home_full, lam_away_full, minute, score_home, score_away, added, red_home, red_away)
+    frac_left = remaining_share(minute, added)
 
     p_home = p_draw = p_away = 0.0
+    exp_rem = 0.0
     p_away_m15 = 0.0  # away -1.5 handicap
     p_home_m15 = 0.0
     over = {1.5: 0.0, 2.5: 0.0, 3.5: 0.0}
     p_btts = 0.0
-    for i, ph in enumerate(pmf_h):
-        for j, pa in enumerate(pmf_a):
-            p = ph * pa
+    for i, row in enumerate(G):
+        for j, p in enumerate(row):
+            exp_rem += (i + j) * p
             gh, ga = score_home + i, score_away + j
             if gh > ga:
                 p_home += p
@@ -118,7 +186,7 @@ def live_probs(
         "under_2_5": max(0.0, 1.0 - over[2.5] / mass),
         "under_3_5": max(0.0, 1.0 - over[3.5] / mass),
         "btts": min(1.0, p_btts / mass),
-        "exp_goals_remaining": lam_h + lam_a,
+        "exp_goals_remaining": exp_rem / mass,
         "minute": float(minute),
         "frac_left": frac_left,
     }
@@ -183,17 +251,18 @@ def total_pmf(
     score_home: int,
     score_away: int,
     tempo_mult: float = 1.0,
-    stoppage_min: int = STOPPAGE_MIN,
+    added: float | None = None,
+    red_home: int = 0,
+    red_away: int = 0,
 ) -> tuple[dict[int, float], dict[int, float]]:
-    """(total-goals pmf, home-minus-away margin pmf) conditioned on live state."""
-    frac_left = max(0.0, (REGULATION_MIN + stoppage_min - minute) / (REGULATION_MIN + stoppage_min))
-    pmf_h = _poisson_pmf(lam_home_full * frac_left * tempo_mult, MAX_GOALS)
-    pmf_a = _poisson_pmf(lam_away_full * frac_left * tempo_mult, MAX_GOALS)
+    """(total-goals pmf, home-minus-away margin pmf) conditioned on live state (same model as live_probs, rates x tempo_mult)."""
+    G = remaining_goal_matrix(lam_home_full, lam_away_full, minute, score_home, score_away, added, red_home, red_away, tempo_mult)
+    mass = sum(map(sum, G))
     totals: dict[int, float] = {}
     margins: dict[int, float] = {}
-    for i, ph in enumerate(pmf_h):
-        for j, pa in enumerate(pmf_a):
-            p = ph * pa
+    for i, row in enumerate(G):
+        for j, p in enumerate(row):
+            p /= mass
             gh, ga = score_home + i, score_away + j
             totals[gh + ga] = totals.get(gh + ga, 0.0) + p
             margins[gh - ga] = margins.get(gh - ga, 0.0) + p
@@ -274,8 +343,12 @@ def lambdas_from_market(p_home: float, p_draw: float, p_away: float) -> tuple[fl
         raise ValueError(f"probs must be devigged and sum to 1 (got {total:.3f})")
 
     def probs(lh: float, la: float) -> tuple[float, float, float]:
-        p = live_probs(lh, la, 0, 0, 0)
-        return p["home"], p["draw"], p["away"]
+        # independent Poisson at kickoff: the definition the live model's lambdas were fitted with (Pinnacle close -> lambdas)
+        ph, pa = _poisson_pmf(lh, MAX_GOALS), _poisson_pmf(la, MAX_GOALS)
+        h = sum(ph[i] * pa[j] for i in range(len(ph)) for j in range(len(pa)) if i > j)
+        d = sum(ph[i] * pa[i] for i in range(min(len(ph), len(pa))))
+        m = sum(ph) * sum(pa)
+        return h / m, d / m, (m - h - d) / m
 
     # 2-D bisection on (total goals, goal difference): both are monotone in
     # the pair, so a coarse grid + refinement converges quickly and reliably.
@@ -332,7 +405,19 @@ def fetch_live_state(league: str, team_hint: str) -> dict[str, object]:
         minute = int(clock.split("+")[0])
     except ValueError:
         minute = 0
+    try:
+        added = float(clock.split("+")[1]) if "+" in clock else None   # "90'+3'" -> 3 minutes into the added time
+    except ValueError:
+        added = None
+    if "HALFTIME" in str(ev["status"]["type"].get("name", "")).upper():
+        minute, added = 45, 10.0                                        # the first half's added time is over
     scores = {c["homeAway"]: int(c.get("score", 0) or 0) for c in comp["competitors"]}
+    side_of = {(c.get("team") or {}).get("id"): c["homeAway"] for c in comp["competitors"]}
+    reds = {"home": 0, "away": 0}
+    for d in comp.get("details") or []:
+        side = side_of.get((d.get("team") or {}).get("id"))
+        if d.get("redCard") and side:
+            reds[side] += 1
     total_sot = None
     try:
         with urllib.request.urlopen(
@@ -349,6 +434,9 @@ def fetch_live_state(league: str, team_hint: str) -> dict[str, object]:
         pass  # stats feed is best-effort; pricing works without it
     return {
         "minute": minute,
+        "added": added,
+        "red_home": reds["home"],
+        "red_away": reds["away"],
         "score_home": scores.get("home", 0),
         "score_away": scores.get("away", 0),
         "total_sot": total_sot,

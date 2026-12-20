@@ -1920,6 +1920,9 @@ class SoccerLiveReq(BaseModel):
     home: str
     away: str
     minute: Optional[int] = Field(None, ge=0, le=130)       # omitted -> auto-fetch from ESPN
+    added: Optional[float] = Field(None, ge=0, le=20)       # minutes into the added time (minute 45 or 90); omitted -> from ESPN when fetched
+    red_home: int = Field(0, ge=0, le=5)
+    red_away: int = Field(0, ge=0, le=5)
     score_home: Optional[int] = Field(None, ge=0, le=30)
     score_away: Optional[int] = Field(None, ge=0, le=30)
     tempo_mult: Optional[float] = Field(None, ge=0.3, le=3.0)  # omitted -> derived from live shots-on-target
@@ -1931,8 +1934,9 @@ class SoccerLiveReq(BaseModel):
 def soccer_live_price(req: SoccerLiveReq):
     """
     Live fair probs for a club match (soccer_skill.md in-play discipline:
-    remaining lambda = pre-match lambda x minutes left, matrix offset by the
-    current score). Prices supplied asian lines in a cold scenario and a
+    remaining goals from the pre-match lambdas by stretch of the match, with
+    score and red-card effects, see data/soccer/live_model.json; matrix offset
+    by the current score). Prices supplied asian lines in a cold scenario and a
     tempo-adjusted one (bounded run-of-play multiplier from shots-on-target).
     """
     try:
@@ -1941,6 +1945,7 @@ def soccer_live_price(req: SoccerLiveReq):
         return {"status": "NO_RATINGS", "error": str(exc)}
 
     minute, sh, sa, sot = req.minute, req.score_home, req.score_away, req.total_sot
+    added, rh, ra = req.added, req.red_home, req.red_away
     live_meta = None
     if minute is None or sh is None or sa is None:
         try:
@@ -1949,6 +1954,8 @@ def soccer_live_price(req: SoccerLiveReq):
             sh = state["score_home"] if sh is None else sh
             sa = state["score_away"] if sa is None else sa
             sot = state["total_sot"] if sot is None else sot
+            added = state.get("added") if added is None else added
+            rh, ra = max(rh, state.get("red_home", 0)), max(ra, state.get("red_away", 0))
             live_meta = {"status": state["status"], "event": state["event_name"]}
         except Exception as exc:
             return {"status": "NO_LIVE_STATE", "error": str(exc)}
@@ -1957,13 +1964,13 @@ def soccer_live_price(req: SoccerLiveReq):
     if tempo is None:
         tempo = slive.tempo_multiplier(sot, minute) if sot is not None else 1.0
 
-    probs_cold = slive.live_probs(lam_h, lam_a, minute, sh, sa)
+    probs_cold = slive.live_probs(lam_h, lam_a, minute, sh, sa, added=added, red_home=rh, red_away=ra)
     scenarios = {"cold": 1.0, "tempo": tempo}
     line_evs = []
     for ln in req.lines:
         row = {"market": ln.market, "line": ln.line, "side": ln.side, "price": ln.price}
         for name, mult in scenarios.items():
-            totals, margins = slive.total_pmf(lam_h, lam_a, minute, sh, sa, tempo_mult=mult)
+            totals, margins = slive.total_pmf(lam_h, lam_a, minute, sh, sa, tempo_mult=mult, added=added, red_home=rh, red_away=ra)
             if ln.market == "total":
                 row[f"ev_{name}"] = round(slive.asian_ev(totals, ln.line, ln.price, ln.side), 4)
             elif ln.market in ("handicap_home", "handicap_away"):
@@ -1976,7 +1983,7 @@ def soccer_live_price(req: SoccerLiveReq):
 
     return {
         "status": "OK",
-        "live": {"minute": minute, "score": f"{sh}-{sa}", "total_sot": sot, **(live_meta or {})},
+        "live": {"minute": minute, "added": added, "red_cards": f"{rh}-{ra}", "score": f"{sh}-{sa}", "total_sot": sot, **(live_meta or {})},
         "lambdas_prematch": {"home": round(lam_h, 3), "away": round(lam_a, 3)},
         "tempo_mult": round(tempo, 3),
         "probs": {k: round(v, 4) for k, v in probs_cold.items()},

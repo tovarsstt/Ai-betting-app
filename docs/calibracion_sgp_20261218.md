@@ -67,3 +67,17 @@ Datos nuevos: nflverse `injuries` 2012-2026 y `depth_charts` 2012-2024 (releases
 **Final de partido en college con vecinos historicos.** Igual que en la NFL, con 18 minutos o menos y sin linea en vivo, el spread/ML de college sale de las 500 jugadas historicas mas parecidas (tiempo, yarda, ventaja, spread y down desde la ofensiva; `data/cfb_late_states.npz`, 132,113 jugadas FBS 2023-25) en vez de la normal. Prueba 2025: log-loss 0.1751 -> 0.1562; zona roja con 3.6 minutos o menos 0.276 -> 0.169. Lider de 4 a 8 con la bola y menos de 2 minutos: predice 6.3% de no ganar, real 6.3%. Limite conocido: con ventaja exacta de 7 y menos de 1:30 la historia da 1.5% por jugada (3.4% de partidos) y los vecinos ~6%. Mezclar con la normal no ayuda en la NFL (0.355 -> 0.356 con 15% de normal); en college empata, se deja puro.
 
 **Bug corregido: total en vivo sin total en vivo de DK.** En college (`cfb_live`) y en la NFL (`live_ticket._total_leg`), si DraftKings no daba total en vivo se usaba el total PREGAME como si fuera el total final, sin sumar lo ya anotado. Ahora la media es lo anotado + f * total pregame. En college ademas va con bola y yarda (la bola cerca de la end zone suma puntos sea de quien sea): prueba 2025 log-loss 0.4114 -> 0.4080, ultimo 10% del juego 0.212 -> 0.189.
+
+## Sexta ronda (2026-12-20 madrugada): futbol en vivo
+
+**Modelo nuevo de goles restantes (`soccer_live.remaining_goal_matrix`, `data/soccer/live_model.json`).** Antes: lambda restante = lambda prepartido x (95 - minuto)/95, goles parejos en el tiempo, sin marcador ni rojas, y el partido "terminaba" en el 95. Datos: 11,094 partidos (Premier, Championship, LaLiga, Bundesliga, Serie A, Ligue 1, 2021-26) con el minuto de cada gol y roja (scoreboard diario de ESPN) y las lambdas prepartido sacadas del cierre de Pinnacle (1X2 y mas/menos 2.5 sin margen, football-data.co.uk). Ajuste por maxima verosimilitud de proceso de Poisson (`scripts/build_soccer_live_model.py`). Lo que muestran los datos:
+- Los primeros 5 minutos traen 31% menos goles que el promedio; el segundo tiempo 54.7% de los goles (el reloj plano decia 52.6% al descanso).
+- El descuento es un tramo propio: el del 1T trae 2.9% de los goles y el del 2T 6.7% (como 6 minutos normales). Dentro del descuento del 2T, la mitad de sus goles llega despues del +3.
+- El que pierde por uno anota x1.12 y por dos x1.09; el que gana por uno x0.96 y por dos x0.94.
+- Con un jugador menos se anota x0.54; con uno mas x1.66.
+
+El calculo es exacto (recursion sobre la grilla de marcadores en pasos de 30 segundos, la tasa cambia con cada gol). Validacion entrenando 2021-24 y probando 2024-26 (4,695 partidos) en 11 momentos (10' a 90'+2'): log-loss 1X2 0.6539 -> 0.6450, "un gol mas" 0.5119 -> 0.5037, "dos goles mas" 0.4387 -> 0.4341; mejor en los 11 momentos. En el minuto 0 queda igual al prepartido (0.9807 -> 0.9800).
+
+Ejemplos (lambdas 1.5 y 1.1): 0-1 al 70': empate 0.211 -> 0.241; 1-0 al 88': gana el local 0.930 -> 0.909; 1-0 al 90'+3': 0.978 -> 0.955; 0-0 al 30' con roja del local: gana el local 0.412 -> 0.156, visitante 0.262 -> 0.540.
+
+`fetch_live_state` ahora lee el descuento ("90'+3'"), el medio tiempo y las rojas de ESPN; `/soccer-live` acepta `added`, `red_home` y `red_away`. `lambdas_from_market` sigue invirtiendo el Poisson independiente de la patada inicial (la definicion con que se ajustaron las lambdas). `ever_leads_prob` (1UP/2UP) sigue con el reloj plano: no se valido.
