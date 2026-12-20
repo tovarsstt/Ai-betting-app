@@ -544,10 +544,11 @@ def predict(player_a: str, player_b: str, games_line: float | None = None,
         games_line = int(sum(totals) / n) + 0.5
     over = sum(1 for t in totals if t > games_line)
     push = sum(1 for t in totals if t == games_line)
+    p_over, p_push = round(over / n, 4), round(push / n, 4)
     out["games_total"] = {"line": games_line,
-                          "p_over": round(over / n, 4),
-                          "p_under": round((n - over - push) / n, 4),
-                          "p_push": round(push / n, 4)}
+                          "p_over": p_over,
+                          "p_under": round(1.0 - p_over - p_push, 4),  # remainder, so the three always sum to exactly 1 (independent rounding doesn't)
+                          "p_push": p_push}
     if handicap_a is not None:
         margins = sim["margins"] if v2 else scale_margins(sim["margins"])
         cover = sum(1 for m in margins if m + handicap_a > 0)
