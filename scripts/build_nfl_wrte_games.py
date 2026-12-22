@@ -15,7 +15,7 @@ COLS = ["game_id", "season", "week", "season_type", "posteam", "home_team", "hom
 URL = "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{y}.csv.gz"
 
 
-def main(folder: Path = Path("/tmp/kg/nflverse"), years=range(2022, 2027)) -> None:
+def main(folder: Path = Path("/tmp/kg/nflverse"), years=range(2020, 2027)) -> None:
     pbp = pd.concat([pd.read_csv(folder / f"pbp_{y}.csv.gz" if (folder / f"pbp_{y}.csv.gz").exists() else URL.format(y=y), usecols=COLS, low_memory=False) for y in years])
     g, t = w.build_games(pbp), w.build_team_tds(pbp)
     g.to_parquet(w.GAMES_FILE); t.to_parquet(w.TEAM_TD_FILE)

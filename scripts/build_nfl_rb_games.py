@@ -1,7 +1,7 @@
 """
 build_nfl_rb_games.py — tabla RB-partido para el TD de RB (nfl_prop_direct.fit_rb_td): acarreos y targets de data/nfl_player_logs.parquet
 y TD del jugador (carrera, recepcion o fumble recuperado; sin retornos) del play by play de nflverse (pbp_YYYY.parquet, releases publicos).
-Uso: python3 scripts/build_nfl_rb_games.py DIR_CON_PBP [2022 2026]
+Uso: python3 scripts/build_nfl_rb_games.py DIR_CON_PBP [2020 2026]
 """
 from __future__ import annotations
 import sys
@@ -23,7 +23,7 @@ def rb_games(logs: pd.DataFrame, pbp: pd.DataFrame) -> pd.DataFrame:
 
 if __name__ == "__main__":
     src = Path(sys.argv[1])
-    y0, y1 = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (2022, 2026)
+    y0, y1 = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (2020, 2026)
     pbp = pd.concat([pd.read_parquet(src / f"pbp_{y}.parquet", columns=COLS) for y in range(y0, y1 + 1)])
     g = rb_games(pd.read_parquet(ROOT / "data" / "nfl_player_logs.parquet"), pbp)
     g.to_parquet(OUT)

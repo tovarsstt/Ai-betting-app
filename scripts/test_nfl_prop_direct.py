@@ -12,13 +12,14 @@ import nfl_prop_direct as D
 
 
 def _logs(seed=0, n_players=60):
-    rng = np.random.default_rng(seed); rows = []
+    rng = np.random.default_rng(seed); extra = np.random.default_rng(seed + 100); rows = []        # extra columns draw from their own stream so the original columns stay as they were
     for p in range(n_players):
         mu = rng.uniform(30, 90)
         for season in (2023, 2024, 2025):
             for week in range(1, 18):
-                rows.append((f"p{p}", "WR", season, week, f"T{p % 8}", max(0.0, rng.gamma(4, mu / 4)), rng.integers(3, 12), 0, 0, 0, 0, 1.5, 44.0))
-    return pd.DataFrame(rows, columns=["player_id", "position", "season", "week", "team", "receiving_yards", "targets", "carries", "rushing_yards", "attempts", "passing_yards", "exp_own", "total_line"])
+                yds = max(0.0, rng.gamma(4, mu / 4)); tg = rng.integers(3, 12)
+                rows.append((f"p{p}", "WR", season, week, f"T{p % 8}", yds, tg, 0, 0, 0, 0, 1.5, 44.0, extra.binomial(int(tg), 0.65), extra.uniform(0.4, 1.0), tg / 30.0, 0.0))
+    return pd.DataFrame(rows, columns=["player_id", "position", "season", "week", "team", "receiving_yards", "targets", "carries", "rushing_yards", "attempts", "passing_yards", "exp_own", "total_line", "receptions", "snap_pct", "tgt_share", "car_share"])
 
 
 @pytest.fixture(scope="module")
@@ -164,3 +165,92 @@ def test_the_rb_receiving_model_is_fitted_on_running_backs():
     m = D.fit(logs)
     assert m["rbRecY"]["n"] == len(D.build_base(logs, "rbRecY")) > 0 and m["recY"]["n"] == len(D.build_base(logs, "recY"))
     assert D.is_regular("rbRecY", 3.0) and not D.is_regular("rbRecY", 2.0)
+
+
+# ---- 2026-12-22: recencia (ultimo juego, media de 3), uso (snaps, cuotas), dispersion por tramos de nivel, mercados de conteo ----------------------------------------------------------
+
+def _usage_logs(seed=3):
+    """yards de la semana t dependen del snap_pct de la semana t-1 (senal de uso real que el modelo debe aprender)."""
+    rng = np.random.default_rng(seed); rows = []
+    for p in range(80):
+        snap = rng.uniform(0.4, 1.0)
+        for season in (2023, 2024, 2025):
+            for week in range(1, 18):
+                prev = snap; snap = rng.uniform(0.4, 1.0)
+                rows.append((f"p{p}", "WR", season, week, f"T{p % 8}", max(0.0, 20 + 90 * prev + rng.normal(0, 8)), 6, 0, 0, 0, 0, 1.5, 44.0, 4, snap, 0.2, 0.0))
+    return pd.DataFrame(rows, columns=["player_id", "position", "season", "week", "team", "receiving_yards", "targets", "carries", "rushing_yards", "attempts", "passing_yards", "exp_own", "total_line", "receptions", "snap_pct", "tgt_share", "car_share"])
+
+
+def test_recency_and_usage_features_only_use_games_before_the_predicted_one():
+    logs = _logs(n_players=3)
+    base = D.build_base(logs, "recY"); key = ["player_id", "season", "week"]
+    spiked = logs.copy(); spiked.loc[(spiked.season == 2025) & (spiked.week == 10), ["receiving_yards", "snap_pct"]] = [500.0, 0.99]
+    again = D.build_base(spiked, "recY")
+    m = base.merge(again, on=key, suffixes=("", "_b")); m = m[(m.season < 2025) | (m.week <= 10)]
+    for c in ("y_last", "y_m3", "snap_pct_last", "snap_pct_p6", "tgt_share_p6"):
+        assert (m[c].fillna(-1) == m[c + "_b"].fillna(-1)).all(), c
+    nxt = again[(again.player_id == "p0") & (again.season == 2025) & (again.week == 11)].iloc[0]       # week 11 sees week 10 as its last game
+    assert nxt.y_last == pytest.approx(500.0) and nxt.snap_pct_last == pytest.approx(0.99)
+
+
+def test_y_last_and_y_m3_are_the_previous_game_and_the_mean_of_the_previous_three():
+    b = D.build_base(_logs(n_players=2), "recY"); g = _logs(n_players=2); g = g[g.player_id == "p0"].sort_values(["season", "week"]).reset_index(drop=True)
+    r = b[(b.player_id == "p0") & (b.season == 2024) & (b.week == 9)].iloc[0]; i = g[(g.season == 2024) & (g.week == 9)].index[0]
+    assert r.y_last == pytest.approx(g.receiving_yards[i - 1]) and r.y_m3 == pytest.approx(g.receiving_yards[i - 3:i].mean())
+
+
+def test_new_count_and_td_markets_are_fitted_and_ordered():
+    logs = _logs(); logs["attempts"] = 0
+    m = D.fit(logs)
+    assert "recN" in m and np.ndim(m["recN"]["z"]) == 2
+    lo, hi = D.p_over(m, "recN", [3.0] * 12, 5.5, 22.0, 44.0), D.p_over(m, "recN", [3.0] * 12, 1.5, 22.0, 44.0)
+    assert hi > lo
+
+
+def test_dispersion_is_conditioned_on_the_predicted_level():
+    m = D.fit(_logs())["recY"]
+    assert np.ndim(m["z"]) == 2 and len(m["z"]) == D.Z_BINS and len(m["edges"]) == D.Z_BINS - 1 and list(m["edges"]) == sorted(m["edges"])
+
+
+def test_usage_moves_the_estimate_when_it_carries_signal():
+    m = D.fit(_usage_logs()); vals = [60.0] * 12
+    hi = D.predict(m, "recY", vals, 22.0, 44.0, usage={"snap_pct_last": 0.95, "snap_pct_p6": 0.7, "tgt_share_p6": 0.2})
+    lo = D.predict(m, "recY", vals, 22.0, 44.0, usage={"snap_pct_last": 0.45, "snap_pct_p6": 0.7, "tgt_share_p6": 0.2})
+    assert hi > lo + 15
+
+
+def test_missing_usage_is_neutral_not_an_error():
+    m = D.fit(_usage_logs()); vals = [60.0] * 12
+    none = D.predict(m, "recY", vals, 22.0, 44.0)
+    nan = D.predict(m, "recY", vals, 22.0, 44.0, usage={"snap_pct_last": float("nan"), "snap_pct_p6": float("nan"), "tgt_share_p6": float("nan")})
+    assert none == pytest.approx(nan) and none is not None
+
+
+def test_a_model_saved_before_these_features_still_predicts():
+    old = {"recY": {"b": [3.0, 0.5, 0.2, 0.1, 0.5, 0.1], "z": list(np.linspace(0.2, 2.2, 199)), "n": 10, "seasons": [2022, 2025]}}
+    assert 0.0 < D.p_over(old, "recY", [60.0] * 10, 50.0, 22.0, 44.0) < 1.0 and D.predict(old, "recY", [60.0] * 10, 22.0, 44.0) > 1.0
+
+
+def test_player_usage_reads_the_last_game_and_the_mean_of_the_last_six():
+    logs = _logs(n_players=2); g = logs[logs.player_id == "p1"].sort_values(["season", "week"], ascending=False)
+    u = D.player_usage(logs, "p1")
+    assert u["snap_pct_last"] == pytest.approx(g.snap_pct.iloc[0]) and u["snap_pct_p6"] == pytest.approx(g.snap_pct.head(6).mean()) and u["tgt_share_p6"] == pytest.approx(g.tgt_share.head(6).mean())
+    assert D.player_usage(logs.drop(columns=["snap_pct"]), "p1") is None and D.player_usage(logs, "nobody") is None
+
+
+def test_wr_td_model_takes_usage_and_neutral_usage_matches_no_usage():
+    ctx = _ctx().assign(snap_pct=np.random.default_rng(0).uniform(0.4, 1.0, 80 * 51), tgt_share=0.2)
+    m = D.fit_td(_wrte(), ctx); assert m["uso"] == list(D.TD_USAGE) and len(m["uso_mu"]) == len(D.TD_USAGE)
+    flags = [1, 0, 1, 0, 0, 1, 0, 1, 0, 0]
+    neutral = dict(zip(m["uso"], m["uso_mu"]))
+    assert D.p_td(m, flags, 8.0, 24.0, usage=neutral) == pytest.approx(D.p_td(m, flags, 8.0, 24.0))
+    assert D.p_td(m, flags, 8.0, 24.0, usage={"snap_pct_p6": 0.9, "snap_pct_last": 0.95, "tgt_share_p6": 0.3}) != pytest.approx(D.p_td(m, flags, 8.0, 24.0))
+
+
+def test_rb_td_model_takes_usage_and_a_model_without_it_still_works():
+    ctx = _ctx().assign(snap_pct=np.random.default_rng(1).uniform(0.3, 1.0, 80 * 51), tgt_share=0.1, car_share=0.5, attempts=0)
+    m = D.fit_rb_td(_rb(), ctx); assert m["uso"] == list(D.RB_TD_USAGE)
+    flags = [1, 0, 1, 0, 0, 1, 0, 1, 0, 0]; neutral = dict(zip(m["uso"], m["uso_mu"]))
+    assert D.p_rb_td(m, flags, 15.0, 3.0, 24.0, usage=neutral) == pytest.approx(D.p_rb_td(m, flags, 15.0, 3.0, 24.0))
+    old = {"b": [-1.5, 0.25, 1.2, 0.26, 0.38]}
+    assert 0.01 <= D.p_rb_td(old, flags, 15.0, 3.0, 24.0, usage={"snap_pct_last": 0.9}) <= 0.99
