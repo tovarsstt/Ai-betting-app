@@ -1,0 +1,44 @@
+{
+ "x": [
+  "lg_rate",
+  "abs_x1",
+  "x2",
+  "ref",
+  "h_card_for",
+  "h_card_drawn",
+  "a_card_for",
+  "a_card_drawn"
+ ],
+ "c": 0.2603814242783965,
+ "b": [
+  0.873093798857767,
+  -0.09363311645887952,
+  -0.015919009601140205,
+  0.42996577850604173,
+  0.21587298389678478,
+  0.3263718442331227,
+  0.25694519380238334,
+  0.23548341633694211
+ ],
+ "r": 418.5697631725979,
+ "hp": {
+  "league_hl": 80,
+  "ref_hl": 10,
+  "ref_k": 6,
+  "team_hl": 15,
+  "team_k": 8,
+  "corner_hl": 20,
+  "corner_k": 30
+ },
+ "n": 15002,
+ "seasons": [
+  "2021",
+  "2122",
+  "2223",
+  "2324",
+  "2425",
+  "2526",
+  "2627"
+ ],
+ "note": "Total yellow cards as football-data.co.uk records them (HY + AY). Replay of each league in date order (scripts/soccer_league_form.py); validation train 2020-25 / test 2025-27 (3,261 matches): summed log-loss over 2.5/3.5/4.5/5.5 2.3862 with the league rate alone, 2.3394 with prices, referee and teams (-0.047 +/- 0.008); a fixed per-league rate was 2.4111. Test calibration over 3.5: pred 52.7% real 53.7%; over 4.5 33.9% vs 34.3%. Referee only where football-data publishes it (Premier, Championship). Not tested against card odds (the data has none)."
+}

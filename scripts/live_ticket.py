@@ -69,7 +69,8 @@ def _total_leg(g: dict, lines: dict, st: dict, n: int) -> dict:
                 r["p"] = None; r["nota"] = "sin total de mercado y sin simulacion"; return r
             r.update({"p": round(ps, 4), "p_analitica": None, "p_simulador": round(ps, 4), "se_mc": round(sqrt(ps * (1 - ps) / n), 4), "en_juego": True, "nota": "solo simulador (sin total de mercado en vivo)"})
             return r
-        pa = pick(1 - L.Phi((line - tot) / sd)); r["total_mercado_vivo"] = tot
+        mean = tot if (lm or {}).get("total") else cur + f * tot      # sin total en vivo, tot es el pregame: lo anotado + lo que falta
+        pa = pick(1 - L.Phi((line - mean) / sd)); r["total_mercado_vivo" if (lm or {}).get("total") else "total_pregame"] = tot
         r.update({"p_analitica": round(pa, 4), "p_simulador": None if ps is None else round(ps, 4), "p": round(w_mkt(f) * pa + (1 - w_mkt(f)) * (ps if ps is not None else pa), 4), "peso_mercado": round(w_mkt(f), 2), "se_mc": 0.0 if ps is None else round((1 - w_mkt(f)) * sqrt(ps * (1 - ps) / n), 4), "en_juego": True})
         return r
     tot = (lines.get((h, a)) or {}).get("total")

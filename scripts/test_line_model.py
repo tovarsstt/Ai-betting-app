@@ -501,3 +501,98 @@ def test_stake_kb_void_y_promo():
     assert abs(kb.sgm_void_prob([0.03, 0.05]) - (1 - 0.97 * 0.95)) < 1e-12
     assert kb.promo_ev_pts("nfl", "ml") == 0.0118 and kb.promo_ev_pts("tenis", "ml") == 0.0
     assert "anytime_td" in kb.rules("american_football") and "Periodos" in kb.rules("ice_hockey")["pestañas"]
+
+
+def test_cfb_without_live_line_uses_the_state_model_with_ball_and_field(monkeypatch):
+    import cfb_live as C, nfl_live as L
+    monkeypatch.setattr(L, "live_market", lambda *a, **k: None)
+    ev = {"id": "E", "home": "Miami Hurricanes", "away": "Texas Tech Red Raiders", "state": "in", "score": [7, 7], "gsec": 1800, "detail": "x", "home_spread": -8.5, "total": 61.5, "sgn": 1.0, "yl": 5.0}
+    g = {"kind": "spread", "line": -10.5, "odds": 1.9, "team": "Miami Hurricanes"}
+    near = C._leg(g, ev)["p"]
+    assert near > C._leg(g, {**ev, "sgn": -1.0, "yl": 80.0})["p"]          # Miami at the 5 covers more often than Texas Tech with the ball at its 20
+    m, s = L.state_mean_sd(0.0, 0.5, 8.5, 61.5, 1.0, 5.0, params=C.STATE)
+    assert near == pytest.approx(round(1 - L.Phi((10.5 - m) / s), 4))
+    old = C._leg(g, {k: v for k, v in ev.items() if k not in ("sgn", "yl")})["p"]   # without ball/field: pregame + score, sd 15.1*sqrt(f)
+    assert old == pytest.approx(round(1 - L.Phi((10.5 - 0.5 * 8.5) / (15.1 * 0.5 ** 0.5)), 4))
+
+
+def test_cfb_state_builder_uses_the_score_before_each_play():
+    import build_cfb_live_state as B
+    play = lambda per, clk, team, yl, dn, hs, as_: {"period": {"number": per}, "clock": {"displayValue": clk}, "start": {"down": dn, "yardsToEndzone": yl, "team": {"id": team}}, "homeScore": hs, "awayScore": as_}
+    d = {"header": {"competitions": [{"competitors": [{"homeAway": "home", "team": {"id": "1"}}, {"homeAway": "away", "team": {"id": "2"}}]}]},
+         "drives": {"previous": [{"plays": [play(1, "15:00", "1", 75, 1, 0, 0), play(1, "10:00", "1", 3, 1, 7, 0)]},
+                                 {"plays": [play(2, "5:30", "2", 60, 2, 7, 0), play(5, "5:00", "2", 10, 1, 7, 6)]}]}}
+    rows = B.summary_states(d)
+    assert rows == [[3600, 0, 0, 1, 75, 1], [3300, 0, 0, 1, 3, 1], [2130, 7, 0, -1, 60, 2]]   # la jugada del TD aun no trae los 7; la prorroga no entra
+    games = [{"id": str(i), "season": 2024, "spread": -7.0, "total": 55.0, "hs": 30, "as": 20, "rows": [[3600 - 80 * k, 0, 0, 1, 50, 1] for k in range(45)]} for i in range(3)]
+    fr = B.state_frame(games)
+    assert len(fr) == 3 * B.PER_GAME and fr.mu.iloc[0] == 7.0 and fr.fin.iloc[0] == 10
+
+
+def test_cfb_board_keeps_the_close_when_the_scoreboard_drops_the_odds_in_play(monkeypatch):
+    import io, json as _j, cfb_live as C, nfl_live as L
+    comp = lambda side, name, pts: {"homeAway": side, "team": {"displayName": name, "id": "1" if side == "home" else "2"}, "score": str(pts)}
+    sb = {"events": [{"id": "401874298", "status": {"displayClock": "2:53", "period": 1, "type": {"state": "in", "detail": "Q1 2:53"}},
+                      "competitions": [{"competitors": [comp("home", "Miami Hurricanes", 0), comp("away", "Texas Tech Red Raiders", 0)]}]}]}
+    monkeypatch.setattr(C.urllib.request, "urlopen", lambda req, **k: io.BytesIO(_j.dumps(sb).encode()))
+    monkeypatch.setattr(L, "summary_pregame_line", lambda eid, league="nfl": (-8.5, 61.5) if (eid, league) == ("401874298", "college-football") else (None, None))
+    ev = C.board("2026-12-19")[0]
+    assert (ev["home_spread"], ev["total"]) == (-8.5, 61.5)
+
+
+def test_cfb_late_table_is_from_the_offense_view_and_only_late():
+    import build_cfb_live_state as B
+    g = {"id": "9", "season": 2024, "spread": -7.0, "total": 55.0, "hs": 24, "as": 20,
+         "rows": [[1800, 0, 0, 1, 75, 1], [600, 17, 20, -1, 40, 2], [60, 24, 20, 1, 70, 1]]}
+    t = B.late_table([g])
+    assert list(t["f"]) == pytest.approx([600 / 3600, 60 / 3600])                 # half time play is not late
+    assert list(t["lead_o"]) == [3.0, 4.0] and list(t["mu_o"]) == [-7.0, 7.0]     # away ball up 3 vs home favourite; home ball up 4
+    assert list(t["dO"]) == [-7, 0]                                                # away lost by 4 from up 3; home kept the 4
+
+
+def test_cfb_late_margins_kneel_and_the_leg_uses_them(monkeypatch):
+    import cfb_live as C, nfl_live as L
+    m = L.late_final_margins(7.0, 1.0 / 60.0, 3.0, 1.0, 70.0, down=1.0, league="college-football")
+    # home up 7 with the ball and 1:00 left. ESPN pbp 2023-25: leader up 4-8 with the ball and < 2 min fails to win 6.3% of 2025 test plays, the neighbours say 6.3%;
+    # with exactly 7 and < 1:30 history is lower (1.5% of plays, 3.4% of games) and the neighbours (leads 4-10) give ~6%: a known, small overstatement
+    assert len(m) == 500 and (m == 7.0).mean() > 0.6 and (m > 0).mean() > 0.92
+    assert L.late_final_margins(7.0, 0.5, 3.0, 1.0, 70.0, league="college-football") is None
+    monkeypatch.setattr(L, "live_market", lambda *a, **k: None)
+    ev = {"id": "E", "home": "Miami Hurricanes", "away": "Texas Tech Red Raiders", "state": "in", "score": [24, 17], "gsec": 60, "detail": "x",
+          "home_spread": -3.0, "total": 55.0, "sgn": 1.0, "yl": 70.0, "down": 1.0}
+    g = {"kind": "spread", "line": -6.5, "odds": 1.9, "team": "Miami Hurricanes"}
+    r = C._leg(g, ev)
+    assert r["p"] == pytest.approx(round(float((m - 6.5 > 0).mean()), 4)) and "vecinos" in r["fuente"]
+
+
+def test_cfb_live_total_without_a_live_line_adds_the_points_already_scored(monkeypatch):
+    import cfb_live as C, nfl_live as L
+    monkeypatch.setattr(L, "live_market", lambda *a, **k: None)
+    ev = {"id": "E", "home": "Miami Hurricanes", "away": "Texas Tech Red Raiders", "state": "in", "score": [21, 14], "gsec": 1800, "detail": "x", "home_spread": -8.5, "total": 61.5}
+    r = C._leg({"kind": "total", "line": 60.5, "odds": 1.9, "team": "over"}, ev)
+    assert r["p"] == pytest.approx(round(1 - L.Phi((60.5 - (35 + 0.5 * 61.5)) / (15.7 * 0.5 ** 0.5)), 4))   # 35 already in, half the pregame total to come
+
+
+def test_cfb_live_total_state_model_counts_the_ball_near_the_goal(monkeypatch):
+    import cfb_live as C, nfl_live as L
+    monkeypatch.setattr(L, "live_market", lambda *a, **k: None)
+    ev = {"id": "E", "home": "Miami Hurricanes", "away": "Texas Tech Red Raiders", "state": "in", "score": [21, 14], "gsec": 1800, "detail": "x",
+          "home_spread": -8.5, "total": 61.5, "sgn": -1.0, "yl": 5.0}
+    g = {"kind": "total", "line": 64.5, "odds": 1.9, "team": "over"}
+    near, far = C._leg(g, ev)["p"], C._leg(g, {**ev, "yl": 75.0})["p"]
+    tb, tvb = C.STATE["total"]["b"], C.STATE["total"]["vb"]
+    m = 35 + tb[0] * 0.5 * 61.5 + tb[1] + tb[2] * 0.95 + tb[3] * 0.95 ** 2
+    s = max(tvb[0] + tvb[1] * 0.5 + tvb[2] * 0.5 * (61.5 - 55) / 10, 4) ** 0.5
+    assert near > far and near == pytest.approx(round(1 - L.Phi((64.5 - m) / s), 4))
+
+
+def test_nfl_live_total_without_a_live_total_adds_the_points_already_scored(monkeypatch):
+    import live_ticket as lt, nfl_live as L
+    monkeypatch.setattr(L, "live_market", lambda *a, **k: None)
+    monkeypatch.setattr(L, "sim_start", lambda s: None)
+    monkeypatch.setattr(L, "_sim", lambda x: (None, None, None))
+    g = {"team": "m\u00e1s de", "kind": "total", "line": 44.5, "odds": 1.9, "first_listed": "Arizona Cardinals", "second_listed": "Detroit Lions"}
+    lines = {("ARI", "DET"): {"total": 44.5, "event_id": "E"}}
+    st = {("ARI", "DET"): {"state": "in", "score": [14, 7], "gsec": 1800, "poss": None, "detail": "Q3"}}
+    r = lt._total_leg(g, lines, st, 1000)
+    assert r["p"] == pytest.approx(round(1 - L.Phi((44.5 - (21 + 0.5 * 44.5)) / (13.5 * 0.5 ** 0.5)), 4))   # 21 in, half the pregame total to come

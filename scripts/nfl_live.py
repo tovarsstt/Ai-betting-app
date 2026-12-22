@@ -66,6 +66,10 @@ def _state_from_event(e: dict):
         if scorer in (str(h["team"]["id"]), str(a["team"]["id"])):         # the last posted play is a score: the next snap is a kickoff, the scorer's rival receives (ESPN's possession field is not reliable in that window;
             poss = 1 if scorer == str(h["team"]["id"]) else 0              # without this the sim started the scorer at the goal line again or flipped a coin for the kickoff)
             sit = {**sit, "down": 1, "distance": 10, "possessionText": None}; post_score = True
+    drive_res = str((lp.get("drive") or {}).get("result") or "").upper()
+    if not post_score and s["type"]["state"] == "in" and poss is not None and drive_res in ("TD", "FG", "TOUCHDOWN", "FIELD GOAL"):
+        poss = 1 - poss                                                    # a timeout/no-play posted after the score: its drive already scored, ESPN still credits the scorer; the rival receives the kickoff
+        sit = {**sit, "down": 1, "distance": 10, "possessionText": None}; post_score = True
     st = {"state": s["type"]["state"], "score": [int(h["score"] or 0), int(a["score"] or 0)], "period": per, "clock": clk, "gsec": gsec, "ot": ot, "poss": poss, "detail": s["type"]["shortDetail"], "down": sit.get("down"), "dist": sit.get("distance"), "yl": 75.0 if post_score else _yards_to_goal(sit.get("possessionText"), (h if poss == 0 else a)["team"]["abbreviation"] if poss is not None else None),
           "tos": [sit.get("homeTimeouts"), sit.get("awayTimeouts")], "last": (sit.get("lastPlay") or {}).get("text"), "sit_text": sit.get("downDistanceText"), "espn_wp_home": ((sit.get("lastPlay") or {}).get("probability") or {}).get("homeWinPercentage")}
     return (hc, ac), st
@@ -88,11 +92,19 @@ def _sim(args):
 def Phi(x): return 0.5 * (1 + erf(x / sqrt(2)))
 
 
+SD_A, SD_B = 15.1, 175.8        # sd_rem^2 = A + B*f; ajuste con 1021 partidos 2023-26 (2023-24 entrena, 2025-26 prueba): log-loss 0.5093 -> 0.4969. La regla vieja 13.2*sqrt(f) dejaba las colas muy estrechas al final
+
+
+def sd_remaining(f: float) -> float:
+    """desviacion del margen que falta por jugar; f = fraccion de juego restante"""
+    return sqrt(SD_A + SD_B * f)
+
+
 def analytic(cur_margin: float, f: float, mu_pre: float, handicap: float) -> float:
-    """P(margen final del equipo + handicap > 0): restante ~ N(f*mu_pre, 13.2*sqrt(f)); f = fraccion de juego que falta; mu_pre = margen esperado pregame del equipo."""
+    """P(margen final del equipo + handicap > 0): restante ~ N(f*mu_pre, sd_remaining(f)); f = fraccion de juego que falta; mu_pre = margen esperado pregame del equipo."""
     if f <= 0:
         return float(cur_margin + handicap > 0)
-    sd = 13.2 * sqrt(f)
+    sd = sd_remaining(f)
     return 1 - Phi((-(cur_margin + handicap) - f * mu_pre) / sd)
 
 
@@ -175,13 +187,68 @@ def adjust_stale_line(ev: str | None, score: list, lm: dict | None, snap_path=No
     return {**lm, "home_spread": lm["home_spread"] - shift, "p_home_win": None, "ajustada_por_marcador": shift}
 
 
-def live_cover(cm: float, f: float, lm: dict, side_home: bool, hc: float, sd_full: float = 13.2) -> float:
+_STATE = None
+
+
+def state_mean_sd(cur_home: float, f: float, mu_home: float, total: float, sgn: float, yardline_100: float, params: dict | None = None) -> tuple[float, float]:
+    """(media, sd) del margen FINAL del local desde el estado: media = actual + k*f*spread + sgn*min(1,6f)*(c0+c1*fp+c2*fp^2) (sgn = +1 si el local tiene la bola), fp = (100-yardline_100)/100;
+    mas efecto marcador s1*actual*f + s2*actual*sqrt(f); varianza = a + b*f + c*f*(total-45)/10. Parametros de data/nfl_live_state.json (OLS, 39,200 jugadas 2021-26;
+    entrenado 2021-24 y probado en 2025-26 baja el log-loss de 0.3747 a 0.3635).
+    No usa el mercado en vivo (la linea viva de DK llega atrasada); mu_home es la media pregame del local (positivo = local favorito).
+    params: otros parametros con la misma forma (college: data/cfb_live_state.json, con su total de referencia 'total_ref')."""
+    global _STATE
+    if _STATE is None:
+        _STATE = json.loads((Path(__file__).resolve().parent.parent / "data" / "nfl_live_state.json").read_text())
+    P = params or _STATE
+    b, vb, tref = P["b"], P["vb"], float(P.get("total_ref", 45.0))
+    fp, w = (100.0 - yardline_100) / 100.0, min(1.0, 6.0 * f)
+    mean = cur_home + b[0] * f * mu_home + sgn * w * (b[1] + b[2] * fp + b[3] * fp * fp)
+    if len(b) >= 6:                                    # efecto marcador: el que va ganando juega a cuidar la ventaja y esta se encoge
+        mean += b[4] * cur_home * f + b[5] * cur_home * sqrt(f)
+    return mean, sqrt(max(vb[0] + vb[1] * f + vb[2] * f * (total - tref) / 10.0, 4.0))
+
+
+_LATE: dict = {}
+LATE_F_MAX = 0.3                                   # 18 minutos: la tabla solo trae jugadas con 1080 s o menos
+LATE_SCALE = (0.02, 5.0, 2.0, 4.0, 1.0)            # escala de distancia: f, yardline_100, ventaja, spread, down (yarda estricta: en zona roja cada yarda cambia la chance de TD)
+LATE_CFG = {"nfl": ("nfl_late_states.npz", LATE_SCALE, (21, 17)),                       # tabla, escala, tope de (ventaja, spread)
+            "college-football": ("cfb_late_states.npz", (0.03, 8.0, 3.0, 6.0, 1.0), (28, 28))}   # college: ESPN pbp FBS 2023-25 (scripts/build_cfb_live_state.py)
+
+
+def late_final_margins(cur_home: float, f: float, mu_home: float, sgn: float, yardline_100: float, down: float = 1.0, k: int = 500, league: str = "nfl") -> np.ndarray | None:
+    """Margen FINAL del local en los ultimos 18 minutos: las k jugadas historicas mas parecidas (data/nfl_late_states.npz, nflverse 2016-26) y lo que cambio
+    el margen desde ahi hasta el final. Discreto como el marcador real (masa en 'no cambia', saltos de 3 y 7) en vez de la normal, que con poco reloj
+    inventaba cambios chicos: entrenado 2016-24 y probado 2025-26, log-loss 0.385 -> 0.355 (zona roja con 3.6 min o menos 0.438 -> 0.293).
+    College (league='college-football'): prueba 2025, ultimo 30% del juego, log-loss 0.175 -> 0.156 (zona roja final 0.276 -> 0.169).
+    None si falta mas de 18 minutos o no se sabe quien tiene la bola (sgn = 0)."""
+    if f > LATE_F_MAX or not sgn:
+        return None
+    fname, scale, (cl, cm) = LATE_CFG[league]
+    if league not in _LATE:
+        z = np.load(Path(__file__).resolve().parent.parent / "data" / fname)
+        X = np.c_[z["f"], z["yl"], np.clip(z["lead_o"], -cl, cl), np.clip(z["mu_o"], -cm, cm), z["down"]] / np.array(scale)
+        _LATE[league] = (X.astype(np.float32), z["dO"].astype(float))
+    X, dO = _LATE[league]
+    q = np.array([f, yardline_100, np.clip(sgn * cur_home, -cl, cl), np.clip(sgn * mu_home, -cm, cm), max(down or 1.0, 1.0)]) / np.array(scale)
+    idx = np.argpartition(((X - q) ** 2).sum(1), k)[:k]
+    return cur_home + sgn * dO[idx]
+
+
+def analytic_state(cur_home: float, f: float, mu_home: float, total: float, sgn: float, yardline_100: float, T: float) -> float:
+    """P(margen FINAL del local > T) con posesion y campo (ver state_mean_sd)."""
+    if f <= 0:
+        return float(cur_home > T)
+    mean, sd = state_mean_sd(cur_home, f, mu_home, total, sgn, yardline_100)
+    return 1 - Phi((T - mean) / sd)
+
+
+def live_cover(cm: float, f: float, lm: dict, side_home: bool, hc: float, sd_full: float | None = None) -> float:
     """P(margen final del equipo + handicap > 0) usando el mercado EN VIVO: media del margen final = -spread (del equipo); dispersion implicita del moneyline si es consistente,
-    si no 13.2*sqrt(f). Con el juego terminado (f=0) es exacto."""
+    si no sd_remaining(f) (o sd_full*sqrt(f) si se pasa sd_full). Con el juego terminado (f=0) es exacto."""
     if f <= 0:
         return float(cm + hc > 0)
     mean_h = -lm["home_spread"]                       # margen final esperado del LOCAL
-    sd0 = sd_full * sqrt(f)
+    sd0 = sd_remaining(f) if sd_full is None else sd_full * sqrt(f)
     pw = lm.get("p_home_win")
     sd = sd0
     if pw is not None and abs(mean_h) >= 1 and 0.55 < max(pw, 1 - pw) < 0.97:
@@ -251,6 +318,29 @@ if __name__ == "__main__":
     r = run(legs, 5000)
     for x in r["piernas"]: print(x)
     print({k: v for k, v in r.items() if k != "piernas"})
+
+
+def summary_pregame_line(event_id: str | None, league: str = "nfl") -> tuple[float | None, float | None]:
+    """(spread del local, total) de cierre desde el 'pickcenter' del resumen de ESPN, que sigue publicado con el juego en curso (el scoreboard quita las cuotas).
+    league: 'nfl' o 'college-football'. Se salta el proveedor 'Live Odds' (es la linea en vivo, no el cierre)."""
+    if not event_id:
+        return None, None
+    try:
+        d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://site.api.espn.com/apis/site/v2/sports/football/{league}/summary?event={event_id}"), timeout=20))
+    except Exception:
+        return None, None
+    for p in d.get("pickcenter") or []:
+        if p.get("spread") is not None and "live" not in str((p.get("provider") or {}).get("name", "")).lower():
+            return float(p["spread"]), (float(p["overUnder"]) if p.get("overUnder") is not None else None)
+    try:                                                 # tarde en el juego el pickcenter queda vacio; el endpoint core de cuotas conserva el cierre
+        u = f"https://sports.core.api.espn.com/v2/sports/football/leagues/{league}/events/{event_id}/competitions/{event_id}/odds"
+        d = json.load(urllib.request.urlopen(urllib.request.Request(u), timeout=20))
+    except Exception:
+        return None, None
+    for p in d.get("items") or []:
+        if p.get("spread") is not None and "live" not in str((p.get("provider") or {}).get("name", "")).lower():
+            return float(p["spread"]), (float(p["overUnder"]) if p.get("overUnder") is not None else None)
+    return None, None
 
 
 def pregame_line(h: str, a: str):

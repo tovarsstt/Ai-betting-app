@@ -23,6 +23,20 @@ import nfl_sim_service as ns
 W_SIM = 0.0   # wf_eval 2024-25 (388 juegos): peso optimo del sim sobre el cierre = 0 (MAE, Brier, logloss)
 
 
+def _spread_price(ps: dict) -> tuple:
+    """(devigged P(home covers its spread), opening home spread) from ESPN's DraftKings pointSpread block; (None, None) when a price or line is missing."""
+    try:
+        d = nfl_fair.american_to_decimal(np.array([float(ps["home"]["close"]["odds"]), float(ps["away"]["close"]["odds"])]))
+        q = float(nfl_fair.devig_two_way(d[0], d[1]))
+    except (KeyError, TypeError, ValueError):
+        q = None
+    try:
+        op = float(ps["home"]["open"]["line"])
+    except (KeyError, TypeError, ValueError):
+        op = None
+    return q, op
+
+
 def espn_lines() -> dict:
     u = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
     d = json.load(urllib.request.urlopen(urllib.request.Request(u), timeout=25))
@@ -42,7 +56,8 @@ def espn_lines() -> dict:
                 sp = v if tc == h else -v if tc == a else None
             except (IndexError, ValueError):
                 sp = None
-        out[(h, a)] = {"home_spread": sp, "total": ou, "state": e["status"]["type"]["state"], "kickoff": e["date"], "event_id": e["id"]}
+        q_home, sp_open = _spread_price(o.get("pointSpread") or {})
+        out[(h, a)] = {"home_spread": sp, "total": ou, "state": e["status"]["type"]["state"], "kickoff": e["date"], "event_id": e["id"], "q_home_cover": q_home, "open_spread": sp_open}
     return out
 
 
@@ -95,17 +110,17 @@ def platt(p: float) -> float:
     return float(1 / (1 + np.exp(-(V["platt"]["a"] * lg + V["platt"]["b"]))))
 
 
-def market_pmf(home_spread: float, absences=None, total: float = 44.0) -> dict:
+def market_pmf(home_spread: float, absences=None, total: float = 44.0, q_cover: float = 0.5) -> dict:
     V = lm._nfl_v2()
     mu = -float(home_spread)                                                          # nflverse: positivo = local favorito
     coef = dict(zip(V["feature_cols"], V["coef"])) if V else {}
-    adj = coef.get("hfa", 0.0)
+    adj = 0.0                                   # the market number already holds home field; adding the old "hfa" (0.04) moved -3/-7 off the integer and turned P(cover | no push) into P(margin >= 4)
     for t in (V["tiers"] if V else []):
         h = float((absences or {}).get("home", {}).get(t, 0.0)); a = float((absences or {}).get("away", {}).get(t, 0.0))
         adj += coef.get(f"d_{t}", 0.0) * (a - h)
     fair = _fair_params()
     if fair:
-        margins, _ = nfl_fair.distributions(fair, mu + adj, float(total or 44.0))
+        margins, _ = nfl_fair.distributions(fair, mu + adj, float(total or 44.0), q_cover=q_cover)
         return {int(g): float(x) for g, x in zip(nfl_fair.MARGINS, margins[0])}
     grid, p, sd = lm._nfl_pmf(V, mu + adj)
     return {int(g): float(x) for g, x in zip(grid, p)}
@@ -135,7 +150,7 @@ def analyze(legs: list[dict], stake: float, payout: float, cashout: float | None
         r = {"leg": f"{lg['team']} {'ML' if hcap is None else f'{hcap:+g}'}", "game": f"{a} @ {h}", "odds": lg["odds"], "mercado_ESPN_local": sp, "estado": info.get("state")}
         pm = pm_push = None
         if sp is not None:
-            mk = market_pmf(sp)
+            mk = market_pmf(sp, total=info.get("total") or 44.0, q_cover=info.get("q_home_cover") or 0.5)
             if hcap is None:                                                  # moneyline: P(gana) calibrada. Platt se aplica al LOCAL y el visitante es su complemento
                 p_home = platt(cover_prob(mk, True, None))                    # (platt(1-p) != 1-platt(p) porque b != 0: dos pernas ML del mismo juego sumaban 0.98)
                 pm, pm_push = (p_home if side_home else 1.0 - p_home), 0.0
@@ -164,7 +179,7 @@ def analyze(legs: list[dict], stake: float, payout: float, cashout: float | None
         # lineas alternas del MISMO equipo: que cuota justa tendria la linea mas corta/larga
         ladder = {}
         if sp is not None and hcap is not None:
-            mk = market_pmf(sp)
+            mk = market_pmf(sp, total=info.get("total") or 44.0, q_cover=info.get("q_home_cover") or 0.5)
             for d in (-3, -2, -1, 0, 1, 2, 3):
                 h2 = hcap + d
                 qw, qp = cover_probs(mk, side_home, h2)
@@ -185,10 +200,10 @@ def analyze(legs: list[dict], stake: float, payout: float, cashout: float | None
         aviso = ("Hay piernas del MISMO juego: no son independientes. La probabilidad conjunta de ese juego se calcula sobre la distribucion de margen (push cuenta como perdida); "
                  "Stake ademas fija su propio precio para el SGM: compara con la cuota que te muestre.")
         for (h, a), ix in same_game.items():
-            sp = lines.get((h, a), {}).get("home_spread")
+            info = lines.get((h, a), {}); sp = info.get("home_spread")
             if sp is None:
                 continue
-            mk = market_pmf(sp)
+            mk = market_pmf(sp, total=info.get("total") or 44.0, q_cover=info.get("q_home_cover") or 0.5)
             def _ok(m, lg_):
                 v = (m if lg_["team"] == h else -m) + (0.0 if lg_["kind"] == "ml" else float(lg_["line"]))
                 return v > 0

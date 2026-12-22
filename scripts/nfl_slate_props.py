@@ -164,14 +164,51 @@ def calibrate_props(P: dict) -> dict:
     for k, v in P.items():
         stat = k.rsplit(" ", 1)[-1]; c = _PROPS_CAL.get(stat)
         if c is None: out[k] = v; continue
-        a = np.asarray(v, float); med = float(np.median(a))
+        a = np.asarray(v, float)
+        if "a" in c: out[k] = _recal_binary(a, c["a"], c["b"], zlib.crc32(k.encode())); continue
+        med = float(np.median(a))
         out[k] = np.maximum(c["k"] * (med + c["s"] * (a - med)), 0.0)
     return out
 
 
+def _recal_binary(a: np.ndarray, ca: float, cb: float, seed: int = 0) -> np.ndarray:
+    """Move the mean of a 0/1 array to sigmoid(ca + cb*logit(mean)) by thinning ones or adding ones, so rows stay binary and joint structure with other legs mostly survives."""
+    p = float(np.clip(a.mean(), 1e-3, 1 - 1e-3)); q = 1.0 / (1.0 + np.exp(-(ca + cb * np.log(p / (1 - p)))))
+    u = np.random.default_rng(seed).random(a.shape)
+    if q < p: return np.where(a > 0, (u < q / p).astype(float), 0.0)
+    return np.where(a > 0, 1.0, (u < (q - p) / (1 - p)).astype(float))
+
+
+_CONTRACT = None
+
+
+def contract_flags() -> dict:
+    """data/contract_flags.json (scripts/contract_effect.py): WR/RB whose contract ends this season + the factor measured for their position (1.0 unless significant and stable)."""
+    global _CONTRACT
+    if _CONTRACT is None:
+        f = ROOT / "data" / "contract_flags.json"
+        _CONTRACT = json.loads(f.read_text()) if f.exists() else {"factors": {}, "players": []}
+    return _CONTRACT
+
+
+def apply_contract_factor(P: dict, team: str, flags: dict) -> tuple[dict, list]:
+    """scale the yardage of WR (recY) / RB (rushY) in the final year of their contract by the measured factor; returns (new P, names flagged and modeled). No-op while the factor is 1.0."""
+    fl = {(x["team"], x["sig"]): x["pos"] for x in flags.get("players", [])}
+    stat = {"WR": " recY", "RB": " rushY"}
+    out, hit = dict(P), []
+    for k, v in P.items():
+        for pos, suf in stat.items():
+            if k.endswith(suf) and "Others" not in k and fl.get((team, sig(k[:-len(suf)]))) == pos:
+                hit.append(k[:-len(suf)])
+                f = float((flags.get("factors", {}).get(pos) or {}).get("factor", 1.0))
+                if f != 1.0: out[k] = np.asarray(v, float) * f
+    return out, hit
+
+
 def build_team(rng, X, side, team, d, injuries, calib, qb_name, offense=None, posted=False, season_blend=None):
     P, info = _build_team_raw(rng, X, side, team, d, injuries, calib, qb_name, offense, posted, season_blend)
-    return calibrate_props(P), info
+    P, hit = apply_contract_factor(calibrate_props(P), team, contract_flags())
+    return P, {**info, "contract_final": hit}
 
 
 def _build_team_raw(rng, X, side, team, d, injuries, calib, qb_name, offense=None, posted=False, season_blend=None):
@@ -216,8 +253,10 @@ def _build_team_raw(rng, X, side, team, d, injuries, calib, qb_name, offense=Non
         P[f"{n} car"] = cc[:, i]; P[f"{n} rushY"] = cy[:, i]; P[f"{n} rushTD"] = rtdv[:, i]
     for n in set(rnames) | set(cnames):
         P[f"{n} ATD"] = ((P.get(f"{n} rushTD", 0) + P.get(f"{n} recTD", 0)) >= 1).astype(float)
+    modeled = {sig(n) for n in set(rnames) | set(cnames)}
     return P, {"pyds_f": round(fy, 3), "ryds_f": round(fr, 3), "rush_f": round(fc, 3), "games": g, "out": [k for k, v in play_p.items() if v == 0.0],
-               "questionable": [k for k, v in play_p.items() if 0 < v < 1]}
+               "questionable": [k for k, v in play_p.items() if 0 < v < 1],
+               "unmodeled_q": [k for k, v in play_p.items() if 0 < v < 1 and (offense is None or k in offense) and k not in modeled]}   # Questionable offensive players with no prop column (too little volume in the pbp window): say so instead of omitting silently
 
 
 def ladder(x):
@@ -248,4 +287,7 @@ if __name__ == "__main__":
         P["M"] = X[:, 0] - X[:, 1]; P["T"] = X[:, 0] + X[:, 1]; P["H"] = X[:, 0]; P["A"] = X[:, 1]
         allp[f"{r['away']}@{r['home']}"] = {"P": P, "meta": {r["home"]: mh, r["away"]: ma}}
         print(f"{r['away']}@{r['home']} ok", mh["out"], ma["out"], flush=True)
+        for tm, m in ((r["home"], mh), (r["away"], ma)):
+            if m["unmodeled_q"]:
+                print(f"  !! {tm}: Questionable SIN props (sin volumen en la ventana pbp): {m['unmodeled_q']}", flush=True)
     pickle.dump(allp, open(sd / "slate_props.pkl", "wb"))

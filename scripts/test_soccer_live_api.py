@@ -44,3 +44,14 @@ def test_soccer_live_alias_miss_is_flagged_not_silent():
     })
     assert r.status_code == 200
     assert r.json()["status"] == "NO_RATINGS"
+
+
+def test_soccer_live_takes_red_cards_and_added_time():
+    base = {"league": "Serie A", "home": "Lecce", "away": "Roma", "minute": 30, "score_home": 0, "score_away": 0, "total_sot": 3}
+    p0 = client.post("/soccer-live", json=base).json()["probs"]
+    p1 = client.post("/soccer-live", json={**base, "red_home": 1}).json()["probs"]
+    assert p1["away"] > p0["away"] + 0.08                    # Lecce down to ten
+    late = client.post("/soccer-live", json={**base, "minute": 90, "added": 10, "score_away": 1}).json()
+    assert late["probs"]["away"] > 0.999 and late["live"]["added"] == 10
+    for bad in ({"added": -1}, {"added": 30}, {"red_home": 6}):
+        assert client.post("/soccer-live", json={**base, **bad}).status_code == 422

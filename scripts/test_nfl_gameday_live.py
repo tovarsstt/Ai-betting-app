@@ -178,3 +178,13 @@ def test_state_right_after_a_score_starts_the_scorers_rival_at_the_kickoff_spot(
     (_, _), st = NL._state_from_event(ev); assert st["poss"] == 0 and st["yl"] != 75.0
     ev["competitions"][0]["situation"]["lastPlay"] = {"scoreValue": 2, "type": {"text": "Safety"}, "text": "sacked, SAFETY", "team": {"id": "27"}, "end": {"team": {"id": "8"}}}
     (_, _), st = NL._state_from_event(ev); assert st["poss"] == 0                                    # safety: left to ESPN (the scorer's rival KICKS, the scorer receives)
+
+
+def test_a_timeout_posted_after_the_extra_point_still_hands_the_ball_to_the_receiver():
+    # SEA-PHI 2026-12-19, 10:07 Q4: last play is "Official Timeout", its drive ended in a TD, ESPN still gives SEA (the scorer) the ball
+    ev = _event(4, "10:07", poss="8", down=-1, dist=0, poss_text=None)
+    ev["competitions"][0]["situation"]["lastPlay"] = {"scoreValue": 0, "type": {"text": "Official Timeout"}, "text": "Official Timeout at 10:07.", "team": {"id": "8"}, "drive": {"result": "TD", "end": {"yardLine": 0}}}
+    (_, _), st = NL._state_from_event(ev)
+    assert st["poss"] == 1 and st["yl"] == 75.0 and st["down"] == 1
+    ev["competitions"][0]["situation"]["lastPlay"]["drive"]["result"] = "PUNT"                     # a drive that did not score keeps ESPN's possession
+    (_, _), st = NL._state_from_event(ev); assert st["poss"] == 0

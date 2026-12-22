@@ -1,0 +1,132 @@
+{
+ "features": "x1 = log(P home / P away), x2 = logit P(over 2.5), x3 = |x1|; mean = exp(a[league] + b . x), negative binomial with shape r",
+ "n": 16862,
+ "leagues": {
+  "D1": 2214,
+  "E0": 2629,
+  "E1": 4114,
+  "F1": 2458,
+  "I1": 2628,
+  "SP1": 2819
+ },
+ "seasons": [
+  "1920",
+  "2021",
+  "2122",
+  "2223",
+  "2324",
+  "2425",
+  "2526",
+  "2627"
+ ],
+ "aliases": {
+  "soccer_epl": "E0",
+  "soccer_efl_champ": "E1",
+  "soccer_spain_la_liga": "SP1",
+  "soccer_italy_serie_a": "I1",
+  "soccer_germany_bundesliga": "D1",
+  "soccer_france_ligue_one": "F1",
+  "Premier League": "E0",
+  "Championship": "E1",
+  "La Liga": "SP1",
+  "Serie A": "I1",
+  "Bundesliga": "D1",
+  "Ligue 1": "F1"
+ },
+ "total": {
+  "a": {
+   "D1": 2.2410647287582672,
+   "E0": 2.3296500933672513,
+   "E1": 2.3412393976118353,
+   "F1": 2.258872674291483,
+   "I1": 2.276323553210824,
+   "SP1": 2.2699460263428604
+  },
+  "a_pooled": 2.2922364764687124,
+  "b": [
+   0.010920442150089502,
+   0.13304762566229977,
+   -0.025465225668883647
+  ],
+  "r": 66.34899373930557
+ },
+ "home": {
+  "a": {
+   "D1": 1.5921500972832747,
+   "E0": 1.6733702552627359,
+   "E1": 1.6917816802063008,
+   "F1": 1.6049358685669766,
+   "I1": 1.6255072358959957,
+   "SP1": 1.6182138692145138
+  },
+  "a_pooled": 1.6405415032041064,
+  "b": [
+   0.17921436214144007,
+   0.12566462401865058,
+   -0.05834751552466699
+  ],
+  "r": 12.377334973957815
+ },
+ "away": {
+  "a": {
+   "D1": 1.5258744581274135,
+   "E0": 1.6190338576257253,
+   "E1": 1.6244485227018628,
+   "F1": 1.5520887807888888,
+   "I1": 1.5629944094197523,
+   "SP1": 1.5591358243013433
+  },
+  "a_pooled": 1.5796165759831142,
+  "b": [
+   -0.16965407522520307,
+   0.13452164666253866,
+   -0.05848410770419815
+  ],
+  "r": 11.913867563472838
+ },
+ "note": "Fit on football-data.co.uk 2019-27 (Premier, Championship, LaLiga, Serie A, Bundesliga, Ligue 1). Validation, train 2019-24 / test 2024-27 (5,196 matches): log-loss of total corners over 8.5/9.5/10.5/11.5 0.6552/0.6853/0.6660/0.6001 vs the old proxy 0.6967/0.7277/0.7098/0.6391; team corners over 3.5/4.5/5.5 home 0.5664/0.6476/0.6469 away 0.6467/0.6481/0.5684 vs 0.5941/0.6859/0.6873 and 0.6752/0.6797/0.6000. Test calibration: total over 9.5 pred 51.9% real 51.4%, home over 4.5 57.6% vs 57.1%. Not tested against corner odds (the data has none).",
+ "form": {
+  "n": 15002,
+  "total": {
+   "x": [
+    "h_corner_for",
+    "h_corner_against",
+    "a_corner_for",
+    "a_corner_against"
+   ],
+   "c": -0.0014598004782779323,
+   "b": [
+    0.24649261619758495,
+    0.19627598554891063,
+    0.17179240357093814,
+    0.19386673302702045
+   ],
+   "r": 74.73943574021658
+  },
+  "home": {
+   "x": [
+    "h_corner_for",
+    "a_corner_against"
+   ],
+   "c": 0.00018383517789514488,
+   "b": [
+    0.5224321538265995,
+    0.410928626012331
+   ],
+   "r": 12.817664707269588
+  },
+  "away": {
+   "x": [
+    "a_corner_for",
+    "h_corner_against"
+   ],
+   "c": -0.005494531346878164,
+   "b": [
+    0.3405099841528937,
+    0.4213737427883583
+   ],
+   "r": 12.351787883950019
+  },
+  "note": "Team corner form (for/against vs this model's expectation, half-life 20 matches, 30-corner prior). Validation train 2020-24 / test 2024-27 (5,564 matches) over the base: total lines -0.0127 +/- 0.0033, home -0.0103 +/- 0.0028, away -0.0054 +/- 0.0022 (summed log-loss)."
+ }
+}

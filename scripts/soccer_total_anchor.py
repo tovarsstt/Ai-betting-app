@@ -26,12 +26,12 @@ def estimate_over25(ph: float, pd_: float, pa: float) -> float:
     return min(0.85, max(0.2, p))
 
 
-def fit_anchored(ph: float, pa: float, line: float, po: float, rho: float = sm.ANCHORED_RHO):
-    """(lh, la) whose Dixon-Coles matrix reproduces home-win, away-win AND P(over line)."""
+def fit_anchored(ph: float, pa: float, line: float, po: float, rho: float = sm.ANCHORED_RHO, live: bool = False):
+    """(lh, la) whose matrix reproduces home-win, away-win AND P(over line): Dixon-Coles(rho), or the live model's kickoff matrix if live."""
     from scipy.optimize import least_squares
 
     def f(v):
-        m = sm.score_matrix(v[0], v[1], rho=rho)
+        m = sm.live_score_matrix(v[0], v[1]) if live else sm.score_matrix(v[0], v[1], rho=rho)
         N = len(m)
         h = sum(m[i][j] for i in range(N) for j in range(N) if i > j)
         a = sum(m[i][j] for i in range(N) for j in range(N) if i < j)
@@ -41,12 +41,12 @@ def fit_anchored(ph: float, pa: float, line: float, po: float, rho: float = sm.A
     return float(r.x[0]), float(r.x[1])
 
 
-def lambdas(dv: dict, line: float | None = None, p_over: float | None = None):
-    """-> (lh, la, source). dv = devigged {'home','draw','away'}."""
+def lambdas(dv: dict, line: float | None = None, p_over: float | None = None, live: bool = False):
+    """-> (lh, la, source). dv = devigged {'home','draw','away'}. live: anchor on the live model's kickoff matrix (sm.live_score_matrix)."""
     try:
         if line is not None and p_over is not None:
-            return (*fit_anchored(dv["home"], dv["away"], line, p_over), "market_total")
-        return (*fit_anchored(dv["home"], dv["away"], 2.5, estimate_over25(dv["home"], dv["draw"], dv["away"])), "estimated_from_1x2")
+            return (*fit_anchored(dv["home"], dv["away"], line, p_over, live=live), "market_total")
+        return (*fit_anchored(dv["home"], dv["away"], 2.5, estimate_over25(dv["home"], dv["draw"], dv["away"]), live=live), "estimated_from_1x2")
     except Exception:                                  # scipy missing / no convergence: the old (biased) fit, labelled
         lh, la, _ = sm.solve_lambdas_from_1x2(dv["home"], dv["draw"], dv["away"])
         return lh, la, "1x2_only_biased"

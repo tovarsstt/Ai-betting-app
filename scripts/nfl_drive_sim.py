@@ -1231,8 +1231,14 @@ def _cli():
     if a.cmd == "build":
         par = assemble_params(n_boot=a.boot)
         par["kappa_td"] = 1.08           # league-level TD-probability calibration (neutral sim vs 2025-26 actual: 22.7 vs 22.8 pts/team)
+        # the raw per-stage ridge-fit "av" (lineup-availability) coefficients are noisy enough to come out wrong-signed for some
+        # columns (seen 2026-12-20: losing 2 OL RAISED the offence's simulated points). structural_avail replaces them with the
+        # one-mechanism model calibrated directly to the game-level, sign-guarded target (avail_game_level_targets), so the direction
+        # is right by construction. This was already implemented but never called from build.
+        res = structural_avail(par)
+        par["avail_calibration"] = res
         save_params(par)
-        print("saved", PARAMS_PATH)
+        print("saved", PARAMS_PATH, "| avail coef_units:", res["coef_units"])
         return
     par = load_params()
     effs = par.get("boots_form" if a.form else "boots") or [par["eff"]]

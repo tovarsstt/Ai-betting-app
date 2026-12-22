@@ -181,7 +181,9 @@ def simulate(players: list[dict], exp_margin=8.5, exp_total=48.0, p_cover_mkt=0.
     betas, wide = roles_cached()
     sims = {}
     td_players = [p for p in players if p["stat"] == "td"]
-    players = [p for p in players if p["stat"] != "td"]
+    wr_td_players = [p for p in players if p["stat"] == "wrte_td"]                     # TD de recepcion de WR/TE: nfl_wrte_props (pbp 2022-26), usa las yardas simuladas del mismo jugador
+    long_players = [p for p in players if p["stat"] == "long"]                          # recepcion mas larga >= L: P(larga >= L | yardas simuladas)
+    players = [p for p in players if p["stat"] not in ("td", "wrte_td", "long")]
     for team in sorted({p["team"] for p in players}):
         cols = [(p["role"], p["stat"]) for p in players if p["team"] == team]
         sub = wide[cols].dropna()
@@ -224,8 +226,26 @@ def simulate(players: list[dict], exp_margin=8.5, exp_total=48.0, p_cover_mkt=0.
         else:
             off = 0.0
         p_td = _sigmoid(a + b * (own_pts - 22.0) + c * (car - 15.0) + off)
-        sims[p["name"]] = (rng.random(n) < p_td).astype(float)
-        p["_p_td"] = float(p_td.mean()); p["_n_hist"] = int(len(hist))
+        p["_p_td"] = float(p_td.mean()); p["_n_hist"] = int(len(hist)); p["_arr"] = p_td
+    if wr_td_players or long_players or len(td_players) > 1:
+        import nfl_wrte_props as W
+        wm = W.load()
+    for p in wr_td_players:
+        own_margin = margin if p["team"] == home_team else -margin
+        p["_arr"] = W.p_td(wm["td"], None, (total + own_margin) / 2.0, sims[p["yds_key"]]); p["_p_td"] = float(p["_arr"].mean())
+    for team in sorted({p["team"] for p in td_players + wr_td_players}):                 # TD en cualquier momento: los companeros de equipo compiten por los TD del equipo
+        grp = [p for p in td_players + wr_td_players if p["team"] == team]
+        if len(grp) == 1:
+            sims[grp[0]["name"]] = (rng.random(n) < grp[0]["_arr"]).astype(float)
+            continue
+        own_margin = margin if team == home_team else -margin
+        nbar, n_td = wm["sampler"]((total + own_margin) / 2.0, int(rng.integers(1 << 30)))
+        got = W.allocate_tds(np.vstack([p["_arr"] for p in grp]), nbar, n_td, seed=int(rng.integers(1 << 30)))
+        for p, g in zip(grp, got):
+            sims[p["name"]] = g.astype(float)
+    for p in long_players:
+        hist = W.player_games(p["pid"]) if p.get("pid") else None
+        sims[p["name"]] = W.draw(W.p_long(W.long_model(int(p["L"])), hist, sims[p["yds_key"]]), int(rng.integers(1 << 30)))
     return {"margin": margin, "total": total, "stats": sims, "shifts": (s_m, s_t), "betas": betas}
 
 

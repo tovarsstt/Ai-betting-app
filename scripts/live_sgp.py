@@ -24,6 +24,9 @@ def box_now(event_id: str) -> dict:
                 if cat["name"] == "passing": r["passing_yards"] = num("YDS")
                 elif cat["name"] == "rushing": r["rushing_yards"] = num("YDS"); r["carries"] = num("CAR"); r["tds"] = r.get("tds", 0) + num("TD")
                 elif cat["name"] == "receiving": r["receiving_yards"] = num("YDS"); r["receptions"] = num("REC"); r["tds"] = r.get("tds", 0) + num("TD")
+    for r in now.values():
+        if "rushing_yards" in r or "receiving_yards" in r:
+            r["rush_rec"] = r.get("rushing_yards", 0.0) + r.get("receiving_yards", 0.0)       # mercado carrera + recepcion
     return now
 
 
@@ -41,6 +44,17 @@ def analyze_text(text: str, n: int = 12000, rb_share: dict | None = None, overri
     f = max(st["gsec"], 1) / 3600.0
     off = (home, away)[st["poss"]] if st.get("poss") is not None else None
     live = {"start": L.sim_start(st) if st["state"] == "in" else None, "f_rem": f, "now": now, "sit": {"team": off, "yl": st.get("yl"), "down": st.get("down")}, "rb_share": rb_share or {}}
+    info = nt.espn_lines().get((home, away)) or {}
+    sp, tot = info.get("home_spread"), info.get("total")
+    if sp is None:
+        sp, tot = L.summary_pregame_line(ev)
+    if sp is None:
+        sp, tot = L.pregame_line(home, away)
+    if sp is not None and st["state"] == "in":                  # margen final calibrado (marcador, reloj, bola, campo): el simulador solo pone la dependencia con los jugadores
+        sgn = 0.0 if st.get("poss") is None else (1.0 if st["poss"] == 0 else -1.0)
+        live["pregame"] = (-float(sp), float(tot or 44.0))
+        live["margin_dist"] = L.state_mean_sd(st["score"][0] - st["score"][1], f, -float(sp), float(tot or 44.0), sgn, float(st.get("yl") or 75.0))
+        live["margin_sample"] = L.late_final_margins(st["score"][0] - st["score"][1], f, -float(sp), sgn, float(st.get("yl") or 75.0), float(st.get("down") or 1.0))   # ultimos 18 min: margen discreto de jugadas parecidas
     r = sg.analyze(text, n, live=live)
     r["estado_juego"] = {"marcador": f"{away} {st['score'][1]} - {home} {st['score'][0]}", "reloj": st["detail"], "bola": off, "situacion": st.get("sit_text"), "ultima": (st.get("last") or "").strip()[:100], "fraccion_restante": round(f, 3)}
     r["estadisticas_actuales"] = {k: v for k, v in now.items() if any(k.split()[-1] in x["leg"] for x in r.get("piernas", []))}

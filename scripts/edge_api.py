@@ -1564,6 +1564,7 @@ class SoccerMarketReq(BaseModel):
     under_2_5_odds: Optional[float] = None
     btts_yes_odds: Optional[float] = None
     btts_no_odds: Optional[float] = None
+    league: Optional[str] = Field(None, max_length=40)   # football-data code (E0, SP1...) or Odds API key: league intercept for corners
 
 
 # ── Totals validation (rule 21) — measured, so the O/U line can be trusted ───
@@ -1604,9 +1605,9 @@ def grade_soccer_markets(markets: dict) -> list[dict]:
     The pick is not always "who wins": over 2.5 goals, BTTS, a double chance and
     a handicap each have their own probability of landing, and that is the number
     to rank on. Walks the derived board and flattens every real probability into
-    one win-first list. Correct-score and the corner proxy are deliberately
-    EXCLUDED — correct score is a lottery by construction, and corners are a
-    heuristic proxy the board itself marks as "do not present as a hard stat".
+    one win-first list. Correct-score and corners are deliberately
+    EXCLUDED — correct score is a lottery by construction, and the corners fit,
+    though calibrated out of sample, was never tested against corner odds.
     """
     rows: list[dict] = []
 
@@ -1642,7 +1643,8 @@ def predict_soccer(req: SoccerMarketReq):
     """
     Full World-Cup-ready soccer board. Unlike /predict (which devigged soccer
     as a 2-way market and ignored the draw), this prices every market from one
-    bivariate Poisson + Dixon-Coles score matrix, then recommends draw-insured
+    score matrix (with odds: the live model's kickoff matrix, sm.live_score_matrix;
+    without odds or with an explicit rho: Poisson + Dixon-Coles), then recommends draw-insured
     plays (Double Chance / Draw No Bet) when the favourite is better but the
     draw is live.
     """
@@ -1680,7 +1682,7 @@ def predict_soccer(req: SoccerMarketReq):
         dv0 = sm.devig_3way(req.home_odds, req.draw_odds, req.away_odds)
         # total-anchored (estimated from the 1X2 when no totals price): the 1X2-only fit mis-priced Over 2.5 by ~7 pts
         import soccer_total_anchor as _sat
-        lh, la, _total_src = _sat.lambdas(dv0)
+        lh, la, _total_src = _sat.lambdas(dv0, live=(req.rho == sm.DEFAULT_RHO))
         calibrated = True
         lambda_source = "market_calibrated"
     elif intl is not None:
@@ -1695,7 +1697,10 @@ def predict_soccer(req: SoccerMarketReq):
         la = max(0.3, a_r.get("attack", 1.4) * h_r.get("defense", 1.2))
 
     rho_used = sm.ANCHORED_RHO if (calibrated and req.rho == sm.DEFAULT_RHO) else req.rho       # lambdas del mercado -> rho medido (-0.06), no el generico (-0.13)
-    matrix = sm.score_matrix(lh, la, rho=rho_used)
+    live_mat = calibrated and req.rho == sm.DEFAULT_RHO      # lambdas del mercado -> matriz del modelo en vivo al minuto 0 (ver sm.live_score_matrix)
+    matrix = sm.live_score_matrix(lh, la) if live_mat else sm.score_matrix(lh, la, rho=rho_used)
+    _lg = req.league or _infer_league(req.home_team, req.away_team)
+    _form, _ = _league_form(_lg, req.home_team, req.away_team, req.referee, fetch=bool(req.league))
     book = sm.derive_markets(matrix)
     market_odds = sm.MarketOdds(
         home=req.home_odds, draw=req.draw_odds, away=req.away_odds,
@@ -1771,7 +1776,8 @@ def predict_soccer(req: SoccerMarketReq):
             resolve_club(req.away_team, {t: v for lg in
                          (CLUB_SOCCER_RATINGS.get("leagues") or {}).values()
                          for t, v in (lg.get("teams") or {}).items()}) or req.away_team),
-        "method": f"{'MarketCalibrated' if calibrated else 'Ratings'}Poisson+DixonColes(rho={rho_used})",
+        "method": ("MarketCalibrated+LiveModelKickoff" if live_mat else
+                   f"{'MarketCalibrated' if calibrated else 'Ratings'}Poisson+DixonColes(rho={rho_used})"),
         "data_fit_ratings": ({
             "home": intl_teams.get(req.home_team), "away": intl_teams.get(req.away_team),
             "note": "eigen_rating = Keener eigenvector strength (higher = stronger); "
@@ -1805,7 +1811,8 @@ def predict_soccer(req: SoccerMarketReq):
                        for ln, v in book.over_under.items()},
             "btts": {"yes": round(book.btts_yes, 4), "no": round(book.btts_no, 4)},
             "expected_total_goals": round(book.expected_total_goals, 3),
-            "corners": sm.estimate_corners(lh, la),
+            "corners": sm.estimate_corners(lh, la, league=_lg, form=_form),
+            "cards": sm.estimate_cards(lh, la, _form),
             "correct_score": book.correct_score,
         },
         "simulation": sm.simulate_match(lh, la, rho=rho_used, n_sims=req.n_sims) if req.simulate else None,
@@ -1920,6 +1927,9 @@ class SoccerLiveReq(BaseModel):
     home: str
     away: str
     minute: Optional[int] = Field(None, ge=0, le=130)       # omitted -> auto-fetch from ESPN
+    added: Optional[float] = Field(None, ge=0, le=20)       # minutes into the added time (minute 45 or 90); omitted -> from ESPN when fetched
+    red_home: int = Field(0, ge=0, le=5)
+    red_away: int = Field(0, ge=0, le=5)
     score_home: Optional[int] = Field(None, ge=0, le=30)
     score_away: Optional[int] = Field(None, ge=0, le=30)
     tempo_mult: Optional[float] = Field(None, ge=0.3, le=3.0)  # omitted -> derived from live shots-on-target
@@ -1931,8 +1941,9 @@ class SoccerLiveReq(BaseModel):
 def soccer_live_price(req: SoccerLiveReq):
     """
     Live fair probs for a club match (soccer_skill.md in-play discipline:
-    remaining lambda = pre-match lambda x minutes left, matrix offset by the
-    current score). Prices supplied asian lines in a cold scenario and a
+    remaining goals from the pre-match lambdas by stretch of the match, with
+    score and red-card effects, see data/soccer/live_model.json; matrix offset
+    by the current score). Prices supplied asian lines in a cold scenario and a
     tempo-adjusted one (bounded run-of-play multiplier from shots-on-target).
     """
     try:
@@ -1941,6 +1952,7 @@ def soccer_live_price(req: SoccerLiveReq):
         return {"status": "NO_RATINGS", "error": str(exc)}
 
     minute, sh, sa, sot = req.minute, req.score_home, req.score_away, req.total_sot
+    added, rh, ra = req.added, req.red_home, req.red_away
     live_meta = None
     if minute is None or sh is None or sa is None:
         try:
@@ -1949,6 +1961,8 @@ def soccer_live_price(req: SoccerLiveReq):
             sh = state["score_home"] if sh is None else sh
             sa = state["score_away"] if sa is None else sa
             sot = state["total_sot"] if sot is None else sot
+            added = state.get("added") if added is None else added
+            rh, ra = max(rh, state.get("red_home", 0)), max(ra, state.get("red_away", 0))
             live_meta = {"status": state["status"], "event": state["event_name"]}
         except Exception as exc:
             return {"status": "NO_LIVE_STATE", "error": str(exc)}
@@ -1957,13 +1971,13 @@ def soccer_live_price(req: SoccerLiveReq):
     if tempo is None:
         tempo = slive.tempo_multiplier(sot, minute) if sot is not None else 1.0
 
-    probs_cold = slive.live_probs(lam_h, lam_a, minute, sh, sa)
+    probs_cold = slive.live_probs(lam_h, lam_a, minute, sh, sa, added=added, red_home=rh, red_away=ra)
     scenarios = {"cold": 1.0, "tempo": tempo}
     line_evs = []
     for ln in req.lines:
         row = {"market": ln.market, "line": ln.line, "side": ln.side, "price": ln.price}
         for name, mult in scenarios.items():
-            totals, margins = slive.total_pmf(lam_h, lam_a, minute, sh, sa, tempo_mult=mult)
+            totals, margins = slive.total_pmf(lam_h, lam_a, minute, sh, sa, tempo_mult=mult, added=added, red_home=rh, red_away=ra)
             if ln.market == "total":
                 row[f"ev_{name}"] = round(slive.asian_ev(totals, ln.line, ln.price, ln.side), 4)
             elif ln.market in ("handicap_home", "handicap_away"):
@@ -1976,7 +1990,7 @@ def soccer_live_price(req: SoccerLiveReq):
 
     return {
         "status": "OK",
-        "live": {"minute": minute, "score": f"{sh}-{sa}", "total_sot": sot, **(live_meta or {})},
+        "live": {"minute": minute, "added": added, "red_cards": f"{rh}-{ra}", "score": f"{sh}-{sa}", "total_sot": sot, **(live_meta or {})},
         "lambdas_prematch": {"home": round(lam_h, 3), "away": round(lam_a, 3)},
         "tempo_mult": round(tempo, 3),
         "probs": {k: round(v, 4) for k, v in probs_cold.items()},
@@ -2176,6 +2190,35 @@ def _d2a(d: float) -> float:
     return (d - 1) * 100 if d >= 2 else -100 / (d - 1)
 
 
+def _infer_league(home: str, away: str) -> Optional[str]:
+    """Domestic league from the club ratings when both teams resolve to it (cups and 'Europe' pools skipped)."""
+    aliases = sm._corners_model()["aliases"]
+    for name, data in (CLUB_SOCCER_RATINGS.get("leagues") or {}).items():
+        teams = data.get("teams", {})
+        if name in aliases and resolve_club(home, teams) and resolve_club(away, teams):
+            return name
+    return None
+
+
+def _league_form(league: Optional[str], home: str, away: str, referee: Optional[str] = None,
+                 fetch: bool = True) -> tuple[Optional[dict], str]:
+    """football-data form of the league (soccer_league_form.match_form) for corners and cards -> (form or None, why not).
+    fetch=False (league inferred, not asked for): cache only, so the main board never waits on football-data."""
+    if not league:
+        return None, "no league given (pass league: E0, E1, SP1, I1, D1, F1 or the Odds API key)"
+    code = sm._corners_model()["aliases"].get(league, league)
+    if code not in sm._corners_model()["leagues"]:
+        return None, f"league {league} has no football-data model"
+    try:
+        import soccer_league_form as _lf
+        form = _lf.match_form(code, home, away, referee, fetch=fetch)
+    except LookupError as e:                     # cache only and not cached yet
+        return None, f"football-data for {code}: {e}"
+    except Exception as e:                       # football-data offline or malformed: corners fall back to the base model
+        return None, f"football-data unavailable for {code}: {type(e).__name__}"
+    return (form, "ok") if form else (None, f"team not found with certainty in {code} football-data")
+
+
 def _h2_ratio(p_win: float, side: str) -> float:
     """razon real/modelo de 'gana por 2+' segun la P de victoria (24,000 partidos de cierre, data/soccer_handicap_cal.json): el modelo Poisson+Dixon-Coles sobreestima la
     diferencia de 2+ goles ~1.1-1.3 pp (ganar por 1 es mas frecuente que lo que dice la matriz)."""
@@ -2211,6 +2254,8 @@ class FullBoardReq(BaseModel):
     over_odds: Optional[float] = Field(None, gt=1, lt=1000)    # decimal O/U 2.5 (opcional): ancla el total de goles al mercado en vez de estimarlo del 1X2
     under_odds: Optional[float] = Field(None, gt=1, lt=1000)
     ou_line: float = Field(2.5, gt=0, le=20)                   # linea del O/U que se manda (2.5 por defecto)
+    league: Optional[str] = Field(None, max_length=40)         # codigo football-data (E0, SP1...) o llave Odds API: corners por liga, forma y tarjetas
+    referee: Optional[str] = Field(None, max_length=60)        # arbitro (solo Premier y Championship publican arbitro en football-data)
 
 
 @app.post("/full-board")
@@ -2219,17 +2264,21 @@ def full_board(req: FullBoardReq):
     corners proxy and explicit NO-DATA markers for cards/props (no invention)."""
     dv = sm.devig_3way(_d2a(req.home_odds), _d2a(req.draw_odds), _d2a(req.away_odds))
     import soccer_total_anchor as _sat
+    live = req.rho == sm.DEFAULT_RHO               # por defecto: matriz del modelo en vivo al minuto 0; un rho explicito pide Dixon-Coles
     if req.over_odds and req.under_odds:
         _po = (1 / req.over_odds) / (1 / req.over_odds + 1 / req.under_odds)
-        lh, la, _total_src = _sat.lambdas(dv, float(req.ou_line), _po)
+        lh, la, _total_src = _sat.lambdas(dv, float(req.ou_line), _po, live=live)
     else:
-        lh, la, _total_src = _sat.lambdas(dv)             # goal total anchored (1X2-only fit put Over 2.5 ~7 pts low)
-    mat = sm.score_matrix(lh, la, rho=(sm.ANCHORED_RHO if req.rho == sm.DEFAULT_RHO else req.rho))      # lambdas del mercado -> rho medido
+        lh, la, _total_src = _sat.lambdas(dv, live=live)             # goal total anchored (1X2-only fit put Over 2.5 ~7 pts low)
+    mat = sm.live_score_matrix(lh, la) if live else sm.score_matrix(lh, la, rho=req.rho)
     N, M = len(mat), len(mat[0])
     b = sm.derive_markets(mat)
     P = lambda c: round(sum(mat[h][a] for h in range(N) for a in range(M) if c(h, a)), 4)
-    _hm1 = min(0.999, P(lambda h, a: h - a > 1) * _h2_ratio(b.home_win, "home"))        # gana por 2+ (local), calibrado con datos reales
-    _am1 = min(0.999, P(lambda h, a: a - h > 1) * _h2_ratio(b.away_win, "away"))
+    _r = (lambda p, side: 1.0) if live else _h2_ratio        # la matriz en vivo ya acierta 'gana por 2+' (22.0% vs 21.7% real); la razon era para Dixon-Coles
+    _lg = req.league or _infer_league(req.home_team, req.away_team)
+    _form, _form_why = _league_form(_lg, req.home_team, req.away_team, req.referee, fetch=bool(req.league))
+    _hm1 = min(0.999, P(lambda h, a: h - a > 1) * _r(b.home_win, "home"))        # gana por 2+ (local), calibrado con datos reales
+    _am1 = min(0.999, P(lambda h, a: a - h > 1) * _r(b.away_win, "away"))
     return {
         "status": "OK", "home": req.home_team, "away": req.away_team,
         "total_source": _total_src,
@@ -2245,7 +2294,8 @@ def full_board(req: FullBoardReq):
             "handicap": {"home_-1": round(_hm1, 4), "home_+1": P(lambda h, a: h - a > -1),
                          "away_-1": round(_am1, 4), "away_+1": P(lambda h, a: a - h > -1)},
         },
-        "corners_proxy": sm.estimate_corners(lh, la),
+        "corners_proxy": sm.estimate_corners(lh, la, league=_lg, form=_form),
+        "cards": sm.estimate_cards(lh, la, _form),
         "fair_odds": _to_fair({
             "1x2": {"home": b.home_win, "draw": b.draw, "away": b.away_win},
             "double_chance": {"1X": b.dc_home_draw, "X2": b.dc_away_draw, "12": b.dc_home_away},
@@ -2258,11 +2308,12 @@ def full_board(req: FullBoardReq):
                          "away_-1": round(_am1, 4), "away_+1": P(lambda h, a: a - h > -1)},
         }),
         "how_to_fire": ("book decimal >= fair_odds = +EV, fire it. within ~3% of "
-                        "fair = roughly fair, your call. corners are a PROXY fair "
-                        "(wide error). cards/props have NO fair number — never fire "
+                        "fair = roughly fair, your call. corners come from a fit on 16,862 "
+                        "matches, calibrated but never tested against corner odds. cards/props have NO fair number — never fire "
                         "off an invented one."),
         "needs_data": {
-            "cards_bookings": "no per-team card-rate feed — Phase 2 (no fair odds, never invented)",
+            "cards_bookings": ("priced from football-data league form" if _form else
+                               f"no card price: {_form_why} (never invented)"),
             "player_props": "no per-90 player feed — Phase 2 (no fair odds, never invented)",
         },
     }

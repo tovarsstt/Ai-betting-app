@@ -1,5 +1,5 @@
 """Final slate card: market-anchored sim. The raw drive sim is re-weighted (exponential tilt on margin and total) so its win probability equals the
-30/70 logit blend of sim and market (the weight that scored best walk-forward on 2026) and its total equals 85% market / 15% sim; every player prop is then
+30/70 logit blend of sim and market (the weight that scored best walk-forward on 2026) and its total equals the market total (W_TOTAL_SIM = 0); every player prop is then
 read from the SAME re-weighted games, so props stay correlated with the game script. Prints per game: projected score, modal scorelines, win prob, Stake
 ML EV, key props. Usage: python3 scripts/nfl_slate_final.py [--dir SLATE_DIR] [--stake data/stake_nfl_ml_20261101.json]"""
 import sys, json, pickle, argparse
@@ -15,7 +15,7 @@ from nfl_slate_props import latest_slate_dir, et_date
 
 W_SIM = 0.0             # weight of the sim win prob in the headline P. Was imported as 0.3 (a 106-game 2026 sample); 388 walk-forward games 2024-25 (scripts/predictor_audit.py, and the same check with the
                         # Elo-blended sim: logloss .5721 market, .5739 @15%, .5766 @30%, .5817 @50%) say ANY sim weight loses to the de-vigged close. nfl_gameday.W_SIM is 0.0 too. Override: --w-sim
-W_TOTAL_SIM = 0.15
+W_TOTAL_SIM = 0.0       # 401 games 2024-26 (wf_*.jsonl): RMSE of the total 12.89 at 0, 12.94 at .15, 13.02 at .3, 13.15 at .5 -> any sim weight on the total hurts too (was 0.15)
 SD_MARGIN = 13.2
 
 
@@ -67,7 +67,7 @@ def card(key, r, g, line, stake_odds, w_sim=None):
     w = tilt(M, T, p, t_tgt)
     sc = modal(H, A, w)
     out = {"game": key, "p_home": p, "p_sim": pw_sim, "p_mkt": mkt, "score": (float((w * A).sum()), float((w * H).sum())), "total": float((w * T).sum()),
-           "modal": [(int(a), int(b), float(pp)) for (b, a), pp in sc], "cover": None, "over": None, "ev": None, "props": {}}
+           "modal": [(int(a), int(b), float(pp)) for (b, a), pp in sc], "cover": None, "over": None, "ev": None, "props": {}, "line": line}
     if line.get("spread") is not None:
         out["cover"] = float((w * (M + line["spread"] > 0)).sum())
         if line.get("total") is not None: out["over"] = float((w * (T > line["total"])).sum())

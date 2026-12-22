@@ -1,0 +1,1287 @@
+{
+ "season": 2026,
+ "factors": {
+  "WR": {
+   "factor": 1.0,
+   "todo": {
+    "efecto": -0.0981,
+    "p": 0.0474,
+    "n": 1784
+   },
+   "2022-2024": {
+    "efecto": -0.0887,
+    "p": 0.1139,
+    "n": 1166
+   },
+   "2025-2026": {
+    "efecto": -0.1274,
+    "p": 0.2025,
+    "n": 618
+   },
+   "aplica": false
+  },
+  "RB": {
+   "factor": 1.0,
+   "todo": {
+    "efecto": -0.0712,
+    "p": 0.039,
+    "n": 1847
+   },
+   "2022-2024": {
+    "efecto": -0.0875,
+    "p": 0.0219,
+    "n": 1187
+   },
+   "2025-2026": {
+    "efecto": -0.0251,
+    "p": 0.6118,
+    "n": 660
+   },
+   "aplica": false
+  }
+ },
+ "players": [
+  {
+   "team": "PHI",
+   "sig": "sbarkley",
+   "pos": "RB",
+   "player": "Saquon Barkley"
+  },
+  {
+   "team": "BAL",
+   "sig": "dhenry",
+   "pos": "RB",
+   "player": "Derrick Henry"
+  },
+  {
+   "team": "TEN",
+   "sig": "tpollard",
+   "pos": "RB",
+   "player": "Tony Pollard"
+  },
+  {
+   "team": "PIT",
+   "sig": "jwarren",
+   "pos": "RB",
+   "player": "Jaylen Warren"
+  },
+  {
+   "team": "NO",
+   "sig": "akamara",
+   "pos": "RB",
+   "player": "Alvin Kamara"
+  },
+  {
+   "team": "MIN",
+   "sig": "jmason",
+   "pos": "RB",
+   "player": "Jordan Mason"
+  },
+  {
+   "team": "MIN",
+   "sig": "ajones",
+   "pos": "RB",
+   "player": "Aaron Jones"
+  },
+  {
+   "team": "DAL",
+   "sig": "hluepke",
+   "pos": "RB",
+   "player": "Hunter Luepke"
+  },
+  {
+   "team": "ARI",
+   "sig": "jconner",
+   "pos": "RB",
+   "player": "James Conner"
+  },
+  {
+   "team": "BUF",
+   "sig": "tjohnson",
+   "pos": "RB",
+   "player": "Ty Johnson"
+  },
+  {
+   "team": "TB",
+   "sig": "stucker",
+   "pos": "RB",
+   "player": "Sean Tucker"
+  },
+  {
+   "team": "ATL",
+   "sig": "bjr",
+   "pos": "RB",
+   "player": "Brian Robinson Jr."
+  },
+  {
+   "team": "WAS",
+   "sig": "rwhite",
+   "pos": "RB",
+   "player": "Rachaad White"
+  },
+  {
+   "team": "NYJ",
+   "sig": "knwangwu",
+   "pos": "RB",
+   "player": "Kene Nwangwu"
+  },
+  {
+   "team": "CIN",
+   "sig": "sperine",
+   "pos": "RB",
+   "player": "Samaje Perine"
+  },
+  {
+   "team": "DET",
+   "sig": "ipacheco",
+   "pos": "RB",
+   "player": "Isiah Pacheco"
+  },
+  {
+   "team": "SEA",
+   "sig": "ewilson",
+   "pos": "RB",
+   "player": "Emanuel Wilson"
+  },
+  {
+   "team": "WAS",
+   "sig": "jmcnichols",
+   "pos": "RB",
+   "player": "Jeremy McNichols"
+  },
+  {
+   "team": "TEN",
+   "sig": "jchestnut",
+   "pos": "RB",
+   "player": "Julius Chestnut"
+  },
+  {
+   "team": "WAS",
+   "sig": "aekeler",
+   "pos": "RB",
+   "player": "Austin Ekeler"
+  },
+  {
+   "team": "PIT",
+   "sig": "thomer",
+   "pos": "RB",
+   "player": "Travis Homer"
+  },
+  {
+   "team": "JAX",
+   "sig": "aabdullah",
+   "pos": "RB",
+   "player": "Ameer Abdullah"
+  },
+  {
+   "team": "NYG",
+   "sig": "dsingletary",
+   "pos": "RB",
+   "player": "Devin Singletary"
+  },
+  {
+   "team": "LA",
+   "sig": "rrivers",
+   "pos": "RB",
+   "player": "Ronnie Rivers"
+  },
+  {
+   "team": "MIN",
+   "sig": "ddallas",
+   "pos": "RB",
+   "player": "DeeJay Dallas"
+  },
+  {
+   "team": "NO",
+   "sig": "tchandler",
+   "pos": "RB",
+   "player": "Ty Chandler"
+  },
+  {
+   "team": "SEA",
+   "sig": "vjr",
+   "pos": "RB",
+   "player": "Velus Jones Jr."
+  },
+  {
+   "team": "CHI",
+   "sig": "sahmed",
+   "pos": "RB",
+   "player": "Salvon Ahmed"
+  },
+  {
+   "team": "ATL",
+   "sig": "tsermon",
+   "pos": "RB",
+   "player": "Trey Sermon"
+  },
+  {
+   "team": "ARI",
+   "sig": "zknight",
+   "pos": "RB",
+   "player": "Zonovan Knight"
+  },
+  {
+   "team": "DAL",
+   "sig": "mdavis",
+   "pos": "RB",
+   "player": "Malik Davis"
+  },
+  {
+   "team": "HOU",
+   "sig": "edemercado",
+   "pos": "RB",
+   "player": "Emari Demercado"
+  },
+  {
+   "team": "LAC",
+   "sig": "jmclaughlin",
+   "pos": "RB",
+   "player": "Jaleel McLaughlin"
+  },
+  {
+   "team": "DAL",
+   "sig": "tgoodson",
+   "pos": "RB",
+   "player": "Tyler Goodson"
+  },
+  {
+   "team": "ARI",
+   "sig": "ehull",
+   "pos": "RB",
+   "player": "Evan Hull"
+  },
+  {
+   "team": "HOU",
+   "sig": "bbrooks",
+   "pos": "RB",
+   "player": "British Brooks"
+  },
+  {
+   "team": "WAS",
+   "sig": "cyankoff",
+   "pos": "RB",
+   "player": "Colson Yankoff"
+  },
+  {
+   "team": "CHI",
+   "sig": "bbrown",
+   "pos": "RB",
+   "player": "Brittain Brown"
+  },
+  {
+   "team": "DEN",
+   "sig": "tbadie",
+   "pos": "RB",
+   "player": "Tyler Badie"
+  },
+  {
+   "team": "NO",
+   "sig": "aestime",
+   "pos": "RB",
+   "player": "Audric Estime"
+  },
+  {
+   "team": "LAC",
+   "sig": "kvidal",
+   "pos": "RB",
+   "player": "Kimani Vidal"
+  },
+  {
+   "team": "SEA",
+   "sig": "gholani",
+   "pos": "RB",
+   "player": "George Holani"
+  },
+  {
+   "team": "DET",
+   "sig": "jsaylors",
+   "pos": "RB",
+   "player": "Jacob Saylors"
+  },
+  {
+   "team": "CAR",
+   "sig": "aiii",
+   "pos": "RB",
+   "player": "Anthony Tyus III"
+  },
+  {
+   "team": "NE",
+   "sig": "llarison",
+   "pos": "RB",
+   "player": "Lan Larison"
+  },
+  {
+   "team": "PIT",
+   "sig": "liii",
+   "pos": "RB",
+   "player": "Lew Nichols III"
+  },
+  {
+   "team": "GB",
+   "sig": "pjr",
+   "pos": "RB",
+   "player": "Pierre Strong Jr."
+  },
+  {
+   "team": "HOU",
+   "sig": "dogunbowale",
+   "pos": "RB",
+   "player": "Dare Ogunbowale"
+  },
+  {
+   "team": "NO",
+   "sig": "zwhite",
+   "pos": "RB",
+   "player": "Zamir White"
+  },
+  {
+   "team": "ARI",
+   "sig": "jford",
+   "pos": "RB",
+   "player": "Jerome Ford"
+  },
+  {
+   "team": "TB",
+   "sig": "creynolds",
+   "pos": "RB",
+   "player": "Craig Reynolds"
+  },
+  {
+   "team": "PHI",
+   "sig": "adillon",
+   "pos": "RB",
+   "player": "A.J. Dillon"
+  },
+  {
+   "team": "CLE",
+   "sig": "hhaskins",
+   "pos": "RB",
+   "player": "Hassan Haskins"
+  },
+  {
+   "team": "CHI",
+   "sig": "dpierce",
+   "pos": "RB",
+   "player": "Dameon Pierce"
+  },
+  {
+   "team": "NE",
+   "sig": "hhaskins",
+   "pos": "RB",
+   "player": "Hassan Haskins"
+  },
+  {
+   "team": "IND",
+   "sig": "egray",
+   "pos": "RB",
+   "player": "Eric Gray"
+  },
+  {
+   "team": "NYG",
+   "sig": "pmafah",
+   "pos": "RB",
+   "player": "Phil Mafah"
+  },
+  {
+   "team": "KC",
+   "sig": "ncarter",
+   "pos": "RB",
+   "player": "Nate Carter"
+  },
+  {
+   "team": "LAC",
+   "sig": "ajohnson",
+   "pos": "RB",
+   "player": "Amar Johnson"
+  },
+  {
+   "team": "DET",
+   "sig": "jsmall",
+   "pos": "RB",
+   "player": "Jabari Small"
+  },
+  {
+   "team": "MIA",
+   "sig": "cjr",
+   "pos": "RB",
+   "player": "Carlos Washington Jr."
+  },
+  {
+   "team": "NYJ",
+   "sig": "ahenderson",
+   "pos": "RB",
+   "player": "Al-Jay Henderson"
+  },
+  {
+   "team": "WAS",
+   "sig": "dneal",
+   "pos": "RB",
+   "player": "Devin Neal"
+  },
+  {
+   "team": "DEN",
+   "sig": "cschrader",
+   "pos": "RB",
+   "player": "Cody Schrader"
+  },
+  {
+   "team": "LAC",
+   "sig": "iwheeler",
+   "pos": "RB",
+   "player": "Ian Wheeler"
+  },
+  {
+   "team": "HOU",
+   "sig": "jjordan",
+   "pos": "RB",
+   "player": "Jawhar Jordan"
+  },
+  {
+   "team": "CIN",
+   "sig": "kmilton",
+   "pos": "RB",
+   "player": "Kendall Milton"
+  },
+  {
+   "team": "SEA",
+   "sig": "jwright",
+   "pos": "RB",
+   "player": "Jacardia Wright"
+  },
+  {
+   "team": "SF",
+   "sig": "smccormick",
+   "pos": "RB",
+   "player": "Sincere McCormick"
+  },
+  {
+   "team": "NE",
+   "sig": "tjennings",
+   "pos": "RB",
+   "player": "Terrell Jennings"
+  },
+  {
+   "team": "CAR",
+   "sig": "amarshall",
+   "pos": "RB",
+   "player": "Ahmani Marshall"
+  },
+  {
+   "team": "DAL",
+   "sig": "kmiller",
+   "pos": "RB",
+   "player": "Kendre Miller"
+  },
+  {
+   "team": "TEN",
+   "sig": "kmullings",
+   "pos": "RB",
+   "player": "Kalel Mullings"
+  },
+  {
+   "team": "DEN",
+   "sig": "jpatterson",
+   "pos": "RB",
+   "player": "Jaret Patterson"
+  },
+  {
+   "team": "PHI",
+   "sig": "dsmith",
+   "pos": "WR",
+   "player": "DeVonta Smith"
+  },
+  {
+   "team": "DAL",
+   "sig": "gpickens",
+   "pos": "WR",
+   "player": "George Pickens"
+  },
+  {
+   "team": "LA",
+   "sig": "dadams",
+   "pos": "WR",
+   "player": "Davante Adams"
+  },
+  {
+   "team": "CLE",
+   "sig": "jjeudy",
+   "pos": "WR",
+   "player": "Jerry Jeudy"
+  },
+  {
+   "team": "CAR",
+   "sig": "jcoker",
+   "pos": "WR",
+   "player": "Jalen Coker"
+  },
+  {
+   "team": "PHI",
+   "sig": "dwicks",
+   "pos": "WR",
+   "player": "Dontayvion Wicks"
+  },
+  {
+   "team": "WAS",
+   "sig": "sdiggs",
+   "pos": "WR",
+   "player": "Stefon Diggs"
+  },
+  {
+   "team": "NE",
+   "sig": "mhollins",
+   "pos": "WR",
+   "player": "Mack Hollins"
+  },
+  {
+   "team": "DAL",
+   "sig": "rflournoy",
+   "pos": "WR",
+   "player": "Ryan Flournoy"
+  },
+  {
+   "team": "SF",
+   "sig": "drobinson",
+   "pos": "WR",
+   "player": "Demarcus Robinson"
+  },
+  {
+   "team": "SF",
+   "sig": "dsamuel",
+   "pos": "WR",
+   "player": "Deebo Samuel"
+  },
+  {
+   "team": "IND",
+   "sig": "adulin",
+   "pos": "WR",
+   "player": "Ashton Dulin"
+  },
+  {
+   "team": "CHI",
+   "sig": "kraymond",
+   "pos": "WR",
+   "player": "Kalif Raymond"
+  },
+  {
+   "team": "NYG",
+   "sig": "dmooney",
+   "pos": "WR",
+   "player": "Darnell Mooney"
+  },
+  {
+   "team": "SF",
+   "sig": "ckirk",
+   "pos": "WR",
+   "player": "Christian Kirk"
+  },
+  {
+   "team": "GB",
+   "sig": "smoore",
+   "pos": "WR",
+   "player": "Skyy Moore"
+  },
+  {
+   "team": "PIT",
+   "sig": "bskowronek",
+   "pos": "WR",
+   "player": "Bennett Skowronek"
+  },
+  {
+   "team": "WAS",
+   "sig": "tburks",
+   "pos": "WR",
+   "player": "Treylon Burks"
+  },
+  {
+   "team": "HOU",
+   "sig": "tdell",
+   "pos": "WR",
+   "player": "Tank Dell"
+  },
+  {
+   "team": "NYJ",
+   "sig": "tpatrick",
+   "pos": "WR",
+   "player": "Tim Patrick"
+  },
+  {
+   "team": "CAR",
+   "sig": "jiii",
+   "pos": "WR",
+   "player": "John Metchie III"
+  },
+  {
+   "team": "LV",
+   "sig": "dyoung",
+   "pos": "WR",
+   "player": "Dareke Young"
+  },
+  {
+   "team": "WAS",
+   "sig": "dbrown",
+   "pos": "WR",
+   "player": "Dyami Brown"
+  },
+  {
+   "team": "NYG",
+   "sig": "ciii",
+   "pos": "WR",
+   "player": "Calvin Austin III"
+  },
+  {
+   "team": "IND",
+   "sig": "ltreadwell",
+   "pos": "WR",
+   "player": "Laquon Treadwell"
+  },
+  {
+   "team": "ARI",
+   "sig": "sfehoko",
+   "pos": "WR",
+   "player": "Simi Fehoko"
+  },
+  {
+   "team": "NYG",
+   "sig": "golszewski",
+   "pos": "WR",
+   "player": "Gunner Olszewski"
+  },
+  {
+   "team": "CLE",
+   "sig": "twallace",
+   "pos": "WR",
+   "player": "Tylan Wallace"
+  },
+  {
+   "team": "MIA",
+   "sig": "jtolbert",
+   "pos": "WR",
+   "player": "Jalen Tolbert"
+  },
+  {
+   "team": "PHI",
+   "sig": "emoore",
+   "pos": "WR",
+   "player": "Elijah Moore"
+  },
+  {
+   "team": "DEN",
+   "sig": "lhumphrey",
+   "pos": "WR",
+   "player": "Lil'Jordan Humphrey"
+  },
+  {
+   "team": "DET",
+   "sig": "dcarter",
+   "pos": "WR",
+   "player": "DeAndre Carter"
+  },
+  {
+   "team": "NYG",
+   "sig": "bberrios",
+   "pos": "WR",
+   "player": "Braxton Berrios"
+  },
+  {
+   "team": "DET",
+   "sig": "tkennedy",
+   "pos": "WR",
+   "player": "Tom Kennedy"
+  },
+  {
+   "team": "PHI",
+   "sig": "bcovey",
+   "pos": "WR",
+   "player": "Britain Covey"
+  },
+  {
+   "team": "WAS",
+   "sig": "vjefferson",
+   "pos": "WR",
+   "player": "Van Jefferson"
+  },
+  {
+   "team": "BUF",
+   "sig": "gdortch",
+   "pos": "WR",
+   "player": "Greg Dortch"
+  },
+  {
+   "team": "MIA",
+   "sig": "jreagor",
+   "pos": "WR",
+   "player": "Jalen Reagor"
+  },
+  {
+   "team": "ARI",
+   "sig": "jbrooks",
+   "pos": "WR",
+   "player": "Jalen Brooks"
+  },
+  {
+   "team": "GB",
+   "sig": "bmelton",
+   "pos": "WR",
+   "player": "Bo Melton"
+  },
+  {
+   "team": "NYG",
+   "sig": "xgipson",
+   "pos": "WR",
+   "player": "Xavier Gipson"
+  },
+  {
+   "team": "SEA",
+   "sig": "icharles",
+   "pos": "WR",
+   "player": "Irvin Charles"
+  },
+  {
+   "team": "NYG",
+   "sig": "jhyatt",
+   "pos": "WR",
+   "player": "Jalin Hyatt"
+  },
+  {
+   "team": "MIN",
+   "sig": "cwhite",
+   "pos": "WR",
+   "player": "Cody White"
+  },
+  {
+   "team": "DAL",
+   "sig": "jmingo",
+   "pos": "WR",
+   "player": "Jonathan Mingo"
+  },
+  {
+   "team": "TB",
+   "sig": "kjohnson",
+   "pos": "WR",
+   "player": "Kameron Johnson"
+  },
+  {
+   "team": "NO",
+   "sig": "mtipton",
+   "pos": "WR",
+   "player": "Mason Tipton"
+  },
+  {
+   "team": "BUF",
+   "sig": "tshavers",
+   "pos": "WR",
+   "player": "Tyrell Shavers"
+  },
+  {
+   "team": "NYJ",
+   "sig": "iwilliams",
+   "pos": "WR",
+   "player": "Isaiah Williams"
+  },
+  {
+   "team": "IND",
+   "sig": "agould",
+   "pos": "WR",
+   "player": "Anthony Gould"
+  },
+  {
+   "team": "CIN",
+   "sig": "mtinsley",
+   "pos": "WR",
+   "player": "Mitchell Tinsley"
+  },
+  {
+   "team": "ATL",
+   "sig": "cblair",
+   "pos": "WR",
+   "player": "Chris Blair"
+  },
+  {
+   "team": "CLE",
+   "sig": "mcorley",
+   "pos": "WR",
+   "player": "Malachi Corley"
+  },
+  {
+   "team": "LA",
+   "sig": "xsmith",
+   "pos": "WR",
+   "player": "Xavier Smith"
+  },
+  {
+   "team": "IND",
+   "sig": "dmontgomery",
+   "pos": "WR",
+   "player": "D.J. Montgomery"
+  },
+  {
+   "team": "HOU",
+   "sig": "nremigio",
+   "pos": "WR",
+   "player": "Nikko Remigio"
+  },
+  {
+   "team": "ARI",
+   "sig": "kwilliams",
+   "pos": "WR",
+   "player": "Ke'Shawn Williams"
+  },
+  {
+   "team": "CAR",
+   "sig": "btremayne",
+   "pos": "WR",
+   "player": "Brycen Tremayne"
+  },
+  {
+   "team": "BAL",
+   "sig": "glarvadain",
+   "pos": "WR",
+   "player": "Gage Larvadain"
+  },
+  {
+   "team": "LAC",
+   "sig": "tjr",
+   "pos": "WR",
+   "player": "Theo Wease Jr."
+  },
+  {
+   "team": "DET",
+   "sig": "tmartin",
+   "pos": "WR",
+   "player": "Tay Martin"
+  },
+  {
+   "team": "CHI",
+   "sig": "zscott",
+   "pos": "WR",
+   "player": "Zavier Scott"
+  },
+  {
+   "team": "MIA",
+   "sig": "jwayne",
+   "pos": "WR",
+   "player": "Jared Wayne"
+  },
+  {
+   "team": "KC",
+   "sig": "aarmstrong",
+   "pos": "WR",
+   "player": "Andrew Armstrong"
+  },
+  {
+   "team": "PIT",
+   "sig": "cburgess",
+   "pos": "WR",
+   "player": "Cole Burgess"
+  },
+  {
+   "team": "MIN",
+   "sig": "jjones",
+   "pos": "WR",
+   "player": "Jeshaun Jones"
+  },
+  {
+   "team": "KC",
+   "sig": "jholiday",
+   "pos": "WR",
+   "player": "Jimmy Holiday"
+  },
+  {
+   "team": "NYJ",
+   "sig": "sshepard",
+   "pos": "WR",
+   "player": "Sterling Shepard"
+  },
+  {
+   "team": "LV",
+   "sig": "dthompkins",
+   "pos": "WR",
+   "player": "Deven Thompkins"
+  },
+  {
+   "team": "BUF",
+   "sig": "tsherfield",
+   "pos": "WR",
+   "player": "Trent Sherfield"
+  },
+  {
+   "team": "CHI",
+   "sig": "smiller",
+   "pos": "WR",
+   "player": "Scott Miller"
+  },
+  {
+   "team": "SF",
+   "sig": "khodge",
+   "pos": "WR",
+   "player": "KhaDarel Hodge"
+  },
+  {
+   "team": "SF",
+   "sig": "bcooks",
+   "pos": "WR",
+   "player": "Brandin Cooks"
+  },
+  {
+   "team": "KC",
+   "sig": "jwatson",
+   "pos": "WR",
+   "player": "Justin Watson"
+  },
+  {
+   "team": "MIN",
+   "sig": "ojr",
+   "pos": "WR",
+   "player": "Odell Beckham Jr."
+  },
+  {
+   "team": "BAL",
+   "sig": "cmoore",
+   "pos": "WR",
+   "player": "Chris Moore"
+  },
+  {
+   "team": "TB",
+   "sig": "dsills",
+   "pos": "WR",
+   "player": "David Sills"
+  },
+  {
+   "team": "CAR",
+   "sig": "dmoore",
+   "pos": "WR",
+   "player": "David Moore"
+  },
+  {
+   "team": "WAS",
+   "sig": "baiyuk",
+   "pos": "WR",
+   "player": "Brandon Aiyuk"
+  },
+  {
+   "team": "NO",
+   "sig": "ctillman",
+   "pos": "WR",
+   "player": "Cedric Tillman"
+  },
+  {
+   "team": "PIT",
+   "sig": "bjohnson",
+   "pos": "WR",
+   "player": "Brandon Johnson"
+  },
+  {
+   "team": "ARI",
+   "sig": "zjones",
+   "pos": "WR",
+   "player": "Zay Jones"
+  },
+  {
+   "team": "PHI",
+   "sig": "jshorter",
+   "pos": "WR",
+   "player": "Justin Shorter"
+  },
+  {
+   "team": "IND",
+   "sig": "mhardman",
+   "pos": "WR",
+   "player": "Mecole Hardman"
+  },
+  {
+   "team": "PIT",
+   "sig": "ihodgins",
+   "pos": "WR",
+   "player": "Isaiah Hodgins"
+  },
+  {
+   "team": "JAX",
+   "sig": "tjones",
+   "pos": "WR",
+   "player": "Tim Jones"
+  },
+  {
+   "team": "TEN",
+   "sig": "kosborn",
+   "pos": "WR",
+   "player": "K.J. Osborn"
+  },
+  {
+   "team": "TEN",
+   "sig": "jproche",
+   "pos": "WR",
+   "player": "James Proche"
+  },
+  {
+   "team": "ARI",
+   "sig": "pdorsett",
+   "pos": "WR",
+   "player": "Phillip Dorsett"
+  },
+  {
+   "team": "DAL",
+   "sig": "mvaldesscantling",
+   "pos": "WR",
+   "player": "Marquez Valdes-Scantling"
+  },
+  {
+   "team": "JAX",
+   "sig": "atrammell",
+   "pos": "WR",
+   "player": "Austin Trammell"
+  },
+  {
+   "team": "LA",
+   "sig": "abachman",
+   "pos": "WR",
+   "player": "Alex Bachman"
+  },
+  {
+   "team": "NE",
+   "sig": "tconner",
+   "pos": "WR",
+   "player": "Tanner Conner"
+  },
+  {
+   "team": "NYG",
+   "sig": "cjones",
+   "pos": "WR",
+   "player": "Charlie Jones"
+  },
+  {
+   "team": "MIN",
+   "sig": "deskridge",
+   "pos": "WR",
+   "player": "D'Wayne Eskridge"
+  },
+  {
+   "team": "NO",
+   "sig": "jmorenocropper",
+   "pos": "WR",
+   "player": "Jalen Moreno-Cropper"
+  },
+  {
+   "team": "CHI",
+   "sig": "kdavis",
+   "pos": "WR",
+   "player": "Kaden Davis"
+  },
+  {
+   "team": "CHI",
+   "sig": "qismail",
+   "pos": "WR",
+   "player": "Qadir Ismail"
+  },
+  {
+   "team": "CAR",
+   "sig": "jreed",
+   "pos": "WR",
+   "player": "Jaseem Reed"
+  },
+  {
+   "team": "CLE",
+   "sig": "jjr",
+   "pos": "WR",
+   "player": "Jimmy Horn Jr."
+  },
+  {
+   "team": "NYG",
+   "sig": "dcambre",
+   "pos": "WR",
+   "player": "Dalen Cambre"
+  },
+  {
+   "team": "CAR",
+   "sig": "cwashington",
+   "pos": "WR",
+   "player": "Casey Washington"
+  },
+  {
+   "team": "DEN",
+   "sig": "mbandy",
+   "pos": "WR",
+   "player": "Michael Bandy"
+  },
+  {
+   "team": "CLE",
+   "sig": "xguillory",
+   "pos": "WR",
+   "player": "Xavier Guillory"
+  },
+  {
+   "team": "SEA",
+   "sig": "mfoster",
+   "pos": "WR",
+   "player": "Montorie Foster"
+  },
+  {
+   "team": "CHI",
+   "sig": "jrichardson",
+   "pos": "WR",
+   "player": "J.P. Richardson"
+  },
+  {
+   "team": "PHI",
+   "sig": "eezukanma",
+   "pos": "WR",
+   "player": "Erik Ezukanma"
+  },
+  {
+   "team": "NYG",
+   "sig": "dfleming",
+   "pos": "WR",
+   "player": "Dontae Fleming"
+  },
+  {
+   "team": "SEA",
+   "sig": "rwhite",
+   "pos": "WR",
+   "player": "Ricky White"
+  },
+  {
+   "team": "CIN",
+   "sig": "jmoore",
+   "pos": "WR",
+   "player": "Jordan Moore"
+  },
+  {
+   "team": "NO",
+   "sig": "kjr",
+   "pos": "WR",
+   "player": "Kevin Austin Jr."
+  },
+  {
+   "team": "NE",
+   "sig": "cbrayboy",
+   "pos": "WR",
+   "player": "Chandler Brayboy"
+  },
+  {
+   "team": "PIT",
+   "sig": "bsmith",
+   "pos": "WR",
+   "player": "Brandon Smith"
+  },
+  {
+   "team": "GB",
+   "sig": "ineyor",
+   "pos": "WR",
+   "player": "Isaiah Neyor"
+  },
+  {
+   "team": "MIA",
+   "sig": "wsheppard",
+   "pos": "WR",
+   "player": "Will Sheppard"
+  },
+  {
+   "team": "GB",
+   "sig": "qjr",
+   "pos": "WR",
+   "player": "Quincy Skinner Jr."
+  },
+  {
+   "team": "LAC",
+   "sig": "lgrimm",
+   "pos": "WR",
+   "player": "Luke Grimm"
+  },
+  {
+   "team": "IND",
+   "sig": "stoure",
+   "pos": "WR",
+   "player": "Samori Toure"
+  },
+  {
+   "team": "HOU",
+   "sig": "jkelly",
+   "pos": "WR",
+   "player": "Josh Kelly"
+  },
+  {
+   "team": "ARI",
+   "sig": "bmeans",
+   "pos": "WR",
+   "player": "Bub Means"
+  },
+  {
+   "team": "DET",
+   "sig": "ljackson",
+   "pos": "WR",
+   "player": "Lucky Jackson"
+  },
+  {
+   "team": "DET",
+   "sig": "dlovett",
+   "pos": "WR",
+   "player": "Dominic Lovett"
+  },
+  {
+   "team": "LAC",
+   "sig": "tpalmer",
+   "pos": "WR",
+   "player": "Tejhaun Palmer"
+  },
+  {
+   "team": "DET",
+   "sig": "jmeeks",
+   "pos": "WR",
+   "player": "Jackson Meeks"
+  },
+  {
+   "team": "ATL",
+   "sig": "ddrummond",
+   "pos": "WR",
+   "player": "Dylan Drummond"
+  },
+  {
+   "team": "ARI",
+   "sig": "rbell",
+   "pos": "WR",
+   "player": "Ronnie Bell"
+  },
+  {
+   "team": "GB",
+   "sig": "cowen",
+   "pos": "WR",
+   "player": "Coleman Owen"
+  },
+  {
+   "team": "PHI",
+   "sig": "qskinner",
+   "pos": "WR",
+   "player": "Quentin Skinner"
+  },
+  {
+   "team": "NE",
+   "sig": "rmiller",
+   "pos": "WR",
+   "player": "Ryan Miller"
+  },
+  {
+   "team": "NYG",
+   "sig": "lwester",
+   "pos": "WR",
+   "player": "LaJohntay Wester"
+  },
+  {
+   "team": "TEN",
+   "sig": "jthrash",
+   "pos": "WR",
+   "player": "Jamari Thrash"
+  },
+  {
+   "team": "MIN",
+   "sig": "dwade",
+   "pos": "WR",
+   "player": "Dayton Wade"
+  },
+  {
+   "team": "HOU",
+   "sig": "boliver",
+   "pos": "WR",
+   "player": "Bryce Oliver"
+  }
+ ]
+}

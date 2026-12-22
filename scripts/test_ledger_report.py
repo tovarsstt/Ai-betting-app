@@ -1,5 +1,6 @@
 """Tests for ledger_report — CLV grading + calibration. Uses inline ledgers so
 verdicts are deterministic and don't depend on the live pick_ledger.json."""
+import math
 import sys
 from pathlib import Path
 
@@ -89,3 +90,27 @@ def test_calibration_counts_missing_prob():
     assert rep["settled_with_prob"] == 1
     assert rep["settled_missing_prob"] == 1
     assert rep["enough_volume"] is False
+
+
+def _pick(sport, p, result):
+    return {"sport": sport, "predicted_prob": p, "result": result}
+
+
+def test_scores_report_brier_logloss_and_ece_on_settled_picks_with_prob():
+    ledger = [_pick("NBA", 0.8, "W"), _pick("NBA", 0.8, "L"), _pick("NBA", 0.6, "W"), _pick("NBA", 0.6, "PENDING"), {"sport": "NBA", "result": "W"}]
+    s = calibration_report(ledger)["scores"]
+    assert s["n"] == 3
+    assert abs(s["brier"] - ((0.2 ** 2) + (0.8 ** 2) + (0.4 ** 2)) / 3) < 1e-4
+    assert abs(s["log_loss"] - (-(math.log(0.8) + math.log(0.2) + math.log(0.6)) / 3)) < 1e-4
+    assert abs(s["ece"] - (2 * abs(0.8 - 0.5) + 1 * abs(0.6 - 1.0)) / 3) < 1e-4
+
+
+def test_scores_are_split_by_sport_and_flag_small_samples():
+    ledger = [_pick("NBA", 0.7, "W"), _pick("TENNIS", 0.7, "L")]
+    rep = calibration_report(ledger)
+    assert rep["scores_by_sport"]["NBA"]["n"] == 1 and rep["scores_by_sport"]["TENNIS"]["brier"] == 0.49
+    assert rep["scores"]["verdict"] == "insufficient data (n < 30)"
+
+
+def test_scores_are_none_without_settled_picks_with_prob():
+    assert calibration_report([{"sport": "NBA", "result": "W"}])["scores"]["brier"] is None
