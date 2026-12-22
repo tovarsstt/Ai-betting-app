@@ -131,6 +131,12 @@ def anchor_to_market(M: np.ndarray, T: np.ndarray, home_spread: float, total: fl
     return _quantile_map(M, nfl_fair.MARGINS, mp[0], rng), _quantile_map(T, nfl_fair.TOTALS, tp[0], rng)
 
 
+def _usage_kw(D, logs: pd.DataFrame | None, pid: str | None) -> dict:
+    """`usage=` for nfl_prop_direct (snap share, share of team targets / carries of his last games) when the logs carry it; empty otherwise, which means the average player."""
+    u = D.player_usage(logs, pid) if logs is not None and pid else None
+    return {"usage": u} if u else {}
+
+
 def _live_pred(pl: dict, stat_name: str, live: dict, home: str, logs: pd.DataFrame) -> float | None:
     """Pregame per-player prediction (nfl_prop_direct) for a live yardage leg; None when the stat is not modelled, the player is not a regular, or there is no pregame line."""
     import nfl_prop_direct as D
@@ -142,7 +148,7 @@ def _live_pred(pl: dict, stat_name: str, live: dict, home: str, logs: pd.DataFra
         return None
     mu_home, total = pre
     mu = mu_home if pl["team"] == home else -mu_home
-    return D.predict(D.load(), stat, vals, total / 2 + mu / 2, total)
+    return D.predict(D.load(), stat, vals, total / 2 + mu / 2, total, **_usage_kw(D, logs, pl["pid"]))
 
 
 def anchor_live_margin(M: np.ndarray, mean: float, sd: float, seed: int = 13, sample: np.ndarray | None = None) -> np.ndarray:
@@ -241,7 +247,7 @@ def anchor_marginals(st: dict, pmap: dict, legs: list, margin_mean: float, total
         mu = margin_mean if pl["team"] == home else -margin_mean
         f = (factors or {}).get(key, 1.0)                                  # teammates Out/Doubtful: P(f * yards > line)
         vals, vol6 = D.player_history(logs, pl["pid"], stat) if stat else ([], 0.0)
-        p = D.p_over(model, stat, vals, lg["line"] / f, total_mean / 2 + mu / 2, total_mean) if stat and D.is_regular(stat, vol6) else None
+        p = D.p_over(model, stat, vals, lg["line"] / f, total_mean / 2 + mu / 2, total_mean, **_usage_kw(D, logs, pl["pid"])) if stat and D.is_regular(stat, vol6) else None
         if p is None:
             continue
         out[key] = scale_to_prob(out[key], lg["line"], p, lg["side"])
@@ -268,7 +274,7 @@ def _rb_games() -> pd.DataFrame | None:
     return pd.read_parquet(f) if f.exists() else None
 
 
-def anchor_td(st: dict, pmap: dict, margin_mean: float, total_mean: float, home: str, wrte: pd.DataFrame, rb: pd.DataFrame | None = None) -> tuple[dict, dict]:
+def anchor_td(st: dict, pmap: dict, margin_mean: float, total_mean: float, home: str, wrte: pd.DataFrame, rb: pd.DataFrame | None = None, logs: pd.DataFrame | None = None) -> tuple[dict, dict]:
     """WR/TE anytime-TD legs get the per-player P(receiving TD) of nfl_prop_direct.p_td as marginal (own TD-game rate, targets, team implied points; validated out of sample).
     RB anytime-TD legs (stat 'td') get nfl_prop_direct.p_rb_td (own TD-game rate, carries, targets, implied points) when the RB game table is given."""
     import nfl_prop_direct as D
@@ -283,11 +289,11 @@ def anchor_td(st: dict, pmap: dict, margin_mean: float, total_mean: float, home:
         if pl["stat"] == "td":
             pid = (pmap.get(pl.get("car_key")) or {}).get("pid")
             flags, car6, tgt6 = D.rb_td_history(rb, pid) if pid else ([], 0.0, 0.0)
-            p = D.p_rb_td(models.get("tdRB", {}), flags, car6, tgt6, imp)
+            p = D.p_rb_td(models.get("tdRB", {}), flags, car6, tgt6, imp, **_usage_kw(D, logs, pid))
         else:
             pid = (pmap.get(pl.get("yds_key")) or {}).get("pid")
             flags, tgt6 = D.td_history(wrte, pid) if pid else ([], 0.0)
-            p = D.p_td(models.get("tdWR", {}), flags, tgt6, imp)
+            p = D.p_td(models.get("tdWR", {}), flags, tgt6, imp, **_usage_kw(D, logs, pid))
         if p is None:
             continue
         out[key] = set_binary_mean(out[key], p, zlib.crc32((key + "|direct").encode()))    # other seed than calibrate_stats: the same uniforms would pick the same rows
@@ -496,7 +502,7 @@ def analyze(text: str, n_sim: int = 12000, live: dict | None = None, market: dic
         if injuries:
             st, absent = apply_absence(st, pmap, injuries, logs)
         st, direct = anchor_marginals(st, pmap, P["legs"], float(M.mean()), float(T.mean()), home, logs, absent)
-        st, direct_td = anchor_td(st, pmap, float(M.mean()), float(T.mean()), home, _wrte_games(), _rb_games())
+        st, direct_td = anchor_td(st, pmap, float(M.mean()), float(T.mean()), home, _wrte_games(), _rb_games(), logs)
         direct = {**direct, **direct_td}
     if live:                                                   # EN VIVO: final = lo que ya llevan + lo que falta (escala la media por la fraccion restante y la dispersion por su raiz)
         f0 = float(live["f_rem"]); now = live.get("now", {}); rng_l = np.random.default_rng(3)

@@ -124,7 +124,7 @@ def test_out_teammates_raise_receiving_yards_overs(monkeypatch):
 def test_out_teammates_also_raise_the_direct_marginal(monkeypatch):
     seen = []
     import nfl_prop_direct as D
-    monkeypatch.setattr(D, "p_over", lambda m, st, vals, line, imp, tot: seen.append(line) or 0.4)
+    monkeypatch.setattr(D, "p_over", lambda m, st, vals, line, imp, tot, **k: seen.append(line) or 0.4)
     monkeypatch.setattr(T, "missing_volume", lambda inj, team, logs, col: 10.0)
     T.analyze(_slip(REC), injuries=[{"team": "LAC", "player": "Someone Else", "status": "Out"}])
     assert seen and seen[0] < 60.5                                  # P(f * yards > 60.5) is asked as P(yards > 60.5 / f)
@@ -217,3 +217,34 @@ def test_anchor_td_moves_rb_touchdown_legs_to_the_direct_model(monkeypatch):
     flags, car6, tgt6 = D.rb_td_history(rb, "rb1")
     p = D.p_rb_td(D.load()["tdRB"], flags, car6, tgt6, 44.0 / 2 + 3.0 / 2)
     assert info[key] == pytest.approx(p, abs=1e-4) and abs(out[key].mean() - p) < 0.01
+
+
+def test_player_yardage_leg_gets_the_players_usage(monkeypatch):
+    import nfl_prop_direct as D
+    got = []
+    monkeypatch.setattr(D, "p_over", lambda m, st, vals, line, imp, tot, usage=None: got.append(usage) or 0.4)
+    T.analyze(_slip(REC))
+    assert got and got[0] is not None and 0 < got[0]["snap_pct_last"] <= 1 and got[0]["tgt_share_p6"] > 0
+
+
+def test_usage_kw_is_empty_when_the_logs_have_no_snap_counts():
+    import pandas as pd
+    import nfl_prop_direct as D
+    logs = pd.DataFrame({"player_id": ["a"] * 3, "season": 2026, "week": [1, 2, 3], "targets": 5})
+    assert T._usage_kw(D, logs, "a") == {} and T._usage_kw(D, None, "a") == {} and T._usage_kw(D, logs, None) == {}
+
+
+def test_anchor_td_passes_usage_to_both_touchdown_models(monkeypatch):
+    import pandas as pd
+    import nfl_prop_direct as D
+    seen = {}
+    monkeypatch.setattr(D, "load", lambda: {"tdRB": {}, "tdWR": {}})
+    monkeypatch.setattr(D, "p_rb_td", lambda m, f, c, t, imp, usage=None: seen.update(rb=usage) or 0.4)
+    monkeypatch.setattr(D, "p_td", lambda m, f, t, imp, usage=None: seen.update(wr=usage) or 0.3)
+    logs = pd.DataFrame([(pid, 2025, w, 0.8, 0.2, 0.5, 5.0) for pid in ("rb1", "wr1") for w in range(1, 9)], columns=["player_id", "season", "week", "snap_pct", "tgt_share", "car_share", "attempts"])
+    rb = pd.DataFrame([("rb1", 2025, w, 18, 3, 0) for w in range(1, 9)], columns=["player_id", "season", "week", "car", "tgt", "td"])
+    wr = pd.DataFrame([("wr1", 2025, w, 6, 0) for w in range(1, 9)], columns=["player_id", "season", "week", "tgt", "td"])
+    st = {"A|td": np.ones(100), "B|td": np.ones(100)}
+    pmap = {"A|td": {"stat": "td", "team": "SEA", "car_key": "A|carries"}, "A|carries": {"pid": "rb1", "stat": "car"}, "B|td": {"stat": "wrte_td", "team": "SEA", "yds_key": "B|yds"}, "B|yds": {"pid": "wr1", "stat": "val"}}
+    T.anchor_td(st, pmap, 0.0, 44.0, "SEA", wr, rb=rb, logs=logs)
+    assert seen["rb"]["snap_pct_p6"] == pytest.approx(0.8) and seen["wr"]["tgt_share_p6"] == pytest.approx(0.2)
